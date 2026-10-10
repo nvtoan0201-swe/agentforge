@@ -3,7 +3,9 @@
 **Course:** CS300 - CSC13002 - Introduction to Software Engineering
 **Project Assignment:** PA1-2026 (working name: AgentForge)
 
-AgentForge is a web marketplace where clients hire builders to create custom AI agents. Clients describe their needs and AI turns them into a project brief. Builders configure agents without coding (instructions, sample answers, uploaded documents, human handoff rules, API actions). Clients test agents in a chat, payment is held in a platform wallet until approval, and approved agents are downloaded as ready-to-run packages.
+AgentForge is a web marketplace where clients hire builders to create custom AI agents. Clients describe their needs and AI turns them into a structured project brief. Builders send proposals, and the client picks one and deposits payment into a simulated platform wallet. The builder configures the agent without coding (instructions, sample answers, uploaded documents, human handoff rules, API actions with mock responses) and can split it into reusable skills saved in a personal skill library. Clients test the agent in a knowledge-grounded chat, approve it or request changes, and payment is then released to the builder. Approved agents are downloaded as ready-to-run packages that clients run themselves with their own API key.
+
+**New team members:** start with the onboarding guides in [docs/onboarding/](docs/onboarding/README.md).
 
 ## Team
 > Performed by: _ | Reviewed by: _ | Edited by: _
@@ -42,10 +44,11 @@ All members work as full-stack engineers; roles define who leads each area.
 .
 ├── src/                          Application source code (from later sprints)
 ├── docs/
+│   ├── onboarding/           Internal onboarding guides per member (Vietnamese, not submitted)
 │   ├── management/
 │   │   ├── team-contract.md      Team contract (8 required sections + signatures)
-│   │   ├── weekly-reports/       One file per weekly report (copy _template.md) + images/
-│   │   ├── meeting-notes/        Sprint planning, daily scrum and sprint review notes + images/
+│   │   ├── sprint-1/             Sprint 1 documents: sprint-planning.md, scrum-meetings.md, sprint-review.md, images/
+│   │   ├── templates/            Templates for the three sprint documents (copy for each sprint)
 │   │   └── evidence/             Graded evidence: ai-accounts/, jira/, git/
 │   ├── requirements/
 │   │   ├── project-proposal.md   Project proposal (PA1)
@@ -67,8 +70,8 @@ All members work as full-stack engineers; roles define who leads each area.
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md) before your first change.
 2. Make sure your Jira task exists and is assigned to you **before** starting work.
 3. Create a branch `<type>/AF-<id>-<short-desc>` from `main`, e.g. `docs/AF-12-app-survey`.
-4. Start new documents from [docs/templates/section-template.md](docs/templates/section-template.md) and fill in the `Performed by / Reviewed by / Edited by` line under every heading.
-5. Open a pull request; the person listed in `Reviewed by` reviews it.
+4. Start new documents from [docs/templates/section-template.md](docs/templates/section-template.md). Keep `Reviewed by: Nguyễn Văn Toàn` and fill in `Performed by` and `Edited by` under every heading.
+5. Open a pull request and request review from M1 (Nguyễn Văn Toàn). M5 proofreads via PR comments; M1 reviews and merges.
 
 ## Exporting Markdown to PDF
 > Performed by: _ | Reviewed by: _ | Edited by: _

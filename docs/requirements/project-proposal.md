@@ -6,7 +6,7 @@
 **Date:** _
 
 ## 1. Introduction
-> Performed by: _ | Reviewed by: _ | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 <!-- Guidance:
      - Describe the problem: why is it hard today for clients to get a custom AI agent built,
@@ -20,10 +20,10 @@
      - Keep it to 2-4 paragraphs. -->
 
 ## 2. Target Users and Environments
-> Performed by: _ | Reviewed by: _ | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 ### 2.1 Target Users
-> Performed by: _ | Reviewed by: _ | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 <!-- Guidance: describe each user group (e.g. Client, Builder, Administrator), their needs
      and what they do on the platform. A short paragraph or table per user group. -->
@@ -35,14 +35,14 @@
 | Administrator | | |
 
 ### 2.2 Environments
-> Performed by: _ | Reviewed by: _ | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 <!-- Guidance: where does the system run and how is it accessed?
      e.g. web browsers (desktop / mobile), supported OS, the in-browser test chat, and the
      environments where clients run downloaded agent packages themselves. -->
 
 ## 3. Key Features
-> Performed by: _ | Reviewed by: _ | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 <!-- Guidance:
      - Group features into 8-10 functional groups (e.g. Account Management,
@@ -54,19 +54,19 @@
      - Copy the block below for each functional group. -->
 
 ### 3.1 <Functional Group Name>
-> Performed by: _ | Reviewed by: _ | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 **<Feature name>.** <2-3 sentence description.>
 
 **<Feature name>.** <2-3 sentence description.>
 
 ### 3.2 <Functional Group Name>
-> Performed by: _ | Reviewed by: _ | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 **<Feature name>.** <2-3 sentence description.>
 
 ## 4. AI Feature
-> Performed by: _ | Reviewed by: _ | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 <!-- Guidance:
      - Describe the AI feature(s) of the platform itself (not only the agents being sold),

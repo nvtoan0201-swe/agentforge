@@ -7,8 +7,11 @@ Rules for AI coding agents (Claude Code, GitHub Copilot, Cursor, Codex, etc.) an
 - **Course:** CS300 - CSC13002 - Introduction to Software Engineering
 - **Project:** AgentForge, a web marketplace where clients hire builders to create custom AI agents.
 - **Actors:** Client, Builder, Admin.
-- **Core flow:** client posts a request → AI generates a project brief → builders send proposals → client picks a builder and pays into a platform wallet → builder configures the agent (instructions, sample answers, documents, handoff rules, API actions) → client test-chats and approves → payment is released → client downloads the agent as a ready-to-run package.
-- **Out of scope:** hosting agents on the platform, real payment gateways, custom code plugins from builders.
+- **Core flow:** client describes a need → AI generates a project brief → builders send proposals → client picks a builder and deposits payment into a platform wallet (escrow) → builder configures the agent → client test-chats and approves or requests changes → payment is released to the builder → client downloads the agent and runs it themselves.
+- **Agent configuration (no-code):** builder starts from a template and fills in forms: instructions, sample answers, uploaded documents, human handoff rules, API actions (with a mock response mode). An agent can be split into skills; each skill is a capability for one kind of task (name, "when to use", its own instructions, documents and actions), loaded only when a question is relevant. Builders save skills to a personal library to reuse in later projects. The whole configuration is stored as JSON, and every submission is a new version.
+- **AI features:** AI brief generation; knowledge-grounded test chat (RAG) that picks the matching skill, searches the client's uploaded documents before answering, and can trigger handoff and API actions.
+- **Out of scope:** hosting or running agents on the platform, real payment gateways, custom code plugins from builders, real-time chat, source code export, a store of ready-made agents, model fine-tuning.
+- **Product scope reference:** the "Định hướng sản phẩm" section of `docs/onboarding/README.md` is the single source of truth for the 8 functional groups and the 2 AI features.
 - **Process:** Scrum. Tasks are tracked in Jira with the key `AF`.
 
 If a request conflicts with the scope above, stop and ask instead of expanding the scope.
@@ -18,7 +21,8 @@ If a request conflicts with the scope above, stop and ask instead of expanding t
 ```
 src/                       # application source code
 docs/
-  management/              # team contract, meeting notes, weekly reports, evidence
+  onboarding/              # internal onboarding guides per member (Vietnamese)
+  management/              # team contract, sprint documents, evidence
   requirements/            # proposal, app survey, use cases, specs
   analysis-and-design/     # architecture, diagrams, UI design
   test/                    # test plans, test cases, test reports
@@ -39,6 +43,7 @@ submissions/               # exported PDFs and zip files per assignment
 - **Commit message:** Conventional Commits with the Jira key, e.g. `feat: add wallet balance endpoint (AF-21)`.
 - One branch per Jira task. Keep each PR focused on that task.
 - If no Jira key is given, ask for it instead of inventing one.
+- Every PR must request review from M1 (Nguyễn Văn Toàn), who reviews and merges. M5 proofreads via PR comments.
 
 ## 4. Security
 
@@ -51,12 +56,13 @@ submissions/               # exported PDFs and zip files per assignment
 ## 5. Documentation rules
 
 - All documents are written in **English** and in **Markdown**.
+- Exception: docs/onboarding/ is internal team guidance and is written in Vietnamese; all deliverables remain in English. Files in `docs/onboarding/` do not need the Performed by / Reviewed by / Edited by line.
 - Diagrams use **Mermaid** whenever possible.
 - Directly under **every** section heading (`##`, `###`), the first line must be:
   ```
-  > Performed by: _ | Reviewed by: _ | Edited by: _
+  > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
   ```
-  Do not remove or fill in this line with names unless the user tells you who did the work.
+  Reviewed by is always Nguyễn Văn Toàn (M1, Team Lead). Fill Performed by and Edited by only with names the user gives you. Never remove this line.
 - Write clearly and concisely. Prefer short paragraphs; describe features in sentences, not bare bullet lists of names.
 - Do not invent facts, numbers, references, or features about other products. If something is unknown, leave a `TODO:` note.
 - Guidance for writers goes in HTML comments (`<!-- -->`) so it does not render.

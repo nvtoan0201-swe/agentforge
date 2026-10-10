@@ -16,8 +16,9 @@ Jira: AF-
 
 - [ ] Branch name follows `<type>/AF-<id>-<short-desc>`
 - [ ] Every commit message includes the Jira key `(AF-<id>)`
-- [ ] The `Performed by / Reviewed by / Edited by` line is filled in under every heading I added or changed
-- [ ] The reviewer of this PR is the person written in `Reviewed by`
+- [ ] `Performed by` and `Edited by` are filled in under every heading I added or changed
+- [ ] Reviewed by line kept as Nguyễn Văn Toàn
+- [ ] Reviewer set to M1 (Nguyễn Văn Toàn)
 - [ ] No API keys, secrets or credentials are committed
 - [ ] Mermaid diagrams render correctly (checked in preview)
 - [ ] Spelling and grammar checked

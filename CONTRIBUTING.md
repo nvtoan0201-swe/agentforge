@@ -4,13 +4,17 @@
 
 These rules apply to every team member and every change, code or documentation.
 
+New members: start with the onboarding guides in [docs/onboarding/](docs/onboarding/README.md) (internal, in Vietnamese).
+
 ## 1. Branch Protection and Pull Requests
 > Performed by: _ | Reviewed by: _ | Edited by: _
 
 - `main` is protected. **Never push directly to `main`.**
 - Every change goes through a pull request (PR) with **at least 1 approving review**.
-- The PR reviewer is the person written in the `Reviewed by` field of the document or task.
-- Fill in the PR template completely; the Team Lead (M1) merges approved PRs.
+- The default reviewer of every PR is **M1 - Nguyễn Văn Toàn** (Team Lead). Always request review from M1; M1 reviews and merges all PRs.
+- **M5 - Bế Trọng Cường proofreads** every documentation PR: English, formatting, images, Mermaid diagrams and alignment with the product scope. M5 gives feedback as PR comments only; M5 does not approve PRs and does not edit other members' content.
+- After you address review or proofreading comments, reply in the PR so M1 knows it is ready for another review.
+- Fill in the PR template completely.
 
 ## 2. Branch Naming
 > Performed by: _ | Reviewed by: _ | Edited by: _
@@ -67,9 +71,11 @@ These rules come from the course and are graded:
 - Immediately after **every** section heading (`##`, `###`), the first line must be:
 
   ```markdown
-  > Performed by: _ | Reviewed by: _ | Edited by: _
+  > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
   ```
 
+  `Reviewed by` is always Nguyễn Văn Toàn (M1). Writers fill in only `Performed by` and `Edited by`.
+- Exception: `docs/onboarding/` is internal team guidance written in Vietnamese and does not need this line; all deliverables remain in English.
 - Start new documents from [docs/templates/section-template.md](docs/templates/section-template.md).
 - Draw diagrams in **Mermaid** whenever possible, so they can be versioned and reviewed as text.
 - Store images next to the document that uses them (e.g. `docs/requirements/app-survey/screenshots/`), and give every image a caption.
@@ -89,8 +95,7 @@ Store every image in the folder that matches its type:
 | Image type | Folder |
 |---|---|
 | App survey screenshots (per app) | `docs/requirements/app-survey/screenshots/project-hunter/`, `docs/requirements/app-survey/screenshots/agent-ai/` |
-| Weekly report Jira screenshots | `docs/management/weekly-reports/images/` |
-| Meeting screenshots | `docs/management/meeting-notes/images/` |
+| Sprint meeting screenshots (planning, scrum, review) | `docs/management/sprint-<N>/images/` |
 | AI account evidence | `docs/management/evidence/ai-accounts/` |
 | Jira board evidence | `docs/management/evidence/jira/` |
 | Git log evidence | `docs/management/evidence/git/` |
