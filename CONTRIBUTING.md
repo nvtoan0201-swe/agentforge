@@ -80,3 +80,32 @@ These rules come from the course and are graded:
 - **Never commit API keys, secrets, passwords or credentials.**
 - Put real values in a local `.env` file (gitignored). Keep `.env.example` updated with variable names only.
 - If a secret is committed by mistake, tell the Team Lead immediately and rotate the secret; removing it in a later commit is not enough.
+
+## 7. Images and Screenshots
+> Performed by: _ | Reviewed by: _ | Edited by: _
+
+Store every image in the folder that matches its type:
+
+| Image type | Folder |
+|---|---|
+| App survey screenshots (per app) | `docs/requirements/app-survey/screenshots/project-hunter/`, `docs/requirements/app-survey/screenshots/agent-ai/` |
+| Weekly report Jira screenshots | `docs/management/weekly-reports/images/` |
+| Meeting screenshots | `docs/management/meeting-notes/images/` |
+| AI account evidence | `docs/management/evidence/ai-accounts/` |
+| Jira board evidence | `docs/management/evidence/jira/` |
+| Git log evidence | `docs/management/evidence/git/` |
+
+Naming rules:
+
+- File names are **lowercase with hyphens**; add a **numbered prefix when order matters** (e.g. `01-homepage.png`, `ai-account-nguyen-van-toan.png`, `week1-jira-board.png`).
+- Use **PNG** for screenshots and keep each image **under 1 MB**; crop or compress larger images.
+
+Embed images with a **relative path** and a caption line directly below the image:
+
+```markdown
+![alt text](screenshots/project-hunter/01-homepage.png)
+
+*Figure 1: short description of what the screen shows and how the feature works.*
+```
+
+Never include screenshots that show **passwords, API keys or personal data**.

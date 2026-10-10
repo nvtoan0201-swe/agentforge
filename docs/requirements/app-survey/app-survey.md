@@ -8,7 +8,8 @@
 <!-- Guidance:
      - This survey covers two apps related to AgentForge: Project Hunter (AI agent hiring
        marketplace) and Agent.ai (no-code agent builder).
-     - Store screenshots in ./screenshots/ using names like <app>-<screen>.png.
+     - Store screenshots in ./screenshots/project-hunter/ and ./screenshots/agent-ai/.
+     - File names are lowercase with hyphens and a numbered prefix, e.g. 01-homepage.png.
      - Every screenshot must have a caption line directly below the image. -->
 
 ## 1. Project Hunter
@@ -29,11 +30,11 @@
 ### 1.3 Screenshots
 > Performed by: _ | Reviewed by: _ | Edited by: _
 
-![Project Hunter home page](screenshots/project-hunter-home.png)
+![Project Hunter home page](screenshots/project-hunter/01-homepage.png)
 
 *Figure 1.1: Project Hunter home page - <what this screenshot shows>.*
 
-![Project Hunter <screen name>](screenshots/project-hunter-screen.png)
+![Project Hunter <screen name>](screenshots/project-hunter/02-screen-name.png)
 
 *Figure 1.2: Project Hunter <screen name> - <what this screenshot shows>.*
 
@@ -55,11 +56,11 @@
 ### 2.3 Screenshots
 > Performed by: _ | Reviewed by: _ | Edited by: _
 
-![Agent.ai home page](screenshots/agent-ai-home.png)
+![Agent.ai home page](screenshots/agent-ai/01-homepage.png)
 
 *Figure 2.1: Agent.ai home page - <what this screenshot shows>.*
 
-![Agent.ai <screen name>](screenshots/agent-ai-screen.png)
+![Agent.ai <screen name>](screenshots/agent-ai/02-screen-name.png)
 
 *Figure 2.2: Agent.ai <screen name> - <what this screenshot shows>.*
 

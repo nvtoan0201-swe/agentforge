@@ -9,7 +9,7 @@
 **Facilitator:** _
 **Note taker:** _
 
-<!-- Copy this file to YYYY-MM-DD-<type>.md (e.g. 2026-10-12-sprint-planning.md). Store screenshots in ./images/. For Sprint Planning, also record the sprint goal; for Sprint Review, also record the demo outcome and feedback. -->
+<!-- Copy this file to YYYY-MM-DD-<type>.md (e.g. 2026-10-12-sprint-planning.md). Store screenshots in ./images/ (see CONTRIBUTING.md, Images and Screenshots). For Sprint Planning, also record the sprint goal; for Sprint Review, also record the demo outcome and feedback. -->
 
 ## Attendees
 > Performed by: _ | Reviewed by: _ | Edited by: _
@@ -61,6 +61,6 @@
 ## Jira Board Screenshot
 > Performed by: _ | Reviewed by: _ | Edited by: _
 
-![Jira board on YYYY-MM-DD](images/jira-YYYY-MM-DD.png)
+![Jira board on YYYY-MM-DD](images/YYYY-MM-DD-jira-board.png)
 
 *Figure 1: Jira board at the time of this meeting.*

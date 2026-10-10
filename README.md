@@ -44,18 +44,20 @@ All members work as full-stack engineers; roles define who leads each area.
 ├── docs/
 │   ├── management/
 │   │   ├── team-contract.md      Team contract (8 required sections + signatures)
-│   │   ├── weekly-reports/       One file per weekly report (copy _template.md)
-│   │   └── meeting-notes/        Sprint planning, daily scrum and sprint review notes
+│   │   ├── weekly-reports/       One file per weekly report (copy _template.md) + images/
+│   │   ├── meeting-notes/        Sprint planning, daily scrum and sprint review notes + images/
+│   │   └── evidence/             Graded evidence: ai-accounts/, jira/, git/
 │   ├── requirements/
 │   │   ├── project-proposal.md   Project proposal (PA1)
-│   │   └── app-survey/           Survey of similar apps + screenshots/
+│   │   └── app-survey/           Survey of similar apps
+│   │       └── screenshots/      Screenshots per app: project-hunter/, agent-ai/
 │   ├── analysis-and-design/      Use cases, diagrams, architecture (later PAs)
 │   ├── test/                     Test plan and test cases (later PAs)
 │   └── templates/                Reusable document templates
 ├── submissions/                  Final exported PDFs and zips, one folder per PA
 ├── .github/                      Pull request and issue templates
 ├── .env.example                  Environment variable names (no real values)
-├── CONTRIBUTING.md               Branching, commit, Jira and review rules
+├── CONTRIBUTING.md               Branching, commit, Jira, review and image rules
 └── README.md
 ```
 

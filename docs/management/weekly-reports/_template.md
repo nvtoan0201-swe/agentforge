@@ -9,7 +9,7 @@
 **Facilitator:** _
 **Note taker:** _
 
-<!-- Copy this file to YYYY-MM-DD-week-N.md. Store screenshots in ./images/. -->
+<!-- Copy this file to YYYY-MM-DD-week-N.md. Store screenshots in ./images/ (see CONTRIBUTING.md, Images and Screenshots). -->
 
 ## Attendees
 > Performed by: _ | Reviewed by: _ | Edited by: _
@@ -61,6 +61,6 @@
 ## Jira Board Screenshot
 > Performed by: _ | Reviewed by: _ | Edited by: _
 
-![Jira board on YYYY-MM-DD](images/jira-YYYY-MM-DD.png)
+![Jira board at the end of week N](images/week<N>-jira-board.png)
 
 *Figure 1: Jira board at the time of this meeting.*
