@@ -3,7 +3,7 @@
 **Course:** CS300 - CSC13002 - Introduction to Software Engineering
 **Project Assignment:** PA1-2026
 **Team:** AgentForge (M1-M5)
-**Date:** _
+**Date:** 2026 - 10 - 15
 
 <!-- Guidance:
      - This survey covers two apps related to AgentForge: Project Hunter (AI agent hiring
@@ -13,16 +13,16 @@
      - Every screenshot must have a caption line directly below the image. -->
 
 ## 1. Project Hunter
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 ### 1.1 Overview
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 <!-- AI agent hiring marketplace. Describe what it is, who it is for, business model,
      platforms and link. -->
 
 ### 1.2 Key Features
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 <!-- Describe the main features in short paragraphs (e.g. posting a job, finding builders,
      proposals, payments, reviews). -->
@@ -77,16 +77,16 @@
 The following screens could not be accessed: simulated escrow dispute arbitration and live payment checkout confirmation. These screens require an active financial dispute between a client and a hunter or a completed credit card transaction.
 
 ## 2. Agent.ai (now BuilderPack)
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 ### 2.1 Overview
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 <!-- No-code agent builder. Describe what it is, who it is for, business model,
      platforms and link. -->
 
 ### 2.2 Key Features
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 <!-- Describe the main features in short paragraphs (e.g. no-code agent configuration,
      knowledge uploads, actions / integrations, testing an agent, publishing). -->
@@ -123,27 +123,46 @@ At the time of the survey (12 October 2026), agent.ai redirects to builderpack.c
 The following screens could not be accessed: running an agent, creating an agent, configuring an agent (prompt and tools), adding knowledge or data, test-running an agent while building it, and a builder profile. These screens are inside HubSpot Agent Builder, which requires a HubSpot Professional or Enterprise portal (Figure 2.5, Figure 2.6), and the BuilderPack pages surveyed show no sign-in, account area or builder profile.
 
 ## 3. Comparison
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+
+The comparison uses the screenshots and captions in Sections 1 and 2. The Agent.ai column refers to the BuilderPack pages recorded in Section 2; its HubSpot setup instructions were documented, but the agent editor and execution were not accessed. **Not observed** means that the supplied survey does not establish the feature, rather than that the product lacks it. AgentForge entries describe the planned scope in [the product direction](../../onboarding/README.md#định-hướng-sản-phẩm), not implemented or tested functionality.
+
+<!-- TODO: Obtain M4's separate note on skills or reusable modules and reconcile it
+     with the reuse row before final review. Figures 2.2-2.5 document reusable
+     actions, but do not establish a personal library of user-defined skills. -->
 
 | Feature / Criterion | Project Hunter | Agent.ai | AgentForge |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| 1. Main purpose | Marketplace for commissioning agents through bounties (Figure 1.1). | AI actions for HubSpot workflows and Agent Builder, as documented in the surveyed pages (Figures 2.1, 2.5). | Marketplace connecting clients with builders for custom agents, from request to approved delivery. |
+| 2. Accounts and roles | Sign-in and Hunter/Poster role selection are visible (Figures 1.2-1.3). | Installation uses HubSpot portal authorization; a separate account area or builder profile was Not observed (Figure 2.6). | Client, Builder and Admin roles; builder profiles and admin approval of builders. |
+| 3. Discovery and starting points | Industry examples, bounty templates and searchable bounty listings (Figures 1.4-1.6, 1.8). | Categorized action catalog and example agents listing their component actions (Figures 2.2, 2.4). | Builders browse and filter client requests, then configure agents from templates. |
+| 4. Request definition and AI assistance | Posting form includes success criteria, reward and deadline, with AI Writer and AI Quality Check controls; generated results were Not observed (Figure 1.7). | Generate Content has documented prompt inputs and text output; a client project-brief workflow was Not observed (Figure 2.3). | AI asks 2-3 follow-up questions and generates an editable brief with goals, required documents, sample questions and scope; client sets budget and deadline. |
+| 5. Proposals and builder selection | Bounty participation and submission controls are visible; a proposal-comparison screen was Not observed (Figures 1.8-1.9). | Hiring, proposals and client selection of a builder were Not observed in Section 2. | Builders submit proposals; clients compare them and select a builder. |
+| 6. Agent configuration and versions | Developer page describes building with a chosen framework and submitting work; an integrated no-code editor was Not observed (Figures 1.9-1.10). | Action inputs and adding tools in HubSpot Agent Builder are documented; the editor and version history were Not observed (Figures 2.3, 2.5). | Standard forms configure instructions, sample answers, documents, handoff rules and API actions with mock responses; JSON configuration has a new version per submission. |
+| 7. Skills and reusable modules | Bounty templates are visible; reusable agent skills and a personal skill library were Not observed (Figure 1.6). | Catalog actions are reused in example agents; user-defined skills with their own instructions, documents and actions, and a personal skill library, were Not observed (Figures 2.2-2.5). | Named skills include when-to-use conditions, instructions, documents and actions; builders save them in a personal library for reuse across projects. |
+| 8. Knowledge-grounded responses | Developer code example includes document loading; an integrated document-upload and RAG test-chat flow was Not observed (Figure 1.10). | Knowledge upload and knowledge-grounded execution were Not observed; the survey could not access the builder (Section 2). | Test chat selects the relevant skill and retrieves information from uploaded client documents before answering; handoff and API actions can be triggered. |
+| 9. Testing, review and revisions | Submission form and Under Review stage are visible; an embedded client test chat was Not observed (Figure 1.9). | Setup guide distinguishes simulated tool tests from execution in Agent Inbox or chat; these flows were not tested (Figure 2.5). | Clients test-chat with the latest version under a message limit, then approve or request up to two revisions; project notes support feedback. |
+| 10. Payment and escrow | Escrow tracker states that funds are held until approval; checkout and payment release were not tested (Figure 1.9 and Section 1 access limitations). | Marketplace payment and escrow were Not observed in Section 2. | Simulated wallet holds funds when a builder is selected; approval releases 90% to the builder and 10% as the platform fee; cancellation before submission refunds the client. |
+| 11. Delivery and use after approval | Work-upload fields are visible; a completed client download was Not observed (Figure 1.9). | Installation adds actions to a HubSpot portal; the guide requires Professional or Enterprise. A self-contained agent download was Not observed (Figures 2.5-2.6). | Client downloads an approved ZIP with configuration, knowledge files, the standard runner, dependencies and setup instructions, and runs it using their own API key. |
+| 12. Reputation and feedback | Leaderboard displays XP, wins, earnings and streaks; the dashboard shows a review activity item (Figures 1.3, 1.11). | Builder ratings and client reviews were Not observed in Section 2. | Builder profiles show skills, projects and ratings; clients and builders exchange star ratings and written reviews. |
 
 ### 3.1 Common Features
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-<!-- Features both surveyed apps share; these are expected by users. -->
+Both surveys show ways to connect business needs with concrete agent capabilities. Project Hunter groups examples by industry and offers bounty templates with descriptions and expected deliverables (Figures 1.4-1.6). BuilderPack groups actions by purpose and presents example agents with the actions they use (Figures 2.2, 2.4). These organized starting points help users identify relevant tasks and understand what they need to specify. AgentForge plans to support this through request discovery and templates for agent configuration.
+
+Both products also provide guidance for turning an idea into work. Project Hunter's posting form separates the description, success criteria, reward and deadline, while its developer page explains building and submitting a solution (Figures 1.7, 1.10). BuilderPack's action documentation explains inputs and outputs, and its setup guide explains how to attach tools to an agent (Figures 2.3, 2.5). Clear task descriptions, reusable starting points and setup guidance are therefore shared characteristics supported by the survey. The evidence does not establish a shared hiring, payment or approval workflow: those stages are visible in Project Hunter's marketplace, while the surveyed BuilderPack pages focus on actions used within HubSpot.
 
 ### 3.2 What Our App Does Differently or Better
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-<!-- e.g. AI-generated project brief, no-code agent configuration inside a hiring
-     marketplace, test chat before approval, wallet-held payment until approval,
-     ready-to-run agent package download. -->
+AgentForge's planned distinction is to connect hiring, configuration, acceptance and delivery in one project workflow. Project Hunter's developer page describes building with a chosen framework and then submitting work, suggesting development outside the marketplace; an integrated configuration editor was not observed (Figures 1.9-1.10). The surveyed BuilderPack pages document tools for HubSpot Agent Builder, but do not show a client-to-builder hiring workflow (Figures 2.2-2.6). AgentForge combines proposals and builder selection with configuration forms on a standard framework. Its AI-generated brief establishes goals, sample questions and scope before builders propose work.
+
+Builders can package capabilities as named skills with their own instructions, documents, actions and conditions for use, then save them in a personal library for later projects. Test chat loads the relevant skill and retrieves supporting client documents. BuilderPack's reusable actions offer a related example of modular composition, but the survey does not establish an equivalent personal skill library (Figures 2.2-2.5).
+
+Clients test the latest submitted version before approving the release of held funds, with up to two revision requests. The wallet and escrow are simulated, and funds are held when the client selects a builder. Approval enables delivery of a ZIP containing the configuration, knowledge files and standard runner for use with the client's own API key. This planned combination is intended to make acceptance and handover clearer; the survey does not demonstrate superior performance or prove that either competitor lacks comparable features beyond the observed screens.
 
 ### 3.3 UI/UX Patterns We Will Adopt
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 <!-- Patterns observed in the surveyed apps that we will reuse, and why. Reference figures. -->
