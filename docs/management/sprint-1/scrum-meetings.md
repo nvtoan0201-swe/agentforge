@@ -30,32 +30,32 @@
 **M1 - Nguyễn Văn Toàn**
 
 - Completed tasks: AF-12 (Team Contract, done 13/10)
-- To-do tasks: AF-21, AF-23 (review and submission, start 16/10)
-- Issues/Obstacles: None
+- To-do tasks: AF-10 (AI account, overdue, in review); AF-23 (package and submit, due 17/10)
+- Issues/Obstacles: AF-10 (AI account) overdue since 12/10, still in review
 
 **M2 - Dương Văn Phước**
 
 - Completed tasks: AF-13 (Project Proposal intro, done 13/10)
-- To-do tasks: AF-17 (App Survey comparison, due 15/10)
-- Issues/Obstacles: None
+- To-do tasks: AF-7 (AI account, overdue, in review); AF-17 (App Survey comparison, due 15/10)
+- Issues/Obstacles: AF-7 (AI account) overdue since 12/10, still in review
 
 **M3 - Nguyễn Thế Phát**
 
 - Completed tasks: AF-14 (Project Hunter survey, done 13/10)
-- To-do tasks: AF-18 (UI/UX patterns, due 15/10)
-- Issues/Obstacles: None
+- To-do tasks: AF-8 (AI account, overdue, in review); AF-18 (UI/UX patterns, due 15/10)
+- Issues/Obstacles: AF-8 (AI account) overdue since 12/10, still in review
 
 **M4 - Nguyễn Minh Quân**
 
 - Completed tasks: AF-15 (Agent.ai survey, done 13/10)
-- To-do tasks: AF-19 (Proposal AI feature, due 15/10)
-- Issues/Obstacles: None
+- To-do tasks: AF-6 (AI account, overdue, in review); AF-19 (Proposal AI feature, due 15/10)
+- Issues/Obstacles: AF-6 (AI account) overdue since 12/10, still in review
 
 **M5 - Bế Trọng Cường**
 
 - Completed tasks: AF-11 (Sprint 1 planning minutes, done 10/10)
-- To-do tasks: AF-16 (these minutes), AF-20 (proofread, both due 15/10)
-- Issues/Obstacles: None
+- To-do tasks: AF-9 (AI account, overdue, in review); AF-16 (these minutes), AF-20 (proofread, both due 15/10); AF-21 (review minutes), AF-22 (export PDF, both due 16/10)
+- Issues/Obstacles: AF-9 (AI account) overdue since 12/10, still in review
 
 ### Actions
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
@@ -75,7 +75,7 @@ Contract, proposal, and both app surveys are done; the team closes the remaining
 
 ![Jira board on 15/10](images/2026-10-15-scrum-jira-board.png)
 
-*Figure 1: Jira board at the time of the 15/10 scrum meeting, showing task statuses and assignees.*
+*Figure 1: Jira board captured on 15/10 after the scrum meeting (AF-17 and AF-18 already marked Done), showing task statuses and assignees.*
 
 =========== 12/10, Sprint 1 ===========
 
@@ -98,8 +98,8 @@ Contract, proposal, and both app surveys are done; the team closes the remaining
 
 **M1 - Nguyễn Văn Toàn**
 
-- Completed tasks: AF-11 (Sprint 1 planning minutes, done 10/10)
-- To-do tasks: AF-12 (Team Contract, due 13/10)
+- Completed tasks: AF-5 (Set up Jira board and GitHub repository, done)
+- To-do tasks: AF-10 (AI account, due 12/10); AF-12 (Team Contract, due 13/10)
 - Issues/Obstacles: None
 
 **M2 - Dương Văn Phước**
