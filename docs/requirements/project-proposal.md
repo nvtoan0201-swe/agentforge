@@ -87,12 +87,47 @@ After approval, the client downloads a ZIP package containing `agent.json`, `kno
 Administrators approve or block builders, manage the templates available for configuration, and review reports of violations. They inspect transaction records and decide how held payments are handled when resolving reported issues, supporting oversight of the marketplace workflow.
 
 ## 4. AI Feature
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: Nguyễn Minh Quân
 
-<!-- Guidance:
-     - Describe the AI feature(s) of the platform itself (not only the agents being sold),
-       e.g. turning a client's description into a project brief, test question generation, agent
-       quality evaluation, smart builder matching.
-     - Explain: the problem it solves, inputs and outputs, how users interact with it,
-       the model / approach planned, and limitations or risks (cost, privacy, hallucination).
-     - A Mermaid diagram of the AI flow is encouraged. -->
+AgentForge has two AI features built into the platform itself. AI brief generation helps clients turn a rough idea into a clear request, and the knowledge-grounded test chat lets clients check a submitted agent before they approve it. Both features use an AI model to understand natural language and produce new content, rather than matching fixed keywords.
+
+### 4.1 AI Brief Generation
+> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: Nguyễn Minh Quân
+
+**What it does.** AI brief generation turns a client's free-form description of a need into a clear, structured project brief. The client writes in their own words, for example what their customers usually ask and which documents they already have. The AI first asks two or three follow-up questions about missing or unclear points, then produces a brief with four parts: the goal of the agent, the documents it needs, sample questions it should answer, and its scope.
+
+**Who benefits.** Clients benefit because they do not need technical knowledge to write a good request. The follow-up questions guide them, and they can edit the brief before publishing it with a budget and deadline. Builders benefit because every request arrives in the same structure, which makes it easier to understand the work, estimate the effort and write accurate proposals.
+
+**How it works.** The platform sends the client's description to an AI model together with instructions that define the brief structure. The model identifies which parts of the brief are missing or ambiguous and generates follow-up questions for those parts only. After the client answers, the model combines the original description and the answers into a draft brief in the defined structure. The draft is shown in an editable form, so the client keeps full control of the final text.
+
+**Why it is real AI value.** This feature does not suggest keywords or fill in a fixed template. The AI must understand an unstructured description, decide what information is still missing, ask questions that fit that specific request, and write new content such as sample questions for the agent. This gives clients a better starting point and gives builders clearer requests to respond to.
+
+### 4.2 Knowledge-Grounded Test Chat
+> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: Nguyễn Minh Quân
+
+**What it does.** The knowledge-grounded test chat lets a client talk to the latest submitted version of an agent, within the project's message limit, before approving it. For each question, the agent selects the skill that matches the question, searches the documents the client uploaded for relevant passages, and only then writes an answer based on those passages. The agent can also trigger the human handoff rules and API actions that the builder configured. API actions return their mock responses, so no real external system is changed during testing.
+
+**Who benefits.** Clients can check with their own questions whether the agent answers correctly from their documents before payment is released. Builders see how their skills, handoff rules and actions behave and can fix problems before submitting a new version.
+
+**How it works.** When the client sends a question, an AI model compares it with the name and "when to use" description of each skill and loads only the matching skill's instructions, documents and actions. If no skill matches, the agent answers with its general instructions, sample answers and documents. The platform then searches the client's documents by meaning (semantic search) rather than by exact words, and retrieves the passages most relevant to the question. The model receives the agent's instructions, the selected skill and the retrieved passages, and writes an answer grounded in them. If a handoff rule applies, the agent shows the handoff message; if an API action applies, the model incorporates the action's mock response into the grounded answer. Figure 4.1 shows this flow.
+
+**Why it is real AI value.** Keyword matching cannot pick the right capability for a question that can be phrased in many ways, and it cannot write a new answer from several document passages. Here the AI understands the meaning of the question, chooses a skill, finds the relevant knowledge and composes a response. As a result, the client tests the real behaviour of the agent instead of only reading its configuration.
+
+```mermaid
+flowchart TD
+    A["Client sends a test question"] --> B["AI model compares the question with each skill's name and 'when to use' description"]
+    B --> C{"Matching skill?"}
+    C -- "Yes" --> D["Load that skill's instructions, documents and actions"]
+    C -- "No" --> E["Use the agent's general instructions"]
+    D --> F["Retrieve relevant passages from the client's uploaded documents"]
+    E --> F
+    F --> G{"Handoff rule or API action applies?"}
+    G -- "Handoff" --> H["Show the handoff message"]
+    G -- "API action" --> I["Use the action's mock response"]
+    G -- "Neither" --> J["Generate an answer grounded in the retrieved passages"]
+    I --> J
+    H --> K["Client reads the reply and continues testing"]
+    J --> K
+```
+
+*Figure 4.1: Flow of one test chat question, from skill selection and document retrieval to human handoff, mock API actions and the grounded answer.*
