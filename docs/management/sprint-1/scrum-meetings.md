@@ -11,7 +11,7 @@
 =========== 15/10, Sprint 1 ===========
 
 ### Team Members Present
-> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 - M1 - Nguyễn Văn Toàn
 - M2 - Dương Văn Phước
@@ -20,12 +20,12 @@
 - M5 - Bế Trọng Cường
 
 ### Team Members Absent
-> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 - None
 
 ### Status Reports
-> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 **M1 - Nguyễn Văn Toàn**
 
@@ -58,7 +58,7 @@
 - Issues/Obstacles: None
 
 ### Actions
-> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 | # | Action | Owner | Due date |
 |---|---|---|---|
@@ -66,19 +66,21 @@
 | 2 | Finish AF-17, AF-18, AF-19 and AF-20 today | M2, M3, M4, M5 | 15/10 |
 
 ### Summary of the Meeting
-> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 Contract, proposal, and both app surveys are done; the team closes the remaining comparison, patterns, AI feature, and proofread tasks today, with the overdue AI account evidence as the only blocker.
 
 ### Jira Screenshot
-> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-TODO: capture the Jira board on 15/10 as images/2026-10-15-scrum-jira-board.png.
+![Jira board on 15/10](images/2026-10-15-scrum-jira-board.png)
+
+*Figure 1: Jira board at the time of the 15/10 scrum meeting, showing task statuses and assignees.*
 
 =========== 12/10, Sprint 1 ===========
 
 ### Team Members Present
-> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 - M1 - Nguyễn Văn Toàn
 - M2 - Dương Văn Phước
@@ -87,12 +89,12 @@ TODO: capture the Jira board on 15/10 as images/2026-10-15-scrum-jira-board.png.
 - M5 - Bế Trọng Cường
 
 ### Team Members Absent
-> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 - None
 
 ### Status Reports
-> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 **M1 - Nguyễn Văn Toàn**
 
@@ -125,7 +127,7 @@ TODO: capture the Jira board on 15/10 as images/2026-10-15-scrum-jira-board.png.
 - Issues/Obstacles: None
 
 ### Actions
-> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 | # | Action | Owner | Due date |
 |---|---|---|---|
@@ -133,11 +135,13 @@ TODO: capture the Jira board on 15/10 as images/2026-10-15-scrum-jira-board.png.
 | 2 | Start contract, proposal, and survey tasks | M1, M2, M3, M4 | 13/10 |
 
 ### Summary of the Meeting
-> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 Planning minutes are done; the team focused on AI account registration due today and starting the contract, proposal, and survey tasks due 13/10.
 
 ### Jira Screenshot
-> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-TODO: capture the Jira board on 12/10 as images/2026-10-12-scrum-jira-board.png.
+![Jira backlog on 12/10](images/2026-10-12-scrum-jira-board.png)
+
+*Figure 2: Jira backlog at the time of the 12/10 scrum meeting, showing task statuses and assignees.*
