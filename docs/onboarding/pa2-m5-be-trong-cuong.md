@@ -19,13 +19,13 @@ Jira site: https://nvtoan0201-1791614271458.atlassian.net (project `AF`)
 
 ## 3. Task Sprint 2 của bạn
 
-| Jira key | Summary | Đầu ra | Reviewer | Due |
+| Jira key | Summary | Deliverable | Reviewer | Due |
 |---|---|---|---|---|
-| AF-33 | Spec Kit training - M5 | Bằng chứng học Spec Kit | M1 | 18/10 |
-| AF-34 | Write Vision Document - Introduction and references | Vision Document, mục 1 | M1 | 18/10 |
-| AF-42 | AI Usage Report for Sprint 2 | Báo cáo sử dụng AI | M1 | 19/10 |
-| AF-43 | Weekly Report - Sprint 2 minutes and Jira screenshots | Biên bản họp và ảnh Jira | M1 | 19/10 |
-| AF-44 | Proofread all PA2 documents and export to PDF | Các file PDF | M1 | 20/10 |
+| AF-33 | Spec Kit training - M5 | Evidence of Spec Kit training | M1 | 18/10 |
+| AF-34 | Write Vision Document - Introduction and references | Vision Document, section 1 | M1 | 18/10 |
+| AF-42 | AI Usage Report for Sprint 2 | AI usage report | M1 | 19/10 |
+| AF-43 | Weekly Report - Sprint 2 minutes and Jira screenshots | Meeting minutes and Jira screenshots | M1 | 19/10 |
+| AF-44 | Proofread all PA2 documents and export to PDF | PDF files | M1 | 20/10 |
 
 Lưu ý: AF-34 do bạn viết nên **M2 proofread** thay vì bạn. Các task còn lại bạn proofread bằng comment trong PR.
 
@@ -90,6 +90,84 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
   - Không còn dấu ❓ hay chữ TODO.
 - Khi M1 đã merge bản cuối, xuất PDF từ Markdown cho từng file. Làm như task AF-22 của PA1.
 - **Đạt yêu cầu khi:** mọi PR đã có comment proofread, PDF mở được và hiển thị đúng.
+
+## Prompt mẫu
+
+Dán prompt vào Claude Code (hoặc AI bạn đang dùng) khi đang ở nhánh của task. Mỗi prompt đã có sẵn ràng buộc. Chỉ thay phần trong `<...>` nếu có.
+
+### AF-34: Vision Document - Introduction and references
+
+```text
+Read AGENTS.md and the "Định hướng sản phẩm" section of docs/onboarding/README.md first.
+
+Task: write section 1 Introduction in docs/requirements/pa2/vision-document.md, with subsections 1.1 Purpose and 1.2 References.
+Start from the drafts in my onboarding guide, section 4.2.
+
+Rules:
+- English. Keep "> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _" under every heading.
+- References: only the documents listed in the guide. Every reference uses a real path that exists in the repo.
+- Do not mention the RUP phases Inception, Elaboration or Construction. The project uses Scrum.
+- Do not change other sections. Do not commit or push.
+
+Output: the section only. Then confirm that each reference path exists in the repo.
+```
+
+### AF-42: AI Usage Report
+
+```text
+Read AGENTS.md and the team AI usage guideline first (ask M1 in the group chat if the file is missing).
+
+Task: write the AI usage report for Sprint 2 in docs/management/sprint-2/ai-usage-report.md (create the folder if it does not exist).
+
+Facts from me (the team used AI in Sprint 2):
+<paste my usage notes here: date, tool, purpose, which document or section was affected, who used it>
+
+Rules:
+- English. Keep "> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _" under every heading.
+- Build one table with the columns: Date | Tool | Purpose | Affected section | User.
+- Use only the notes above. If a field is missing, write "TODO:". Do not guess.
+- Do not commit or push.
+
+Output: the report file, then the list of TODO items.
+```
+
+### AF-43: Weekly Report - Sprint 2 minutes
+
+```text
+Read AGENTS.md and the WeeklyReports file first (ask M1 in the group chat if it is missing). Use the templates in docs/management/templates/ for the format.
+
+Task: write the minutes for three meetings: Sprint 2 Planning, Scrum meetings, and Sprint Review, in docs/management/sprint-2/.
+
+My notes from each meeting:
+<paste notes for each meeting here>
+
+Rules:
+- English. Keep "> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _" under every heading.
+- For each meeting: date and time, attendees, main points, decisions (who decided), and follow-up tasks (owner and due date).
+- Use only what is in my notes. Mark anything missing as "TODO:".
+- Do not commit or push.
+
+Output: one file per meeting, then the TODO list.
+```
+
+### AF-44: Proofread all PA2 documents
+
+```text
+Read AGENTS.md and docs/onboarding/README.md first.
+
+Task: proofread the PA2 documents in the open pull requests. Do not edit any file. Write your findings as a list of comments for the pull request.
+
+For each issue, give: file, line, type (grammar, format, Mermaid, image, scope, missing Performed by line), the problem, and a suggested fix.
+
+Check especially:
+- English is clear and has few errors.
+- Every ## and ### heading is followed by the "Performed by / Reviewed by / Edited by" line, and "Reviewed by" is Nguyễn Văn Toàn.
+- Mermaid blocks have valid syntax.
+- Scope: only the 8 functional groups and the 2 AI features. Nothing from "Out of scope".
+- No "TODO" or ❓ left in the final version.
+
+Do not commit or push.
+```
 
 ## 5. Câu hỏi đang chờ M1
 

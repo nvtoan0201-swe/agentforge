@@ -21,12 +21,12 @@ Jira site: https://nvtoan0201-1791614271458.atlassian.net (project `AF`)
 
 ## 3. Task Sprint 2 của bạn
 
-| Jira key | Summary | Đầu ra | Reviewer | Due |
+| Jira key | Summary | Deliverable | Reviewer | Due |
 |---|---|---|---|---|
-| AF-24 | Write Project Plan - Introduction and Project Overview | Project Plan, mục 1 và 2 | M1 | 18/10 |
-| AF-30 | Spec Kit training - M2 | Bằng chứng học Spec Kit | M1 | 18/10 |
-| AF-35 | Write Vision Document - Problem Statement and Product Position Statement | Vision Document, mục 2 | M1 | 18/10 |
-| AF-38 | Write Vision Document - Product Features (non-AI) | Vision Document, mục 5 | M1 | 19/10 |
+| AF-24 | Write Project Plan - Introduction and Project Overview | Project Plan, sections 1 and 2 | M1 | 18/10 |
+| AF-30 | Spec Kit training - M2 | Evidence of Spec Kit training | M1 | 18/10 |
+| AF-35 | Write Vision Document - Problem Statement and Product Position Statement | Vision Document, section 2 | M1 | 18/10 |
+| AF-38 | Write Vision Document - Product Features (non-AI) | Vision Document, section 5 | M1 | 19/10 |
 
 Bạn cũng là **reviewer** cho các task của M1: **AF-25, AF-26, AF-27, AF-29, AF-45**. Khi được gán review, đọc PR và comment góp ý, đừng tự sửa nội dung của người khác.
 
@@ -110,6 +110,67 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
   - **Delivery & Reviews:** After approval, the client downloads the agent as a zip package with `agent.json`, the knowledge files, a run script, the requirements file, an environment example and a README. The client runs it with their own API key. Both sides then rate each other and leave a short comment, which later users rely on when they choose.
   - **Administration:** Administrators approve or block builders, manage templates, review violation reports and decide on funds held in escrow when a report needs intervention. They can inspect all transactions. This keeps the marketplace safe and fair for clients and builders.
 - **Đạt yêu cầu khi:** đủ 8 nhóm (trừ AI), mỗi nhóm một đoạn đúng cấu trúc, không có chi tiết ngoài phạm vi.
+
+## Prompt mẫu
+
+Dán prompt vào Claude Code (hoặc AI bạn đang dùng) khi đang ở nhánh của task. Mỗi prompt đã có sẵn ràng buộc. Chỉ thay phần trong `<...>` nếu có.
+
+### AF-24: Project Plan - Introduction and Project Overview
+
+```text
+Read AGENTS.md and the "Định hướng sản phẩm" section of docs/onboarding/README.md first.
+
+Task: write sections 1 (Introduction) and 2 (Project Overview: goals, scope, deliverables, assumptions) in docs/requirements/pa2/project-plan.md.
+Sources: docs/requirements/project-proposal.md (sections 1 and 2) and the product scope in docs/onboarding/README.md.
+Start from the drafts in my onboarding guide and rewrite them in clear English.
+
+Rules:
+- English, Markdown. Put "> Performed by: Dương Văn Phước | Reviewed by: Nguyễn Văn Toàn | Edited by: _" directly under every ## and ### heading. Do not change the reviewer name.
+- Scope is exactly the 8 functional groups and the 2 AI features. List the out-of-scope items as out of scope, and add nothing else.
+- Use 3 goals and 3 assumptions.
+- If a fact is not in the sources, write "TODO:" and do not guess.
+- Do not change other sections. Do not commit or push.
+
+Output: the two sections, then a list of TODO items.
+```
+
+### AF-35: Problem Statement and Product Position Statement
+
+```text
+Read AGENTS.md and the "Định hướng sản phẩm" section of docs/onboarding/README.md first.
+
+Task: write section 2 Positioning in docs/requirements/pa2/vision-document.md, with two tables.
+- Problem Statement: columns "Item" and "Description", rows: The problem of / affects / the impact of which is / a successful solution would be.
+- Product Position Statement: columns "Item" and "Description", rows: For / Who / The product name / That / Unlike / Our product.
+Sources: docs/requirements/project-proposal.md sections 1 and 2.1, and docs/requirements/app-survey/app-survey.md. Start from the draft tables in my onboarding guide.
+
+Rules:
+- English only. Keep the line "> Performed by: Dương Văn Phước | Reviewed by: Nguyễn Văn Toàn | Edited by: _" under every heading.
+- Each cell states one idea and must be supported by a source. If not, write "TODO:".
+- Do not change other sections. Do not commit or push.
+
+Output: the section only, then a list of TODO items.
+```
+
+### AF-38: Product Features (non-AI)
+
+```text
+Read AGENTS.md and the "Định hướng sản phẩm" section of docs/onboarding/README.md first.
+
+Task: write section 5 Product Features in docs/requirements/pa2/vision-document.md for the 7 functional groups that are not AI: Accounts & Profiles, Proposals & Builder Selection, Agent Configuration (no-code), Test Chat & Approval, Wallet & Escrow (simulated), Delivery & Reviews, Administration. For group 2, cover only the non-AI part: reviewing the brief, setting budget and deadline, and publishing.
+Do NOT write AI brief generation or the knowledge-grounded test chat. Those belong to another member.
+
+Sources: docs/requirements/project-proposal.md section 3, and the product scope in docs/onboarding/README.md. Start from the drafts in my onboarding guide.
+
+Rules:
+- One paragraph per feature, 3 to 5 sentences: what it does, why it is needed, who benefits. Do not write a bare list of names.
+- English. Keep "> Performed by: Dương Văn Phước | Reviewed by: Nguyễn Văn Toàn | Edited by: _" under every heading.
+- Do not add features outside the 8 groups. Do not mention anything in "Out of scope".
+- If a detail is not in the sources, write "TODO:".
+- Do not commit or push.
+
+Output: the section only, then a list of TODO items.
+```
 
 ## 5. Câu hỏi đang chờ M1
 

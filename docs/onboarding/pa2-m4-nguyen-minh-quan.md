@@ -21,12 +21,12 @@ Jira site: https://nvtoan0201-1791614271458.atlassian.net (project `AF`)
 
 ## 3. Task Sprint 2 của bạn
 
-| Jira key | Summary | Đầu ra | Reviewer | Due |
+| Jira key | Summary | Deliverable | Reviewer | Due |
 |---|---|---|---|---|
 | AF-28 | Write Spec Kit constitution for AgentForge | `src/.specify/memory/constitution.md` | M1 | 18/10 |
-| AF-32 | Spec Kit training - M4 | Bằng chứng học Spec Kit | M1 | 18/10 |
-| AF-37 | Write Vision Document - Product Overview | Vision Document, mục 4 | M1 | 18/10 |
-| AF-39 | Write Vision Document - AI feature descriptions | Vision Document, mục 5 (2 tính năng AI) | M1 | 18/10 |
+| AF-32 | Spec Kit training - M4 | Evidence of Spec Kit training | M1 | 18/10 |
+| AF-37 | Write Vision Document - Product Overview | Vision Document, section 4 | M1 | 18/10 |
+| AF-39 | Write Vision Document - AI feature descriptions | Vision Document, section 5 (the two AI features) | M1 | 18/10 |
 
 Bạn cũng là **reviewer** cho các task khác theo phân công trong Jira. Khi được gán review, đọc PR và comment góp ý.
 
@@ -85,6 +85,68 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
   2. Trình duyệt web hiện đại cho cả client và builder.
   3. Runtime Python trên máy client để chạy agent đã tải về.
 - **Đạt yêu cầu khi:** mỗi giả định và phụ thuộc đều ghi rõ, không nêu thứ ngoài phạm vi.
+
+## Prompt mẫu
+
+Dán prompt vào Claude Code (hoặc AI bạn đang dùng) khi đang ở nhánh của task. Mỗi prompt đã có sẵn ràng buộc. Chỉ thay phần trong `<...>` nếu có.
+
+### AF-28: Spec Kit constitution
+
+```text
+Read AGENTS.md and docs/management/team-contract.md first.
+
+Task: fill src/.specify/memory/constitution.md for the AgentForge team. Run the Spec Kit constitution step in src/ and then write the principles below in English.
+
+Principles (group and rules):
+1. Code quality: follow the existing style; small functions with clear names; no dead code; no debug prints.
+2. Security: never commit secrets; keep only variable names in .env.example; validate input on the server; outbound HTTP only over https.
+3. Testing: every feature or bug fix has tests; run the tests before reporting a task done.
+4. Git workflow: all changes go through a pull request; main is never pushed directly; branch name <type>/AF-<id>-<short-description>; commit messages carry the Jira key.
+5. Documentation: English Markdown; Mermaid for diagrams; each section has a "Performed by / Reviewed by / Edited by" line.
+
+Rules:
+- Do not add a principle that is not in this list. If you think one is missing, put it under "Suggestions (not applied)" in your reply, not in the file.
+- Short sentences. No "TODO" or blank placeholders left in the file.
+- Do not commit or push.
+
+Output: the file content, then one line saying which principles you wrote.
+```
+
+### AF-39: AI feature descriptions
+
+```text
+Read AGENTS.md and the "Định hướng sản phẩm" section of docs/onboarding/README.md first.
+
+Task: write section 5 Product Features in docs/requirements/pa2/vision-document.md for the two AI features only, under the headings "AI Brief Generation" and "Knowledge-Grounded Test Chat (RAG)".
+Start from the two drafts in my onboarding guide, section 4.3.
+
+Rules:
+- Exactly two features. Do not write a third AI feature.
+- One paragraph per feature, 3 to 5 sentences: what it does, why it is needed, who benefits.
+- Use only behavior that is in the product scope. Do not mention a real payment gateway, hosting agents on the platform, or fine-tuning.
+- English. Keep "> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: _" under each heading.
+- Do not change other sections. Do not commit or push.
+
+Output: the two sections, then a list of anything you were unsure about.
+```
+
+### AF-37: Product Overview
+
+```text
+Read AGENTS.md and the "Định hướng sản phẩm" section of docs/onboarding/README.md first.
+
+Task: write section 4 Product Overview in docs/requirements/pa2/vision-document.md, with subsections 4.1 Product Perspective and 4.2 Assumptions and Dependencies.
+Start from the draft in my onboarding guide, section 4.4.
+
+Rules:
+- Product perspective: AgentForge is an independent web marketplace and does not run the agents. The client runs the downloaded agent in their own environment.
+- Assumptions: exactly the three agreed ones (simulated payments, client's own AI provider API key, MVP for text-based agents for individual clients).
+- Dependencies: the external AI provider, the web browser, and the Python runtime on the client's machine.
+- English. Keep "> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: _" under every heading.
+- Do not add anything outside the scope. Do not commit or push.
+
+Output: the section only.
+```
 
 ## 5. Câu hỏi đang chờ M1
 
