@@ -63,6 +63,7 @@ desktop.ini
 # ---------- Exported temp files ----------
 # Final PDFs belong in submissions/; PDFs exported next to the sources are temporary.
 docs/**/*.pdf
+!docs/requirements/*.pdf
 *.tmp
 *.temp
 ~$*
