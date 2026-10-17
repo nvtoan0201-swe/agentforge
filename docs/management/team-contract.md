@@ -6,7 +6,7 @@
 **Date:** 13/10/2026
 
 ## 1. Team Roles and Responsibilities
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Bế Trọng Cường | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 | Member | Name | Role | Primary responsibilities | Tech area | Backup |
 |---|---|---|---|---|---|
@@ -19,7 +19,7 @@
 All members work as full-stack engineers; roles define who leads each area. The backup takes over a member's responsibilities when that member is unavailable.
 
 ## 2. Communication Plan
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Bế Trọng Cường | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 The team uses one chat app for daily coordination, Google Meet for ceremonies, Jira for tasks and GitHub for code and documents. Every member checks the Messenger group chat regularly, at least once each working day.
 
@@ -35,7 +35,7 @@ Escalation: anyone blocked for more than one day must report it to M1 in the gro
 *(Communication protocols for decision-making and conflict resolution are in sections 6 and 7.)*
 
 ## 3. Work Schedule and Deadlines
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Bế Trọng Cường | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 Each Project Assignment (PA) is one Sprint. Sprint 1 (PA1) runs from 10/10/2026 to 17/10/2026 and includes one Sprint Planning meeting, two Scrum meetings and one Sprint Review meeting. Sprint 2 Planning follows the Sprint 1 Review.
 
@@ -57,7 +57,7 @@ Availability is agreed at Sprint Planning: members commit to the tasks and dates
 Contingency for delays: the task owner reports any risk to M1 as soon as it is known, at the latest one day before the due date. The backup member takes over the task or the team rebalances the workload at the next scrum, and M1 updates the due dates in Jira.
 
 ## 4. Code and Documentation Standards
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Bế Trọng Cường | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 The detailed rules live in `CONTRIBUTING.md`; this section summarizes the ones the team commits to.
 
@@ -81,7 +81,7 @@ Review and secrets:
 - Never commit API keys, secrets, passwords or credentials; real values live in the gitignored `.env` and `.env.example` keeps variable names only. If a secret is committed by mistake, tell M1 immediately and rotate it.
 
 ## 5. Accountability and Performance
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Bế Trọng Cường | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 Contribution is tracked objectively through:
 
@@ -99,7 +99,7 @@ Underperformance and late work:
 4. If a member repeatedly misses tasks or meetings without notice and does not improve, M1 raises it with the instructor or TA; the Jira board, git history and minutes provide the evidence.
 
 ## 6. Decision-Making Process
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Bế Trọng Cường | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 - **Area decisions.** The lead of an area decides on details inside that area, as long as they do not change the agreed scope, schedule, tech stack or a deliverable. For example, M3 decides UI/UX patterns, M4 decides AI and technical implementation details, M5 decides documentation formatting, and M2 owns feature scope.
 - **Team decisions.** Changes to scope, the schedule, the tech stack or a shared deliverable need the whole team. They are discussed in a sprint meeting and decided by **consensus** where possible.
@@ -107,7 +107,7 @@ Underperformance and late work:
 - **Recording.** All decisions and who made them are written in the relevant meeting minutes (Sprint Planning, Scrum or Sprint Review) and reflected as tasks or status changes in Jira. Decisions are not final until recorded.
 
 ## 7. Conflict Resolution
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Bế Trọng Cường | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 Disagreements are handled openly and at the lowest level first, and always focus on the work, not the person:
 
@@ -120,7 +120,7 @@ Disagreements are handled openly and at the lowest level first, and always focus
 Any decision or change that comes out of a conflict is recorded in the minutes like any other decision.
 
 ## 8. Review and Update Process
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Bế Trọng Cường | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 - This contract is reviewed at the end of each Sprint, during the Sprint Review meeting. The team checks whether it still matches how the team actually works.
 - Changes are proposed as a pull request to this file, with a Jira task for the change, and are approved by M1 and agreed by the whole team before being merged. M5 proofreads the wording.
@@ -128,14 +128,14 @@ Any decision or change that comes out of a conflict is recorded in the minutes l
 - After any change, all members re-sign the updated contract, and the new date is recorded at the top of the document.
 
 ## Signatures
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Bế Trọng Cường | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 By signing, each member agrees to follow this contract.
 
 | Member | Name | Signature | Date |
 |---|---|---|---|
-| M1 | Nguyễn Văn Toàn | | |
-| M2 | Dương Văn Phước | | |
-| M3 | Nguyễn Thế Phát | | |
-| M4 | Nguyễn Minh Quân | | |
-| M5 | Bế Trọng Cường | | |
+| M1 | Nguyễn Văn Toàn | Toàn | 17/10/2026 |
+| M2 | Dương Văn Phước | Phước | 17/10/2026 |
+| M3 | Nguyễn Thế Phát | Phát | 17/10/2026 |
+| M4 | Nguyễn Minh Quân | Quân | 17/10/2026 |
+| M5 | Bế Trọng Cường | Cường | 17/10/2026 |
