@@ -26,12 +26,12 @@ Bốn task dưới đây đã được gán sẵn cho tài khoản Jira `tun`. B
 
 ## 4. Task Sprint 2 của bạn
 
-| Jira key | Summary | Đầu ra | Reviewer | Due |
+| Jira key | Summary | Deliverable | Reviewer | Due |
 |---|---|---|---|---|
-| AF-31 | Spec Kit training - M3 | Bằng chứng học Spec Kit | M1 | 18/10 |
-| AF-36 | Write Vision Document - Stakeholder and User Descriptions | Vision Document, mục 3 | M2 | 18/10 |
-| AF-40 | Draw Vision Document workflow diagrams (Mermaid) | 1–2 sơ đồ workflow trong mục 5 | M1 | 19/10 |
-| AF-41 | Write Vision Document - Non-Functional Requirements | Vision Document, mục 6 | M1 | 19/10 |
+| AF-31 | Spec Kit training - M3 | Evidence of Spec Kit training | M1 | 18/10 |
+| AF-36 | Write Vision Document - Stakeholder and User Descriptions | Vision Document, section 3 | M2 | 18/10 |
+| AF-40 | Draw Vision Document workflow diagrams (Mermaid) | 1–2 workflow diagrams in section 5 | M1 | 19/10 |
+| AF-41 | Write Vision Document - Non-Functional Requirements | Vision Document, section 6 | M1 | 19/10 |
 
 Deadline của từng task đã được đặt trên Jira (cột Due). Nếu deadline không khớp với lịch, báo M1 trong nhóm chat.
 
@@ -113,6 +113,68 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
   - Giới hạn số tin nhắn trong test chat: ❓ chưa chốt (Định hướng sản phẩm có nhắc giới hạn nhưng chưa có số).
 - Bảo mật: theo AGENTS.md mục 4 (không commit secret, outbound HTTP chỉ https, chặn địa chỉ nội bộ, có timeout và giới hạn kích thước phản hồi).
 - **Đạt yêu cầu khi:** mọi yêu cầu có số đo hoặc tiêu chí kiểm tra được.
+
+## Prompt mẫu
+
+Dán prompt vào Claude Code (hoặc AI bạn đang dùng) khi đang ở nhánh của task. Mỗi prompt đã có sẵn ràng buộc. Chỉ thay phần trong `<...>` nếu có.
+
+### AF-36: Stakeholder and User Descriptions
+
+```text
+Read AGENTS.md and the "Định hướng sản phẩm" section of docs/onboarding/README.md first.
+
+Task: write section 3 Stakeholder and User Descriptions in docs/requirements/pa2/vision-document.md.
+Subsections: Stakeholder Summary, User Summary (table with columns User, Characteristics, Main needs), User Environment, Key Stakeholder Needs, Alternatives and Competition.
+Sources: docs/requirements/project-proposal.md sections 2.1 and 2.2, and docs/requirements/app-survey/app-survey.md (sections 1.3 and 2.3 only). Start from the drafts in my onboarding guide.
+
+Rules:
+- English. Keep "> Performed by: Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: _" under every heading.
+- Alternatives: only Project Hunter and Agent.ai. Do not add other products, and do not invent features of those products. Use only what the survey shows.
+- Every need must come from the survey or the proposal. If not, write "TODO:".
+- Do not change other sections. Do not commit or push.
+
+Output: the section only, then a list of TODO items.
+```
+
+### AF-40: Workflow diagrams (Mermaid)
+
+```text
+Read AGENTS.md and the "Định hướng sản phẩm" section of docs/onboarding/README.md first.
+
+Task: add 1 to 2 Mermaid workflow diagrams to section 5 Product Features in docs/requirements/pa2/vision-document.md, under the heading "Workflow Diagrams".
+Diagram 1: the main workflow, from client request to agent delivery.
+Diagram 2: the test chat flow (skill selection, document search, handoff, API action).
+Start from the two drafts in my onboarding guide, section 5.3.
+
+Rules:
+- Use Mermaid syntax only. Check that each block renders on GitHub: no unknown characters in node labels, and each label has a caption line above it.
+- Every step must match the product scope in docs/onboarding/README.md. Do not add a step that is not in the scope, such as real payment gateways.
+- Keep "> Performed by: Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: _" under the heading.
+- English labels. Do not commit or push.
+
+Output: the two Mermaid blocks with their captions, then a list of anything you are not sure about.
+```
+
+### AF-41: Non-Functional Requirements
+
+```text
+Read AGENTS.md and the "Định hướng sản phẩm" section of docs/onboarding/README.md first.
+
+Task: write section 6 Non-Functional Requirements in docs/requirements/pa2/vision-document.md with the subsections: Standards, Performance, Security, Platform, Other Quality Attributes.
+Use these agreed numbers:
+- Main pages load in under 2 seconds on a 4G connection.
+- The platform supports 100 concurrent users.
+- A test chat reply takes under 10 seconds, excluding the AI provider's own time.
+Leave these as "TODO:" with no number: the upload size limit for client documents, and the message limit for test chat.
+
+Rules:
+- Every requirement must be measurable. Do not write "fast", "easy" or "secure" without a number or a check.
+- Security must match AGENTS.md section 4: no secrets in the repo or in exported packages, server-side validation, https only for outbound calls, private and local addresses blocked, timeouts and response size limits.
+- English. Keep "> Performed by: Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: _" under every heading.
+- Do not change other sections. Do not commit or push.
+
+Output: the section only, then the TODO list.
+```
 
 ## 6. Câu hỏi đang chờ M1
 
