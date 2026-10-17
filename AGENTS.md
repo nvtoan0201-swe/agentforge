@@ -62,7 +62,7 @@ submissions/               # exported PDFs and zip files per assignment
   ```
   > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
   ```
-  Reviewed by is always Nguyễn Văn Toàn (M1, Team Lead). Fill Performed by and Edited by only with names the user gives you. Never remove this line.
+  Reviewed by is the reviewer of the section's Jira task. The default is Nguyễn Văn Toàn (M1, Team Lead). For tasks owned by M1, the reviewer is Bế Trọng Cường (M5). Fill Performed by and Edited by only with names the user gives you. Never remove this line.
 - Write clearly and concisely. Prefer short paragraphs; describe features in sentences, not bare bullet lists of names.
 - Do not invent facts, numbers, references, or features about other products. If something is unknown, leave a `TODO:` note.
 - Guidance for writers goes in HTML comments (`<!-- -->`) so it does not render.
