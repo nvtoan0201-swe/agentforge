@@ -24,6 +24,7 @@ Jira site: https://nvtoan0201-1791614271458.atlassian.net (project `AF`)
 |---|---|---|---|
 | AF-28 | Write Spec Kit constitution for AgentForge | `src/.specify/memory/constitution.md` | M1 |
 | AF-32 | Spec Kit training - M4 | Bằng chứng học Spec Kit | M1 |
+| AF-37 | Write Vision Document - Product Overview | Vision Document, mục 4 | M1 |
 | AF-39 | Write Vision Document - AI feature descriptions | Vision Document, mục 5 (2 tính năng AI) | M1 |
 
 Bạn cũng là **reviewer** cho các task khác theo phân công trong Jira. Khi được gán review, đọc PR và comment góp ý.
@@ -55,6 +56,12 @@ Mở Jira xem từng task, ghi lại start và due date. Nếu chưa có due dat
   - **Knowledge-grounded test chat (RAG):** agent chọn skill phù hợp với câu hỏi, tìm trong tài liệu client upload rồi mới trả lời, có thể gọi handoff và API actions.
 - Đừng nhắc đến cổng thanh toán thật, host agent trên nền tảng, hay fine-tune mô hình. Đó là phần ngoài phạm vi.
 - **Đạt yêu cầu khi:** hai đoạn đúng cấu trúc, bám đúng mô tả trong Định hướng sản phẩm.
+
+### 4.4 AF-37: Product Overview
+
+- **File:** `docs/requirements/pa2/vision-document.md`, mục 4.
+- Phần bối cảnh sản phẩm (product perspective) lấy từ Định hướng sản phẩm. Phần giả định và phụ thuộc, bạn viết theo góc nhìn kỹ thuật: AI provider, cơ chế chạy agent bằng API key của client, và ví ảo chỉ mô phỏng.
+- **Đạt yêu cầu khi:** mỗi giả định và phụ thuộc đều ghi rõ, không nêu thứ ngoài phạm vi.
 
 ## 5. Đề xuất bổ sung
 

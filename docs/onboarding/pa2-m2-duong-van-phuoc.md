@@ -26,7 +26,6 @@ Jira site: https://nvtoan0201-1791614271458.atlassian.net (project `AF`)
 | AF-24 | Write Project Plan - Introduction and Project Overview | Project Plan, mục 1 và 2 | M1 |
 | AF-30 | Spec Kit training - M2 | Bằng chứng học Spec Kit | M1 |
 | AF-35 | Write Vision Document - Problem Statement and Product Position Statement | Vision Document, mục 2 | M1 |
-| AF-37 | Write Vision Document - Product Overview | Vision Document, mục 4 | M1 |
 | AF-38 | Write Vision Document - Product Features (non-AI) | Vision Document, mục 5 | M1 |
 
 Bạn cũng là **reviewer** cho các task của M1: **AF-25, AF-26, AF-27, AF-29, AF-45**. Khi được gán review, đọc PR và comment góp ý, đừng tự sửa nội dung của người khác.
@@ -57,13 +56,7 @@ Mở Jira xem từng task, ghi lại start và due date. Nếu chưa có due dat
 - Dữ liệu lấy từ app survey và project proposal. Mỗi câu nên bám vào một điểm có trong dữ liệu.
 - **Đạt yêu cầu khi:** hai bảng đầy đủ, mỗi ô nói đúng một ý, bám vào khảo sát của nhóm.
 
-### 4.4 AF-37: Product Overview
-
-- **File:** `docs/requirements/pa2/vision-document.md`, mục 4.
-- Nội dung: bối cảnh sản phẩm (product perspective), giả định (assumptions), phụ thuộc (dependencies). Ví dụ phụ thuộc: AI provider, Mermaid, nền tảng ví ảo.
-- **Đạt yêu cầu khi:** mỗi giả định và phụ thuộc đều ghi rõ, không nêu thứ ngoài phạm vi.
-
-### 4.5 AF-38: Product Features (non-AI)
+### 4.4 AF-38: Product Features (non-AI)
 
 - **File:** `docs/requirements/pa2/vision-document.md`, mục 5.
 - Viết **mỗi feature một đoạn 3–5 câu**: làm gì, vì sao cần, ai hưởng lợi. Không chỉ liệt kê tên.

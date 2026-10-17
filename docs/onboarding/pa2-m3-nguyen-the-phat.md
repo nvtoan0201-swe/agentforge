@@ -8,12 +8,7 @@ Jira site: https://nvtoan0201-1791614271458.atlassian.net (project `AF`)
 
 **Tài khoản Jira của bạn chưa có trong project.** Bạn cần làm trước:
 
-1. M1 gửi lời mời vào Jira site (`nvtoan0201-1791614271458`) cho email của bạn.
-2. Bạn chấp nhận lời mời và đăng nhập.
-3. Báo M1 trong nhóm chat khi đã vào được project `AF`.
-4. M1 sẽ gán 4 task dưới đây cho bạn trên Jira. Đến lúc đó bạn mới bắt đầu.
-
-Cho đến khi bạn được gán, các task này sẽ hiển thị "Unassigned". Đây là bình thường.
+Bốn task dưới đây đã được gán sẵn cho tài khoản Jira `tun`. Bạn vào project `AF` để xem và bắt đầu làm. Nếu không thấy task trong Jira hoặc không vào được project, báo M1 ngay.
 
 ## 2. Vai trò của bạn
 

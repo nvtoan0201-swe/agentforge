@@ -14,7 +14,7 @@ Thư mục này là hướng dẫn nội bộ để mỗi thành viên biết m�
 
 | Sprint | Thời gian | Hướng dẫn |
 |---|---|---|
-| Sprint 2 - PA2 | 17/10/2026 – 24/10/2026 | [M2 - Dương Văn Phước](pa2-m2-duong-van-phuoc.md), [M3 - Nguyễn Thế Phát](pa2-m3-nguyen-the-phat.md), [M4 - Nguyễn Minh Quân](pa2-m4-nguyen-minh-quan.md), [M5 - Bế Trọng Cường](pa2-m5-be-trong-cuong.md) |
+| Sprint 2 - PA2 | 17/10/2026 – 20/10/2026 | [M2 - Dương Văn Phước](pa2-m2-duong-van-phuoc.md), [M3 - Nguyễn Thế Phát](pa2-m3-nguyen-the-phat.md), [M4 - Nguyễn Minh Quân](pa2-m4-nguyen-minh-quan.md), [M5 - Bế Trọng Cường](pa2-m5-be-trong-cuong.md) |
 
 Mỗi file sprint liệt kê task Jira của từng người, cách đặt tên nhánh, các bước mở PR và checklist. Sprint mới sẽ có file mới theo cùng cách đặt tên.
 
