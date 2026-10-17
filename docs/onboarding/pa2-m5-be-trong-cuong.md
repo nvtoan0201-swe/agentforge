@@ -1,0 +1,114 @@
+# Onboarding PA2 - M5 - Bế Trọng Cường
+
+Chào Cường, đây là hướng dẫn riêng cho bạn trong Sprint 2 (PA2). Thông tin chung của nhóm nằm ở [README.md](README.md). Đây là tài liệu nội bộ, không nộp.
+
+Jira site: https://nvtoan0201-1791614271458.atlassian.net (project `AF`)
+
+## 1. Vai trò của bạn
+
+- **Vai trò:** Documentation / QA. Bạn giữ chuẩn tài liệu, viết biên bản họp, proofread mọi tài liệu nộp bài và xuất PDF.
+- **Backup của bạn:** M3 - Nguyễn Thế Phát. Bạn cũng là backup của M2.
+
+## 2. Đọc trước khi làm
+
+- Đọc mục **Định hướng sản phẩm** trong [README.md](README.md#định-hướng-sản-phẩm).
+- Đọc đề bài `docs/requirements/pa2-2026-assignment.pdf`, đặc biệt mục **D** (AI Usage Report và Weekly Report) và phần Submission Guidelines.
+- Đọc mẫu biên bản trong `docs/management/templates/` và biên bản Sprint 1 trong `docs/management/sprint-1/` để giữ đúng format.
+
+**Bạn là người proofread, không phải người duyệt.** M1 duyệt và merge mọi PR. Khi proofread, nếu thấy ai tự thêm tính năng chưa được M1 đồng ý thì comment nhắc.
+
+## 3. Task Sprint 2 của bạn
+
+| Jira key | Summary | Đầu ra | Reviewer |
+|---|---|---|---|
+| AF-33 | Spec Kit training - M5 | Bằng chứng học Spec Kit | M1 |
+| AF-34 | Write Vision Document - Introduction and references | Vision Document, mục 1 | M1 |
+| AF-42 | AI Usage Report for Sprint 2 | Báo cáo sử dụng AI | M1 |
+| AF-43 | Weekly Report - Sprint 2 minutes and Jira screenshots | Biên bản họp và ảnh Jira | M1 |
+| AF-44 | Proofread all PA2 documents and export to PDF | Các file PDF | M1 |
+
+Lưu ý: AF-34 do bạn viết nên **M2 proofread** thay vì bạn. Các task còn lại bạn proofread bằng comment trong PR.
+
+Mở Jira xem từng task, ghi lại start và due date. Nếu chưa có due date thì hỏi M1.
+
+## 4. Hướng dẫn từng task
+
+### 4.1 AF-33: Spec Kit training
+
+- Xem các video YouTube chính thức của Spec Kit (link do giảng viên gửi).
+- Lưu bằng chứng vào `docs/management/evidence/speckit-training/`, ví dụ `speckit-training-cuong.md`.
+- **Đạt yêu cầu khi:** bằng chứng cho thấy đã xem hết video và có tóm tắt tự viết.
+
+### 4.2 AF-34: Vision Document - Introduction and references
+
+- **File:** `docs/requirements/pa2/vision-document.md`, mục 1.
+- Nội dung: mục đích tài liệu, và danh sách tài liệu tham khảo (đề bài, Project Proposal PA1, App Survey PA1, tài liệu RUP template nếu có dùng).
+- Không dùng nội dung của template RUP về pha Inception, Elaboration, Construction. Dự án dùng Scrum.
+- **Đạt yêu cầu khi:** mục đích rõ ràng, mọi tài liệu tham khảo có tên và đường dẫn đúng.
+
+### 4.3 AF-42: AI Usage Report
+
+- Khai báo rõ có dùng AI trong Sprint 2 hay không.
+- Nếu có: ghi log chi tiết mọi lần dùng (ngày, công cụ, mục đích, phần nào của tài liệu bị ảnh hưởng). Làm theo guideline AI của nhóm.
+- Nếu không có: ghi rõ là không dùng.
+- **Đạt yêu cầu khi:** log đầy đủ, không đoán, không để trống.
+
+### 4.4 AF-43: Weekly Report
+
+- **Biên bản** cho ba buổi: Sprint 2 Planning, Scrum meetings, Sprint Review. Làm theo file WeeklyReports (sẽ được gửi riêng).
+- Mỗi buổi họp: ghi thời gian, người tham gia, nội dung chính, quyết định, việc cần làm tiếp.
+- Chụp ảnh Jira cho thấy phân công và tiến độ Sprint 2 (lưu trong `docs/management/sprint-2/`, PNG dưới 1 MB, không lộ thông tin cá nhân).
+- **Đạt yêu cầu khi:** đủ 3 buổi, có ảnh Jira đúng phân công, đúng format.
+
+### 4.5 AF-44: Proofread and export PDF
+
+- Đọc soát mọi file PA2: tiếng Anh, format, ảnh, Mermaid, bám Định hướng sản phẩm. Góp ý bằng comment trong PR.
+- Không tự sửa nội dung của người khác. Chỉ comment.
+- Khi M1 đã merge bản cuối, xuất PDF từ Markdown cho từng file. Làm như task AF-22 của PA1.
+- **Đạt yêu cầu khi:** mọi PR đã có comment proofread, PDF mở được và hiển thị đúng.
+
+## 5. Đề xuất bổ sung
+
+<!-- Ghi ý tưởng của bạn ở đây. Chỉ đưa vào bài sau khi M1 đồng ý. -->
+
+-
+
+## 6. Quy trình làm một task
+
+1. Kéo task Jira sang **In Progress**.
+2. Tạo nhánh theo mẫu `<type>/AF-<id>-<mô-tả>`. Ví dụ:
+   - `docs/AF-33-speckit-training`
+   - `docs/AF-34-vision-introduction`
+   - `docs/AF-42-ai-usage-report`
+   - `docs/AF-43-weekly-report`
+   - `docs/AF-44-proofread-export`
+3. Làm việc và commit có mã Jira, ví dụ `docs: add AI usage report (AF-42)`.
+4. Mở PR vào `main`, **gán M1 làm reviewer**, kéo task sang **In Review**.
+5. M5 (bạn) proofread các PR khác bằng comment. M1 review và merge PR của bạn.
+6. Sửa theo góp ý, rồi comment lại trong PR để M1 biết.
+7. Khi M1 merge, kéo task sang **Done**.
+
+Quy tắc:
+- Không làm việc khi chưa có task trên Jira.
+- **Mở PR chậm nhất một ngày trước hạn của task.**
+- Dòng dưới mọi heading của tài liệu nộp bài:
+
+  ```markdown
+  > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+  ```
+
+  Bạn điền `Performed by` cho phần bạn viết. `Reviewed by` luôn giữ nguyên là Nguyễn Văn Toàn.
+
+## 7. Checklist trước khi mở PR
+
+- [ ] Task Jira đang ở In Progress, nhánh đúng tên `<type>/AF-<id>-...`.
+- [ ] Commit có mã Jira.
+- [ ] Biên bản và log AI không có chỗ đoán hay để trống.
+- [ ] Đã điền `Performed by` và giữ nguyên `Reviewed by`.
+- [ ] Đã gán M1 làm reviewer và kéo task sang In Review.
+
+## 8. Hỏi ai khi vướng
+
+- Hỏi trước trong **nhóm chat**.
+- Vướng quá **1 ngày** thì báo M1, đừng chờ đến hạn.
+- Về nội dung sản phẩm: hỏi M2.
