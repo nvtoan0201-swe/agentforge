@@ -32,7 +32,7 @@ Bạn cũng là **reviewer** cho các task khác theo phân công trong Jira. Kh
 
 Deadline của từng task đã được đặt trên Jira (cột Due). Nếu deadline không khớp với lịch, báo M1 trong nhóm chat.
 
-**Lưu ý:** AF-28 phụ thuộc vào việc M1 init Spec Kit (AF-27). Đợi M1 merge PR AF-27 rồi mới bắt đầu.
+**Lưu ý:** AF-28 phụ thuộc vào việc M1 init Spec Kit (AF-27). AF-27 đã merge, bạn có thể bắt đầu.
 
 ## 4. Hướng dẫn và nội dung soạn sẵn
 

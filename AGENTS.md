@@ -43,7 +43,7 @@ submissions/               # exported PDFs and zip files per assignment
 - **Commit message:** Conventional Commits with the Jira key, e.g. `feat: add wallet balance endpoint (AF-21)`.
 - One branch per Jira task. Keep each PR focused on that task.
 - If no Jira key is given, ask for it instead of inventing one.
-- Every PR must request review from M1 (Nguyễn Văn Toàn), who reviews and merges. M5 proofreads via PR comments.
+- Every PR must request review from its reviewer: M1 (Nguyễn Văn Toàn) for other members' tasks, and M2 (Dương Văn Phước) for M1's tasks. M1 merges every PR. M5 proofreads via PR comments.
 
 ## 4. Security
 
@@ -62,7 +62,7 @@ submissions/               # exported PDFs and zip files per assignment
   ```
   > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
   ```
-  Reviewed by is the reviewer of the section's Jira task. The default is Nguyễn Văn Toàn (M1, Team Lead). For tasks owned by M1, the reviewer is Bế Trọng Cường (M5). Fill Performed by and Edited by only with names the user gives you. Never remove this line.
+  Reviewed by is the reviewer of the section's Jira task. The default is Nguyễn Văn Toàn (M1, Team Lead). For tasks owned by M1, the reviewer is Dương Văn Phước (M2). Fill Performed by and Edited by only with names the user gives you. Never remove this line.
 - Write clearly and concisely. Prefer short paragraphs; describe features in sentences, not bare bullet lists of names.
 - Do not invent facts, numbers, references, or features about other products. If something is unknown, leave a `TODO:` note.
 - Guidance for writers goes in HTML comments (`<!-- -->`) so it does not render.

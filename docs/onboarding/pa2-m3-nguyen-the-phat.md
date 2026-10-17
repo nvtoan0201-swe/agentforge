@@ -47,7 +47,7 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 5.2 AF-36: Stakeholder and User Descriptions
 
-- **File:** `docs/requirements/pa2/vision-document.md`, mục 3. Nếu file chưa có, người đầu tiên có nội dung sẽ tạo file. Viết mục 3 theo nháp dưới đây, bằng lời của bạn.
+- **File:** `docs/requirements/pa2/vision-document.md`, mục 3. Viết mục 3 theo nháp dưới đây, bằng lời của bạn.
 - **Stakeholder summary (nháp):** ba nhóm có quyền lợi trực tiếp với sản phẩm: Client (người thuê), Builder (người tạo agent) và Administrator (người quản trị sàn). Lấy từ `project-proposal.md` mục 2.1.
 - **User summary (nháp):**
 

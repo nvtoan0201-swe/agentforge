@@ -43,7 +43,7 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 4.2 AF-34: Vision Document - Introduction and references
 
-- **File:** `docs/requirements/pa2/vision-document.md`, mục 1. Nếu file chưa có, người đầu tiên có nội dung sẽ tạo file. Nháp mục 1 nằm ở mục 4.2 của hướng dẫn này.
+- **File:** `docs/requirements/pa2/vision-document.md`, mục 1. Nháp mục 1 nằm ở mục 4.2 của hướng dẫn này.
 - **Purpose (nháp):**
 
   > This document describes the vision of AgentForge, a web marketplace where clients hire builders to create custom AI agents. It defines the problem, the target users, the product features and the non-functional requirements. It is the baseline for the Project Plan and for the later stages of the project.
