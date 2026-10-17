@@ -185,7 +185,7 @@ Không có. Nếu gặp chỗ chưa rõ khi viết, hỏi M1 trong nhóm chat.
 
 ## 7. Quy trình làm một task
 
-1. Kéo task Jira sang **In Progress**.
+1. Kiểm tra task Jira đang ở **To Do**.
 2. Tạo nhánh theo mẫu `<type>/AF-<id>-<mô-tả>`. Ví dụ:
    - `docs/AF-33-speckit-training`
    - `docs/AF-34-vision-introduction`
@@ -211,7 +211,7 @@ Quy tắc:
 
 ## 8. Checklist trước khi mở PR
 
-- [ ] Task Jira đang ở In Progress, nhánh đúng tên `<type>/AF-<id>-...`.
+- [ ] Task Jira đã có trên Jira, nhánh đúng tên `<type>/AF-<id>-...`.
 - [ ] Commit có mã Jira.
 - [ ] Biên bản và log AI không có chỗ đoán hay để trống.
 - [ ] Không còn dấu ❓ trong file.
