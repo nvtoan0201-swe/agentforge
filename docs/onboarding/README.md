@@ -88,7 +88,7 @@ Chi tiết xem ở [CONTRIBUTING.md](../../CONTRIBUTING.md). Tóm tắt:
 
 ## Review và merge
 
-- **M1 - Nguyễn Văn Toàn review và merge tất cả PR.** Mọi PR phải gán M1 làm reviewer.
+- **M1 - Nguyễn Văn Toàn merge mọi PR.** PR của task khác thì gán M1 làm reviewer. PR của task M1 thì gán M2 (Dương Văn Phước) làm reviewer.
 - Dòng dưới mọi heading của tài liệu nộp bài luôn điền sẵn tên reviewer:
 
   ```markdown

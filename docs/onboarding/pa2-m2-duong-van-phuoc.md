@@ -28,7 +28,7 @@ Jira site: https://nvtoan0201-1791614271458.atlassian.net (project `AF`)
 | AF-35 | Write Vision Document - Problem Statement and Product Position Statement | Vision Document, section 2 | M1 | 18/10 |
 | AF-38 | Write Vision Document - Product Features (non-AI) | Vision Document, section 5 | M1 | 19/10 |
 
-Bạn cũng là **reviewer** cho các task của M1: **AF-25, AF-26, AF-27, AF-29, AF-45**. Khi được gán review, đọc PR và comment góp ý, đừng tự sửa nội dung của người khác.
+Bạn cũng là **reviewer** cho các task của M1: **AF-25, AF-26, AF-27, AF-29, AF-45, AF-47**. Khi được gán review, đọc PR và comment góp ý, đừng tự sửa nội dung của người khác.
 
 Deadline của từng task đã được đặt trên Jira (cột Due). Nếu deadline không khớp với lịch, báo M1 trong nhóm chat.
 
@@ -65,7 +65,7 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 4.3 AF-35: Problem Statement and Product Position Statement
 
-- **File:** `docs/requirements/pa2/vision-document.md`, mục 2 Positioning. Bạn tự tạo file nếu chưa có. Nháp hai bảng nằm ở mục 4.3 của hướng dẫn này.
+- **File:** `docs/requirements/pa2/vision-document.md`, mục 2 Positioning. Nháp hai bảng nằm ở mục 4.3 của hướng dẫn này.
 - Dữ liệu lấy từ `project-proposal.md` mục 1 và 2.1. Mỗi ô trong bảng nên bám vào một điểm có trong dữ liệu.
 - **Nháp Problem Statement:**
 
