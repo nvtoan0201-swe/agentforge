@@ -21,16 +21,16 @@ Jira site: https://nvtoan0201-1791614271458.atlassian.net (project `AF`)
 
 ## 3. Task Sprint 2 của bạn
 
-| Jira key | Summary | Đầu ra | Reviewer |
-|---|---|---|---|
-| AF-24 | Write Project Plan - Introduction and Project Overview | Project Plan, mục 1 và 2 | M1 |
-| AF-30 | Spec Kit training - M2 | Bằng chứng học Spec Kit | M1 |
-| AF-35 | Write Vision Document - Problem Statement and Product Position Statement | Vision Document, mục 2 | M1 |
-| AF-38 | Write Vision Document - Product Features (non-AI) | Vision Document, mục 5 | M1 |
+| Jira key | Summary | Đầu ra | Reviewer | Due |
+|---|---|---|---|---|
+| AF-24 | Write Project Plan - Introduction and Project Overview | Project Plan, mục 1 và 2 | M1 | 18/10 |
+| AF-30 | Spec Kit training - M2 | Bằng chứng học Spec Kit | M1 | 18/10 |
+| AF-35 | Write Vision Document - Problem Statement and Product Position Statement | Vision Document, mục 2 | M1 | 18/10 |
+| AF-38 | Write Vision Document - Product Features (non-AI) | Vision Document, mục 5 | M1 | 19/10 |
 
 Bạn cũng là **reviewer** cho các task của M1: **AF-25, AF-26, AF-27, AF-29, AF-45**. Khi được gán review, đọc PR và comment góp ý, đừng tự sửa nội dung của người khác.
 
-Mở Jira xem từng task, ghi lại start và due date. Nếu chưa có due date thì hỏi M1.
+Deadline của từng task đã được đặt trên Jira (cột Due). Nếu deadline không khớp với lịch, báo M1 trong nhóm chat.
 
 ## 4. Hướng dẫn từng task
 

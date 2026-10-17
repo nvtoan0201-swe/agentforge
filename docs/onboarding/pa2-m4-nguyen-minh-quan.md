@@ -20,16 +20,16 @@ Jira site: https://nvtoan0201-1791614271458.atlassian.net (project `AF`)
 
 ## 3. Task Sprint 2 của bạn
 
-| Jira key | Summary | Đầu ra | Reviewer |
-|---|---|---|---|
-| AF-28 | Write Spec Kit constitution for AgentForge | `src/.specify/memory/constitution.md` | M1 |
-| AF-32 | Spec Kit training - M4 | Bằng chứng học Spec Kit | M1 |
-| AF-37 | Write Vision Document - Product Overview | Vision Document, mục 4 | M1 |
-| AF-39 | Write Vision Document - AI feature descriptions | Vision Document, mục 5 (2 tính năng AI) | M1 |
+| Jira key | Summary | Đầu ra | Reviewer | Due |
+|---|---|---|---|---|
+| AF-28 | Write Spec Kit constitution for AgentForge | `src/.specify/memory/constitution.md` | M1 | 18/10 |
+| AF-32 | Spec Kit training - M4 | Bằng chứng học Spec Kit | M1 | 18/10 |
+| AF-37 | Write Vision Document - Product Overview | Vision Document, mục 4 | M1 | 18/10 |
+| AF-39 | Write Vision Document - AI feature descriptions | Vision Document, mục 5 (2 tính năng AI) | M1 | 18/10 |
 
 Bạn cũng là **reviewer** cho các task khác theo phân công trong Jira. Khi được gán review, đọc PR và comment góp ý.
 
-Mở Jira xem từng task, ghi lại start và due date. Nếu chưa có due date thì hỏi M1.
+Deadline của từng task đã được đặt trên Jira (cột Due). Nếu deadline không khớp với lịch, báo M1 trong nhóm chat.
 
 **Lưu ý:** AF-28 phụ thuộc vào việc M1 init Spec Kit (AF-27). Đợi M1 merge PR AF-27 rồi mới bắt đầu.
 

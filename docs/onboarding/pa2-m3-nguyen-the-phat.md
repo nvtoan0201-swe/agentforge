@@ -6,8 +6,6 @@ Jira site: https://nvtoan0201-1791614271458.atlassian.net (project `AF`)
 
 ## 1. Trước khi bắt đầu: vào Jira
 
-**Tài khoản Jira của bạn chưa có trong project.** Bạn cần làm trước:
-
 Bốn task dưới đây đã được gán sẵn cho tài khoản Jira `tun`. Bạn vào project `AF` để xem và bắt đầu làm. Nếu không thấy task trong Jira hoặc không vào được project, báo M1 ngay.
 
 ## 2. Vai trò của bạn
@@ -27,14 +25,14 @@ Bốn task dưới đây đã được gán sẵn cho tài khoản Jira `tun`. B
 
 ## 4. Task Sprint 2 của bạn
 
-| Jira key | Summary | Đầu ra | Reviewer |
-|---|---|---|---|
-| AF-31 | Spec Kit training - M3 | Bằng chứng học Spec Kit | M1 |
-| AF-36 | Write Vision Document - Stakeholder and User Descriptions | Vision Document, mục 3 | M2 |
-| AF-40 | Draw Vision Document workflow diagrams (Mermaid) | 1–2 sơ đồ workflow trong mục 5 | M1 |
-| AF-41 | Write Vision Document - Non-Functional Requirements | Vision Document, mục 6 | M1 |
+| Jira key | Summary | Đầu ra | Reviewer | Due |
+|---|---|---|---|---|
+| AF-31 | Spec Kit training - M3 | Bằng chứng học Spec Kit | M1 | 18/10 |
+| AF-36 | Write Vision Document - Stakeholder and User Descriptions | Vision Document, mục 3 | M2 | 18/10 |
+| AF-40 | Draw Vision Document workflow diagrams (Mermaid) | 1–2 sơ đồ workflow trong mục 5 | M1 | 19/10 |
+| AF-41 | Write Vision Document - Non-Functional Requirements | Vision Document, mục 6 | M1 | 19/10 |
 
-Mở Jira xem từng task, ghi lại start và due date. Nếu chưa có due date thì hỏi M1.
+Deadline của từng task đã được đặt trên Jira (cột Due). Nếu deadline không khớp với lịch, báo M1 trong nhóm chat.
 
 ## 5. Hướng dẫn từng task
 

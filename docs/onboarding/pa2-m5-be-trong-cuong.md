@@ -19,17 +19,17 @@ Jira site: https://nvtoan0201-1791614271458.atlassian.net (project `AF`)
 
 ## 3. Task Sprint 2 của bạn
 
-| Jira key | Summary | Đầu ra | Reviewer |
-|---|---|---|---|
-| AF-33 | Spec Kit training - M5 | Bằng chứng học Spec Kit | M1 |
-| AF-34 | Write Vision Document - Introduction and references | Vision Document, mục 1 | M1 |
-| AF-42 | AI Usage Report for Sprint 2 | Báo cáo sử dụng AI | M1 |
-| AF-43 | Weekly Report - Sprint 2 minutes and Jira screenshots | Biên bản họp và ảnh Jira | M1 |
-| AF-44 | Proofread all PA2 documents and export to PDF | Các file PDF | M1 |
+| Jira key | Summary | Đầu ra | Reviewer | Due |
+|---|---|---|---|---|
+| AF-33 | Spec Kit training - M5 | Bằng chứng học Spec Kit | M1 | 18/10 |
+| AF-34 | Write Vision Document - Introduction and references | Vision Document, mục 1 | M1 | 18/10 |
+| AF-42 | AI Usage Report for Sprint 2 | Báo cáo sử dụng AI | M1 | 19/10 |
+| AF-43 | Weekly Report - Sprint 2 minutes and Jira screenshots | Biên bản họp và ảnh Jira | M1 | 19/10 |
+| AF-44 | Proofread all PA2 documents and export to PDF | Các file PDF | M1 | 20/10 |
 
 Lưu ý: AF-34 do bạn viết nên **M2 proofread** thay vì bạn. Các task còn lại bạn proofread bằng comment trong PR.
 
-Mở Jira xem từng task, ghi lại start và due date. Nếu chưa có due date thì hỏi M1.
+Deadline của từng task đã được đặt trên Jira (cột Due). Nếu deadline không khớp với lịch, báo M1 trong nhóm chat.
 
 ## 4. Hướng dẫn từng task
 
