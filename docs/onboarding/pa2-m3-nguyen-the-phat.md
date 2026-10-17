@@ -41,13 +41,13 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 5.1 AF-31: Spec Kit training
 
-- Xem các video YouTube chính thức của Spec Kit (link do giảng viên gửi). ❓ Cần M1 gửi link.
+- Xem các video YouTube chính thức của Spec Kit (link do giảng viên gửi trong nhóm chat).
 - Lưu bằng chứng vào `docs/management/evidence/speckit-training/`, ví dụ `speckit-training-phat.md`.
 - **Đạt yêu cầu khi:** bằng chứng cho thấy đã xem hết video và có tóm tắt tự viết.
 
 ### 5.2 AF-36: Stakeholder and User Descriptions
 
-- **File:** `docs/requirements/pa2/vision-document.md`, mục 3. ❓ Cần M1 xác nhận ai tạo file khung.
+- **File:** `docs/requirements/pa2/vision-document.md`, mục 3. Nếu file chưa có, người đầu tiên có nội dung sẽ tạo file. Viết mục 3 theo nháp dưới đây, bằng lời của bạn.
 - **Stakeholder summary (nháp):** ba nhóm có quyền lợi trực tiếp với sản phẩm: Client (người thuê), Builder (người tạo agent) và Administrator (người quản trị sàn). Lấy từ `project-proposal.md` mục 2.1.
 - **User summary (nháp):**
 
@@ -59,14 +59,14 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 - **User environment (nháp):** lấy từ mục 2.2 của proposal. Trình duyệt desktop cho cấu hình chi tiết, trình duyệt mobile cho xem yêu cầu và báo giá. Cần internet. Agent tải về chạy trên môi trường của client.
 - **Summary of key needs (nháp):** mỗi nhóm một câu nhu cầu, lấy từ bảng trên.
-- **Alternatives and competition:** tham chiếu app survey PA1. Hiện có **Project Hunter** và **Agent.ai**. ❓ Cần M1 xác nhận có thêm đối thủ nào không, và BotGigs có được đưa vào không (hiện chỉ là dự phòng).
+- **Alternatives and competition:** tham chiếu app survey PA1. Chỉ dùng **Project Hunter** và **Agent.ai**. BotGigs chỉ là dự phòng, không đưa vào.
 - Dùng ảnh và chú thích đã có trong app survey, đừng suy diễn.
 - **Đạt yêu cầu khi:** mỗi nhu cầu đều có nguồn từ khảo sát hoặc proposal, không có ý nào ngoài phạm vi.
 
 ### 5.3 AF-40: Workflow diagrams (Mermaid)
 
 - **File:** `docs/requirements/pa2/vision-document.md`, mục 5, ngay sau phần mô tả feature.
-- Đề xuất 2 sơ đồ. ❓ Cần M1 xác nhận.
+- Hai sơ đồ nháp nằm ngay trong mục 5.3 của hướng dẫn này. Bạn copy hoặc tham khảo, và vẽ lại bằng cách của mình nếu cần.
   1. **Luồng chính** (từ yêu cầu đến khi giao agent). Nháp:
 
      ```mermaid
@@ -105,7 +105,7 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 - **File:** `docs/requirements/pa2/vision-document.md`, mục 6.
 - Chia theo nhóm: chuẩn áp dụng, hiệu năng, bảo mật, nền tảng, các thuộc tính chất lượng khác.
-- **Mọi yêu cầu phải có số đo.** Nháp số liệu, ❓ Cần M1 xác nhận từng số:
+- **Mọi yêu cầu phải có số đo.** Số liệu đã được M1 chốt. Hai mục cuối chưa có số, giữ ❓ đến khi M1 quyết định:
   - Trang chính tải dưới 2 giây trên mạng 4G (đề bài dùng ví dụ này).
   - Hỗ trợ 100 người dùng đồng thời (đề bài dùng ví dụ này).
   - Phản hồi của test chat dưới 10 giây cho một câu hỏi.
@@ -116,10 +116,7 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ## 6. Câu hỏi đang chờ M1
 
-- Thư mục `docs/requirements/pa2/` và file khung `vision-document.md`: ai tạo?
-- Đối thủ: chỉ Project Hunter và Agent.ai, hay thêm nữa?
-- Các số trong NFR (tải trang, người dùng đồng thời, thời gian phản hồi, giới hạn upload, giới hạn tin nhắn).
-- Hai sơ đồ Mermaid đề xuất ở mục 5.3 có được chốt không?
+- Giới hạn upload tài liệu và giới hạn số tin nhắn test chat: chờ M1 quyết định.
 
 ## 7. Đề xuất bổ sung
 

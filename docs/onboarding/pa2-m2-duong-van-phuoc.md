@@ -38,19 +38,19 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 4.1 AF-24: Project Plan - Introduction and Project Overview
 
-- **File:** `docs/requirements/pa2/project-plan.md` (M1 tạo khung, bạn điền mục 1 và 2). ❓ Cần M1 xác nhận thư mục `docs/requirements/pa2/` và ai tạo file khung.
+- **File:** `docs/requirements/pa2/project-plan.md`. Bạn tự tạo file khi có nội dung đầu tiên, ghi dòng `Performed by` dưới mỗi heading. Viết mục 1 và 2 theo nháp dưới đây, bằng lời của bạn.
 - **Mục 1 Introduction:** nháp đoạn mở đầu:
 
   > AgentForge is a web marketplace where clients hire builders to create custom AI agents. This project plan describes how the AgentForge team will plan, schedule and deliver the project during the CS300 course, following the Scrum process across five sprints.
 
 - **Mục 2 Project Overview** gồm 4 phần con:
-  - **Goals:** nháp 3 mục tiêu. ❓ Cần M1 xác nhận số lượng và nội dung mục tiêu.
+  - **Goals:** 3 mục tiêu đã được M1 chốt. Nháp:
     1. Let clients describe a need and receive a structured brief.
     2. Let builders configure agents with forms, skills and versioning.
     3. Make requirements, testing, payment release and delivery one visible workflow.
   - **Scope:** liệt kê 8 nhóm chức năng và 2 tính năng AI đúng như Định hướng sản phẩm. Thêm một đoạn "Out of scope" với các mục trong danh sách Ngoài phạm vi.
   - **Deliverables:** các tài liệu PA2 đến PA5 (Project Plan, Vision Document, Spec Kit artifacts, báo cáo sprint, bản demo).
-  - **Assumptions:** nháp 3 giả định. ❓ Cần M1 xác nhận.
+  - **Assumptions:** 3 giả định đã được M1 chốt. Nháp:
     1. Payments are simulated; no real payment gateway is used.
     2. Agents run on the client's own environment with the client's own AI provider API key.
     3. The MVP covers text-based agents for individual clients.
@@ -65,7 +65,7 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 4.3 AF-35: Problem Statement and Product Position Statement
 
-- **File:** `docs/requirements/pa2/vision-document.md`, mục 2 Positioning. ❓ Cần M1 xác nhận ai tạo file khung.
+- **File:** `docs/requirements/pa2/vision-document.md`, mục 2 Positioning. Bạn tự tạo file nếu chưa có. Nháp hai bảng nằm ở mục 4.3 của hướng dẫn này.
 - Dữ liệu lấy từ `project-proposal.md` mục 1 và 2.1. Mỗi ô trong bảng nên bám vào một điểm có trong dữ liệu.
 - **Nháp Problem Statement:**
 
@@ -99,14 +99,21 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
   > Proposals & Builder Selection lets builders review open requests and send a price proposal for each one. Clients need this because it lets them compare several offers before choosing one builder. Builders and clients both benefit, since the selection step creates a clear agreement before any payment is held.
 
-- ❓ Cần M1 xác nhận: số feature trong mỗi nhóm (mặc định 1 đoạn cho mỗi nhóm, có thể tách thêm).
+- Mỗi nhóm một đoạn. Nháp cho 8 nhóm (bạn viết lại bằng lời của mình):
+
+  - **Accounts & Profiles:** Users sign up, sign in and choose a role as client or builder. Builders complete a profile with skills, past projects and a rating score, and wait for administrator approval before they can take work. Clients need this to judge a builder before choosing one, and administrators need it to control who can work on the platform.
+  - **AI-assisted Request Posting (phần không phải AI):** The client reviews and edits the generated brief, sets a budget and a deadline, and publishes the request. Clients need this step to control what builders see, and builders benefit from a request that is complete before they apply. (Phần AI brief generation do M4 viết ở AF-39.)
+  - **Proposals & Builder Selection:** Builders browse open requests and send a proposal with a price for each one. The client compares the proposals and selects one builder. This gives clients a fair way to compare offers before they commit money, and builders can apply to requests that match their skills.
+  - **Agent Configuration (no-code):** Builders start from a template and fill in forms for instructions, sample answers, uploaded documents, human handoff rules and API actions, with a mock response mode for testing. They group capabilities into skills, each with a name, a "when to use" description, its own instructions, documents and actions, and save skills to a personal library. Every submission is saved as a new version, so builders can build agents without code and clients can trace each change.
+  - **Test Chat & Approval:** The client tests the latest submitted version in a chat with a message limit, then approves it or asks for changes, up to two revision requests. A project discussion panel is used for written comments instead of a real-time chat. This gives clients control over acceptance and gives builders clear, limited feedback.
+  - **Wallet & Escrow (simulated):** Each user has a simulated wallet topped up with demo money. When the client selects a builder, the agreed amount is held in escrow. On approval, 90% goes to the builder and 10% is the platform fee. If the project is cancelled before submission, the held amount is returned, and a transaction history shows every movement.
+  - **Delivery & Reviews:** After approval, the client downloads the agent as a zip package with `agent.json`, the knowledge files, a run script, the requirements file, an environment example and a README. The client runs it with their own API key. Both sides then rate each other and leave a short comment, which later users rely on when they choose.
+  - **Administration:** Administrators approve or block builders, manage templates, review violation reports and decide on funds held in escrow when a report needs intervention. They can inspect all transactions. This keeps the marketplace safe and fair for clients and builders.
 - **Đạt yêu cầu khi:** đủ 8 nhóm (trừ AI), mỗi nhóm một đoạn đúng cấu trúc, không có chi tiết ngoài phạm vi.
 
 ## 5. Câu hỏi đang chờ M1
 
-- Thư mục `docs/requirements/pa2/` và file khung: ai tạo?
-- Mục tiêu và giả định trong Project Overview: nháp ở 4.1 có được chốt không?
-- Số feature cho mỗi nhóm trong Product Features.
+Không có. Các điểm chung đã được M1 chốt. Nếu gặp chỗ chưa rõ khi viết, hỏi M1 trong nhóm chat.
 
 ## 6. Đề xuất bổ sung
 
