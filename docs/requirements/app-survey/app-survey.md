@@ -13,19 +13,29 @@
      - Every screenshot must have a caption line directly below the image. -->
 
 ## 1. Project Hunter
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 ### 1.1 Overview
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
-<!-- AI agent hiring marketplace. Describe what it is, who it is for, business model,
-     platforms and link. -->
+Project Hunter is an AI agent hiring marketplace where businesses commission custom AI agents through bounties and developers compete to deliver them. The homepage presents the platform as a place to commission agents, showing metrics of 500+ agents built and $500K+ bounties paid, a three-step engagement model and an interactive cost calculator for businesses and developers (Figure 1.1).
+
+The product targets two groups: businesses that need a custom agent, and AI builders who want to earn rewards for delivering one (Figures 1.3, 1.10). The survey covered the web version only. The surveyed pages do not state the business model or fee structure, and a web search on 17 October 2026 did not identify the product, so this section does not describe them. Mobile apps were not checked.
 
 ### 1.2 Key Features
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
-<!-- Describe the main features in short paragraphs (e.g. posting a job, finding builders,
-     proposals, payments, reviews). -->
+**Accounts and roles.** Users sign in with Google OAuth or email and choose a role, Hunter or Poster, in a configuration wizard. The dashboard then shows aggregate bounty metrics, quick actions and a community activity feed (Figures 1.2, 1.3).
+
+**Industries and templates.** The industries catalog groups agent solutions across nine verticals, and each industry page lists example use cases and pre-priced bounties. The template library adds category filters and complexity badges, with reward ranges from $500 to $3,000 (Figures 1.4 to 1.6).
+
+**Bounty posting.** The creation form guides a client through deliverables, ownership terms and the reward amount. An AI Quality Check assistant, a completion tracker and an authoring checklist help the client write a complete request (Figure 1.7).
+
+**Marketplace feed.** The feed lists active bounties with reward badges, sorting by newest, top paying or ending soon, and counters for applicant activity. This lets hunters find work that matches their skills (Figure 1.8).
+
+**Bounty detail and escrow.** Each bounty page combines technical specifications with an escrow milestone tracker (Funded, In Progress, Under Review, Releasing, Released) and a dropzone for submitting agent code and evaluation results (Figure 1.9).
+
+**Developer portal and leaderboard.** The developer page explains compensation models and sample integration code for frameworks such as LangChain and OpenAI (Figure 1.10). The leaderboard ranks hunters by tier, XP, wins, earnings and activity streaks, which gives builders a reputation signal (Figure 1.11).
 
 ### 1.3 Screenshots
 > Performed by: Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: Nguyễn Thế Phát
@@ -77,19 +87,25 @@
 The following screens could not be accessed: simulated escrow dispute arbitration and live payment checkout confirmation. These screens require an active financial dispute between a client and a hunter or a completed credit card transaction.
 
 ## 2. Agent.ai (now BuilderPack)
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 ### 2.1 Overview
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
-<!-- No-code agent builder. Describe what it is, who it is for, business model,
-     platforms and link. -->
+Agent.ai, the no-code agent builder named in the original plan, redirected to BuilderPack during the survey on 12 October 2026. BuilderPack is a pack of 19 AI actions for HubSpot Agent Builder. Installing it adds all 19 actions to one HubSpot portal through a HubSpot OAuth connection, and the portal needs a HubSpot Professional or Enterprise plan (Figures 2.1, 2.5, 2.6).
+
+The product targets HubSpot customers who want AI steps and agents that work on CRM data. The surveyed pages do not state pricing beyond the HubSpot plan requirement. A web search on 17 October 2026 returned a HubSpot Marketplace listing called "builder.org actions" with 18 actions, which does not match the 19 actions shown in the survey, so this survey does not rely on it. The surveyed pages are at builderpack.com.
 
 ### 2.2 Key Features
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
-<!-- Describe the main features in short paragraphs (e.g. no-code agent configuration,
-     knowledge uploads, actions / integrations, testing an agent, publishing). -->
+**Action catalog.** The Actions page lists every action as a card with a name, a one-line description and a tag such as "Get data". The actions fall into four groups: Company research (3), Social & web intelligence (11), Content generation (2) and Utilities (3). Each action can also be used as a tool in Agent Builder (Figure 2.2).
+
+**Action configuration.** An action's detail page shows a usage example and its inputs, such as the full prompt and the language model to use. Each input can be a typed value, a CRM property token or the output of an earlier step (Figure 2.3).
+
+**Example agents.** The use cases page shows example agents for sales research, marketing intelligence and content creation. Each example lists the actions it is built on, which shows how several actions can be chained (Figure 2.4).
+
+**Setup and testing.** The setup guide explains that BuilderPack runs as a step in a HubSpot workflow or as a tool on an agent's Actions tab. Agents run from the Agent Inbox or chat, while the editor's test mode only simulates the tools (Figure 2.5).
 
 ### 2.3 Screenshots
 > Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: Nguyễn Minh Quân

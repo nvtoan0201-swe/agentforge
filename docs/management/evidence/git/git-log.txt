@@ -1,0 +1,77 @@
+*   ac09084 | 2026-10-16 22:14:18 +0700 | nvtoan0201-swe | Merge pull request #18 from nvtoan0201-swe/docs/AF-22-export-pdf
+|\  
+| * c3189e4 | 2026-10-16 22:03:37 +0700 | Ry12071011 | docs: export PA1 documents to PDF (AF-22)
+|/  
+*   ca3911b | 2026-10-16 21:49:18 +0700 | nvtoan0201-swe | Merge pull request #12 from nvtoan0201-swe/docs/AF-21-sprint1-review-minutes
+|\  
+| * 1a31289 | 2026-10-16 21:48:10 +0700 | Ry12071011 | docs: fix attendees and attribution formatting per M1 approval (AF-21)
+| * 4a196ae | 2026-10-16 21:17:45 +0700 | Ry12071011 | docs: revise review minutes per team feedback and update end board (AF-21)
+| * 3fdf469 | 2026-10-16 11:42:21 +0700 | Ry12071011 | docs: add Sprint 1 review minutes (AF-21)
+* |   f5f204c | 2026-10-16 19:29:53 +0700 | nvtoan0201-swe | Merge pull request #15 from nvtoan0201-swe/docs/AF-6-ai-account-evidence
+|\ \  
+| * | 1e9bf11 | 2026-10-16 16:46:43 +0700 | Nguyễn Minh Quân | docs: add AI account evidence screenshot (AF-6)
+* | |   3a9f52e | 2026-10-16 19:29:40 +0700 | nvtoan0201-swe | Merge pull request #16 from nvtoan0201-swe/docs/AF-8-ai-account-evidence
+|\ \ \  
+| * | | d538ac9 | 2026-10-16 16:53:51 +0700 | tủn | docs: add AI account evidence screenshot (AF-8)
+| |/ /  
+* | |   d2a9a9b | 2026-10-16 19:29:25 +0700 | nvtoan0201-swe | Merge pull request #17 from nvtoan0201-swe/docs/AF-7-ai-account-evidence
+|\ \ \  
+| |/ /  
+|/| |   
+| * | 68be5bf | 2026-10-16 17:18:34 +0700 | duovph | docs: add AI account evidence screenshot (AF-7)
+|/ /  
+* |   ffc9366 | 2026-10-16 16:22:30 +0700 | nvtoan0201-swe | Merge pull request #13 from nvtoan0201-swe/docs/AF-10-ai-account-evidence
+|\ \  
+| * | 1cb73b1 | 2026-10-16 12:02:25 +0700 | nvtoan0201-swe | docs: add AI account evidence screenshot (AF-10)
+| |/  
+* |   1f8df29 | 2026-10-16 16:22:16 +0700 | nvtoan0201-swe | Merge pull request #14 from nvtoan0201-swe/docs/AF-9-ai-coding-account
+|\ \  
+| |/  
+|/|   
+| * 6ccb754 | 2026-10-16 12:11:24 +0700 | Ry12071011 | docs: add AI coding account evidence (AF-9)
+|/  
+*   8118e1e | 2026-10-15 22:53:32 +0700 | nvtoan0201-swe | Merge pull request #11 from nvtoan0201-swe/docs/AF-16-scrum-minutes
+|\  
+| * 665c08d | 2026-10-15 22:48:27 +0700 | Ry12071011 | docs: address M1 review on scrum minutes assignees and caption (AF-16)
+| * 04943c9 | 2026-10-15 21:21:39 +0700 | Ry12071011 | docs: add scrum Jira screenshots and fill Edited by (AF-16)
+| * 794d38a | 2026-10-15 20:03:39 +0700 | Ry12071011 | docs: write Sprint 1 scrum meeting minutes (AF-16)
+* |   1f7c890 | 2026-10-15 20:26:39 +0700 | nvtoan0201-swe | Merge pull request #10 from nvtoan0201-swe/docs/AF-19-proposal-ai-feature
+|\ \  
+| |/  
+|/|   
+| * a053070 | 2026-10-15 20:04:46 +0700 | Nguyễn Minh Quân | docs: address M1 review on AI feature section (AF-19)
+| * f091396 | 2026-10-15 12:52:38 +0700 | Nguyễn Minh Quân | docs: add AI feature section to project proposal (AF-19)
+* |   62c74e4 | 2026-10-15 11:05:58 +0700 | nvtoan0201-swe | Merge pull request #9 from nvtoan0201-swe/docs/AF-17-agent-ai-m4-note
+|\ \  
+| * | 54dd08b | 2026-10-15 11:03:18 +0700 | duovph | docs: incorporate M4 Agent.ai survey note (AF-17)
+|/ /  
+* |   2f4cc96 | 2026-10-15 10:47:14 +0700 | nvtoan0201-swe | Merge pull request #8 from nvtoan0201-swe/docs/AF-18-ui-ux-patterns
+|\ \  
+| * | 004d4ec | 2026-10-15 10:18:16 +0700 | tủn | docs: add UI/UX patterns to adopt in app survey (AF-18)
+| |/  
+* |   1cf860c | 2026-10-15 10:40:39 +0700 | nvtoan0201-swe | Merge pull request #7 from nvtoan0201-swe/docs/AF-17-app-survey-comparison
+|\ \  
+| |/  
+|/|   
+| * f0fbc1b | 2026-10-15 10:33:49 +0700 | duovph | docs: address app survey review feedback (AF-17)
+| * f006ebf | 2026-10-15 08:49:02 +0700 | Dương Văn Phước | docs: add app survey comparison (AF-17)
+|/  
+*   c0c8eeb | 2026-10-13 23:46:23 +0700 | nvtoan0201-swe | Merge pull request #6 from nvtoan0201-swe/docs/AF-13-project-proposal
+|\  
+| * e1cace1 | 2026-10-13 23:28:02 +0700 | Dương Văn Phước | docs: standardize proposal date and English spelling (AF-13)
+| * 30956e1 | 2026-10-13 22:34:14 +0700 | Dương Văn Phước | docs: add project proposal introduction, target users and key features (AF-13)
+|/  
+*   d3ed92a | 2026-10-13 12:54:17 +0700 | BE TRONG CUONG | Merge pull request #5 from nvtoan0201-swe/docs/AF-12-team-contract
+|\  
+| * 9035f6b | 2026-10-13 12:48:09 +0700 | nvtoan0201-swe | docs: fill Edited by in team contract (AF-12)
+| * 19b9aa8 | 2026-10-13 12:46:51 +0700 | nvtoan0201-swe | docs: add team contract (AF-12)
+* | 1b38518 | 2026-10-12 22:09:04 +0700 | Nguyễn Minh Quân | docs: add Agent.ai (BuilderPack) screenshots and captions (AF-15)
+* | 7c14f19 | 2026-10-13 01:13:44 +0700 | tủn | docs: add Project Hunter screenshots and captions (AF-14)
+|/  
+* 28f8c43 | 2026-10-10 19:56:31 +0700 | Ry12071011 | docs: add Sprint 1 planning minutes (AF-11)
+* caabcae | 2026-10-10 15:27:52 +0700 | nvtoan0201-swe | chore: set M1 as code owner (AF-1)
+* cbf9492 | 2026-10-10 15:27:11 +0700 | nvtoan0201-swe | docs: add member onboarding guides and M1 review rules (AF-1)
+* a87f4e4 | 2026-10-10 14:22:08 +0700 | nvtoan0201-swe | docs: add PA1-2026 assignment brief (AF-1)
+* 08de4e5 | 2026-10-10 14:17:43 +0700 | nvtoan0201-swe | chore: add AGENTS.md agent and contributor rules (AF-1)
+* 21bd7d8 | 2026-10-10 14:10:48 +0700 | nvtoan0201-swe | docs: add image folders and screenshot guidelines (AF-1)
+* 8ca236a | 2026-10-10 08:53:32 +0700 | nvtoan0201-swe | chore: set up repository skeleton and documentation templates (AF-1)
