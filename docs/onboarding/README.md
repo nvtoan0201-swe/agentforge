@@ -78,7 +78,7 @@ Mọi người được khuyến khích đề xuất thêm để sản phẩm t�
 
 Chi tiết xem ở [CONTRIBUTING.md](../../CONTRIBUTING.md). Tóm tắt:
 
-1. Kéo task Jira sang **In Progress**. Không làm việc khi chưa có task trên Jira.
+1. Kiểm tra task Jira đang ở **To Do**. Không làm việc khi chưa có task trên Jira.
 2. Tạo nhánh `<type>/AF-<id>-<mô-tả>`, ví dụ `docs/AF-37-product-overview`.
 3. Làm task và commit có mã Jira, ví dụ `docs: write product overview (AF-37)`.
 4. Mở PR vào `main`, **gán M1 làm reviewer**, kéo task sang **In Review**. Mở PR chậm nhất một ngày trước hạn của task.
