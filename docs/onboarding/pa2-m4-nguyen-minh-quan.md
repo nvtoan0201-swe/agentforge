@@ -42,7 +42,7 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 - Sau khi repo đã có Spec Kit trong `src/`, mở Claude Code tại thư mục `src/` và chạy `/speckit-constitution`.
 - Điền `src/.specify/memory/constitution.md` bằng nguyên tắc của nhóm. Nguồn: `AGENTS.md` và `docs/management/team-contract.md`.
-- **Nháp nhóm nguyên tắc** (❓ Cần M1 xác nhận từng nhóm):
+- **Nhóm nguyên tắc** (M1 đã chốt):
   1. **Code quality:** theo style có sẵn, hàm nhỏ, tên rõ nghĩa, không dead code, không debug print.
   2. **Security:** không commit secret, chỉ giữ tên biến trong `.env.example`, validate input ở server, outbound HTTP chỉ https.
   3. **Testing:** mọi feature hoặc bug fix đều có test; chạy test trước khi báo xong việc.
@@ -53,13 +53,13 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 4.2 AF-32: Spec Kit training
 
-- Xem các video YouTube chính thức của Spec Kit (link do giảng viên gửi). ❓ Cần M1 gửi link.
+- Xem các video YouTube chính thức của Spec Kit (link do giảng viên gửi trong nhóm chat).
 - Lưu bằng chứng vào `docs/management/evidence/speckit-training/`, ví dụ `speckit-training-quan.md`. Có thể là ảnh chụp hoặc bản tóm tắt bạn tự viết.
 - **Đạt yêu cầu khi:** bằng chứng cho thấy bạn đã xem hết video và có tóm tắt tự viết.
 
 ### 4.3 AF-39: AI feature descriptions
 
-- **File:** `docs/requirements/pa2/vision-document.md`, mục 5 Product Features. Chỉ viết phần 2 tính năng AI. ❓ Cần M1 xác nhận ai tạo file khung.
+- **File:** `docs/requirements/pa2/vision-document.md`, mục 5.9 và 5.10. Chỉ viết phần 2 tính năng AI. Nháp nằm ở mục 4.3 của hướng dẫn này, bạn viết lại bằng lời của mình.
 - Mỗi tính năng một đoạn **3–5 câu**: làm gì, vì sao cần, ai hưởng lợi.
 - **Nháp AI brief generation** (bạn sửa lại bằng lời của mình):
 
@@ -74,13 +74,13 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 4.4 AF-37: Product Overview
 
-- **File:** `docs/requirements/pa2/vision-document.md`, mục 4. ❓ Cần M1 xác nhận ai tạo file khung.
+- **File:** `docs/requirements/pa2/vision-document.md`, mục 4. Nháp nằm ở mục 4.4 của hướng dẫn này.
 - **Product perspective (nháp):** AgentForge là một web marketplace độc lập. Nó không chạy agent của client; agent được tải về và chạy trong môi trường của client.
-- **Assumptions (nháp, ❓ Cần M1 xác nhận):**
+- **Assumptions (đã chốt):**
   1. Thanh toán và ví là mô phỏng, không có cổng thanh toán thật.
   2. Client có API key của AI provider để chạy agent đã tải về.
   3. MVP chỉ hỗ trợ agent dạng văn bản cho từng client cá nhân.
-- **Dependencies (nháp, ❓ Cần M1 xác nhận):**
+- **Dependencies (đã chốt):**
   1. AI provider bên ngoài cho brief generation và test chat.
   2. Trình duyệt web hiện đại cho cả client và builder.
   3. Runtime Python trên máy client để chạy agent đã tải về.
@@ -88,10 +88,7 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ## 5. Câu hỏi đang chờ M1
 
-- Thư mục `docs/requirements/pa2/` và file khung `vision-document.md`: ai tạo?
-- Nội dung 5 nguyên tắc nháp trong constitution (4.1): có chốt không?
-- Các assumption và dependency nháp (4.4): có chốt không?
-- Link video Spec Kit để xem.
+Không có. Nếu gặp chỗ chưa rõ khi viết, hỏi M1 trong nhóm chat.
 
 ## 6. Đề xuất bổ sung
 

@@ -37,13 +37,13 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 4.1 AF-33: Spec Kit training
 
-- Xem các video YouTube chính thức của Spec Kit (link do giảng viên gửi). ❓ Cần M1 gửi link.
+- Xem các video YouTube chính thức của Spec Kit (link do giảng viên gửi trong nhóm chat).
 - Lưu bằng chứng vào `docs/management/evidence/speckit-training/`, ví dụ `speckit-training-cuong.md`.
 - **Đạt yêu cầu khi:** bằng chứng cho thấy đã xem hết video và có tóm tắt tự viết.
 
 ### 4.2 AF-34: Vision Document - Introduction and references
 
-- **File:** `docs/requirements/pa2/vision-document.md`, mục 1. ❓ Cần M1 xác nhận ai tạo file khung.
+- **File:** `docs/requirements/pa2/vision-document.md`, mục 1. Nếu file chưa có, người đầu tiên có nội dung sẽ tạo file. Nháp mục 1 nằm ở mục 4.2 của hướng dẫn này.
 - **Purpose (nháp):**
 
   > This document describes the vision of AgentForge, a web marketplace where clients hire builders to create custom AI agents. It defines the problem, the target users, the product features and the non-functional requirements. It is the baseline for the Project Plan and for the later stages of the project.
@@ -58,25 +58,25 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 4.3 AF-42: AI Usage Report
 
-- ❓ Cần M1 xác nhận: nhóm có dùng AI trong Sprint 2 không. Đây là thông tin bạn không được đoán.
+- Nhóm **có** dùng AI trong Sprint 2, nên phải ghi log đầy đủ. Ghi đúng những gì đã dùng, không đoán.
 - **Nếu có:** tạo bảng log với các cột sau, mỗi lần dùng một dòng:
 
   | Ngày | Công cụ | Mục đích | Phần tài liệu bị ảnh hưởng | Người dùng |
   |---|---|---|---|---|
 
 - **Nếu không có:** ghi rõ "No AI tools were used in Sprint 2" ở đầu báo cáo.
-- Làm theo guideline AI của nhóm. ❓ Cần M1 gửi guideline nếu chưa có.
+- Làm theo guideline AI của nhóm. Nếu chưa có file, hỏi M1 trong nhóm chat.
 - **Đạt yêu cầu khi:** log đầy đủ, không đoán, không để trống.
 
 ### 4.4 AF-43: Weekly Report
 
-- **Biên bản** cho ba buổi: Sprint 2 Planning, Scrum meetings, Sprint Review. Làm theo file WeeklyReports. ❓ Cần M1 gửi file này.
+- **Biên bản** cho ba buổi: Sprint 2 Planning, Scrum meetings, Sprint Review. Làm theo file WeeklyReports. Nếu chưa có file, hỏi M1 trong nhóm chat.
 - **Khung biên bản cho mỗi buổi:**
   - Thời gian, địa điểm (online hoặc offline), người tham gia.
   - Nội dung chính, mỗi ý một dòng.
   - Quyết định, ghi rõ ai quyết định.
   - Việc cần làm tiếp, có người phụ trách và hạn.
-- **Ảnh Jira:** chụp board cho thấy phân công và tiến độ Sprint 2. Lưu trong `docs/management/sprint-2/`, PNG dưới 1 MB, không lộ thông tin cá nhân. ❓ Cần M1 xác nhận thư mục này.
+- **Ảnh Jira:** chụp board cho thấy phân công và tiến độ Sprint 2. Lưu trong `docs/management/sprint-2/`, PNG dưới 1 MB, không lộ thông tin cá nhân.
 - **Đạt yêu cầu khi:** đủ 3 buổi, có ảnh Jira đúng phân công, đúng format.
 
 ### 4.5 AF-44: Proofread and export PDF
@@ -93,10 +93,7 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ## 5. Câu hỏi đang chờ M1
 
-- Nhóm có dùng AI trong Sprint 2 không? (AF-42)
-- Guideline AI và file WeeklyReports: gửi cho bạn ở đâu?
-- Thư mục `docs/management/sprint-2/` có được dùng không?
-- Ai tạo file khung `docs/requirements/pa2/vision-document.md`?
+Không có. Nếu gặp chỗ chưa rõ khi viết, hỏi M1 trong nhóm chat.
 
 ## 6. Đề xuất bổ sung
 
