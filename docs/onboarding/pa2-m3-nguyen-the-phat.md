@@ -41,7 +41,7 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 5.1 AF-31: Spec Kit training
 
-- Xem các video YouTube chính thức của Spec Kit (link do giảng viên gửi trong nhóm chat).
+- Xem video hướng dẫn chính thức của Spec Kit: https://www.youtube.com/watch?v=a9eR1xsfvHg
 - Lưu bằng chứng vào `docs/management/evidence/speckit-training/`, ví dụ `speckit-training-phat.md`.
 - **Đạt yêu cầu khi:** bằng chứng cho thấy đã xem hết video và có tóm tắt tự viết.
 
