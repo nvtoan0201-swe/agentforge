@@ -188,7 +188,7 @@ Không có. Hai giới hạn upload và test chat đã được chốt trong m�
 
 ## 8. Quy trình làm một task
 
-1. Kéo task Jira sang **In Progress**.
+1. Kiểm tra task Jira đang ở **To Do**.
 2. Tạo nhánh theo mẫu `<type>/AF-<id>-<mô-tả>`. Ví dụ:
    - `docs/AF-31-speckit-training`
    - `docs/AF-36-vision-stakeholders`
@@ -213,7 +213,7 @@ Quy tắc:
 
 ## 9. Checklist trước khi mở PR
 
-- [ ] Task Jira đang ở In Progress, nhánh đúng tên `<type>/AF-<id>-...`.
+- [ ] Task Jira đã có trên Jira, nhánh đúng tên `<type>/AF-<id>-...`.
 - [ ] Commit có mã Jira.
 - [ ] Mọi yêu cầu phi chức năng có số đo.
 - [ ] Không còn dấu ❓ trong file.
