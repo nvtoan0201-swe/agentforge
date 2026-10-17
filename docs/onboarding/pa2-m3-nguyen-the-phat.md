@@ -105,12 +105,12 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 - **File:** `docs/requirements/pa2/vision-document.md`, mục 6.
 - Chia theo nhóm: chuẩn áp dụng, hiệu năng, bảo mật, nền tảng, các thuộc tính chất lượng khác.
-- **Mọi yêu cầu phải có số đo.** Số liệu đã được M1 chốt. Hai mục cuối chưa có số, giữ ❓ đến khi M1 quyết định:
+- **Mọi yêu cầu phải có số đo.** Các số dưới đây đã được chốt:
   - Trang chính tải dưới 2 giây trên mạng 4G (đề bài dùng ví dụ này).
   - Hỗ trợ 100 người dùng đồng thời (đề bài dùng ví dụ này).
   - Phản hồi của test chat dưới 10 giây cho một câu hỏi.
-  - Giới hạn kích thước tài liệu upload: ❓ chưa chốt.
-  - Giới hạn số tin nhắn trong test chat: ❓ chưa chốt (Định hướng sản phẩm có nhắc giới hạn nhưng chưa có số).
+  - Client document upload: at most 10 MB per file, and at most 20 files per agent.
+  - Test chat: at most 50 messages per test session.
 - Bảo mật: theo AGENTS.md mục 4 (không commit secret, outbound HTTP chỉ https, chặn địa chỉ nội bộ, có timeout và giới hạn kích thước phản hồi).
 - **Đạt yêu cầu khi:** mọi yêu cầu có số đo hoặc tiêu chí kiểm tra được.
 
@@ -165,7 +165,7 @@ Use these agreed numbers:
 - Main pages load in under 2 seconds on a 4G connection.
 - The platform supports 100 concurrent users.
 - A test chat reply takes under 10 seconds, excluding the AI provider's own time.
-Leave these as "TODO:" with no number: the upload size limit for client documents, and the message limit for test chat.
+Use these numbers: client document upload at most 10 MB per file and 20 files per agent; test chat at most 50 messages per test session.
 
 Rules:
 - Every requirement must be measurable. Do not write "fast", "easy" or "secure" without a number or a check.
@@ -178,7 +178,7 @@ Output: the section only, then the TODO list.
 
 ## 6. Câu hỏi đang chờ M1
 
-- Giới hạn upload tài liệu và giới hạn số tin nhắn test chat: chờ M1 quyết định.
+Không có. Hai giới hạn upload và test chat đã được chốt trong mục 5.4.
 
 ## 7. Đề xuất bổ sung
 
