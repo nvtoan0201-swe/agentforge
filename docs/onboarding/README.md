@@ -1,6 +1,6 @@
 # Onboarding AgentForge
 
-Chào mừng bạn đến với nhóm AgentForge. Thư mục này là hướng dẫn nội bộ để mỗi thành viên biết mình làm gì, làm thế nào và hỏi ai khi vướng.
+Thư mục này là hướng dẫn nội bộ để mỗi thành viên biết mình làm gì trong từng sprint, làm thế nào và hỏi ai khi vướng.
 
 > **Lưu ý:** Các file trong `docs/onboarding/` là tài liệu nội bộ, không nộp, nên viết bằng tiếng Việt và **không cần** dòng `Performed by / Reviewed by / Edited by`. Mọi tài liệu nộp bài vẫn viết bằng tiếng Anh và vẫn phải có dòng đó dưới mọi heading.
 
@@ -8,14 +8,27 @@ Chào mừng bạn đến với nhóm AgentForge. Thư mục này là hướng d
 
 1. Đọc hết file này, đặc biệt mục **Định hướng sản phẩm**. Đây là nguồn chuẩn duy nhất về sản phẩm.
 2. Đọc [AGENTS.md](../../AGENTS.md) và [CONTRIBUTING.md](../../CONTRIBUTING.md).
-3. Mở file onboarding của bạn:
+3. Mở hướng dẫn của sprint hiện tại (bảng bên dưới) và tìm file của bạn.
 
-| Member | File |
-|---|---|
-| M2 - Dương Văn Phước | [m2-duong-van-phuoc.md](m2-duong-van-phuoc.md) |
-| M3 - Nguyễn Thế Phát | [m3-nguyen-the-phat.md](m3-nguyen-the-phat.md) |
-| M4 - Nguyễn Minh Quân | [m4-nguyen-minh-quan.md](m4-nguyen-minh-quan.md) |
-| M5 - Bế Trọng Cường | [m5-be-trong-cuong.md](m5-be-trong-cuong.md) |
+## Hướng dẫn theo sprint
+
+| Sprint | Thời gian | Hướng dẫn |
+|---|---|---|
+| Sprint 2 - PA2 | 17/10/2026 – 24/10/2026 | [M2 - Dương Văn Phước](pa2-m2-duong-van-phuoc.md), [M3 - Nguyễn Thế Phát](pa2-m3-nguyen-the-phat.md), [M4 - Nguyễn Minh Quân](pa2-m4-nguyen-minh-quan.md), [M5 - Bế Trọng Cường](pa2-m5-be-trong-cuong.md) |
+
+Mỗi file sprint liệt kê task Jira của từng người, cách đặt tên nhánh, các bước mở PR và checklist. Sprint mới sẽ có file mới theo cùng cách đặt tên.
+
+## Thành viên
+
+| Member | Name | Role | Tech area | Backup |
+|---|---|---|---|---|
+| M1 | Nguyễn Văn Toàn | Team Lead / Scrum Master | Architecture, DevOps | M4 |
+| M2 | Dương Văn Phước | Product / Requirements | Backend (marketplace) | M5 |
+| M3 | Nguyễn Thế Phát | UI/UX | Frontend | M2 |
+| M4 | Nguyễn Minh Quân | AI / Technical | AI, agent runtime | M1 |
+| M5 | Bế Trọng Cường | Documentation / QA | Testing | M3 |
+
+Mọi người đều làm full-stack. Vai trò chỉ để xác định ai dẫn dắt mảng nào.
 
 ## Định hướng sản phẩm
 
@@ -58,52 +71,20 @@ Mọi người được khuyến khích đề xuất thêm để sản phẩm t�
 - **Ưu tiên dùng đúng những gì đã liệt kê.** Đây là phạm vi trưởng nhóm đã chốt.
 - **Được đề xuất thêm chi tiết nằm trong 8 nhóm chức năng** (ví dụ thêm bộ lọc, thêm trường hồ sơ) nếu nó làm sản phẩm tốt hơn mà không làm phình phạm vi.
 - **Không thêm nhóm chức năng mới**, và không đưa bất cứ thứ gì trong danh sách "Ngoài phạm vi".
-- **Ghi đề xuất ở mục "Đề xuất bổ sung"** cuối file onboarding của bạn, hoặc nhắn M1. Chỉ đưa vào bài chính thức sau khi M1 đồng ý.
+- **Ghi đề xuất ở mục "Đề xuất bổ sung"** cuối file hướng dẫn sprint của bạn, hoặc nhắn M1. Chỉ đưa vào bài chính thức sau khi M1 đồng ý.
 - **Khi dùng AI**, nếu AI gợi ý thêm tính năng thì để ở mục "Suggestions (not applied)", không tự chèn vào nội dung chính.
-
-## Thành viên
-
-| Member | Name | Role | Tech area | Backup |
-|---|---|---|---|---|
-| M1 | Nguyễn Văn Toàn | Team Lead / Scrum Master | Architecture, DevOps | M4 |
-| M2 | Dương Văn Phước | Product / Requirements | Backend (marketplace) | M5 |
-| M3 | Nguyễn Thế Phát | UI/UX | Frontend | M2 |
-| M4 | Nguyễn Minh Quân | AI / Technical | AI, agent runtime | M1 |
-| M5 | Bế Trọng Cường | Documentation / QA | Testing | M3 |
-
-Mọi người đều làm full-stack. Vai trò chỉ để xác định ai dẫn dắt mảng nào.
-
-## Sprint 1 và lịch họp
-
-**Sprint 1 - PA1:** 10/10/2026 – 17/10/2026.
-
-Họp online cũng được, nhưng nhớ **chụp màn hình cuộc họp** để làm minh chứng.
-
-| Ngày | Buổi họp |
-|---|---|
-| T7 10/10 | Sprint 1 Planning |
-| T2 12/10 | Scrum 1 |
-| T5 15/10 | Scrum 2 |
-| T6 16/10 | Sprint 1 Review, sau đó Sprint 2 Planning |
 
 ## Quy trình làm một task
 
 Chi tiết xem ở [CONTRIBUTING.md](../../CONTRIBUTING.md). Tóm tắt:
 
-1. Kéo task Jira sang **In Progress**.
-2. Tạo nhánh `<type>/AF-<id>-<mô-tả>`, ví dụ `docs/AF-12-app-survey`.
-3. Làm task.
-4. Commit có mã Jira, ví dụ `docs: add Project Hunter screenshots (AF-12)`.
-5. Mở PR, **gán M1 làm reviewer**, kéo task sang **In Review**.
-6. M5 proofread, M1 review.
-7. Sửa theo góp ý, rồi comment lại trong PR để M1 biết.
-8. M1 merge, bạn kéo task sang **Done**.
-
-Một vài quy tắc quan trọng:
-
-- **Không làm việc khi chưa có task trên Jira.**
-- Mã Jira (`AF-xx`) do Jira tự đánh. Mỗi người tự xem trên Jira và điền vào bảng task trong file onboarding của mình.
-- **Hạn mở PR chậm nhất là một ngày trước hạn của task**, để M1 kịp review. Task bắt đầu và kết thúc trong cùng một ngày thì mở PR ngay trong ngày đó.
+1. Kéo task Jira sang **In Progress**. Không làm việc khi chưa có task trên Jira.
+2. Tạo nhánh `<type>/AF-<id>-<mô-tả>`, ví dụ `docs/AF-37-product-overview`.
+3. Làm task và commit có mã Jira, ví dụ `docs: write product overview (AF-37)`.
+4. Mở PR vào `main`, **gán M1 làm reviewer**, kéo task sang **In Review**. Mở PR chậm nhất một ngày trước hạn của task.
+5. M5 proofread bằng comment, M1 review và merge.
+6. Sửa theo góp ý, rồi comment lại trong PR để M1 biết.
+7. Khi M1 merge, kéo task sang **Done**.
 
 ## Review và merge
 
@@ -116,16 +97,15 @@ Một vài quy tắc quan trọng:
 
   Người viết chỉ điền `Performed by` và `Edited by`. Không đổi tên ở `Reviewed by`.
 - **M5 là người proofread:** soát tiếng Anh, định dạng, ảnh, Mermaid và việc bám định hướng sản phẩm, góp ý bằng comment trong PR. M5 không phải người duyệt và không tự sửa nội dung của người khác.
-- Sửa theo góp ý xong thì comment lại trong PR để M1 biết mà duyệt tiếp.
 
-## Task chung: đăng ký tài khoản AI coding
+## Việc chung: đăng ký tài khoản AI coding
 
-Đây là task của tất cả mọi người.
+Đây là việc của tất cả mọi người, làm một lần.
 
 1. Đăng ký **GitHub Student Developer Pack** bằng email trường `@clc.fitus.edu.vn`.
 2. Kích hoạt **GitHub Copilot**.
-3. Chụp ảnh thấy **username** và **gói sinh viên đang hoạt động**. Che thông tin nhạy cảm (email cá nhân, số điện thoại, mã sinh viên nếu không cần...).
-4. Lưu ảnh tại `docs/management/evidence/ai-accounts/ai-account-<ten-khong-dau>.png`, ví dụ `ai-account-nguyen-van-toan.png`. Ảnh PNG, dưới 1 MB.
+3. Chụp ảnh thấy **username** và **gói sinh viên đang hoạt động**. Che thông tin nhạy cảm (email cá nhân, số điện thoại, mã sinh viên nếu không cần).
+4. Lưu ảnh tại `docs/management/evidence/ai-accounts/ai-account-<ten-khong-dau>.png`, ví dụ `ai-account-nguyen-van-toan.png`. PNG, dưới 1 MB.
 
 ## Hỏi ai khi vướng
 
