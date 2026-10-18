@@ -65,24 +65,55 @@ AgentForge is a web marketplace where clients hire builders to create custom tex
 The client and builder needs are grounded in the [PA1 Project Proposal](../project-proposal.md#1-introduction). The alternatives are described in the [PA1 App Survey](../app-survey/app-survey.md): Project Hunter's observed screens cover a bounty marketplace, while the surveyed BuilderPack pages document actions used with HubSpot Agent Builder. This comparison describes observed product focus and AgentForge's planned positioning; it does not establish that either alternative lacks similar capabilities or that AgentForge performs better.
 
 ## 3. Stakeholder and User Descriptions
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 <!-- AF-36. Stakeholder summary, user summary, user environment, key needs, alternatives and competition (reference the PA1 app survey). -->
 
+This section describes the stakeholders and direct users of AgentForge, the operating environments in which they use the platform and run exported agents, their core needs, and the existing alternatives surveyed in PA1.
+
 ### 3.1 Stakeholder Summary
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+Three stakeholder groups have a direct interest in AgentForge, and each group also acts as a direct user role in the system ([PA1 Project Proposal, Section 2.1](../project-proposal.md#21-target-users)):
+
+- **Clients:** Small businesses and shops that commission custom text-based AI agents to answer recurring customer questions, use business documents, or assist with routine inquiries. Clients provide requirements, supporting documents, a budget, and a deadline, evaluate submitted agents before payment is released, and run the approved agent package in their own environment.
+- **Builders:** Freelancers who turn an accepted project brief into a working agent configuration through the platform's no-code forms. Builders organize agent capabilities into modular skills, maintain a personal skill library for reuse across projects, submit versioned JSON configurations, and receive payment upon client approval.
+- **Administrators:** Platform staff who supervise marketplace activity. Administrators approve or block builder accounts, maintain starter configuration templates, review violation reports, inspect transaction records, and decide how funds held in the simulated escrow are handled when resolving reported issues.
 
 ### 3.2 User Summary
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+| User | Characteristics | Main needs |
+|---|---|---|
+| **Client** | Small business and shop owners without technical experience who need a custom text-based chatbot or agent grounded in their business documents. | Describe a business need in natural language, review and edit an AI-generated project brief, compare builder proposals, test the submitted agent in a knowledge-grounded chat before approving payment release, and download the final package to run with their own API key. |
+| **Builder** | Freelancers experienced in configuring AI agents using instructions, sample answers, uploaded documents, human handoff rules, modular skills, and API actions. | Browse and filter open requests, submit priced proposals, configure and revise versioned agents from templates without coding, save and reuse skills in a personal skill library, and receive the 90% payout upon client approval. |
+| **Administrator** | Platform staff responsible for overseeing builder access, starter templates, violation reports, and simulated wallet transactions. | Approve or block builders, manage available agent templates, review violation reports, decide how held escrow funds are handled when resolving reports, and inspect transaction history. |
 
 ### 3.3 User Environment
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+AgentForge is a web application accessed through standard desktop browsers (Windows, macOS, Linux) and mobile browsers (Android, iOS) ([PA1 Project Proposal, Section 2.2](../project-proposal.md#22-environments)). A desktop browser is the primary environment for detailed tasks such as reviewing project briefs, uploading documents, and configuring agent instructions, skills, and API actions. A mobile browser supports browsing requests, checking proposals, and reading project updates.
+
+An active internet connection is required to access the marketplace, generate AI-assisted project briefs, and evaluate submitted agents in the knowledge-grounded test chat. After the client approves a delivery and downloads the exported `.zip` package (`agent.json`, `knowledge/`, `run_agent.py`, `requirements.txt`, `.env.example`, and `README.md`), the agent runs outside the platform in a client-controlled environment equipped with the required Python runtime, dependencies, and the client's own AI provider API key.
 
 ### 3.4 Summary of Key Stakeholder and User Needs
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+The core needs below are derived from the [PA1 Project Proposal (Sections 2.1–2.2)](../project-proposal.md#2-target-users-and-environments) and the observed screens in the [PA1 App Survey (Sections 1.3 and 2.3)](../app-survey/app-survey.md):
+
+1. **Client needs:** Clients without technical backgrounds need guided support to turn rough ideas into a clear, structured project brief (covering the goal, required documents, sample questions, and scope) and to set a budget and deadline before publishing, similar to the guided bounty creation form with AI quality checks and completion checklists observed in Project Hunter (App Survey Section 1.3, Figure 1.7). They also need a way to compare builder proposals, hold the agreed amount in a simulated wallet escrow with clear stage tracking (Figure 1.9), test the latest submitted agent version against their uploaded documents in a test chat (with up to two revision requests and project notes), and download a ready-to-run package operated with their own API key.
+2. **Builder needs:** Builders need a filterable feed of open requests showing budgets, deadlines, and deliverable summaries so they can find matching work and submit proposals, as seen in Project Hunter's marketplace feed (App Survey Section 1.3, Figure 1.8). During development, builders need starter templates (Figure 1.6; Figure 2.4) and structured no-code forms to configure instructions, sample answers, documents, human handoff rules, and API actions with mock responses, inspired by BuilderPack's categorized action cards, explicit input-output definitions, and simulated tool test mode (App Survey Section 2.3, Figures 2.2–2.5). Builders also need to split agents into modular skills, save those skills in a personal library for reuse in future projects, submit versioned JSON configurations, and receive payment upon approval.
+3. **Administrator needs:** Administrators need administrative tools to approve or block builder accounts before builders participate in the marketplace, manage official configuration templates, review violation reports, decide the outcome of funds held in simulated escrow when a report requires intervention, and inspect simulated transaction records ([PA1 Project Proposal, Section 2.1](../project-proposal.md#21-target-users)).
 
 ### 3.5 Alternatives and Competition
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+The PA1 survey examined two existing products related to AgentForge ([PA1 App Survey, Sections 1.3 and 2.3](../app-survey/app-survey.md)):
+
+- **Project Hunter ([App Survey, Section 1.3](../app-survey/app-survey.md#13-screenshots)):** Project Hunter is a web marketplace for commissioning custom AI agents through bounties. The surveyed screens show a landing page with platform metrics, a three-step engagement model, and a cost calculator (Figure 1.1); Google OAuth and email sign-in with client and developer account options (Figure 1.2); a role-based user dashboard for Hunters and Posters (Figure 1.3); industry catalogs and real-estate use cases (Figures 1.4–1.5); a bounty template library with category filters, complexity badges, reward ranges ($500–$3,000), and delivery timeframes (Figure 1.6); a bounty creation form with deliverables, reward settings, an AI Quality Check assistant, and completion checklists (Figure 1.7); a filterable bounty feed with reward badges and applicant counters (Figure 1.8); a bounty detail page combining specifications with an Escrow Protection tracker (*Funded, In Progress, Under Review, Releasing, Released*) and a file dropzone for submitting agent code and evaluation results (Figure 1.9); a developer portal showing sample Python code for frameworks such as LangChain and OpenAI (Figure 1.10); and a hunter leaderboard (Figure 1.11). In the surveyed screens, developers build agents in external code frameworks and upload files rather than configuring agents through in-platform no-code forms, and an in-browser client test chat was not observed.
+- **Agent.ai / BuilderPack ([App Survey, Section 2.3](../app-survey/app-survey.md#23-screenshots)):** During the survey on 12 October 2026, `agent.ai` redirected to `builderpack.com` (BuilderPack). The surveyed screens present BuilderPack as a pack of 19 AI actions across four categories (*Company research, Social & web intelligence, Content generation, Utilities*) that install into HubSpot Agent Builder through one HubSpot OAuth connection (Figures 2.1–2.2). Each action card opens a detail page showing a usage example, required inputs (such as `instructions` as the full prompt and `llm_engine` to select a language model), and return outputs (Figure 2.3), while the Use Cases page shows example agents and the actions they are "Built on" (Figure 2.4). The setup guide and install page explain that builders add BuilderPack tools on an agent's Actions tab and that the editor's test mode simulates those tools, but accessing the agent editor, adding knowledge, or running an agent requires a HubSpot Professional or Enterprise portal (Figures 2.5–2.6). The surveyed BuilderPack pages do not show user sign-in, builder profiles, a client-to-builder hiring workflow, proposals, escrow payments, or a standalone agent package download.
+
+**How AgentForge compares:** Unlike Project Hunter—where the surveyed workflow focuses on bounty posting, external code submission, and escrow tracking—and unlike BuilderPack—where the surveyed pages provide a catalog of AI actions tied to a paid HubSpot portal—AgentForge connects AI-assisted request briefs, builder proposals, form-based no-code configuration with reusable skills and a personal skill library, a knowledge-grounded RAG test chat before simulated escrow release, and a downloadable `.zip` agent package that clients run in their own environment with their own API key.
 
 ## 4. Product Overview
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
