@@ -22,23 +22,21 @@ Section 5 numbering is fixed: 5.1-5.7 non-AI features, 5.8 workflow diagrams, 5.
 ## 2. Positioning
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-AgentForge serves clients who need a custom text-based AI agent and administrators who take responsibility for configuring and delivering it. The positioning below follows the revised two-role model: Client and Admin. Agent creation is an administrator responsibility, and there is no separate Builder user role or competitive builder-selection step.
+AgentForge is a web marketplace where clients hire builders to create custom text-based AI agents. The application has three user roles: Client, Builder and Admin. Clients define their needs, select a builder and evaluate the submitted agent; builders configure and revise agents; administrators oversee builder access, templates, reports and simulated transactions.
 
-<!-- AF-35. Scope basis: the task owner's 18 October 2026 instruction following
-     the team meeting supersedes the three-role marketplace model in earlier
-     documents. Client needs come from PA1 proposal Sections 1 and 2.1;
-     competitor descriptions come from PA1 app-survey Sections 1 and 2.
-     Other sections are maintained by their assigned task owners. -->
+<!-- AF-35. Sources: the product scope in docs/onboarding/README.md;
+     client and builder needs in PA1 proposal Sections 1 and 2.1;
+     competitor descriptions in PA1 app-survey Sections 1 and 2. -->
 
 ### 2.1 Problem Statement
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 | Item | Description |
 |---|---|
-| The problem of | Turning a business need into clear requirements and checking whether a custom AI agent meets them is difficult for clients without technical experience. |
-| affects | Small businesses and shops that need a custom text-based AI agent. |
-| the impact of which is | Unclear requirements make it difficult for clients and administrators to agree on whether a delivered agent satisfies the request. |
-| a successful solution would be | A guided request-to-delivery workflow in which administrators configure the agent and clients test it against the agreed brief before approving delivery. |
+| The problem of | Clients without technical experience find it difficult to describe an AI-agent requirement, select a suitable builder and evaluate the delivered result before payment is released. |
+| affects | Small businesses and shops needing custom text-based AI agents, and the builders who configure those agents. |
+| the impact of which is | Unclear briefs and acceptance criteria make it difficult for clients and builders to agree on whether the delivered agent meets the request. |
+| a successful solution would be | A marketplace that supports structured briefs, builder selection and client testing before approval releases the held payment and enables package delivery. |
 
 ### 2.2 Product Position Statement
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
@@ -46,13 +44,13 @@ AgentForge serves clients who need a custom text-based AI agent and administrato
 | Item | Description |
 |---|---|
 | For | Small businesses and shops that need a custom text-based AI agent. |
-| Who | Need assistance specifying their requirements and evaluating the delivered agent. |
-| The product name | AgentForge, a web platform for requesting and receiving custom AI agents. |
-| That | Connects an AI-assisted brief, administrator configuration, client testing and approval, and package delivery in one project workflow. |
+| Who | Need help specifying their requirements, hiring a builder and evaluating an agent before approving payment release. |
+| The product name | AgentForge, a web marketplace for commissioning custom AI agents. |
+| That | Connects AI-assisted request posting, proposals and builder selection, no-code configuration, client testing and approved package delivery in one project workflow. |
 | Unlike | The surveyed Project Hunter bounty marketplace and BuilderPack's catalog of actions for HubSpot Agent Builder. |
-| Our product | Uses a two-role Client-Admin service workflow in which administrators configure and revise agents, while clients evaluate and approve them for download without selecting an external builder. |
+| Our product | Combines hiring with versioned no-code configuration and reusable skills, client test chat before simulated escrow release, and approved agent packages that clients run with their own API key. |
 
-The client problem is grounded in the [PA1 Project Proposal](../project-proposal.md#1-introduction). The alternatives are described in the [PA1 App Survey](../app-survey/app-survey.md): Project Hunter's observed screens cover a bounty marketplace, while the surveyed BuilderPack pages document actions used with HubSpot Agent Builder. This comparison describes observed product focus and AgentForge's planned positioning; it does not establish that either alternative lacks similar capabilities or that AgentForge performs better.
+The client and builder needs are grounded in the [PA1 Project Proposal](../project-proposal.md#1-introduction). The alternatives are described in the [PA1 App Survey](../app-survey/app-survey.md): Project Hunter's observed screens cover a bounty marketplace, while the surveyed BuilderPack pages document actions used with HubSpot Agent Builder. This comparison describes observed product focus and AgentForge's planned positioning; it does not establish that either alternative lacks similar capabilities or that AgentForge performs better.
 
 ## 3. Stakeholder and User Descriptions
 > Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
