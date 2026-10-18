@@ -6,48 +6,44 @@ Write in English, in Markdown. Put the sign-off line directly under every headin
 ## 1. Introduction
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-AgentForge is a web platform where clients request custom text-based AI agents and administrators take responsibility for configuring, revising and delivering them. The application has two user roles: Client and Admin. Clients describe their needs and evaluate the submitted agent; administrators manage the request and perform the agent-building work through no-code configuration forms.
+AgentForge is a web marketplace where clients hire builders to create custom text-based AI agents. The application has three user roles: Client, Builder and Admin. Clients describe their needs, compare proposals, select a builder and evaluate the submitted agent. Builders configure, revise and deliver agents through no-code forms, while administrators supervise builder access, templates, reports and simulated transactions.
 
 This Project Plan provides a shared basis for planning and monitoring the team's work during the CS300 course. It defines the project goals, scope, deliverables and assumptions, followed by the team organization, risks, sprint schedule and build plan. The initial PA2 plan will be revised in PA3 after teaching-assistant feedback.
 
 ## 2. Project Overview
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-<!-- AF-24. Scope basis: the task owner's 18 October 2026 instruction following
-     the team meeting replaces the separate Builder role with Admin responsibility
-     for agent configuration and delivery. Earlier PA1 and onboarding descriptions
-     of a three-role marketplace must be reconciled by their respective owners. -->
+<!-- AF-24. Sources: the product scope in docs/onboarding/README.md;
+     PA1 proposal Sections 1 and 2; PA2 assignment Section A. -->
 
 ### 2.1 Goals
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 1. Help clients turn a business need into an editable, structured project brief through AI-assisted follow-up questions.
-2. Enable administrators to configure and revise agents using standard forms, reusable skills and versioned JSON configurations.
-3. Connect requirements, client testing, approval and package delivery in one visible workflow so clients can evaluate an agent before accepting it.
+2. Enable builders to configure and revise agents using standard forms, reusable skills, a personal skill library and versioned JSON configurations.
+3. Connect requirements, builder selection, client testing, approval, simulated payment release and package delivery in one visible workflow.
 
 ### 2.2 Scope
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-Clients submit requirements and supporting documents, test submitted versions, provide feedback and download approved packages. Administrators handle requests, configure agents, submit revisions and manage delivery. Separate Builder accounts, competitive proposals, builder selection and builder payouts are excluded from the revised workflow.
+Clients publish a project brief, compare proposals and select a builder, which places the agreed amount on hold in a simulated platform wallet. The builder configures the agent and submits a version for the client to test. The client approves it or requests changes; approval releases the held payment and enables the client to download the agent and run it independently. Administrators oversee the marketplace and handle reports involving held funds.
 
-The following eight functional areas adapt the earlier scope to the two-role model:
+The scope consists of the eight functional groups defined in the team's product direction:
 
-| Functional area | Planned behavior |
+| Functional group | Planned behavior |
 |---|---|
-| Accounts & Profiles | Clients and administrators access the platform through accounts with permissions appropriate to their role. |
-| AI-assisted Request Submission | Clients describe a need, answer follow-up questions, review the generated brief and submit their requirements. |
-| Request Management | Administrators handle submitted requests and coordinate the work from the agreed brief through revision and delivery. |
-| Agent Configuration (no-code) | Administrators configure instructions, sample answers, documents, handoff rules and API actions with mock responses. They organize reusable skills in a library and submit each JSON configuration as a new version. |
+| Accounts & Profiles | Users register, sign in and select a role. Builders maintain profiles with skills, projects and ratings, and require administrator approval before participating. |
+| AI-assisted Request Posting | Clients describe a need, answer follow-up questions, review and edit the generated brief, set a budget and deadline, and publish the request. |
+| Proposals & Builder Selection | Builders browse and filter requests and submit proposals with quoted prices. Clients compare proposals and builder profiles before selecting a builder. |
+| Agent Configuration (no-code) | Builders choose templates and configure instructions, sample answers, documents, handoff rules and API actions with mock responses. Skills have a name, when-to-use conditions and their own instructions, documents and actions; builders save them in a personal library. Each submitted JSON configuration creates a new version. |
 | Test Chat & Approval | Clients test the latest submitted version within a message limit, approve it or request up to two revisions, and provide feedback through project notes. |
-| Wallet & Payments (simulated) | The platform retains a demo wallet and simulated payments. The detailed payment rules require confirmation for the two-role workflow. |
-| Delivery & Feedback | Clients download approved packages containing the configuration, knowledge files, standard runner, dependencies and setup guidance. Project feedback supports acceptance and handover. |
-| Administration | Administrators manage templates, oversee requests, review reports and inspect simulated transaction records. |
+| Wallet & Escrow (simulated) | Demo top-ups fund simulated wallets. Selecting a builder holds the agreed payment; client approval transfers 90% to the builder and records 10% as the platform fee. Cancellation before submission refunds the held amount, and transaction history records the movements. |
+| Delivery & Reviews | Clients download approved agent packages and run them with their own API key. Clients and builders can exchange star ratings and written reviews. |
+| Administration | Administrators approve or block builders, manage templates, handle violation reports, decide how held funds are handled when resolving reports, and inspect transaction records. |
 
 The two AI features are **AI brief generation**, which produces goals, required documents, sample questions and scope after two or three follow-up questions, and **knowledge-grounded test chat (RAG)**, which selects a relevant skill, retrieves client documents and can trigger configured handoff rules or API actions.
 
-**Out of scope.** Production hosting or operation of delivered agents, real payment gateways, administrator-supplied custom code plugins, real-time chat, custom source-code export, a store of ready-made agents and model fine-tuning are outside the project scope. The downloadable standard runner supports client-side use of the configuration.
-
-**TODO: M1 to confirm** the simulated payment trigger, payment release and refund rules for administrator-delivered work. The former 90% builder / 10% platform split is not a requirement of this revised scope.
+**Out of scope.** Production hosting or operation of delivered agents, real payment gateways, builder-supplied custom code plugins, real-time chat, custom source-code export, a store of ready-made agents and model fine-tuning are outside the project scope. The downloadable standard runner supports client-side use of the configuration.
 
 ### 2.3 Deliverables
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
@@ -59,7 +55,7 @@ PA2 deliverables include the initial Project Plan and Vision Document, Spec Kit 
 ### 2.4 Assumptions
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-1. Payments use simulated balances, with no connection to a real payment gateway; the revised payment rules remain subject to the decision noted in Section 2.2.
+1. Payments use simulated balances, with no connection to a real payment gateway.
 2. Clients have a suitable local runtime environment and their own AI provider API key to operate the downloaded agent package.
 3. The MVP supports text-based agents configured for individual clients.
 
