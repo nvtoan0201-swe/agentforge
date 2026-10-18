@@ -41,7 +41,7 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 5.1 AF-31: Spec Kit training
 
-- Xem video hướng dẫn chính thức của Spec Kit: https://www.youtube.com/watch?v=a9eR1xsfvHg
+- Xem video hướng dẫn chính thức của Spec Kit: https://learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-greenfield-intro/
 - Lưu bằng chứng vào `docs/management/evidence/speckit-training/`, ví dụ `speckit-training-phat.md`.
 - **Đạt yêu cầu khi:** bằng chứng cho thấy đã xem hết video và có tóm tắt tự viết.
 
