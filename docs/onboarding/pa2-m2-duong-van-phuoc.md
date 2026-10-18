@@ -58,7 +58,7 @@ Phần dưới đây là bản nháp để bạn sửa lại bằng lời của 
 
 ### 4.2 AF-30: Spec Kit training
 
-- Xem video hướng dẫn chính thức của Spec Kit: https://www.youtube.com/watch?v=a9eR1xsfvHg
+- Xem video hướng dẫn chính thức của Spec Kit: https://learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-greenfield-intro/
 - Lưu bằng chứng: ảnh chụp hoặc bản tóm tắt ngắn những gì bạn học, tại `docs/management/evidence/speckit-training/` (tên file `speckit-training-phuoc.md` hoặc `.png`).
 - Gợi ý cấu trúc bản tóm tắt: video nào, học được gì, áp dụng vào dự án thế nào.
 - **Đạt yêu cầu khi:** bằng chứng cho thấy bạn đã xem hết video và có tóm tắt tự viết.
