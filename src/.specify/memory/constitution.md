@@ -1,50 +1,72 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# AgentForge Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### I. Code Quality
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+- Code MUST follow the existing style and patterns of the codebase before new ones are introduced.
+- Functions MUST be small and have clear, descriptive names.
+- Committed code MUST NOT contain dead code or debug prints.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Rationale: consistent, readable code is easier for every team member to review and maintain.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### II. Security
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- Secrets such as API keys, passwords, tokens and credentials MUST NEVER be committed.
+- Real values MUST live in the gitignored `.env` file; `.env.example` MUST contain variable names only.
+- All user input MUST be validated on the server side.
+- Outbound HTTP calls MUST use `https` only.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Rationale: a leaked key or unchecked input puts the platform and its clients at risk.
+
+### III. Testing
+
+> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+- Every feature and every bug fix MUST include new or updated tests.
+- The existing tests MUST be run before a task is reported as done, and the result MUST be
+  reported honestly.
+
+Rationale: tests catch regressions before review and show the reviewer that the change works.
+
+### IV. Git Workflow
+
+> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+- Every change MUST go through a pull request; `main` MUST NOT be pushed to directly.
+- Branch names MUST follow `<type>/AF-<id>-<short-description>`.
+- Commit messages MUST carry the Jira key, for example `docs: write product overview (AF-37)`.
+
+Rationale: pull requests give every change a review, and the Jira key links each change to its task.
+
+### V. Documentation
+
+> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+- Documents MUST be written in English and in Markdown.
+- Diagrams MUST be drawn in Mermaid wherever possible.
+- Every section heading MUST be followed by a "Performed by / Reviewed by / Edited by" line.
+
+Rationale: the course requires English Markdown deliverables, and the attribution line shows who
+wrote, reviewed and edited each section.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+- This constitution sets the core rules for all AgentForge work. `AGENTS.md` in the repository root
+  is the runtime guidance file and gives the detailed rules behind each principle.
+- Amendments MUST be proposed in a pull request linked to a Jira task, reviewed by the task's
+  reviewer (M1, or M2 for M1's own tasks), agreed by the team and merged by M1.
+- Versions follow semantic versioning: MAJOR for removing or redefining a principle, MINOR for
+  adding a principle or section, PATCH for wording fixes.
+- Every pull request review MUST check that the change follows these principles, and the reviewer
+  MUST request changes when a principle is not met.
+
+**Version**: 1.0.0 | **Ratified**: 2026-10-18 | **Last Amended**: 2026-10-18
