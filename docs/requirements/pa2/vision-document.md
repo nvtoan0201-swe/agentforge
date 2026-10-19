@@ -181,9 +181,46 @@ AgentForge depends on the following external components:
 <!-- AF-38 (M2). -->
 
 ### 5.8 Workflow Diagrams
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
 
 <!-- AF-40 (M3). 1-2 Mermaid diagrams of the main user workflows. -->
+
+**Diagram 1: End-to-End Marketplace Workflow (From Client Request to Agent Delivery)**
+
+```mermaid
+flowchart LR
+    A["Client describes need"] --> B["AI asks 2-3 follow-up questions"]
+    B --> C["AI generates structured brief"]
+    C --> D["Client edits brief, sets budget and deadline, and publishes"]
+    D --> E["Builders send proposals"]
+    E --> F["Client selects builder"]
+    F --> G["Simulated wallet holds escrow deposit"]
+    G --> H["Builder configures versioned no-code agent"]
+    H --> I["Client tests agent in test chat"]
+    I -->|Approve| J["Payment released: 90% builder, 10% platform fee"]
+    I -->|"Request changes (max 2)"| H
+    J --> K["Client downloads agent ZIP and runs with own API key"]
+```
+
+*Figure 5.1: Main workflow from the client's initial need description and AI-generated brief through proposal selection, simulated wallet escrow, no-code agent configuration, test chat approval (with up to two revision requests), payment release, and ZIP package download.*
+
+**Diagram 2: Knowledge-Grounded Test Chat (RAG) Workflow**
+
+```mermaid
+flowchart TD
+    Q["Client asks a question in test chat"] --> S["Agent picks the matching skill"]
+    S --> R["Search client's uploaded documents"]
+    R --> D{"Relevant answer found?"}
+    D -->|Yes| A["Compose answer grounded in documents"]
+    D -->|No| H["Trigger human handoff rule"]
+    A --> X{"API action needed?"}
+    X -->|Yes| API["Call API action or mock response"]
+    X -->|No| End["Reply to client"]
+    API --> End
+    H --> End
+```
+
+*Figure 5.2: Knowledge-grounded test chat flow showing how the agent selects the matching skill, searches the client's uploaded documents, applies human handoff rules or simulated API actions when needed, and returns a grounded reply.*
 
 ### 5.9 AI Brief Generation
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
