@@ -141,44 +141,50 @@ AgentForge depends on the following external components:
 3. A Python runtime on the client's machine, which runs the downloaded agent package.
 
 ## 5. Product Features
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-<!-- Each feature gets one paragraph of 3-5 sentences: what it does, why it is needed, who benefits. Do not write bare lists of feature names. -->
+<!-- AF-38 covers the non-AI parts of all eight functional groups below.
+     Section 5.2 contains separate paragraphs for request review/publication and
+     proposals/builder selection, preserving the fixed subsection numbering.
+     Each feature paragraph describes what it does, why it is needed and who
+     benefits. Diagrams and AI descriptions remain in Sections 5.8-5.10. -->
 
 ### 5.1 Accounts & Profiles
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-<!-- AF-38 (M2). -->
+Clients and builders register and sign in to access the marketplace, while administrators oversee builder access. Builders maintain profiles describing their skills, past projects and ratings, and require administrator approval before participating as approved builders. These profiles provide information clients need when comparing potential collaborators. Clients benefit from a clearer basis for selecting a builder, builders can present their experience, and administrators can control builder participation.
 
 ### 5.2 Proposals & Builder Selection
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-<!-- AF-38 (M2). Non-AI part only: reviewing the brief, setting budget and deadline, publishing. The AI brief is in 5.9. -->
+**Request review and publication:** Clients review and edit the generated brief before it is published. They set the budget and deadline, then publish the request so builders can assess the work. This review step keeps the description and project constraints under the client's control. Clients benefit from communicating their intended requirements, while builders receive a structured request on which to base a proposal.
+
+**Proposals and builder selection:** Builders browse and filter published requests, then submit proposals describing their offer and quoted price. Clients compare the proposals and builder profiles before selecting a builder. This step establishes the intended work before the agreed payment is held in escrow. Builders benefit from finding requests suited to their skills, while clients can make an informed hiring choice.
 
 ### 5.3 Agent Configuration (No-code)
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-<!-- AF-38 (M2). -->
+Builders start from a template and use forms to configure instructions, sample answers, uploaded documents, human handoff rules and API actions with mock responses. They can divide the agent into named skills, each with a when-to-use description and its own instructions, documents and actions. Builders save skills to a personal library for reuse in later projects. The agent configuration is stored as JSON, and each submission creates a new version. This consistent configuration process helps builders reuse work while giving clients a traceable record of submitted changes.
 
 ### 5.4 Test Chat & Approval
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-<!-- AF-38 (M2). Non-AI part only. The knowledge-grounded RAG chat is in 5.10. -->
+Clients use the test chat to evaluate the latest submitted agent version within a message limit. They approve the result or request changes, with up to two revision requests. Project notes record feedback and coordination between the client and builder. This acceptance process gives clients a way to evaluate the work before payment is released and gives builders a clear basis for revisions.
 
 ### 5.5 Wallet & Escrow (Simulated)
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-<!-- AF-38 (M2). -->
+Users have simulated wallets with demo top-ups and a transaction history. When a client selects a builder, the platform holds the agreed payment in escrow. Client approval transfers 90% to the builder and records 10% as the platform fee. Cancellation before submission refunds the held amount to the client. These recorded movements help clients understand the payment state, give builders a defined payment-release condition and allow administrators to inspect transactions.
 
 ### 5.6 Delivery & Reviews
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-<!-- AF-38 (M2). -->
+After approval, the client downloads a ZIP package containing `agent.json`, `knowledge/`, `run_agent.py`, `requirements.txt`, `.env.example` and `README.md`. The package provides the configuration, supporting documents, standard runner, dependencies and setup instructions needed to run the agent in the client's own environment with their own AI provider API key. Clients and builders can exchange star ratings and written reviews. Clients benefit from a clear handover, builders receive feedback on completed work, and the reviews help users assess future collaborators.
 
 ### 5.7 Administration
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-<!-- AF-38 (M2). -->
+Administrators approve or block builders and manage the templates available for agent configuration. They review violation reports and decide how held funds are handled when resolving reported issues. Transaction records provide visibility into simulated payments for this oversight work. These controls help administrators manage marketplace participation and reported problems, while clients and builders benefit from a defined process for handling issues.
 
 ### 5.8 Workflow Diagrams
 > Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
