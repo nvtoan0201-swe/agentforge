@@ -35,7 +35,7 @@ Seventeen of the 24 Sprint 2 tasks were merged before the review. Every Vision D
 ## What Went Wrong
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-AF-30 (Spec Kit training for M2) was due on 18/10 and was still open at the review, making it the only overdue task in the sprint. AF-38 and AF-41 were due on 19/10 but were merged on 20/10, after the review had already taken place. The AI Usage Report (AF-42) was first submitted with placeholder example values and cited a git log that only covered PA1, so M1 rejected the pull request and the report had to be rebuilt from the team declaration form. The Jira screenshots for 17/10, 18/10 and 19/10 were not captured during the meetings, so the minutes could not show the board at the moment of each ceremony.
+AF-30 (Spec Kit training for M2) was due on 18/10 and was still open at the review, making it the only overdue task in the sprint. AF-38 and AF-41 were due on 19/10 but were merged on 20/10, after the review had already taken place. The AI Usage Report (AF-42) was first submitted with placeholder example values and cited a git log that only covered PA1, so M1 rejected the pull request and the report had to be rebuilt from the team declaration form. The Jira screenshots for 16/10, 18/10 and 19/10 were not captured during the meetings, so the minutes could not show the board at the moment of each ceremony.
 
 ## What Problems and What Caused Them
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường

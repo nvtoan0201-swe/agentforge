@@ -55,14 +55,14 @@
 
 - Completed tasks: AF-33 (Spec Kit training, merged 18/10); AF-34 (Vision Document section 1, merged 18/10)
 - To-do tasks: AF-42 (AI Usage Report, due 19/10); AF-43 (these minutes, due 19/10); AF-44 (proofread and export PDF, due 20/10)
-- Issues/Obstacles: AF-42 needs every member's AI usage entries before it can be finalised; the Jira screenshots for 17/10, 18/10 and 19/10 have not been captured yet
+- Issues/Obstacles: AF-42 needs every member's AI usage entries before it can be finalised; the Jira screenshots for 16/10, 18/10 and 19/10 have not been captured yet
 
 ### Actions
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 | # | Action | Owner | Due date |
 |---|---|---|---|
-| 1 | Capture the Jira board screenshots for 17/10, 18/10 and 19/10 and finish the weekly report | M5 | 19/10 |
+| 1 | Capture the Jira board screenshots for 16/10, 18/10 and 19/10 and finish the weekly report | M5 | 19/10 |
 | 2 | Collect the AI usage entries from all members and finalise the AI Usage Report | M5 | 20/10 |
 | 3 | Complete the Spec Kit training module and open the pull request for AF-30 | M2 | 20/10 |
 | 4 | Finish AF-38 and address M1's review comments on AF-41 | M2, M3 | 20/10 |

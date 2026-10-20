@@ -4,7 +4,7 @@
 **Project Assignment:** PA2-2026
 **Project:** AgentForge
 **Group:** 10
-**Date:** 17/10/2026, 14:00 – 15:00
+**Date:** 16/10/2026, 21:00 – 21:45
 **Sprint:** Sprint 2 (PA2), 17/10/2026 – 20/10/2026
 **Meeting type:** Sprint Planning
 **Location / Platform:** Google Meet
@@ -89,7 +89,7 @@ Tasks are listed in priority order.
 
 | Date | Meeting |
 |---|---|
-| 17/10/2026 | Sprint 2 Planning |
+| 16/10/2026 | Sprint 2 Planning, after the Sprint 1 Review |
 | 18/10/2026 | Scrum meeting 1 |
 | 19/10/2026 | Scrum meeting 2 |
 | 19/10/2026 | Sprint 2 Review |
@@ -99,13 +99,13 @@ Tasks are listed in priority order.
 
 - Every member completes the Microsoft Learn Spec Kit module and posts the completion screenshot by 18/10.
 - All Vision Document sections are merged by 19/10 so that M5 can proofread and export the PDF set on 20/10.
-- Jira screenshots are captured on 17/10, 18/10 and 19/10 during the meetings and stored in `docs/management/sprint-2/images/`.
+- Jira screenshots are captured on 16/10, 18/10 and 19/10 during the meetings and stored in `docs/management/sprint-2/images/`.
 - Every member opens a pull request at least one day before the due date of the task.
 
 ## Jira Board Screenshot
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-![Jira board at sprint planning on 17/10/2026](images/2026-10-17-sprint-planning-jira-board.png)
+![Jira board at sprint planning on 16/10/2026](images/2026-10-16-sprint-planning-jira-board.png)
 
 *Figure 1: Jira board at the start of Sprint 2, showing all tasks with their Jira keys, statuses and assignees.*
 
