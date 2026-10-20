@@ -243,21 +243,48 @@ AI brief generation turns a client's rough, free-form description of a need into
 The knowledge-grounded test chat lets a client talk to the latest submitted version of an agent, within the project's message limit, before approving it. For each question, the AI selects the skill whose "when to use" description matches the question, searches the documents the client uploaded for relevant passages, and writes an answer grounded in those passages; it can also trigger the builder's human handoff rules and API actions, which return mock responses during testing. This feature is needed because a client cannot judge an agent by reading its configuration, and payment should only be released after the client has seen the agent answer realistic questions correctly. Clients benefit because they can check answers against their own documents before approval, and builders benefit from concrete feedback before they submit a revision.
 
 ## 6. Non-Functional Requirements
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
 
 <!-- AF-41 (M3). Quantify where possible, for example "page load time < 2 seconds". Security must match AGENTS.md section 4. -->
 
+This section defines the measurable non-functional requirements for AgentForge across standards compliance, performance, security, platform compatibility, and other software quality attributes.
+
 ### 6.1 Standards
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+
+- **Product format standards (agent configuration and package format):** 100% of agent configurations MUST be stored as JSON (`agent.json`) and validated against the platform's JSON schema before saving a version. Every exported delivery archive MUST be a `.zip` file containing all 6 standard items: `agent.json`, `knowledge/`, `run_agent.py`, `requirements.txt`, `.env.example`, and `README.md`.
+- **Project process standards (documentation and visual rules):** 100% of project deliverables MUST be written in English Markdown, include a `Performed by / Reviewed by / Edited by` attribution line directly under every `##` and `###` heading, use Mermaid for diagrams, and keep all embedded PNG screenshots under `1 MB` with a caption line below each figure ([AGENTS.md, Sections 5–6](../../../AGENTS.md#5-documentation-rules)).
+- **Project process standards (version control and review workflow):** 100% of repository changes MUST be submitted through a pull request from a task branch named `<type>/AF-<id>-<short-description>`, use Conventional Commits containing the Jira key (`AF-<id>`), and receive at least 1 approving review before being merged into `main` ([AGENTS.md, Section 3](../../../AGENTS.md#3-git-workflow)).
 
 ### 6.2 Performance Requirements
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+
+- **Page load time:** Main marketplace pages MUST load in **under 2 seconds (`< 2 s`)** on a standard 4G network connection (tested under a 4G throttling profile of `9 Mbps` download, `1.5 Mbps` upload, and `150 ms` round-trip latency).
+- **Concurrent users:** The web platform MUST support at least **100 concurrent users** browsing requests, configuring agents, and running test chats without unhandled server errors.
+- **Test chat response time:** A knowledge-grounded test chat reply MUST complete platform processing (skill selection, document retrieval, and prompt assembly) in **under 10 seconds (`< 10 s`)** per question, excluding the external AI provider's own response time.
+- **Document upload limits:** Client document uploads MUST enforce a maximum file size of **at most 10 MB per file** and a maximum count of **at most 20 files per agent**.
+- **Test chat session limit:** Each test chat session MUST enforce a cap of **at most 50 messages per test session**.
 
 ### 6.3 Security Requirements
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+
+All security rules follow [AGENTS.md, Section 4](../../../AGENTS.md#4-security) and [Section 7](../../../AGENTS.md#7-coding-rules):
+
+- **Secret management:** **0** API keys, passwords, tokens, or credentials may be committed to Git history or printed in logs, documentation, screenshots, or test fixtures. All runtime secrets MUST be loaded from a gitignored `.env` file, while `.env.example` contains variable names only.
+- **Exported package key isolation:** **0** platform AI provider keys may be included in exported `.zip` agent packages; 100% of exported agents MUST read the AI provider API key from the client's own local `.env` file.
+- **No builder code execution:** 100% of builder agent submissions MUST be declarative JSON files validated on the server side against the configuration schema; the platform MUST execute **0** lines of builder-provided code.
+- **Server-side input validation:** 100% of user-supplied inputs (form fields, query parameters, JSON payloads, and uploaded document files) MUST be validated on the server side before processing or database persistence.
+- **Outbound HTTP call safety:** 100% of outbound HTTP requests triggered by agent API actions MUST allow `https` URLs only; resolve DNS and block `localhost`, IPv4 private/loopback/link-local ranges (`127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`), and IPv6 loopback/link-local/ULA ranges (`::1/128`, `fe80::/10`, `fc00::/7`) on both the initial request and every redirect target to prevent SSRF and DNS rebinding; and enforce a **connect timeout of at most 5 seconds (`<= 5 s`)**, a **read timeout of at most 10 seconds (`<= 10 s`)**, a **maximum response body size of 5 MB (`<= 5 MB`)**, and **at most 2 redirects**.
 
 ### 6.4 Platform Requirements
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+
+- **Web browser and OS compatibility matrix:** The AgentForge web application MUST operate on the **latest 2 stable major versions** of Google Chrome, Mozilla Firefox, Microsoft Edge, and Apple Safari across **3 desktop operating systems** (Windows 10+, macOS 13+, and Ubuntu 22.04+ Linux) for brief authoring, document management, and no-code agent configuration, and on Chrome for Android and Safari for iOS across **2 mobile operating systems** (Android 12+ and iOS 16+) for browsing requests, reviewing proposals, and checking project status ([PA1 Project Proposal, Section 2.2](../project-proposal.md#22-environments)).
+- **Exported agent runtime environment:** Approved agent `.zip` packages MUST run outside the platform in any client-controlled environment with **Python 3.10+**, the packages listed in `requirements.txt`, and an AI provider key in `.env`, requiring **0** ongoing runtime connections to the AgentForge server after download.
 
 ### 6.5 Other Quality Attributes
-> Performed by: _ | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+
+- **Reliability (Transaction and State Integrity):** The platform MUST record **0** lost, partial, or duplicated simulated wallet and escrow transactions, and **100%** of project and escrow state transitions MUST be persisted atomically and remain auditable in the transaction history log.
+- **Maintainability (Version Immutability and Skill Reusability):** **100%** of submitted agent configuration versions (`v1`, `v2`, ...) MUST be stored immutably and remain individually retrievable by version number, and **100%** of skills saved in a builder's personal skill library MUST be reusable in another project without re-entering the skill's instructions, "when to use" condition, documents, or API actions.
+- **Testability (Mock Isolation and Automated Verification):** **100%** of configured API actions MUST support a mock response mode, **0** live HTTP calls may be sent to external third-party endpoints when running in test mode, and **100%** of feature or bug-fix pull requests MUST include new or updated automated tests that pass before merge ([AGENTS.md, Section 8](../../../AGENTS.md#8-testing)).
