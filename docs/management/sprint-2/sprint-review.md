@@ -4,11 +4,11 @@
 **Project Assignment:** PA2-2026
 **Project:** AgentForge
 **Group:** 10
-**Date:** 19/10/2026
+**Date:** 19/10/2026, 21:00 – 21:45
 **Sprint:** Sprint 2 (PA2), 17/10/2026 – 20/10/2026
 **Meeting type:** Sprint Review
-**Location / Platform:** `TODO:` Google Meet
-**Facilitator:** `TODO:` Nguyễn Văn Toàn (Team Lead / Scrum Master)
+**Location / Platform:** Google Meet
+**Facilitator:** Nguyễn Văn Toàn (Team Lead / Scrum Master)
 **Note taker:** Bế Trọng Cường
 
 <!-- Copy this file from docs/management/templates/sprint-review.md at the end of each sprint.
@@ -19,38 +19,42 @@
 
 | Member | Name | Present |
 |---|---|---|
-| M1 | Nguyễn Văn Toàn | `TODO:` Yes / No |
-| M2 | Dương Văn Phước | `TODO:` Yes / No |
-| M3 | Nguyễn Thế Phát | `TODO:` Yes / No |
-| M4 | Nguyễn Minh Quân | `TODO:` Yes / No |
+| M1 | Nguyễn Văn Toàn | Yes |
+| M2 | Dương Văn Phước | Yes |
+| M3 | Nguyễn Thế Phát | Yes |
+| M4 | Nguyễn Minh Quân | Yes |
 | M5 | Bế Trọng Cường | Yes |
 
-`TODO:` Any guests who joined (e.g., course instructor).
+No guest joined this review.
 
 ## What Went Well
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-`TODO:`
+Seventeen of the 24 Sprint 2 tasks were merged before the review. Every Vision Document section had one owner and one reviewer, and sections 1 to 4 and section 5.9 and 5.10 were complete and merged on time. All five members completed the Microsoft Learn Spec Kit module and attached a screenshot, so AF-29 to AF-33 closed within two days. The branch-review-merge workflow held for the whole sprint: no commit went directly to `main`, and M1's reviews caught real defects rather than cosmetic ones, for example the wrong file path and the missing attribution line in AF-34, and business rules repeated as quality attributes in AF-41. When the AF-34 branch fell behind `main`, the conflict in section 1 was resolved by merging `main` into the branch instead of rebasing, so no work was lost.
 
 ## What Went Wrong
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-`TODO:`
+AF-30 (Spec Kit training for M2) was due on 18/10 and was still open at the review, making it the only overdue task in the sprint. AF-38 and AF-41 were due on 19/10 but were merged on 20/10, after the review had already taken place. The AI Usage Report (AF-42) was first submitted with placeholder example values and cited a git log that only covered PA1, so M1 rejected the pull request and the report had to be rebuilt from the team declaration form. The Jira screenshots for 17/10, 18/10 and 19/10 were not captured during the meetings, so the minutes could not show the board at the moment of each ceremony.
 
 ## What Problems and What Caused Them
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-`TODO:`
+The AI Usage Report failed because it was treated as a document to format rather than as a record to collect. The entries were drafted before anyone had written down what they actually used, the example values were never replaced, and the evidence did not match the claims. The Jira screenshot problem has the same root cause and is the same one M1 flagged in Sprint 1: the minutes were written first and the evidence was planned for later. AF-30 slipped because the Spec Kit module is a training task with no dependency on anyone else's work, so it was left until the end and then ran out of time. AF-38 and AF-41 were both owned by members who had already delivered their other tasks, which hid how much work was still outstanding until the last day.
 
 ## What Can Be Done Differently in the Next Sprint
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-`TODO:`
+Evidence is collected at the moment of the event: the Jira screenshot is taken during the meeting, and each AI usage entry is written by the member on the same day instead of being reconstructed from memory at the end of the sprint. Training tasks such as AF-29 to AF-33 get a fixed slot on the first day of the sprint rather than being treated as fill-in work. Reports that depend on other people's input, such as AF-42 and AF-43, get an input deadline one day before the report deadline, and the report is opened as a draft pull request on the first day so the missing entries are visible. For documents with strict formatting, the template is attached to the task description so that the first draft is already in the right shape.
 
 ## Lessons Learned
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-`TODO:`
+Evidence cannot be produced after the fact. Both failures of this sprint were evidence failures, not content failures: placeholder values in the AI Usage Report and Jira screenshots taken days later. The fix is procedural, not technical, and costs a few seconds per ceremony.
+
+Delegating a document to an AI tool does not remove the work of understanding it. The AI Usage Report is graded on honesty, so short prompts are acceptable when the task is well defined, while unverified output is not. The first version had to be discarded because it contained examples instead of records.
+
+Every teammate's input needs a deadline that falls before the deliverable that consumes it. AF-42 and AF-43 were the last tasks open because they waited on other members. The report owner should set the collection deadline one day before the Jira due date and track it in the scrum meetings.
 
 ## Jira Board Screenshot at Sprint End
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
