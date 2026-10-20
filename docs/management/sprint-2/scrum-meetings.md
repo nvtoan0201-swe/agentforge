@@ -29,7 +29,7 @@
 
 **M1 - Nguyễn Văn Toàn**
 
-- Completed tasks: AF-25, AF-26, AF-27, AF-29, AF-47 and AF-48 (all merged by 18/10)
+- Completed tasks: AF-25, AF-26, AF-27, AF-29, AF-46, AF-47 and AF-48 (all merged by 18/10)
 - To-do tasks: AF-45 (export git log, package and submit, due 20/10); merge the remaining pull requests before the sprint closes
 - Issues/Obstacles: three pull requests are still open, so the merge queue has to be cleared before AF-45 can run
 
@@ -71,7 +71,7 @@
 ### Summary of the Meeting
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-Seventeen of the 24 Sprint 2 tasks were merged by the review, and all Vision Document sections except the review fixes on AF-41 were complete. The open work is AF-30, AF-38, AF-41 and the three M5 deliverables, with AF-30 the only overdue task.
+Eighteen of the 25 Sprint 2 tasks were merged by the review, and all Vision Document sections except the review fixes on AF-41 were complete. The open work is AF-30, AF-38, AF-41 and the three M5 deliverables, with AF-30 the only overdue task.
 
 ### Jira Screenshot
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
@@ -101,7 +101,7 @@ Seventeen of the 24 Sprint 2 tasks were merged by the review, and all Vision Doc
 
 **M1 - Nguyễn Văn Toàn**
 
-- Completed tasks: AF-25, AF-26, AF-27, AF-47 and AF-48 (merged 17/10); AF-29 (Spec Kit training, merged today)
+- Completed tasks: AF-25, AF-26, AF-27, AF-46, AF-47 and AF-48 (merged 17/10); AF-29 (Spec Kit training, merged today)
 - To-do tasks: AF-45 (export git log, package and submit, due 20/10); review the Vision Document pull requests
 - Issues/Obstacles: None
 
@@ -141,7 +141,7 @@ Seventeen of the 24 Sprint 2 tasks were merged by the review, and all Vision Doc
 ### Summary of the Meeting
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-Sixteen of the 24 Sprint 2 tasks were merged by the second day, including every Vision Document section due on 18/10 and the Spec Kit training evidence of four members. AF-30 is due today and still open, and the three remaining Vision Document tasks are due on 19/10.
+Seventeen of the 25 Sprint 2 tasks were merged by the second day, including every Vision Document section due on 18/10 and the Spec Kit training evidence of four members. AF-30 is due today and still open, and the three remaining Vision Document tasks are due on 19/10.
 
 ### Jira Screenshot
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường

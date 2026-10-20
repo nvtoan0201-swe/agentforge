@@ -51,6 +51,7 @@ Tasks are listed in priority order.
 |---|---|---|---|---|---|
 | 1 | AF-47 | Setup GitHub for PA2 | M1 - Nguyễn Văn Toàn | 17/10 | 17/10 |
 | 1 | AF-48 | Update onboarding guides and review rules | M1 - Nguyễn Văn Toàn | 17/10 | 17/10 |
+| 1 | AF-46 | Set up the PA2 onboarding guides | M1 - Nguyễn Văn Toàn | 17/10 | 17/10 |
 | 1 | AF-27 | Initialize Spec Kit in `src/` and open pull request | M1 - Nguyễn Văn Toàn | 17/10 | 17/10 |
 | 1 | AF-25 | Project Plan: project organization and risks | M1 - Nguyễn Văn Toàn | 17/10 | 18/10 |
 | 1 | AF-26 | Project Plan: 5-sprint schedule and build plan | M1 - Nguyễn Văn Toàn | 17/10 | 18/10 |
@@ -78,7 +79,7 @@ Tasks are listed in priority order.
 
 | Member | Number of tasks |
 |---|---|
-| Nguyễn Văn Toàn | 7 |
+| Nguyễn Văn Toàn | 8 |
 | Dương Văn Phước | 4 |
 | Nguyễn Thế Phát | 4 |
 | Nguyễn Minh Quân | 4 |
@@ -112,4 +113,4 @@ Tasks are listed in priority order.
 ## Summary of the Meeting
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-The team agreed on the PA2 deliverable set, the fixed Vision Document numbering, the Spec Kit training evidence, and the rule that every member records their AI usage for M5 to consolidate. All 24 Sprint 2 tasks were created in Jira, prioritized and assigned to exactly one member each, with start and due dates. The team meets again on 18/10 for the first scrum meeting.
+The team agreed on the PA2 deliverable set, the fixed Vision Document numbering, the Spec Kit training evidence, and the rule that every member records their AI usage for M5 to consolidate. All 25 Sprint 2 tasks were created in Jira, prioritized and assigned to exactly one member each, with start and due dates. The team meets again on 18/10 for the first scrum meeting.
