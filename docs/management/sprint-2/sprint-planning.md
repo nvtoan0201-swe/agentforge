@@ -106,9 +106,9 @@ Tasks are listed in priority order.
 ## Jira Board Screenshot
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-![Jira board at sprint planning on 16/10/2026](images/2026-10-16-sprint-planning-jira-board.png)
+![Jira board on 18/10/2026](images/2026-10-18-jira-board.png)
 
-*Figure 1: Jira board at the start of Sprint 2, showing all tasks with their Jira keys, statuses and assignees.*
+*Figure 1: Earliest available Jira board screenshot (18/10/2026), showing the Sprint 2 tasks with their Jira keys, assignees and statuses (To Do 11, In Review 6, Done 2). No screenshot was captured at the planning meeting on 16/10/2026.*
 
 ## Summary of the Meeting
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường

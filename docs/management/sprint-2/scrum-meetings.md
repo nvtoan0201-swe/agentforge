@@ -76,9 +76,9 @@ Eighteen of the 25 Sprint 2 tasks were merged by the review, and all Vision Docu
 ### Jira Screenshot
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-![Jira board on 19/10](images/2026-10-19-scrum-jira-board.png)
+![Jira board at the end of Sprint 2](images/2026-10-21-jira-board.png)
 
-*Figure 1: Jira board captured on 19/10 after the scrum meeting, showing task statuses and assignees.*
+*Figure 1: Jira board at the end of Sprint 2, captured on 21/10/2026: To Do 1, In Review 4, Done 14. No board screenshot was captured during the 19/10 meeting, so this snapshot was taken when the minutes were written.*
 
 =========== 18/10, Sprint 2 ===========
 
@@ -146,6 +146,6 @@ Seventeen of the 25 Sprint 2 tasks were merged by the second day, including ever
 ### Jira Screenshot
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-![Jira board on 18/10](images/2026-10-18-scrum-jira-board.png)
+![Jira board on 18/10/2026](images/2026-10-18-jira-board.png)
 
-*Figure 2: Jira board captured on 18/10 after the scrum meeting, showing task statuses and assignees.*
+*Figure 2: Jira board on 18/10/2026 after the scrum meeting: To Do 11, In Review 6, Done 2.*

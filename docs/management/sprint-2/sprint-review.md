@@ -35,7 +35,7 @@ Eighteen of the 25 Sprint 2 tasks were merged before the review. Every Vision Do
 ## What Went Wrong
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-AF-30 (Spec Kit training for M2) was due on 18/10 and was still open at the review, making it the only overdue task in the sprint. AF-38 and AF-41 were due on 19/10 but were merged on 20/10, after the review had already taken place. The AI Usage Report (AF-42) was first submitted with placeholder example values and cited a git log that only covered PA1, so M1 rejected the pull request and the report had to be rebuilt from the team declaration form. The Jira screenshots for 16/10, 18/10 and 19/10 were not captured during the meetings, so the minutes could not show the board at the moment of each ceremony.
+AF-30 (Spec Kit training for M2) was due on 18/10 and was still open at the review, making it the only overdue task in the sprint. AF-38 and AF-41 were due on 19/10 but were merged on 20/10, after the review had already taken place. The AI Usage Report (AF-42) was first submitted with placeholder example values and cited a git log that only covered PA1, so M1 rejected the pull request and the report had to be rebuilt from the team declaration form. The Jira screenshots for 16/10, 18/10 and 19/10 were not captured during the meetings, so the minutes could not show the board at the moment of each ceremony. The board was also not kept in sync with the pull requests: AF-41 was merged on 20/10 but is still in In Review on the final board, and several merged tasks were never moved to Done, so the board understates the work that was completed.
 
 ## What Problems and What Caused Them
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
@@ -59,6 +59,6 @@ Every teammate's input needs a deadline that falls before the deliverable that c
 ## Jira Board Screenshot at Sprint End
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-![Jira board at the end of Sprint 2](images/2026-10-19-sprint-review-jira-board.png)
+![Jira board at the end of Sprint 2](images/2026-10-21-jira-board.png)
 
-*Figure 1: Jira board at the end of Sprint 2 (19/10/2026), showing task statuses and assignees.*
+*Figure 1: Jira board at the end of Sprint 2, captured on 21/10/2026: To Do 1, In Review 4, Done 14.*
