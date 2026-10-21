@@ -55,14 +55,14 @@
 
 - Completed tasks: AF-33 (Spec Kit training, merged 18/10); AF-34 (Vision Document section 1, merged 18/10)
 - To-do tasks: AF-42 (AI Usage Report, due 19/10); AF-43 (these minutes, due 19/10); AF-44 (proofread and export PDF, due 20/10)
-- Issues/Obstacles: AF-42 needs every member's AI usage entries before it can be finalised; the Jira screenshots for 16/10, 18/10 and 19/10 have not been captured yet
+- Issues/Obstacles: AF-42 needs every member's AI usage entries before it can be finalised; the Jira board was not captured during the planning meeting on 16/10, so the planning minutes have to reuse the 18/10 snapshot, and the board still has to be captured for the review
 
 ### Actions
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 | # | Action | Owner | Due date |
 |---|---|---|---|
-| 1 | Capture the Jira board screenshots for 16/10, 18/10 and 19/10 and finish the weekly report | M5 | 19/10 |
+| 1 | Capture the Jira board for the review and finish the weekly report | M5 | 19/10 |
 | 2 | Collect the AI usage entries from all members and finalise the AI Usage Report | M5 | 20/10 |
 | 3 | Complete the Spec Kit training module and open the pull request for AF-30 | M2 | 20/10 |
 | 4 | Finish AF-38 and address M1's review comments on AF-41 | M2, M3 | 20/10 |
@@ -71,14 +71,14 @@
 ### Summary of the Meeting
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-Eighteen of the 25 Sprint 2 tasks were merged by the review, and all Vision Document sections except the review fixes on AF-41 were complete. The open work is AF-30, AF-38, AF-41 and the three M5 deliverables, with AF-30 the only overdue task.
+Eighteen of the 25 Sprint 2 tasks were merged by the review, and all Vision Document sections except AF-38 and AF-41 were complete. The open work is AF-30, AF-38, AF-41, AF-42, AF-43, AF-44 and AF-45, so 18 merged plus 7 open accounts for the 25 Sprint 2 tasks, and AF-30 is the only overdue task.
 
 ### Jira Screenshot
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 ![Jira board at the end of Sprint 2](images/2026-10-21-jira-board.png)
 
-*Figure 1: Jira board at the end of Sprint 2, captured on 21/10/2026: To Do 1, In Review 4, Done 14. No board screenshot was captured during the 19/10 meeting, so this snapshot was taken when the minutes were written.*
+*Figure 1: Jira board captured on 21/10/2026: To Do 1, In Review 4, Done 14. No board screenshot was captured during the 19/10 meeting, so this snapshot was taken when the minutes were written. The board was not updated after the merges of 19/10 and 20/10, so it shows 14 cards in Done while the merge history in `main` records 21 Sprint 2 tasks merged by 20/10; the merge history is the authoritative record of what was completed.*
 
 =========== 18/10, Sprint 2 ===========
 
@@ -148,4 +148,4 @@ Seventeen of the 25 Sprint 2 tasks were merged by the second day, including ever
 
 ![Jira board on 18/10/2026](images/2026-10-18-jira-board.png)
 
-*Figure 2: Jira board on 18/10/2026 after the scrum meeting: To Do 11, In Review 6, Done 2.*
+*Figure 2: Jira board captured on 18/10/2026 after the scrum meeting: To Do 11, In Review 6, Done 2. The board was not updated after that day's merges, so it shows 2 cards in Done while 17 Sprint 2 tasks had been merged by the end of 18/10; the merge history in `main` is the authoritative record of what was completed.*

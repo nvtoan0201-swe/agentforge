@@ -85,6 +85,8 @@ Tasks are listed in priority order.
 | Nguyễn Minh Quân | 4 |
 | Bế Trọng Cường | 5 |
 
+The counts cover the 25 planned tasks. The Jira board holds 19 of them; the six M1 setup and Project Plan tasks are not on the board (see the Jira Board Screenshot section).
+
 ## Meeting Schedule
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
@@ -100,7 +102,7 @@ Tasks are listed in priority order.
 
 - Every member completes the Microsoft Learn Spec Kit module and posts the completion screenshot by 18/10.
 - All Vision Document sections are merged by 19/10 so that M5 can proofread and export the PDF set on 20/10.
-- Jira screenshots are captured on 16/10, 18/10 and 19/10 during the meetings and stored in `docs/management/sprint-2/images/`.
+- Capture a Jira board screenshot during the planning meeting, at each scrum and at the review, and store it in `docs/management/sprint-2/images/`.
 - Every member opens a pull request at least one day before the due date of the task.
 
 ## Jira Board Screenshot
@@ -110,7 +112,9 @@ Tasks are listed in priority order.
 
 *Figure 1: Earliest available Jira board screenshot (18/10/2026), showing the Sprint 2 tasks with their Jira keys, assignees and statuses (To Do 11, In Review 6, Done 2). No screenshot was captured at the planning meeting on 16/10/2026.*
 
+The board holds 19 of the 25 Sprint 2 tasks. The six keys that are not on it — AF-25, AF-26, AF-27, AF-46, AF-47 and AF-48 — are M1's setup and Project Plan tasks, which were all completed and merged on 17/10, before the board was set up for the remaining Sprint 2 work. The board was also not updated during the sprint: it shows 2 cards in Done while 17 Sprint 2 tasks had been merged by the end of 18/10, so the merge history in `main` is the authoritative record of what was completed.
+
 ## Summary of the Meeting
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-The team agreed on the PA2 deliverable set, the fixed Vision Document numbering, the Spec Kit training evidence, and the rule that every member records their AI usage for M5 to consolidate. All 25 Sprint 2 tasks were created in Jira, prioritized and assigned to exactly one member each, with start and due dates. The team meets again on 18/10 for the first scrum meeting.
+The team agreed on the PA2 deliverable set, the fixed Vision Document numbering, the Spec Kit training evidence, and the rule that every member records their AI usage for M5 to consolidate. All 25 Sprint 2 tasks were prioritized and assigned to exactly one member each, with start and due dates, and 19 of them are on the Jira board; the six M1 setup and Project Plan tasks (AF-25, AF-26, AF-27, AF-46, AF-47 and AF-48) were completed on 17/10 and are not on the board. The team meets again on 18/10 for the first scrum meeting.
