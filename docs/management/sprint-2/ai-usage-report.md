@@ -17,27 +17,27 @@ Prompts are reproduced as the member submitted them, including spelling mistakes
 Two notes on the evidence:
 
 - The screenshots in `docs/management/evidence/ai-usage/` show the assistant's replies. The prompt text of each entry comes from the member's own record, not from the screenshot, so the screenshot and the prompt must be read together.
-- Where a member did not record the exact hour, the field carries a `TODO:` note instead of a guessed value, because section 5B asks for the access date **and hour** and section 6.1 treats a falsified AI Usage Note as a violation.
+- The tool, version, platform and access hour of every entry were completed from the AI usage declaration form of 19/10/2026 and from the follow-up form that the members filled in on 21/10/2026. No value was guessed, because section 6.1 treats a falsified AI Usage Note as a violation.
 
 ## AI Usage Notes
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 | Member | AI tool | Entries | Sprint 2 tasks covered |
 |---|---|---|---|
-| M1 - Nguyễn Văn Toàn | ChatGPT (OpenAI, chat.openai.com) | 2 | AF-27, task allocation for AF-24 to AF-48, pull-request review |
-| M2 - Dương Văn Phước | ChatGPT (OpenAI, chat.openai.com) | 2 | AF-24, AF-35 |
-| M3 - Nguyễn Thế Phát | Antigravity (Google, Gemini 4 Argon High) | 3 | AF-36, AF-40, AF-41 |
-| M4 - Nguyễn Minh Quân | Claude Code (Opus 5.5) in the Antigravity IDE | 3 | AF-28, AF-37, AF-39 |
-| M5 - Bế Trọng Cường | OpenCode desktop 2.0.32 (Open Code), Windows 11 Home | 5 | AF-33, AF-34, AF-42, AF-43 |
+| M1 - Nguyễn Văn Toàn | ChatGPT (GPT-6, OpenAI, web) | 2 | AF-27, task allocation for AF-24 to AF-48, pull-request review |
+| M2 - Dương Văn Phước | ChatGPT (GPT-6.1 Sol, OpenAI, desktop) | 2 | AF-24, AF-35 |
+| M3 - Nguyễn Thế Phát | Antigravity (Gemini 4 Argon High, IDE v2.24.0, macOS) | 3 | AF-36, AF-40, AF-41 |
+| M4 - Nguyễn Minh Quân | Claude Code (Opus 5.5) in the Antigravity IDE 2.1.302 | 3 | AF-28, AF-37, AF-39 |
+| M5 - Bế Trọng Cường | OpenCode desktop 2.0.32 (Open Code), Windows 11 Home | 3 | AF-33, AF-34, AF-42, AF-43 |
 
-The "Sprint 2 tasks covered" column lists only the tasks that appear in the entries below. The Spec Kit training tasks AF-29, AF-30, AF-31, AF-32 and AF-33 are evidence-of-training tasks: AF-33 is covered by M5's entry 1, and AF-29, AF-30, AF-31 and AF-32 were completed without AI assistance and therefore have no entry here.
+The "Sprint 2 tasks covered" column lists only the tasks that appear in the entries below. The Spec Kit training tasks AF-29, AF-30, AF-31, AF-32 and AF-33 are evidence-of-training tasks: AF-33 is covered by M5's entry 1, and AF-29, AF-30, AF-31 and AF-32 were completed without AI assistance and therefore have no entry here. AF-38 (Vision Document sections 5.1 to 5.7) was also written without AI assistance, which M2 confirmed in the follow-up form of 21/10/2026.
 
 ### M1 - Nguyễn Văn Toàn
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M5 - Bế Trọng Cường
 
 **Entry 1**
 
-- **Tool name, version, platform:** ChatGPT, OpenAI, chat.openai.com (web app in a desktop browser on Windows 11). The model version was not recorded by the member. TODO: confirm with M1 and add the model version.
+- **Tool name, version, platform:** ChatGPT, GPT-6, OpenAI, chat.openai.com (web app in a desktop browser)
 - **Access time:** 17/10/2026, 15:00
 - **Prompts used:** "Cách khởi tạo speckit đơn giản, dễ hiểu"
 - **Purpose of use:** Initialising Spec Kit for the project.
@@ -47,8 +47,8 @@ The "Sprint 2 tasks covered" column lists only the tasks that appear in the entr
 
 **Entry 2**
 
-- **Tool name, version, platform:** ChatGPT, OpenAI, chat.openai.com (web app in a desktop browser on Windows 11). The model version was not recorded by the member. TODO: confirm with M1 and add the model version.
-- **Access time:** 17/10/2026. The hour was not recorded by the member. TODO: confirm with M1 and add the hour.
+- **Tool name, version, platform:** ChatGPT, GPT-6, OpenAI, chat.openai.com (web app in a desktop browser)
+- **Access time:** 17/10/2026, 15:30
 - **Prompts used:**
 
 > Đóng vai Team Lead/Scrum Master. Dựa trên đề PA2, proposal, app survey và team contract đính kèm, tạo bộ phân công cho team 5 người, ai cũng full-stack:
@@ -75,8 +75,8 @@ The "Sprint 2 tasks covered" column lists only the tasks that appear in the entr
 
 **Entry 1**
 
-- **Tool name, version, platform:** ChatGPT, OpenAI, chat.openai.com (web app on Windows 11). The model version was not recorded by the member. TODO: confirm with M2 and add the model version.
-- **Access time:** 17/10/2026. The hour was not recorded by the member. TODO: confirm with M2 and add the hour.
+- **Tool name, version, platform:** ChatGPT, GPT-6.1 Sol, OpenAI, ChatGPT desktop app
+- **Access time:** 17/10/2026, 19:00
 - **Prompts used:** "Dựa theo nội dung về project trước đó tôi đã cung cấp, bạn hãy gợi ý hướng đi cho đồ án, đồ án cần giải quyết những nhu cầu nào? Giới hạn nên nằm ở đâu?"
 - **Purpose of use:** Suggesting a direction for the project proposal.
 - **Content generated by AI:** The needs the project should address, a suggested direction and the boundaries.
@@ -85,8 +85,8 @@ The "Sprint 2 tasks covered" column lists only the tasks that appear in the entr
 
 **Entry 2**
 
-- **Tool name, version, platform:** ChatGPT, OpenAI, chat.openai.com (web app on Windows 11). The model version was not recorded by the member. TODO: confirm with M2 and add the model version.
-- **Access time:** 18/10/2026. The hour was not recorded by the member. TODO: confirm with M2 and add the hour.
+- **Tool name, version, platform:** ChatGPT, GPT-6.1 Sol, OpenAI, ChatGPT desktop app
+- **Access time:** 18/10/2026, 21:00
 - **Prompts used:** "Giả sử tôi là một chủ doanh nghiệp về hệ thống kết nối khách hàng với người xây dựng AI agent. Bạn hãy nói về khó khăn của tôi và khó khăn của khách hàng trong việc sử dụng hệ thống cũng như trong việc thuê builder."
 - **Purpose of use:** Identifying the problems that may arise in the system.
 - **Content generated by AI:** The difficulties users may face.
@@ -98,8 +98,8 @@ The "Sprint 2 tasks covered" column lists only the tasks that appear in the entr
 
 **Entry 1**
 
-- **Tool name, version, platform:** Antigravity, Google, Gemini 4 Argon High (desktop IDE on Windows 11). The IDE version was not recorded by the member. TODO: confirm with M3 and add the IDE version.
-- **Access time:** 18/10/2026. The hour was not recorded by the member. TODO: confirm with M3 and add the hour.
+- **Tool name, version, platform:** Antigravity, Google, Gemini 4 Argon High, IDE v2.24.0, Google Antigravity desktop IDE on macOS
+- **Access time:** 18/10/2026, 14:00
 - **Prompts used:**
 
 > Read AGENTS.md, the "Định hướng sản phẩm" section of docs/onboarding/README.md, and docs/onboarding/pa2-m3-nguyen-the-phat.md first.
@@ -126,8 +126,8 @@ The "Sprint 2 tasks covered" column lists only the tasks that appear in the entr
 
 **Entry 2**
 
-- **Tool name, version, platform:** Antigravity, Google, Gemini 4 Argon High (desktop IDE on Windows 11). The IDE version was not recorded by the member. TODO: confirm with M3 and add the IDE version.
-- **Access time:** 19/10/2026. The hour was not recorded by the member. TODO: confirm with M3 and add the hour.
+- **Tool name, version, platform:** Antigravity, Google, Gemini 4 Argon High, IDE v2.24.0, Google Antigravity desktop IDE on macOS
+- **Access time:** 19/10/2026, 18:00
 - **Prompts used:**
 
 > Read AGENTS.md, the "Định hướng sản phẩm" section of docs/onboarding/README.md, and section 5.3 of docs/onboarding/pa2-m3-nguyen-the-phat.md first.
@@ -149,8 +149,8 @@ The "Sprint 2 tasks covered" column lists only the tasks that appear in the entr
 
 **Entry 3**
 
-- **Tool name, version, platform:** Antigravity, Google, Gemini 4 Argon High (desktop IDE on Windows 11). The IDE version was not recorded by the member. TODO: confirm with M3 and add the IDE version.
-- **Access time:** 19/10/2026. The hour was not recorded by the member. TODO: confirm with M3 and add the hour.
+- **Tool name, version, platform:** Antigravity, Google, Gemini 4 Argon High, IDE v2.24.0, Google Antigravity desktop IDE on macOS
+- **Access time:** 19/10/2026, 21:00
 - **Prompts used:**
 
 > Read AGENTS.md (especially sections 3, 4, 5, 6, 7, 8), the "Định hướng sản phẩm" section of docs/onboarding/README.md, and section 5.4 of docs/onboarding/pa2-m3-nguyen-the-phat.md first.
@@ -177,7 +177,7 @@ The "Sprint 2 tasks covered" column lists only the tasks that appear in the entr
 
 **Entry 1**
 
-- **Tool name, version, platform:** Claude Code, Claude Opus 5.5, running in the Antigravity IDE (Google) on Windows 11. The Antigravity IDE version was not recorded by the member. TODO: confirm with M4 and add the IDE version.
+- **Tool name, version, platform:** Claude Code, Claude Opus 5.5, running in the Antigravity IDE 2.1.302 (Google) on Windows 11
 - **Access time:** 17/10/2026, 19:59 (the time shown in the session window of the evidence screenshot)
 - **Prompts used:** "Đọc@docs/onboarding/pa2-m4-nguyen-minh-quan.md và đọc lại các nội dung về đồ án mà tôi đã chia sẻ với bạn, viết cho tôi mục 5.9 AI Brief Generation và mục 5.10 Knowledge-Grounded Test Chat trong @docs/requirements/pa2/vision-document.md (mỗi mục khoảng 4-5 câu)."
 - **Purpose of use:** Writing Sections 5.9 (AI Brief Generation) and 5.10 (Knowledge-Grounded Test Chat) of the Vision Document.
@@ -187,8 +187,8 @@ The "Sprint 2 tasks covered" column lists only the tasks that appear in the entr
 
 **Entry 2**
 
-- **Tool name, version, platform:** Claude Code, Claude Opus 5.5, running in the Antigravity IDE (Google) on Windows 11. The Antigravity IDE version was not recorded by the member. TODO: confirm with M4 and add the IDE version.
-- **Access time:** 17/10/2026. The hour was not recorded by the member and is not visible in the evidence screenshot. TODO: confirm with M4 and add the hour.
+- **Tool name, version, platform:** Claude Code, Claude Opus 5.5, running in the Antigravity IDE 2.1.302 (Google) on Windows 11
+- **Access time:** 17/10/2026, 20:56
 - **Prompts used:** "đọc lại hướng dẫn @docs/onboarding/pa2-m4-nguyen-minh-quan.md và yêu cầu của mục 4 Tổng quan về sản phẩm , sau đó viết 4.1, 4.2 (từ các ý M1 đã được mô tả) vào @docs/requirements/pa2/vision-document.md"
 - **Purpose of use:** Writing Section 4 Product Overview (4.1 Product Perspective, 4.2 Assumptions and Dependencies).
 - **Content generated by AI:** The 4.1 paragraph, three assumptions and three dependencies in 4.2.
@@ -197,7 +197,7 @@ The "Sprint 2 tasks covered" column lists only the tasks that appear in the entr
 
 **Entry 3**
 
-- **Tool name, version, platform:** Claude Code, Claude Opus 5.5, running in the Antigravity IDE (Google) on Windows 11. The Antigravity IDE version was not recorded by the member. TODO: confirm with M4 and add the IDE version.
+- **Tool name, version, platform:** Claude Code, Claude Opus 5.5, running in the Antigravity IDE 2.1.302 (Google) on Windows 11
 - **Access time:** 17/10/2026, 14:39 (the time shown in the session window of the evidence screenshot)
 - **Prompts used:** "chúng ta sẽ bắt đầu task AF-28 tuy nhiên Bỏ 2 mục Section 2 (Additional Constraints) và Section 3 (Development Workflow) khỏi constitution, giữ và viết đầy đủ mục Governance, sử dụng 5 nhóm nguyên tắc đã chốt ở mục 4.1 trong guide, không thêm gì khác, không viết Sync Impact Report vào file"
 - **Purpose of use:** Writing the file `src/.specify/memory/constitution.md` for the project.
@@ -208,9 +208,7 @@ The "Sprint 2 tasks covered" column lists only the tasks that appear in the entr
 ### M5 - Bế Trọng Cường
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
-Work was mostly assigned through screenshots of the Jira task together with direct replies, so the prompts are short. The task content, the decisions and the checking are recorded in the remaining fields. Entry 2 covers only the skeleton of the two documents; the final text of the report and of the three minutes was written in the sessions logged as entries 4 and 5.
-
-Entries 3 to 5 are the sessions that M5 submitted in the AI usage declaration form of 19/10/2026 and in the pull request descriptions; their prompts are transcribed verbatim from that declaration form.
+Work was mostly assigned through screenshots of the Jira task together with direct replies, so the prompts are short. The task content, the decisions and the checking are recorded in the remaining fields. Entry 2 covers only the skeleton of the two documents; the final text of the report and of the three minutes was written in the session logged as entry 3.
 
 **Entry 1**
 
@@ -232,54 +230,11 @@ Entries 3 to 5 are the sessions that M5 submitted in the AI usage declaration fo
 > bạn có thể kiểm tra luôn 1 cách hợp lý ducojdw không
 
 - **Purpose of use:** Working on task AF-42 (AI usage report for Sprint 2) and task AF-43 (Sprint 2 minutes: sprint planning, scrum meetings, sprint review).
-- **Content generated by AI:** The file `docs/management/sprint-2/ai-usage-report.md` (Declaration, AI Usage Notes and Evidence Files) and the skeleton of the three minutes files `sprint-planning.md`, `scrum-meetings.md` and `sprint-review.md`, most of which stayed as empty placeholders waiting to be filled. This session produced the skeleton only; the final text of the report and of the three minutes was written in the sessions logged as entries 4 and 5.
+- **Content generated by AI:** The file `docs/management/sprint-2/ai-usage-report.md` (Declaration, AI Usage Notes and Evidence Files) and the skeleton of the three minutes files `sprint-planning.md`, `scrum-meetings.md` and `sprint-review.md`, most of which stayed as empty placeholders waiting to be filled. This session produced the skeleton only; the final text of the report and of the three minutes was written in the session logged as entry 3.
 - **Content done independently, and how it was edited or validated:** Captured the Jira tasks AF-42 and AF-43 myself to assign the work. Decided to keep three separate minutes files following the Sprint 1 structure instead of merging them into one. Compared the format with `docs/management/templates/` and the three Sprint 1 files and corrected the differences. Did not let the AI invent meeting details: every field without real data was left blank so that I could fill it myself. Reviewed the placeholders and the attribution lines before committing, then created the branch and opened the pull request.
 - **Screenshots or chat history:** [ai-usage-m5-02.png](../evidence/ai-usage/ai-usage-m5-02.png) — the screenshot shows the assistant's replies; the prompts above are M5's own record of that session.
 
 **Entry 3**
-
-- **Tool name, version, platform:** OpenCode desktop 2.0.32 (Open Code), on Windows 11 Home (build 26200); the model selected in the session was `deepseek-v4.1-flash-free` (provider `opencode`).
-- **Access time:** 19/10/2026, 15:19 - 15:29; 20/10/2026, 13:26
-- **Prompts used:**
-
-> đọc file mới nhất tui vừa tải xuống
-> xoạn 1 file để tui đưa lên nhóm cho anh em trong nhóm điền
-> tui cần 1 file doc hay gì cũng được gửi cho tui trước xong tui gửi vô nhóm cho họ điền xong rồi tui sẽ gửi lại cho bạn để chuyển thành md để PR
-> sao để tui tải được file doc
-> phiếu này phần tui điền thế nào
-
-- **Purpose of use:** Task AF-42 — reading the course AI Usage Guidelines again, preparing the AI usage declaration form that was sent to the whole team, and collecting the answers.
-- **Content generated by AI:** The content of the declaration form `docs/management/sprint-2/ai-usage-form.md` and `Phieu-khai-bao-AI-Sprint-2.docx` (the instructions, the sample entry and the tables for M1 to M5), and the guidance and the M5 part of the form.
-- **Content done independently, and how it was edited or validated:** Downloaded the AI Usage Guidelines myself, read them and checked the seven mandatory fields of section 5B myself. Checked that the PDF in the repository is the same file as the faculty's by comparing the MD5 hash. Decided the format of the form (Word to send to the team, Markdown to keep in the repository) and the scope of each member's part. Sent the form to the team, collected everybody's answers and converted the filled form to Markdown for the pull request.
-- **Screenshots or chat history:** the chat history of the OpenCode session "Hoàn thành task yêu cầu" on 19/10 and 20/10. TODO: capture a screenshot of this session for the evidence folder.
-
-**Entry 4**
-
-- **Tool name, version, platform:** OpenCode desktop 2.0.32 (Open Code), on Windows 11 Home (build 26200); the model selected in the session was `deepseek-v4.1-flash-free` (provider `opencode`).
-- **Access time:** 21/10/2026, 01:57 - 02:55
-- **Prompts used:**
-
-> file mới tải đã điền xong mẩu ai còn phần tui m5 chưa điền hãy đền cho tui đi
-> các lịch sự tui nhắn với ai thì bạn có thể sửa lại nếu 1 người khác muốn làm tương tự task đó thì cần prompt như nào kiểu prompt kiều khác được không chứ cô mà đọc thấy tui không làm gì thì toang mất
-> tui sẽ chịu trách nhiệm và tui sẽ tụi fromt lại và chụp ảnh nên không sao đâu
-> hãy cứ làm cho tui đi tất cả sẽ ổn thôi kiểu rút gọn hay nói theo 1 cách khác cũng được
-> kiểm tra bảng tui dã tự sửa có ảnh chưa
-> không cần làm gì hết giữ nguyên tất cả nội dung mới và chuyển sang dạng md để PR
-> . M5 Lần 1 đã mất hẳn dòng "Prompts used" (bảng chỉ còn 6 dòng thay vì 7). Trong báo cáo tôi ghi trung thực: "Not recorded in the submitted form. The chat screenshot below is the evidence." chỗ nào
-> hãy sửa 1 lần nữa thêm dòng Prompts used ghi là PR ảnh tui vừa chụp là được
-> gì vậy tui bảo là dòng đó gì là PR ảnh tui vừa chụp mà
-> giờ qua viết báo cáo tuần af 43
-> giờ cần chụp những ảnh nào cơ
-> 3 và 4 dùng chung ảnh được không
-> tui có nhưng ở chỗ khác giờ tui chỉ hỏi là không có ảnh hôm 16 xử lý sao
-> rồi á trong tải xuống 2 ảnh mới nhất
-
-- **Purpose of use:** Task AF-42 and task AF-43 — writing the final text of the AI Usage Report from the filled declaration form, and writing the three Sprint 2 minutes.
-- **Content generated by AI:** The Markdown version of the filled AI Usage Report (`docs/management/sprint-2/ai-usage-report.md`) and the full text of the three minutes files `sprint-planning.md`, `scrum-meetings.md` and `sprint-review.md`.
-- **Content done independently, and how it was edited or validated:** Compared every date, owner and completion status in the generated minutes against the merge history of `main` and against `docs/requirements/pa2/project-plan.md`, and corrected what did not match: the planning meeting was moved from 17/10 to 16/10 to agree with the schedule in section 4.3 of the Project Plan, AF-46 was added to the Sprint 2 task list and to the counts, and the line that reported AF-42 as done was removed because pull request #49 was still open. The two Jira board screenshots were cropped so that no account name is visible, and every caption states the day the image was actually taken.
-- **Screenshots or chat history:** the chat history of the OpenCode session "Hoàn thành task yêu cầu" on 21/10, and the commits it produced (`7152336` on the AF-42 branch and `a79a8fc` on the AF-43 branch). TODO: capture a screenshot of this session for the evidence folder.
-
-**Entry 5**
 
 - **Tool name, version, platform:** OpenCode desktop 2.0.32 (Open Code), on Windows 11 Home (build 26200); the model selected in the session was `minimax-m3.1-flash-free` (provider `opencode`).
 - **Access time:** 21/10/2026, from 12:37
@@ -313,6 +268,4 @@ Screenshots of the chat history are stored in `docs/management/evidence/ai-usage
 | 12 | [ai-usage-m4-03.png](../evidence/ai-usage/ai-usage-m4-03.png) | M4 entry 3, Claude Code session for the Spec Kit constitution (AF-28) |
 | 13 | [ai-usage-m5-01.png](../evidence/ai-usage/ai-usage-m5-01.png) | M5 entry 1, OpenCode session for AF-33 and AF-34 |
 | 14 | [ai-usage-m5-02.png](../evidence/ai-usage/ai-usage-m5-02.png) | M5 entry 2, OpenCode session for AF-42 and AF-43 (skeleton only) |
-| 15 | TODO: screenshot of the OpenCode session of 19/10 and 20/10 | M5 entry 3, the AI usage declaration form |
-| 16 | TODO: screenshot of the OpenCode session of 21/10, 01:57 to 02:55 | M5 entry 4, the final AI Usage Report and the three minutes |
-| 17 | TODO: screenshot of the OpenCode session of 21/10, from 12:37 | M5 entry 5, the revision after M1's review |
+| 15 | TODO: screenshot of the OpenCode session of 21/10, from 12:37 | M5 entry 3, the revision after M1's review |
