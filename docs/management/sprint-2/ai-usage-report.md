@@ -212,7 +212,7 @@ Work was mostly assigned through screenshots of the Jira task together with dire
 
 **Entry 1**
 
-- **Tool name, version, platform:** OpenCode desktop 2.0.32 (Open Code), on Windows 11 Home (build 26200); the model selected in the session was `deepseek-v4.1-flash-free` (provider `opencode`).
+- **Tool name, version, platform:** OpenCode desktop 2.0.32 (Open Code), on Windows 11 Home (build 26200); the models selected in the sessions were `deepseek-v4.1-flash-free` and `nemotron-3-ultra-free` (provider `opencode`).
 - **Access time:** 18/10/2026, 09:48 - 13:10
 - **Prompts used:**
 
@@ -241,7 +241,7 @@ Work was mostly assigned through screenshots of the Jira task together with dire
 
 **Entry 2**
 
-- **Tool name, version, platform:** OpenCode desktop 2.0.32 (Open Code), on Windows 11 Home (build 26200); the model selected in the session was `deepseek-v4.1-flash-free` (provider `opencode`).
+- **Tool name, version, platform:** OpenCode desktop 2.0.32 (Open Code), on Windows 11 Home (build 26200); the models selected in the sessions were `deepseek-v4.1-flash-free` and `nemotron-3.5-super-vl-free` (provider `opencode`).
 - **Access time:** 19/10/2026, 13:40 - 13:57
 - **Prompts used:**
 
