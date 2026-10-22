@@ -35,7 +35,7 @@ Two notes on the evidence:
 | M4 - Nguyễn Minh Quân | Claude Code (Opus 5.5) in the Antigravity IDE 2.1.302 | 3 | AF-28, AF-37, AF-39 |
 | M5 - Bế Trọng Cường | OpenCode desktop 2.0.32 (Open Code), Windows 11 Home | 3 | AF-33, AF-34, AF-42, AF-43 |
 
-The "Sprint 2 tasks covered" column lists only the tasks that appear in the entries below. No AI usage was declared for the Spec Kit training tasks AF-29, AF-30, AF-31 and AF-32, so they have no entry here; AF-33 is covered by M5's entry 1. AF-38 (Vision Document sections 5.1 to 5.7) was also written without AI assistance, which M2 confirmed in the follow-up form of 21/10/2026. AF-44, the proofread of the PA2 documents and their export to PDF, is not covered here either: it was carried out with AI assistance in a separate OpenCode session of 21/10/2026, and that usage is declared in the AF-44 pull request, together with the chat history of that session.
+The "Sprint 2 tasks covered" column lists only the tasks that appear in the entries below. No AI usage was declared for the Spec Kit training tasks AF-29, AF-30, AF-31 and AF-32, so they have no entry here; AF-33 is covered by M5's entry 1. AF-38 (Vision Document sections 5.1 to 5.7) was also written without AI assistance, which M2 confirmed in the follow-up form of 21/10/2026. AF-44, the proofread of the PA2 documents and their export to PDF, is not covered by an entry here either: it was carried out with AI assistance in a separate OpenCode session on 21/10/2026, 17:56 to 19:32 (OpenCode desktop 2.0.32, model minimax-m3.1-flash-free). It belongs to the AF-44 task, which is tracked in its own pull request (#55).
 
 ### M1 - Nguyễn Văn Toàn
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M5 - Bế Trọng Cường
