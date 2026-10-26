@@ -108,11 +108,15 @@ The counts cover the 25 planned tasks. The Jira board holds 19 of them; the six 
 ## Jira Board Screenshot
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-![Jira board on 18/10/2026](images/2026-10-18-jira-board.png)
+![Jira backlog on 17/10/2026, top](images/2026-10-17-planning-backlog-top.png)
 
-*Figure 1: Earliest available Jira board screenshot (18/10/2026), showing the Sprint 2 tasks with their Jira keys, assignees and statuses (To Do 11, In Review 6, Done 2). No screenshot was captured at the planning meeting on 16/10/2026.*
+*Figure 1: Jira backlog on 17/10/2026 at 19:24, when the tasks agreed at the planning meeting were entered in Jira. Each Sprint 2 task has its Jira key, one assignee and a due date. AF-24 and AF-27 are already In Review.*
 
-The board holds 19 of the 25 Sprint 2 tasks. The six keys that are not on it — AF-25, AF-26, AF-27, AF-46, AF-47 and AF-48 — are M1's setup and Project Plan tasks, which were all completed and merged on 17/10, before the board was set up for the remaining Sprint 2 work. The board was also not updated during the sprint: it shows 2 cards in Done while 17 Sprint 2 tasks had been merged by the end of 18/10, so the merge history in `main` is the authoritative record of what was completed.
+![Jira backlog on 17/10/2026, bottom](images/2026-10-17-planning-backlog-bottom.png)
+
+*Figure 2: The rest of the same backlog on 17/10/2026 at 19:26, with AF-32 to AF-45 and the setup task AF-47 already Done.*
+
+No screenshot was captured during the planning meeting on 16/10/2026, so Figures 1 and 2 show the backlog the next evening, after the tasks were entered. At 20:30 the same day, the 19 open tasks were moved into the Sprint 2 (PA2) sprint. M1's setup and Project Plan tasks (AF-25, AF-26, AF-27, AF-47 and AF-48) were already Done on 17/10, so they stayed in the backlog and are not on the Sprint 2 board. More screenshots of the backlog on 17/10 are in `docs/management/evidence/jira/sprint-2/`.
 
 ## Summary of the Meeting
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường

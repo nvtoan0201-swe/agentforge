@@ -76,9 +76,15 @@ Eighteen of the 25 Sprint 2 tasks were merged by the review, and all Vision Docu
 ### Jira Screenshot
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-![Jira board at the end of Sprint 2](images/2026-10-21-jira-board.png)
+![Jira task AF-40 moving to In Review on 19/10/2026](../evidence/jira/sprint-2/af-40-start-review.png)
 
-*Figure 1: Jira board captured on 21/10/2026: To Do 1, In Review 4, Done 14. No board screenshot was captured during the 19/10 meeting, so this snapshot was taken when the minutes were written. The board was not updated after the merges of 19/10 and 20/10, so it shows 14 cards in Done while the merge history in `main` records 21 Sprint 2 tasks merged by 20/10; the merge history is the authoritative record of what was completed.*
+*Figure 1: AF-40 (workflow diagrams) moved from To Do to In Review on 19/10/2026 when M3 opened the pull request.*
+
+![Jira task AF-41 moving to In Review on 19/10/2026](../evidence/jira/sprint-2/af-41-start-review.png)
+
+*Figure 2: AF-41 (non-functional requirements) moved from To Do to In Review on the evening of 19/10/2026, after the meeting.*
+
+No board screenshot was captured during the 19/10 meeting. Figures 1 and 2 show the two tasks that changed status that day. The board snapshots taken after the meeting are in the Sprint Review minutes.
 
 =========== 18/10, Sprint 2 ===========
 
@@ -146,6 +152,20 @@ Seventeen of the 25 Sprint 2 tasks were merged by the second day, including ever
 ### Jira Screenshot
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
+![Jira backlog on the morning of 18/10/2026](images/2026-10-18-scrum-backlog-morning.png)
+
+*Figure 3: Jira backlog on the morning of 18/10/2026. Seven tasks are In Review (AF-24, AF-30, AF-33, AF-34, AF-35, AF-37 and AF-39), and the other twelve are still To Do.*
+
+![Jira board around midday on 18/10/2026](images/2026-10-18-scrum-board-midday.png)
+
+*Figure 4: Jira board around midday on 18/10/2026: To Do 11, In Review 4, Done 4. AF-24, AF-33, AF-34 and AF-35 have moved to Done.*
+
+![Jira backlog in the afternoon of 18/10/2026](images/2026-10-18-scrum-backlog-afternoon.png)
+
+*Figure 5: Jira backlog in the afternoon of 18/10/2026. AF-28, AF-29, AF-30, AF-31, AF-36, AF-37 and AF-39 are In Review while their pull requests wait for M1.*
+
 ![Jira board on 18/10/2026](images/2026-10-18-jira-board.png)
 
-*Figure 2: Jira board captured on 18/10/2026 after the scrum meeting: To Do 11, In Review 6, Done 2. The board was not updated after that day's merges, so it shows 2 cards in Done while 17 Sprint 2 tasks had been merged by the end of 18/10; the merge history in `main` is the authoritative record of what was completed.*
+*Figure 6: Jira board captured on 18/10/2026 after the scrum meeting: To Do 11, In Review 6, Done 2. The board lagged behind the merges of that day, so the merge history in `main` is the authoritative record of what was completed.*
+
+Screenshots of single tasks moving from To Do to In Review and from In Review to Done on 18/10 and 19/10 (AF-28, AF-31, AF-32, AF-36, AF-37, AF-39, AF-40 and AF-41) are in `docs/management/evidence/jira/sprint-2/`.

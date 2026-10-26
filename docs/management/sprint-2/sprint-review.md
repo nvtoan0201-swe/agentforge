@@ -59,6 +59,20 @@ Every teammate's input needs a deadline that falls before the deliverable that c
 ## Jira Board Screenshot at Sprint End
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-![Jira board at the end of Sprint 2](images/2026-10-21-jira-board.png)
+![Jira backlog on 20/10/2026](images/2026-10-20-jira-backlog.png)
 
-*Figure 1: Jira board at the end of Sprint 2, captured on 21/10/2026: To Do 1, In Review 4, Done 14. The board was not updated after the merges of 19/10 and 20/10, so it shows 14 cards in Done while 21 Sprint 2 tasks had been merged by then; the merge history in `main` is the authoritative record of what was completed.*
+*Figure 1: Jira backlog on the evening of 20/10/2026. AF-24 to AF-40 are Done, and AF-41, AF-42 and AF-43 are In Review.*
+
+![Jira board on 21/10/2026](images/2026-10-21-jira-board.png)
+
+*Figure 2: Jira board captured on 21/10/2026: To Do 1, In Review 4, Done 14.*
+
+![Jira board on 22/10/2026](images/2026-10-22-jira-board.png)
+
+*Figure 3: Jira board on the evening of 22/10/2026: To Do 1 (AF-45), In Review 2 (AF-43 and AF-44), Done 16.*
+
+![Jira backlog at the end of Sprint 2](images/2026-10-23-sprint-end-backlog.png)
+
+*Figure 4: Jira backlog on 23/10/2026 at the end of Sprint 2. All Sprint 2 tasks are Done. AF-45 is marked overdue because its due date was 20/10.*
+
+The board was updated a day or two after each merge, so the merge history in `main` is the authoritative record of when each task was completed.
