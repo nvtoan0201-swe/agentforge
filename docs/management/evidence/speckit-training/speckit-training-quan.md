@@ -2,7 +2,7 @@
 
 ## Training Summary
 
-> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: Nguyễn Minh Quân
 
 Spec-Driven Development (SDD) is a "spec-first" approach to software development. The
 specification is the center of the work, and the code is an expression of that specification.
@@ -26,7 +26,7 @@ diluted.
 
 ## Completion Evidence
 
-> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Nguyễn Minh Quân | Reviewed by: Nguyễn Văn Toàn | Edited by: Nguyễn Minh Quân
 
 ![Microsoft Learn module completed](speckit-training-quan.png)
 
