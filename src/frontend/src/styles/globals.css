@@ -1,0 +1,108 @@
+/* AgentForge design tokens. Source of truth: the AgentForge design system (tokens.json).
+   Change a value there first, then here. Colours are switched by data-theme on <html>. */
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+@layer base {
+  :root,
+  [data-theme="light"] {
+    --surface: #f7f4ee;
+    --surface-raised: #fffdf9;
+    --surface-sunken: #efeae1;
+    --line: #e2dbcf;
+    --line-control: #8a8172;
+    --ink: #1f1b16;
+    --ink-muted: #5f574c;
+    --forge: #b4410e;
+    --forge-hover: #9a3709;
+    --on-forge: #ffffff;
+    --forge-tint: #fbe6d8;
+    --forge-ink: #9a3709;
+    --teal: #0f6e66;
+    --on-teal: #ffffff;
+    --teal-ink: #0d5f58;
+    --danger: #b42318;
+    --on-danger: #ffffff;
+    --focus-ring: #b4410e;
+    --scrim: rgba(31, 27, 22, 0.45);
+    --status-neutral-bg: #ebe6dd;
+    --status-neutral-fg: #4f483f;
+    --status-info-bg: #dde8f6;
+    --status-info-fg: #1d4f8c;
+    --status-progress-bg: #fbe6d8;
+    --status-progress-fg: #93360b;
+    --status-warning-bg: #f6ebc0;
+    --status-warning-fg: #6b4f00;
+    --status-success-bg: #dcefe3;
+    --status-success-fg: #1d6b3c;
+    --status-danger-bg: #f7dedb;
+    --status-danger-fg: #a12a1f;
+    --shadow-raised: 0 1px 2px rgba(31, 27, 22, 0.06);
+    --shadow-overlay: 0 8px 24px rgba(31, 27, 22, 0.14), 0 2px 6px rgba(31, 27, 22, 0.08);
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    --surface: #171513;
+    --surface-raised: #211e1b;
+    --surface-sunken: #100f0d;
+    --line: #34302b;
+    --line-control: #7d7469;
+    --ink: #f2ede5;
+    --ink-muted: #b0a698;
+    --forge: #f0803f;
+    --forge-hover: #f59a64;
+    --on-forge: #1f1b16;
+    --forge-tint: #3a2216;
+    --forge-ink: #f5a273;
+    --teal: #4cc2b4;
+    --on-teal: #10201e;
+    --teal-ink: #6fd3c6;
+    --danger: #f2786b;
+    --on-danger: #1f1b16;
+    --focus-ring: #f0803f;
+    --scrim: rgba(0, 0, 0, 0.6);
+    --status-neutral-bg: #2a2622;
+    --status-neutral-fg: #c8bfb1;
+    --status-info-bg: #16253a;
+    --status-info-fg: #93bbee;
+    --status-progress-bg: #3a2216;
+    --status-progress-fg: #f5a273;
+    --status-warning-bg: #332a0c;
+    --status-warning-fg: #e6c25a;
+    --status-success-bg: #14301f;
+    --status-success-fg: #7fd09c;
+    --status-danger-bg: #3a1a17;
+    --status-danger-fg: #f19a8f;
+    --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+
+  :root {
+    --font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
+    --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  html {
+    @apply bg-surface text-ink font-sans text-body antialiased;
+  }
+
+  body {
+    @apply min-h-screen;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus-ring;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

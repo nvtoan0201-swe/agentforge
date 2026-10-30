@@ -1,0 +1,1640 @@
+openapi: 3.1.0
+info:
+  title: AgentForge API
+  version: 0.1.0
+  description: |
+    Contract for the AgentForge platform API (PA3-2026 design baseline).
+    Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+
+    Rules: see docs/analysis-and-design/api-conventions.md. All successful bodies are wrapped in
+    `data` (and `meta` for lists). All errors use `ErrorResponse`. Business error codes that an
+    endpoint can return are listed in its description.
+servers:
+  - url: http://localhost:8000
+    description: Local backend
+  - url: http://localhost:4010
+    description: Prism mock server
+security:
+  - bearerAuth: []
+tags:
+  - { name: accounts, description: "Owner M3. Sign-in, registration, password reset, accounts, builder profiles." }
+  - { name: requests, description: "Owner M2. AI-assisted request posting." }
+  - { name: proposals, description: "Owner M2. Proposals, builder selection and projects." }
+  - { name: agents, description: "Owner M3 (co-owner M4). Templates, agent configuration, documents, skill library." }
+  - { name: testchat, description: "Owner M4. Test chat, approval, revision requests, project notes." }
+  - { name: wallet, description: "Owner M1. Simulated wallet and transactions." }
+  - { name: delivery, description: "Owner M5 (co-owner M4). Hosted agents, package download and reviews." }
+  - { name: public, description: "Owner M5 (co-owner M4). Endpoints for visitors of hosted agents; no login." }
+  - { name: admin, description: "Owner M5. Administration and violation reports." }
+
+paths:
+  # ---------------------------------------------------------------- accounts
+  /api/v1/auth/register:
+    post:
+      tags: [accounts]
+      operationId: register
+      summary: Register a client or builder account
+      description: "Errors: VALIDATION_FAILED, AUTH_EMAIL_TAKEN, RATE_LIMITED. Sets the af_refresh cookie."
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/RegisterInput" } } }
+      responses:
+        "201":
+          description: Account created and signed in
+          headers: { Set-Cookie: { $ref: "#/components/headers/RefreshCookie" } }
+          content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AuthResult" } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/v1/auth/login:
+    post:
+      tags: [accounts]
+      operationId: login
+      summary: Sign in with email and password
+      description: "Wrong credentials or an unknown email always return AUTH_INVALID_CREDENTIALS. AUTH_ACCOUNT_LOCKED is returned only when a correct password is supplied for a locked account; USER_BLOCKED likewise requires correct credentials. Errors: VALIDATION_FAILED, AUTH_INVALID_CREDENTIALS, AUTH_ACCOUNT_LOCKED, USER_BLOCKED, RATE_LIMITED."
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/LoginInput" } } }
+      responses:
+        "200":
+          description: Signed in
+          headers: { Set-Cookie: { $ref: "#/components/headers/RefreshCookie" } }
+          content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AuthResult" } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "423": { $ref: "#/components/responses/Locked" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/v1/auth/refresh:
+    post:
+      tags: [accounts]
+      operationId: refreshToken
+      summary: Exchange the refresh cookie for a new access token (rotates the cookie)
+      description: "Errors: AUTH_REFRESH_INVALID, USER_BLOCKED."
+      security: [ { refreshCookie: [] } ]
+      responses:
+        "200":
+          description: New access token
+          headers: { Set-Cookie: { $ref: "#/components/headers/RefreshCookie" } }
+          content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AuthResult" } } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/v1/auth/logout:
+    post:
+      tags: [accounts]
+      operationId: logout
+      summary: Revoke the refresh token and clear the cookie
+      security: [ { refreshCookie: [] } ]
+      responses:
+        "204": { description: Signed out }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/v1/auth/forgot-password:
+    post:
+      tags: [accounts]
+      operationId: forgotPassword
+      summary: Request a password reset link
+      description: Always returns 204, whether or not the email exists. Errors - VALIDATION_FAILED, RATE_LIMITED.
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ForgotPasswordInput" } } }
+      responses:
+        "204": { description: Accepted }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/v1/auth/reset-password:
+    post:
+      tags: [accounts]
+      operationId: resetPassword
+      summary: Set a new password with a reset token
+      description: "Errors: VALIDATION_FAILED, AUTH_RESET_TOKEN_INVALID."
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ResetPasswordInput" } } }
+      responses:
+        "204": { description: Password changed; all sessions signed out }
+        "400": { $ref: "#/components/responses/BadRequest" }
+
+  /api/v1/users/me:
+    get:
+      tags: [accounts]
+      operationId: getMe
+      summary: Get the signed-in user
+      responses:
+        "200": { description: Current user, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Me" } } } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    patch:
+      tags: [accounts]
+      operationId: updateMe
+      summary: Update display name or password
+      description: "Errors: VALIDATION_FAILED, AUTH_INVALID_CREDENTIALS (wrong current password)."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/UpdateMeInput" } } }
+      responses:
+        "200": { description: Updated, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Me" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/v1/builders/me/profile:
+    put:
+      tags: [accounts]
+      operationId: upsertMyBuilderProfile
+      summary: Create or update the signed-in builder's profile
+      description: "Role BUILDER. Creating sets PENDING; editing a REJECTED profile sets it back to PENDING. Errors: VALIDATION_FAILED, FORBIDDEN."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/BuilderProfileInput" } } }
+      responses:
+        "200": { description: Saved, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/BuilderProfile" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/v1/builders/{userId}:
+    get:
+      tags: [accounts]
+      operationId: getBuilderProfile
+      summary: View a builder profile
+      description: Clients see approved builders only. Builders see their own or approved profiles.
+      parameters: [ { $ref: "#/components/parameters/UserId" } ]
+      responses:
+        "200": { description: Profile, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/BuilderProfile" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # ---------------------------------------------------------------- requests
+  /api/v1/requests:
+    post:
+      tags: [requests]
+      operationId: createRequest
+      summary: Describe a need; the AI returns 2-3 follow-up questions
+      description: "Role CLIENT. Creates a DRAFT request. Errors: VALIDATION_FAILED, AI_PROVIDER_ERROR, AI_PROVIDER_TIMEOUT, RATE_LIMITED."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/RequestCreate" } } }
+      responses:
+        "201": { description: Draft created, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Request" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "502": { $ref: "#/components/responses/BadGateway" }
+        "504": { $ref: "#/components/responses/GatewayTimeout" }
+    get:
+      tags: [requests]
+      operationId: listRequests
+      summary: List requests
+      description: Clients get their own requests (any status). Approved builders get PUBLISHED requests. Admins get all. If both budget bounds are supplied, minBudgetCents must be less than or equal to maxBudgetCents or the request returns VALIDATION_FAILED.
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+        - { name: status, in: query, schema: { $ref: "#/components/schemas/RequestStatus" } }
+        - { name: q, in: query, description: Keyword in title or brief goal, schema: { type: string, maxLength: 100 } }
+        - { name: minBudgetCents, in: query, schema: { type: integer, minimum: 0 } }
+        - { name: maxBudgetCents, in: query, schema: { type: integer, minimum: 0 } }
+        - { name: deadlineBefore, in: query, schema: { type: string, format: date } }
+        - { name: sort, in: query, schema: { type: string, enum: [publishedAt, -publishedAt, budgetCents, -budgetCents, deadline, -deadline], default: -publishedAt } }
+      responses:
+        "200":
+          description: Page of requests
+          content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: "#/components/schemas/Request" } }, meta: { $ref: "#/components/schemas/PageMeta" } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/v1/requests/{requestId}:
+    parameters: [ { $ref: "#/components/parameters/RequestId" } ]
+    get:
+      tags: [requests]
+      operationId: getRequest
+      summary: Get a request
+      responses:
+        "200": { description: Request, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Request" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [requests]
+      operationId: updateRequest
+      summary: Edit the title, brief, budget or deadline of a DRAFT request
+      description: "Owner only. Errors: VALIDATION_FAILED, REQUEST_NOT_EDITABLE."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/RequestUpdate" } } }
+      responses:
+        "200": { description: Updated, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Request" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/requests/{requestId}/answers:
+    parameters: [ { $ref: "#/components/parameters/RequestId" } ]
+    post:
+      tags: [requests]
+      operationId: answerFollowUp
+      summary: Answer the follow-up questions; the AI generates the brief
+      description: "Owner only, DRAFT only. Can be called again to regenerate the brief. Errors: VALIDATION_FAILED, REQUEST_NOT_EDITABLE, REQUEST_QUESTIONS_UNANSWERED, AI_PROVIDER_ERROR, AI_PROVIDER_TIMEOUT."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/AnswersInput" } } }
+      responses:
+        "200": { description: Brief generated, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Request" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "502": { $ref: "#/components/responses/BadGateway" }
+        "504": { $ref: "#/components/responses/GatewayTimeout" }
+
+  /api/v1/requests/{requestId}/publish:
+    parameters: [ { $ref: "#/components/parameters/RequestId" } ]
+    post:
+      tags: [requests]
+      operationId: publishRequest
+      summary: Publish a DRAFT request
+      description: "Owner only. Errors: REQUEST_NOT_EDITABLE, REQUEST_INCOMPLETE."
+      responses:
+        "200": { description: Published, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Request" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/requests/{requestId}/cancel:
+    parameters: [ { $ref: "#/components/parameters/RequestId" } ]
+    post:
+      tags: [requests]
+      operationId: cancelRequest
+      summary: Cancel a DRAFT or PUBLISHED request
+      description: "Owner only. Open proposals become REJECTED. Errors: REQUEST_NOT_EDITABLE (already ASSIGNED or CANCELLED)."
+      responses:
+        "200": { description: Cancelled, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Request" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  # ---------------------------------------------------------------- proposals
+  /api/v1/requests/{requestId}/proposals:
+    parameters: [ { $ref: "#/components/parameters/RequestId" } ]
+    post:
+      tags: [proposals]
+      operationId: submitProposal
+      summary: Send a proposal for a published request
+      description: "Approved builder only. Errors: VALIDATION_FAILED, BUILDER_NOT_APPROVED, REQUEST_NOT_PUBLISHED, PROPOSAL_ALREADY_SUBMITTED."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ProposalCreate" } } }
+      responses:
+        "201": { description: Proposal sent, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Proposal" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+    get:
+      tags: [proposals]
+      operationId: listRequestProposals
+      summary: List the proposals of a request (with builder cards) to compare them
+      description: Request owner or admin.
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+        - { name: sort, in: query, schema: { type: string, enum: [priceCents, -priceCents, createdAt, -createdAt, builderRating, -builderRating], default: createdAt } }
+      responses:
+        "200":
+          description: Page of proposals
+          content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: "#/components/schemas/Proposal" } }, meta: { $ref: "#/components/schemas/PageMeta" } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/proposals/mine:
+    get:
+      tags: [proposals]
+      operationId: listMyProposals
+      summary: List the signed-in builder's proposals
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+        - { name: status, in: query, schema: { $ref: "#/components/schemas/ProposalStatus" } }
+      responses:
+        "200":
+          description: Page of proposals
+          content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: "#/components/schemas/Proposal" } }, meta: { $ref: "#/components/schemas/PageMeta" } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/v1/proposals/{proposalId}/withdraw:
+    parameters: [ { $ref: "#/components/parameters/ProposalId" } ]
+    post:
+      tags: [proposals]
+      operationId: withdrawProposal
+      summary: Withdraw a SUBMITTED proposal
+      description: "Proposal owner. Errors: PROPOSAL_NOT_ACTIVE."
+      responses:
+        "200": { description: Withdrawn, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Proposal" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/proposals/{proposalId}/select:
+    parameters: [ { $ref: "#/components/parameters/ProposalId" } ]
+    post:
+      tags: [proposals]
+      operationId: selectBuilder
+      summary: Select the builder of this proposal; holds the payment in escrow and creates the project
+      description: "Owner of the request. One transaction. Errors: PROPOSAL_NOT_ACTIVE, REQUEST_NOT_PUBLISHED, WALLET_INSUFFICIENT_BALANCE."
+      responses:
+        "200": { description: Project created, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Project" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/projects:
+    get:
+      tags: [proposals]
+      operationId: listProjects
+      summary: List the signed-in user's projects (all projects for admins)
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+        - { name: status, in: query, schema: { $ref: "#/components/schemas/ProjectStatus" } }
+      responses:
+        "200":
+          description: Page of projects
+          content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: "#/components/schemas/Project" } }, meta: { $ref: "#/components/schemas/PageMeta" } } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/v1/projects/{projectId}:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    get:
+      tags: [proposals]
+      operationId: getProject
+      summary: Get a project
+      description: Members or admin.
+      responses:
+        "200": { description: Project, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Project" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/projects/{projectId}/cancel:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    post:
+      tags: [proposals]
+      operationId: cancelProject
+      summary: Cancel an IN_PROGRESS project before the first submission; refunds the client
+      description: "Client member. Errors: PROJECT_INVALID_STATE, PROJECT_ALREADY_SUBMITTED."
+      responses:
+        "200": { description: Cancelled, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Project" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  # ---------------------------------------------------------------- agents
+  /api/v1/templates:
+    get:
+      tags: [agents]
+      operationId: listTemplates
+      summary: List agent templates
+      description: Approved builders see active templates. Admins see all and may filter with includeInactive.
+      parameters:
+        - { name: includeInactive, in: query, schema: { type: boolean, default: false } }
+      responses:
+        "200": { description: Templates, content: { application/json: { schema: { type: object, required: [data], properties: { data: { type: array, items: { $ref: "#/components/schemas/AgentTemplate" } } } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [agents]
+      operationId: createTemplate
+      summary: Create a template (admin)
+      description: "Errors: VALIDATION_FAILED, AGENT_CONFIG_INVALID, TEMPLATE_NAME_TAKEN."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/TemplateInput" } } }
+      responses:
+        "201": { description: Created, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AgentTemplate" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/templates/{templateId}:
+    parameters: [ { $ref: "#/components/parameters/TemplateId" } ]
+    get:
+      tags: [agents]
+      operationId: getTemplate
+      summary: Get a template
+      responses:
+        "200": { description: Template, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AgentTemplate" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [agents]
+      operationId: updateTemplate
+      summary: Edit or deactivate a template (admin)
+      description: "Errors: VALIDATION_FAILED, AGENT_CONFIG_INVALID, TEMPLATE_NAME_TAKEN."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/TemplateUpdate" } } }
+      responses:
+        "200": { description: Updated, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AgentTemplate" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/projects/{projectId}/agent:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    get:
+      tags: [agents]
+      operationId: getAgentWorkspace
+      summary: Get the agent of a project (draft for the builder, version list for both members)
+      description: The client receives draftConfig = null.
+      responses:
+        "200": { description: Agent, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AgentWorkspace" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/projects/{projectId}/agent/draft:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    put:
+      tags: [agents]
+      operationId: saveAgentDraft
+      summary: Replace the draft configuration (optionally starting from a template)
+      description: "Builder member; project IN_PROGRESS or REVISION_REQUESTED. The draft may be incomplete but must match the schema. Errors: AGENT_CONFIG_INVALID, PROJECT_INVALID_STATE."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/DraftInput" } } }
+      responses:
+        "200": { description: Saved, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AgentWorkspace" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/projects/{projectId}/agent/skills/import:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    post:
+      tags: [agents]
+      operationId: importLibrarySkill
+      summary: Copy a skill from the builder's library into the draft, including its documents
+      description: "Builder member. Errors: AGENT_CONFIG_INVALID (duplicate key or too many skills), AGENT_DOCUMENT_LIMIT, PROJECT_INVALID_STATE."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [librarySkillId], properties: { librarySkillId: { type: string, format: uuid } } } } }
+      responses:
+        "200": { description: Imported, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AgentWorkspace" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/projects/{projectId}/agent/submit:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    post:
+      tags: [agents]
+      operationId: submitAgentVersion
+      summary: Submit the draft as a new immutable version
+      description: "Builder member; project IN_PROGRESS or REVISION_REQUESTED. Errors: AGENT_CONFIG_INVALID, AGENT_DOCUMENT_NOT_READY, PROJECT_INVALID_STATE."
+      responses:
+        "201": { description: Version created, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AgentVersion" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/projects/{projectId}/agent/versions/{versionNo}:
+    parameters:
+      - { $ref: "#/components/parameters/ProjectId" }
+      - { name: versionNo, in: path, required: true, schema: { type: integer, minimum: 1 } }
+    get:
+      tags: [agents]
+      operationId: getAgentVersion
+      summary: Get a submitted version
+      responses:
+        "200": { description: Version, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AgentVersion" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/projects/{projectId}/documents:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    get:
+      tags: [agents]
+      operationId: listProjectDocuments
+      summary: List the project's documents and their processing status
+      responses:
+        "200": { description: Documents, content: { application/json: { schema: { type: object, required: [data], properties: { data: { type: array, items: { $ref: "#/components/schemas/Document" } } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [agents]
+      operationId: uploadProjectDocument
+      summary: Upload a document (PDF, DOCX, TXT, MD; at most 10 MB; at most 20 per project)
+      description: "Members. Processing continues in the background (status PROCESSING). Errors: FILE_TOO_LARGE, UNSUPPORTED_FILE_TYPE, AGENT_DOCUMENT_LIMIT."
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { type: object, required: [file], properties: { file: { type: string, format: binary } } }
+      responses:
+        "201": { description: Uploaded, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Document" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "415": { $ref: "#/components/responses/UnsupportedMediaType" }
+
+  /api/v1/projects/{projectId}/documents/{documentId}:
+    parameters:
+      - { $ref: "#/components/parameters/ProjectId" }
+      - { name: documentId, in: path, required: true, schema: { type: string, format: uuid } }
+    delete:
+      tags: [agents]
+      operationId: deleteProjectDocument
+      summary: Remove a document from the project and from the draft
+      description: "Builder member, or the client for documents they uploaded. Submitted versions keep the file (soft delete)."
+      responses:
+        "204": { description: Removed }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/skills:
+    get:
+      tags: [agents]
+      operationId: listLibrarySkills
+      summary: List the builder's personal skill library
+      responses:
+        "200": { description: Skills, content: { application/json: { schema: { type: object, required: [data], properties: { data: { type: array, items: { $ref: "#/components/schemas/LibrarySkill" } } } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [agents]
+      operationId: saveSkillToLibrary
+      summary: Save a skill from a project draft into the library (documents are copied)
+      description: "Builder member of the project. Errors: SKILL_NAME_TAKEN, NOT_FOUND (skill key not in draft)."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/LibrarySkillCreate" } } }
+      responses:
+        "201": { description: Saved, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/LibrarySkill" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/skills/{skillId}:
+    parameters: [ { name: skillId, in: path, required: true, schema: { type: string, format: uuid } } ]
+    get:
+      tags: [agents]
+      operationId: getLibrarySkill
+      summary: Get a library skill
+      responses:
+        "200": { description: Skill, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/LibrarySkill" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [agents]
+      operationId: deleteLibrarySkill
+      summary: Delete a library skill (projects that imported it keep their copy)
+      responses:
+        "204": { description: Deleted }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # ---------------------------------------------------------------- testchat
+  /api/v1/projects/{projectId}/chat/sessions:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    get:
+      tags: [testchat]
+      operationId: listChatSessions
+      summary: List test chat sessions of the project
+      responses:
+        "200": { description: Sessions, content: { application/json: { schema: { type: object, required: [data], properties: { data: { type: array, items: { $ref: "#/components/schemas/ChatSession" } } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [testchat]
+      operationId: openChatSession
+      summary: Open a session on the latest submitted version
+      description: "Client member; project SUBMITTED. Errors: AGENT_NO_VERSION, PROJECT_INVALID_STATE."
+      responses:
+        "201": { description: Session opened, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/ChatSession" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/projects/{projectId}/chat/sessions/{sessionId}/messages:
+    parameters:
+      - { $ref: "#/components/parameters/ProjectId" }
+      - { name: sessionId, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [testchat]
+      operationId: listChatMessages
+      summary: Get the messages of a session in order
+      responses:
+        "200": { description: Messages, content: { application/json: { schema: { type: object, required: [data], properties: { data: { type: array, items: { $ref: "#/components/schemas/ChatMessage" } } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [testchat]
+      operationId: sendChatMessage
+      summary: Ask a question; returns the agent's grounded answer
+      description: "Client member. Errors: VALIDATION_FAILED, CHAT_MESSAGE_LIMIT, CHAT_SESSION_CLOSED, AI_PROVIDER_ERROR, AI_PROVIDER_TIMEOUT, RATE_LIMITED."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [content], properties: { content: { type: string, minLength: 1, maxLength: 2000 } } } } }
+      responses:
+        "201": { description: Agent answer, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/ChatMessage" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "502": { $ref: "#/components/responses/BadGateway" }
+        "504": { $ref: "#/components/responses/GatewayTimeout" }
+
+  /api/v1/projects/{projectId}/approve:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    post:
+      tags: [testchat]
+      operationId: approveProject
+      summary: Approve the latest version; releases 90% to the builder and 10% platform fee
+      description: "Client member; project SUBMITTED. Errors: PROJECT_INVALID_STATE, ESCROW_NOT_HELD."
+      responses:
+        "200": { description: Approved, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Project" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/projects/{projectId}/request-changes:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    post:
+      tags: [testchat]
+      operationId: requestChanges
+      summary: Request changes to the latest version (at most 2 times)
+      description: "Client member; project SUBMITTED. The feedback is also saved as a project note. Errors: VALIDATION_FAILED, REVISION_LIMIT_REACHED, PROJECT_INVALID_STATE."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [feedback], properties: { feedback: { type: string, minLength: 1, maxLength: 2000 } } } } }
+      responses:
+        "200": { description: Changes requested, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Project" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/projects/{projectId}/notes:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    get:
+      tags: [testchat]
+      operationId: listProjectNotes
+      summary: List project notes, oldest first
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: Notes
+          content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: "#/components/schemas/ProjectNote" } }, meta: { $ref: "#/components/schemas/PageMeta" } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [testchat]
+      operationId: addProjectNote
+      summary: Add a note (members)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [content], properties: { content: { type: string, minLength: 1, maxLength: 2000 } } } } }
+      responses:
+        "201": { description: Added, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/ProjectNote" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  # ---------------------------------------------------------------- wallet
+  /api/v1/wallet:
+    get:
+      tags: [wallet]
+      operationId: getMyWallet
+      summary: Get the signed-in user's wallet balance and held amount
+      responses:
+        "200": { description: Wallet, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Wallet" } } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/v1/wallet/top-up:
+    post:
+      tags: [wallet]
+      operationId: topUpWallet
+      summary: Add demo balance (clients)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [amountCents], properties: { amountCents: { type: integer, minimum: 1, maximum: 1000000 } } } } }
+      responses:
+        "200": { description: New balance, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Wallet" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/v1/wallet/transactions:
+    get:
+      tags: [wallet]
+      operationId: listMyTransactions
+      summary: Transaction history of the signed-in user, newest first
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+        - { name: type, in: query, schema: { $ref: "#/components/schemas/TransactionType" } }
+      responses:
+        "200":
+          description: Page of transactions
+          content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: "#/components/schemas/Transaction" } }, meta: { $ref: "#/components/schemas/PageMeta" } } } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  # ---------------------------------------------------------------- delivery
+  /api/v1/projects/{projectId}/package:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    get:
+      tags: [delivery]
+      operationId: downloadPackage
+      summary: Download the approved agent as a ZIP package
+      description: "Client member; project APPROVED. Contains agent.json, knowledge/, run_agent.py, requirements.txt, .env.example, README.md. Never contains the platform AI key. Errors: PACKAGE_NOT_AVAILABLE."
+      responses:
+        "200":
+          description: ZIP file
+          headers: { Content-Disposition: { schema: { type: string, example: 'attachment; filename="clinic-booking-assistant-v2.zip"' } } }
+          content: { application/zip: { schema: { type: string, format: binary } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/projects/{projectId}/reviews:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    get:
+      tags: [delivery]
+      operationId: listProjectReviews
+      summary: Reviews written in this project (members)
+      responses:
+        "200": { description: Reviews, content: { application/json: { schema: { type: object, required: [data], properties: { data: { type: array, items: { $ref: "#/components/schemas/Review" } } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [delivery]
+      operationId: writeReview
+      summary: Rate and review the other member of an approved project
+      description: "Errors: VALIDATION_FAILED, PACKAGE_NOT_AVAILABLE (project not approved), REVIEW_ALREADY_SUBMITTED."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ReviewInput" } } }
+      responses:
+        "201": { description: Review saved, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Review" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/users/{userId}/reviews:
+    parameters: [ { $ref: "#/components/parameters/UserId" } ]
+    get:
+      tags: [delivery]
+      operationId: listUserReviews
+      summary: Reviews received by a user, newest first
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+      responses:
+        "200":
+          description: Page of reviews
+          content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: "#/components/schemas/Review" } }, meta: { $ref: "#/components/schemas/PageMeta" } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/projects/{projectId}/deployment:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    get:
+      tags: [delivery]
+      operationId: getDeployment
+      summary: Get the hosted agent of an approved project, with its link, widget code and usage
+      description: "Client member. Created automatically when the project is approved. Errors: NOT_FOUND (project not approved)."
+      responses:
+        "200": { description: Deployment, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Deployment" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [delivery]
+      operationId: updateDeployment
+      summary: Pause or resume the hosted agent, or change its settings
+      description: "Client member. Errors: VALIDATION_FAILED."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/DeploymentUpdate" } } }
+      responses:
+        "200": { description: Updated, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Deployment" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/projects/{projectId}/deployment/rotate-key:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    post:
+      tags: [delivery]
+      operationId: rotateDeploymentKey
+      summary: Replace the public key; the old link and widget code stop working
+      description: Client member.
+      responses:
+        "200": { description: New key, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Deployment" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/projects/{projectId}/deployment/conversations:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    get:
+      tags: [delivery]
+      operationId: listVisitorConversations
+      summary: Visitor conversations of the hosted agent, newest first
+      description: Client member only; the builder cannot read visitor conversations.
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+        - { name: handoffRequested, in: query, schema: { type: boolean } }
+      responses:
+        "200":
+          description: Page of conversations
+          content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: "#/components/schemas/VisitorConversation" } }, meta: { $ref: "#/components/schemas/PageMeta" } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/projects/{projectId}/deployment/conversations/{conversationId}/messages:
+    parameters:
+      - { $ref: "#/components/parameters/ProjectId" }
+      - { $ref: "#/components/parameters/ConversationId" }
+    get:
+      tags: [delivery]
+      operationId: listVisitorConversationMessages
+      summary: Messages of one visitor conversation (client view)
+      responses:
+        "200": { description: Messages, content: { application/json: { schema: { type: object, required: [data], properties: { data: { type: array, items: { $ref: "#/components/schemas/VisitorMessage" } } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/public/agents/{publicKey}:
+    parameters: [ { $ref: "#/components/parameters/PublicKey" } ]
+    get:
+      tags: [public]
+      operationId: getPublicAgent
+      summary: Name, welcome message and availability of a hosted agent
+      description: "Public. Errors: DEPLOYMENT_NOT_FOUND."
+      security: []
+      responses:
+        "200": { description: Agent card, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/PublicAgent" } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/public/agents/{publicKey}/conversations:
+    parameters: [ { $ref: "#/components/parameters/PublicKey" } ]
+    post:
+      tags: [public]
+      operationId: startVisitorConversation
+      summary: Start a conversation; returns the token the browser keeps for this conversation
+      description: "Public. Errors: DEPLOYMENT_NOT_FOUND, DEPLOYMENT_UNAVAILABLE, DEPLOYMENT_ORIGIN_NOT_ALLOWED, RATE_LIMITED."
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ConversationStart" } } }
+      responses:
+        "201": { description: Conversation started, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/ConversationStarted" } } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+
+  /api/v1/public/agents/{publicKey}/conversations/{conversationId}/messages:
+    parameters:
+      - { $ref: "#/components/parameters/PublicKey" }
+      - { $ref: "#/components/parameters/ConversationId" }
+      - { name: X-Conversation-Token, in: header, required: true, schema: { type: string } }
+    get:
+      tags: [public]
+      operationId: listVisitorMessages
+      summary: Messages of the visitor's own conversation (used after a page reload)
+      security: []
+      responses:
+        "200": { description: Messages, content: { application/json: { schema: { type: object, required: [data], properties: { data: { type: array, items: { $ref: "#/components/schemas/VisitorMessage" } } } } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+    post:
+      tags: [public]
+      operationId: sendVisitorMessage
+      summary: Ask the hosted agent a question; the answer is charged to the client's wallet
+      description: "Public. Errors: VALIDATION_FAILED, CONVERSATION_NOT_FOUND, CONVERSATION_MESSAGE_LIMIT, DEPLOYMENT_UNAVAILABLE, RATE_LIMITED, AI_PROVIDER_ERROR, AI_PROVIDER_TIMEOUT."
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [content], properties: { content: { type: string, minLength: 1, maxLength: 2000 } } } } }
+      responses:
+        "201": { description: Agent answer, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/VisitorMessage" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "502": { $ref: "#/components/responses/BadGateway" }
+        "504": { $ref: "#/components/responses/GatewayTimeout" }
+
+  # ---------------------------------------------------------------- admin
+  /api/v1/projects/{projectId}/reports:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    post:
+      tags: [admin]
+      operationId: reportViolation
+      summary: Report a violation in a project; the project becomes DISPUTED
+      description: "Members. Errors: VALIDATION_FAILED, REPORT_ALREADY_OPEN, PROJECT_INVALID_STATE."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ReportInput" } } }
+      responses:
+        "201": { description: Report opened, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/ViolationReport" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/admin/builders:
+    get:
+      tags: [admin]
+      operationId: adminListBuilders
+      summary: List builders by approval status
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+        - { name: approvalStatus, in: query, schema: { $ref: "#/components/schemas/ApprovalStatus" } }
+      responses:
+        "200":
+          description: Page of builder profiles
+          content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: "#/components/schemas/BuilderProfile" } }, meta: { $ref: "#/components/schemas/PageMeta" } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/v1/admin/builders/{userId}/approve:
+    parameters: [ { $ref: "#/components/parameters/UserId" } ]
+    post:
+      tags: [admin]
+      operationId: adminApproveBuilder
+      summary: Approve a builder profile
+      responses:
+        "200": { description: Approved, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/BuilderProfile" } } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/admin/builders/{userId}/reject:
+    parameters: [ { $ref: "#/components/parameters/UserId" } ]
+    post:
+      tags: [admin]
+      operationId: adminRejectBuilder
+      summary: Reject a PENDING builder profile
+      responses:
+        "200": { description: Rejected, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/BuilderProfile" } } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/admin/users:
+    get:
+      tags: [admin]
+      operationId: adminListUsers
+      summary: List users
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+        - { name: role, in: query, schema: { $ref: "#/components/schemas/UserRole" } }
+        - { name: status, in: query, schema: { $ref: "#/components/schemas/UserStatus" } }
+        - { name: q, in: query, description: Email or display name, schema: { type: string, maxLength: 100 } }
+      responses:
+        "200":
+          description: Page of users
+          content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: "#/components/schemas/Me" } }, meta: { $ref: "#/components/schemas/PageMeta" } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/v1/admin/users/{userId}/block:
+    parameters: [ { $ref: "#/components/parameters/UserId" } ]
+    post:
+      tags: [admin]
+      operationId: adminBlockUser
+      summary: Block a user and revoke their sessions
+      responses:
+        "200": { description: Blocked, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Me" } } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/admin/users/{userId}/unblock:
+    parameters: [ { $ref: "#/components/parameters/UserId" } ]
+    post:
+      tags: [admin]
+      operationId: adminUnblockUser
+      summary: Unblock a user
+      responses:
+        "200": { description: Unblocked, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/Me" } } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/admin/reports:
+    get:
+      tags: [admin]
+      operationId: adminListReports
+      summary: List violation reports
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+        - { name: status, in: query, schema: { type: string, enum: [OPEN, RESOLVED] } }
+      responses:
+        "200":
+          description: Page of reports
+          content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: "#/components/schemas/ViolationReport" } }, meta: { $ref: "#/components/schemas/PageMeta" } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/v1/admin/reports/{reportId}/resolve:
+    parameters: [ { name: reportId, in: path, required: true, schema: { type: string, format: uuid } } ]
+    post:
+      tags: [admin]
+      operationId: adminResolveReport
+      summary: Resolve a report by releasing, refunding or dismissing
+      description: "Errors: VALIDATION_FAILED, REPORT_ALREADY_RESOLVED, ESCROW_NOT_HELD."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/ResolveInput" } } }
+      responses:
+        "200": { description: Resolved, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/ViolationReport" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/v1/admin/transactions:
+    get:
+      tags: [admin]
+      operationId: adminListTransactions
+      summary: All wallet transactions, newest first
+      parameters:
+        - { $ref: "#/components/parameters/Page" }
+        - { $ref: "#/components/parameters/PageSize" }
+        - { name: type, in: query, schema: { $ref: "#/components/schemas/TransactionType" } }
+        - { name: userId, in: query, schema: { type: string, format: uuid } }
+        - { name: projectId, in: query, schema: { type: string, format: uuid } }
+      responses:
+        "200":
+          description: Page of transactions
+          content: { application/json: { schema: { type: object, required: [data, meta], properties: { data: { type: array, items: { $ref: "#/components/schemas/Transaction" } }, meta: { $ref: "#/components/schemas/PageMeta" } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+    refreshCookie: { type: apiKey, in: cookie, name: af_refresh }
+
+  headers:
+    RefreshCookie:
+      description: "af_refresh=<token>; HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth; Max-Age=604800"
+      schema: { type: string }
+
+  parameters:
+    Page: { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+    PageSize: { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+    UserId: { name: userId, in: path, required: true, schema: { type: string, format: uuid } }
+    RequestId: { name: requestId, in: path, required: true, schema: { type: string, format: uuid } }
+    ProposalId: { name: proposalId, in: path, required: true, schema: { type: string, format: uuid } }
+    ProjectId: { name: projectId, in: path, required: true, schema: { type: string, format: uuid } }
+    TemplateId: { name: templateId, in: path, required: true, schema: { type: string, format: uuid } }
+    ConversationId: { name: conversationId, in: path, required: true, schema: { type: string, format: uuid } }
+    PublicKey: { name: publicKey, in: path, required: true, schema: { type: string, pattern: "^agt_[A-Za-z0-9_-]{22}$" } }
+
+  responses:
+    BadRequest: { description: "VALIDATION_FAILED or a 400 business code", content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+    Unauthorized: { description: "UNAUTHENTICATED, TOKEN_EXPIRED or a 401 business code", content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+    Forbidden: { description: "FORBIDDEN, USER_BLOCKED or BUILDER_NOT_APPROVED", content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+    NotFound: { description: "NOT_FOUND (also returned for resources the user may not see)", content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+    Conflict: { description: "A 409 business code listed in the operation description", content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+    Locked: { description: AUTH_ACCOUNT_LOCKED, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+    PayloadTooLarge: { description: FILE_TOO_LARGE, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+    UnsupportedMediaType: { description: UNSUPPORTED_FILE_TYPE, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+    TooManyRequests: { description: RATE_LIMITED, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+    BadGateway: { description: AI_PROVIDER_ERROR, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+    GatewayTimeout: { description: AI_PROVIDER_TIMEOUT, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
+
+  schemas:
+    # ------------------------------------------------------------ common
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, details, traceId]
+          properties:
+            code: { type: string, example: VALIDATION_FAILED }
+            message: { type: string, example: Some fields are invalid. }
+            details:
+              type: array
+              items:
+                type: object
+                required: [field, issue]
+                properties:
+                  field: { type: string, example: budgetCents }
+                  issue: { type: string, example: must be greater than 0 }
+            traceId: { type: string, example: 9d2f6c0a4b1e }
+    PageMeta:
+      type: object
+      required: [page, pageSize, totalItems, totalPages]
+      properties:
+        page: { type: integer, example: 1 }
+        pageSize: { type: integer, example: 20 }
+        totalItems: { type: integer, example: 57 }
+        totalPages: { type: integer, example: 3 }
+
+    # ------------------------------------------------------------ accounts
+    UserRole: { type: string, enum: [CLIENT, BUILDER, ADMIN] }
+    UserStatus: { type: string, enum: [ACTIVE, BLOCKED] }
+    ApprovalStatus: { type: string, enum: [PENDING, APPROVED, REJECTED] }
+    Password: { type: string, minLength: 8, maxLength: 128, description: At least one letter and one digit }
+    UserSummary:
+      type: object
+      required: [id, displayName, role]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string, example: Linh Tran }
+        role: { $ref: "#/components/schemas/UserRole" }
+    Me:
+      type: object
+      required: [id, email, displayName, role, status, builderApprovalStatus, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email, example: client1@agentforge.test }
+        displayName: { type: string, example: Linh Tran }
+        role: { $ref: "#/components/schemas/UserRole" }
+        status: { $ref: "#/components/schemas/UserStatus" }
+        builderApprovalStatus:
+          description: null for non-builders and for builders without a profile
+          oneOf: [ { $ref: "#/components/schemas/ApprovalStatus" }, { type: "null" } ]
+        createdAt: { type: string, format: date-time }
+    AuthResult:
+      type: object
+      required: [accessToken, expiresIn, user]
+      properties:
+        accessToken: { type: string }
+        expiresIn: { type: integer, description: Seconds, example: 900 }
+        user: { $ref: "#/components/schemas/Me" }
+    RegisterInput:
+      type: object
+      required: [email, password, displayName, role]
+      properties:
+        email: { type: string, format: email }
+        password: { $ref: "#/components/schemas/Password" }
+        displayName: { type: string, minLength: 2, maxLength: 80 }
+        role: { type: string, enum: [CLIENT, BUILDER] }
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 1, maxLength: 128 }
+    ForgotPasswordInput:
+      type: object
+      required: [email]
+      properties: { email: { type: string, format: email } }
+    ResetPasswordInput:
+      type: object
+      required: [token, newPassword]
+      properties:
+        token: { type: string }
+        newPassword: { $ref: "#/components/schemas/Password" }
+    UpdateMeInput:
+      type: object
+      description: To change the password, send both currentPassword and newPassword.
+      minProperties: 1
+      dependentRequired:
+        currentPassword: [newPassword]
+        newPassword: [currentPassword]
+      properties:
+        displayName: { type: string, minLength: 2, maxLength: 80 }
+        currentPassword: { type: string }
+        newPassword: { $ref: "#/components/schemas/Password" }
+    PortfolioItem:
+      type: object
+      required: [title, description]
+      properties:
+        title: { type: string, maxLength: 120 }
+        description: { type: string, maxLength: 1000 }
+        url: { type: [string, "null"], format: uri, pattern: "^https://" }
+    BuilderProfileInput:
+      type: object
+      required: [headline, skills, portfolio]
+      properties:
+        headline: { type: string, minLength: 1, maxLength: 120 }
+        bio: { type: [string, "null"], maxLength: 2000 }
+        skills: { type: array, minItems: 1, maxItems: 20, items: { type: string, maxLength: 40 } }
+        portfolio: { type: array, maxItems: 10, items: { $ref: "#/components/schemas/PortfolioItem" } }
+    BuilderProfile:
+      type: object
+      required: [user, headline, bio, skills, portfolio, approvalStatus, ratingAvg, ratingCount, updatedAt]
+      properties:
+        user: { $ref: "#/components/schemas/UserSummary" }
+        headline: { type: string }
+        bio: { type: [string, "null"] }
+        skills: { type: array, items: { type: string } }
+        portfolio: { type: array, items: { $ref: "#/components/schemas/PortfolioItem" } }
+        approvalStatus: { $ref: "#/components/schemas/ApprovalStatus" }
+        ratingAvg: { type: number, minimum: 0, maximum: 5, example: 4.5 }
+        ratingCount: { type: integer, example: 12 }
+        updatedAt: { type: string, format: date-time }
+    BuilderCard:
+      type: object
+      required: [user, headline, skills, ratingAvg, ratingCount]
+      properties:
+        user: { $ref: "#/components/schemas/UserSummary" }
+        headline: { type: string }
+        skills: { type: array, items: { type: string } }
+        ratingAvg: { type: number }
+        ratingCount: { type: integer }
+
+    # ------------------------------------------------------------ requests
+    RequestStatus: { type: string, enum: [DRAFT, PUBLISHED, ASSIGNED, CANCELLED] }
+    FollowUpItem:
+      type: object
+      required: [question, answer]
+      properties:
+        question: { type: string, minLength: 1, example: "Which documents will the agent use to answer?" }
+        answer:
+          oneOf:
+            - { type: string, minLength: 1, maxLength: 1000 }
+            - { type: "null" }
+    Brief:
+      type: object
+      required: [goal, requiredDocuments, sampleQuestions, scope, outOfScope]
+      properties:
+        goal: { type: string, minLength: 1, maxLength: 2000 }
+        requiredDocuments: { type: array, maxItems: 20, items: { type: string, minLength: 1, maxLength: 300 } }
+        sampleQuestions: { type: array, minItems: 1, maxItems: 20, items: { type: string, minLength: 1, maxLength: 300 } }
+        scope: { type: string, minLength: 1, maxLength: 3000 }
+        outOfScope: { type: array, maxItems: 20, items: { type: string, minLength: 1, maxLength: 300 } }
+    RequestCreate:
+      type: object
+      required: [description]
+      properties:
+        description: { type: string, minLength: 20, maxLength: 5000 }
+    AnswersInput:
+      type: object
+      required: [answers]
+      properties:
+        answers:
+          description: One answer per follow-up question, in the same order
+          type: array
+          minItems: 2
+          maxItems: 3
+          items: { type: string, minLength: 1, maxLength: 1000 }
+    RequestUpdate:
+      type: object
+      minProperties: 1
+      properties:
+        title: { type: string, minLength: 1, maxLength: 120 }
+        brief: { $ref: "#/components/schemas/Brief" }
+        budgetCents: { type: integer, minimum: 1 }
+        deadline: { type: string, format: date }
+    Request:
+      type: object
+      required: [id, client, title, description, followUp, brief, budgetCents, deadline, status, proposalCount, publishedAt, createdAt, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        client: { $ref: "#/components/schemas/UserSummary" }
+        title: { type: [string, "null"] }
+        description: { type: string }
+        followUp: { type: array, items: { $ref: "#/components/schemas/FollowUpItem" } }
+        brief: { oneOf: [ { $ref: "#/components/schemas/Brief" }, { type: "null" } ] }
+        budgetCents: { type: [integer, "null"] }
+        deadline: { type: [string, "null"], format: date }
+        status: { $ref: "#/components/schemas/RequestStatus" }
+        proposalCount: { type: integer }
+        publishedAt: { type: [string, "null"], format: date-time }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    # ------------------------------------------------------------ proposals
+    ProposalStatus: { type: string, enum: [SUBMITTED, ACCEPTED, REJECTED, WITHDRAWN] }
+    ProjectStatus: { type: string, enum: [IN_PROGRESS, SUBMITTED, REVISION_REQUESTED, APPROVED, CANCELLED, DISPUTED] }
+    ProposalCreate:
+      type: object
+      required: [coverLetter, priceCents, estimatedDays]
+      properties:
+        coverLetter: { type: string, minLength: 20, maxLength: 3000 }
+        priceCents: { type: integer, minimum: 1 }
+        estimatedDays: { type: integer, minimum: 1, maximum: 365 }
+    Proposal:
+      type: object
+      required: [id, requestId, requestTitle, builder, coverLetter, priceCents, estimatedDays, status, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        requestId: { type: string, format: uuid }
+        requestTitle: { type: string }
+        builder: { $ref: "#/components/schemas/BuilderCard" }
+        coverLetter: { type: string }
+        priceCents: { type: integer }
+        estimatedDays: { type: integer }
+        status: { $ref: "#/components/schemas/ProposalStatus" }
+        createdAt: { type: string, format: date-time }
+    Project:
+      type: object
+      required: [id, requestId, title, client, builder, priceCents, status, revisionCount, revisionsLeft, latestVersionNo, hasOpenReport, createdAt, approvedAt, cancelledAt]
+      properties:
+        id: { type: string, format: uuid }
+        requestId: { type: string, format: uuid }
+        title: { type: string }
+        client: { $ref: "#/components/schemas/UserSummary" }
+        builder: { $ref: "#/components/schemas/UserSummary" }
+        priceCents: { type: integer }
+        status: { $ref: "#/components/schemas/ProjectStatus" }
+        revisionCount: { type: integer, minimum: 0, maximum: 2 }
+        revisionsLeft: { type: integer, minimum: 0, maximum: 2 }
+        latestVersionNo: { type: integer, minimum: 0 }
+        hasOpenReport: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        approvedAt: { type: [string, "null"], format: date-time }
+        cancelledAt: { type: [string, "null"], format: date-time }
+
+    # ------------------------------------------------------------ agents
+    SampleAnswer:
+      type: object
+      required: [question, answer]
+      properties:
+        question: { type: string, minLength: 1, maxLength: 1000 }
+        answer: { type: string, minLength: 1, maxLength: 1000 }
+    HandoffRule:
+      type: object
+      required: [key, condition, message]
+      properties:
+        key: { type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$", maxLength: 40 }
+        condition: { type: string, minLength: 1, maxLength: 500 }
+        message: { type: string, minLength: 1, maxLength: 500 }
+    ActionParameter:
+      type: object
+      required: [name, type, description, required]
+      properties:
+        name: { type: string, pattern: "^[a-zA-Z_][a-zA-Z0-9_]*$", maxLength: 40 }
+        type: { type: string, enum: [string, number, boolean] }
+        description: { type: string, maxLength: 300 }
+        required: { type: boolean }
+    ApiAction:
+      type: object
+      required: [key, name, description, method, url, parameters, mockResponse]
+      properties:
+        key: { type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$", maxLength: 40 }
+        name: { type: string, minLength: 1, maxLength: 80 }
+        description: { type: string, minLength: 1, maxLength: 500, description: When the agent should use this action }
+        method: { type: string, enum: [GET, POST] }
+        url: { type: string, format: uri, pattern: "^https://", maxLength: 500 }
+        parameters: { type: array, maxItems: 10, items: { $ref: "#/components/schemas/ActionParameter" } }
+        mockResponse: { description: "Any JSON value up to 20 KB, returned instead of calling the URL on the platform" }
+    Skill:
+      type: object
+      required: [key, name, whenToUse, instructions, documentIds, apiActions]
+      properties:
+        key: { type: string, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$", maxLength: 40 }
+        name: { type: string, minLength: 1, maxLength: 80 }
+        whenToUse: { type: string, minLength: 1, maxLength: 500 }
+        instructions: { type: string, maxLength: 8000 }
+        documentIds: { type: array, items: { type: string, format: uuid } }
+        apiActions: { type: array, maxItems: 10, items: { $ref: "#/components/schemas/ApiAction" } }
+    AgentConfig:
+      type: object
+      description: Declarative agent configuration. Exported as agent.json. See data-model.md section 5.
+      required: [schemaVersion, name, description, instructions, sampleAnswers, documentIds, handoffRules, apiActions, skills]
+      properties:
+        schemaVersion: { type: integer, const: 1 }
+        name: { type: string, minLength: 1, maxLength: 80 }
+        description: { type: string, maxLength: 500 }
+        instructions: { type: string, maxLength: 8000, description: Must not be empty when the version is submitted }
+        sampleAnswers: { type: array, maxItems: 20, items: { $ref: "#/components/schemas/SampleAnswer" } }
+        documentIds: { type: array, items: { type: string, format: uuid } }
+        handoffRules: { type: array, maxItems: 10, items: { $ref: "#/components/schemas/HandoffRule" } }
+        apiActions: { type: array, maxItems: 10, items: { $ref: "#/components/schemas/ApiAction" } }
+        skills: { type: array, maxItems: 10, items: { $ref: "#/components/schemas/Skill" } }
+    AgentTemplate:
+      type: object
+      required: [id, name, description, config, isActive, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        description: { type: string }
+        config: { $ref: "#/components/schemas/AgentConfig" }
+        isActive: { type: boolean }
+        updatedAt: { type: string, format: date-time }
+    TemplateInput:
+      type: object
+      required: [name, description, config]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        description: { type: string, maxLength: 500 }
+        config: { $ref: "#/components/schemas/AgentConfig" }
+    TemplateUpdate:
+      type: object
+      properties:
+        name: { type: string, minLength: 1, maxLength: 80 }
+        description: { type: string, maxLength: 500 }
+        config: { $ref: "#/components/schemas/AgentConfig" }
+        isActive: { type: boolean }
+    DraftInput:
+      type: object
+      description: Send templateId alone to start from a template (replaces the draft), or config to save the draft.
+      properties:
+        templateId: { type: [string, "null"], format: uuid }
+        config: { $ref: "#/components/schemas/AgentConfig" }
+    AgentVersionSummary:
+      type: object
+      required: [versionNo, status, submittedAt]
+      properties:
+        versionNo: { type: integer, minimum: 1 }
+        status: { type: string, enum: [SUBMITTED, CHANGES_REQUESTED, APPROVED] }
+        submittedAt: { type: string, format: date-time }
+    AgentVersion:
+      allOf:
+        - { $ref: "#/components/schemas/AgentVersionSummary" }
+        - type: object
+          required: [id, projectId, config]
+          properties:
+            id: { type: string, format: uuid }
+            projectId: { type: string, format: uuid }
+            config: { $ref: "#/components/schemas/AgentConfig" }
+    AgentWorkspace:
+      type: object
+      required: [projectId, templateId, draftConfig, latestVersionNo, versions, updatedAt]
+      properties:
+        projectId: { type: string, format: uuid }
+        templateId: { type: [string, "null"], format: uuid }
+        draftConfig: { oneOf: [ { $ref: "#/components/schemas/AgentConfig" }, { type: "null" } ], description: null for the client }
+        latestVersionNo: { type: integer, minimum: 0 }
+        versions: { type: array, items: { $ref: "#/components/schemas/AgentVersionSummary" } }
+        updatedAt: { type: string, format: date-time }
+    Document:
+      type: object
+      required: [id, fileName, contentType, sizeBytes, status, uploadedBy, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        fileName: { type: string, example: price-list.pdf }
+        contentType: { type: string, enum: [application/pdf, text/plain, text/markdown, application/vnd.openxmlformats-officedocument.wordprocessingml.document] }
+        sizeBytes: { type: integer, maximum: 10485760 }
+        status: { type: string, enum: [PROCESSING, READY, FAILED] }
+        uploadedBy: { $ref: "#/components/schemas/UserSummary" }
+        createdAt: { type: string, format: date-time }
+    LibrarySkillCreate:
+      type: object
+      required: [projectId, skillKey]
+      properties:
+        projectId: { type: string, format: uuid }
+        skillKey: { type: string }
+        name: { type: string, minLength: 1, maxLength: 80, description: Defaults to the skill's name }
+    LibrarySkill:
+      type: object
+      required: [id, name, whenToUse, skill, documents, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        whenToUse: { type: string }
+        skill: { $ref: "#/components/schemas/Skill" }
+        documents: { type: array, items: { $ref: "#/components/schemas/Document" } }
+        createdAt: { type: string, format: date-time }
+
+    # ------------------------------------------------------------ testchat
+    ChatSession:
+      type: object
+      required: [id, projectId, versionNo, status, messageCount, messageLimit, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        versionNo: { type: integer }
+        status: { type: string, enum: [OPEN, CLOSED] }
+        messageCount: { type: integer, description: Client messages sent }
+        messageLimit: { type: integer, const: 50 }
+        createdAt: { type: string, format: date-time }
+    Citation:
+      type: object
+      required: [documentId, fileName, chunkIndex, excerpt]
+      properties:
+        documentId: { type: string, format: uuid }
+        fileName: { type: string }
+        chunkIndex: { type: integer }
+        excerpt: { type: string, maxLength: 300 }
+    ActionUse:
+      type: object
+      required: [actionKey, mockResponse]
+      properties:
+        actionKey: { type: string }
+        mockResponse: { description: The configured mock response }
+    ChatMessage:
+      type: object
+      required: [id, role, content, skillKey, citations, actions, handoff, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        role: { type: string, enum: [USER, AGENT] }
+        content: { type: string }
+        skillKey: { type: [string, "null"] }
+        citations: { type: array, items: { $ref: "#/components/schemas/Citation" } }
+        actions: { type: array, items: { $ref: "#/components/schemas/ActionUse" } }
+        handoff: { type: boolean }
+        createdAt: { type: string, format: date-time }
+    ProjectNote:
+      type: object
+      required: [id, author, content, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        author: { $ref: "#/components/schemas/UserSummary" }
+        content: { type: string }
+        createdAt: { type: string, format: date-time }
+
+    # ------------------------------------------------------------ wallet
+    TransactionType: { type: string, enum: [TOPUP, ESCROW_HOLD, ESCROW_RELEASE, PLATFORM_FEE, ESCROW_REFUND, USAGE_CHARGE, USAGE_REVENUE] }
+    Wallet:
+      type: object
+      required: [balanceCents, heldCents, currency]
+      properties:
+        balanceCents: { type: integer, example: 500000 }
+        heldCents: { type: integer, description: Total of the user's escrows in HELD status (clients), example: 150000 }
+        currency: { type: string, const: USD }
+    Transaction:
+      type: object
+      required: [id, type, amountCents, balanceAfterCents, projectId, description, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        type: { $ref: "#/components/schemas/TransactionType" }
+        amountCents: { type: integer, description: "Positive for a credit, negative for a debit", example: -150000 }
+        balanceAfterCents: { type: integer }
+        projectId: { type: [string, "null"], format: uuid }
+        description: { type: string, example: "Payment held for Clinic booking assistant" }
+        user: { $ref: "#/components/schemas/UserSummary", description: Only in admin responses }
+        createdAt: { type: string, format: date-time }
+
+    # ------------------------------------------------------------ delivery
+    ReviewInput:
+      type: object
+      required: [rating]
+      properties:
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        comment: { type: [string, "null"], maxLength: 1000 }
+    Review:
+      type: object
+      required: [id, projectId, reviewer, reviewee, rating, comment, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        reviewer: { $ref: "#/components/schemas/UserSummary" }
+        reviewee: { $ref: "#/components/schemas/UserSummary" }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        comment: { type: [string, "null"] }
+        createdAt: { type: string, format: date-time }
+
+    # ------------------------------------------------------------ hosted agents
+    Deployment:
+      type: object
+      required: [id, projectId, versionNo, publicKey, status, chatUrl, widgetSnippet, welcomeMessage, allowedOrigins, dailyMessageLimit, answersToday, totalAnswers, totalChargedCents, answerPriceCents, lastIssue, lastIssueAt, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        versionNo: { type: integer }
+        publicKey: { type: string, example: agt_8KdQ2pXa7LmN4rT9vW1yZ0 }
+        status: { type: string, enum: [ACTIVE, PAUSED] }
+        chatUrl: { type: string, format: uri, example: "https://agentforge.app/a/agt_8KdQ2pXa7LmN4rT9vW1yZ0" }
+        widgetSnippet: { type: string, example: '<script src="https://agentforge.app/widget.js" data-agent="agt_8KdQ2pXa7LmN4rT9vW1yZ0" async></script>' }
+        welcomeMessage: { type: string }
+        allowedOrigins: { type: array, items: { type: string } }
+        dailyMessageLimit: { type: integer }
+        answersToday: { type: integer }
+        totalAnswers: { type: integer }
+        totalChargedCents: { type: integer }
+        answerPriceCents: { type: integer, example: 5 }
+        lastIssue: { type: [string, "null"], enum: [OUT_OF_CREDIT, DAILY_LIMIT, GLOBAL_LIMIT, null] }
+        lastIssueAt: { type: [string, "null"], format: date-time }
+        createdAt: { type: string, format: date-time }
+    DeploymentUpdate:
+      type: object
+      properties:
+        status: { type: string, enum: [ACTIVE, PAUSED] }
+        welcomeMessage: { type: string, minLength: 1, maxLength: 300 }
+        allowedOrigins: { type: array, maxItems: 10, items: { type: string, pattern: "^https://[a-z0-9.-]+(:[0-9]+)?$" } }
+        dailyMessageLimit: { type: integer, minimum: 1, maximum: 1000 }
+    PublicAgent:
+      type: object
+      required: [name, description, welcomeMessage, available]
+      properties:
+        name: { type: string }
+        description: { type: string }
+        welcomeMessage: { type: string }
+        available: { type: boolean, description: "false when paused, out of credit or over a daily limit" }
+    ConversationStart:
+      type: object
+      required: [channel]
+      properties:
+        channel: { type: string, enum: [LINK, WIDGET] }
+        parentOrigin: { type: [string, "null"], description: Website origin reported by widget.js }
+    ConversationStarted:
+      type: object
+      required: [conversationId, conversationToken, messageLimit]
+      properties:
+        conversationId: { type: string, format: uuid }
+        conversationToken: { type: string, description: Kept in the visitor's browser and sent as X-Conversation-Token }
+        messageLimit: { type: integer, const: 50 }
+    VisitorConversation:
+      type: object
+      required: [id, channel, messageCount, handoffRequested, createdAt, lastMessageAt]
+      properties:
+        id: { type: string, format: uuid }
+        channel: { type: string, enum: [LINK, WIDGET] }
+        parentOrigin: { type: [string, "null"] }
+        messageCount: { type: integer }
+        handoffRequested: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        lastMessageAt: { type: string, format: date-time }
+    VisitorMessage:
+      type: object
+      required: [id, role, content, citations, handoff, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        role: { type: string, enum: [USER, AGENT] }
+        content: { type: string }
+        citations: { type: array, items: { $ref: "#/components/schemas/Citation" } }
+        handoff: { type: boolean }
+        createdAt: { type: string, format: date-time }
+
+    # ------------------------------------------------------------ admin
+    ReportInput:
+      type: object
+      required: [reason, description]
+      properties:
+        reason: { type: string, enum: [NON_DELIVERY, POOR_QUALITY, ABUSE, OTHER] }
+        description: { type: string, minLength: 20, maxLength: 2000 }
+    ResolveInput:
+      type: object
+      required: [resolution, note]
+      properties:
+        resolution: { type: string, enum: [RELEASE, REFUND, DISMISS] }
+        note: { type: string, minLength: 1, maxLength: 2000 }
+    ViolationReport:
+      type: object
+      required: [id, projectId, projectTitle, reporter, reason, description, status, resolution, resolutionNote, createdAt, resolvedAt]
+      properties:
+        id: { type: string, format: uuid }
+        projectId: { type: string, format: uuid }
+        projectTitle: { type: string }
+        reporter: { $ref: "#/components/schemas/UserSummary" }
+        reason: { type: string, enum: [NON_DELIVERY, POOR_QUALITY, ABUSE, OTHER] }
+        description: { type: string }
+        status: { type: string, enum: [OPEN, RESOLVED] }
+        resolution: { type: [string, "null"], enum: [RELEASE, REFUND, DISMISS, null] }
+        resolutionNote: { type: [string, "null"] }
+        createdAt: { type: string, format: date-time }
+        resolvedAt: { type: [string, "null"], format: date-time }

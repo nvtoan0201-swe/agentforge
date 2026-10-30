@@ -7,24 +7,26 @@ Rules for AI coding agents (Claude Code, GitHub Copilot, Cursor, Codex, etc.) an
 - **Course:** CS300 - CSC13002 - Introduction to Software Engineering
 - **Project:** AgentForge, a web marketplace where clients hire builders to create custom AI agents.
 - **Actors:** Client, Builder, Admin.
-- **Core flow:** client describes a need → AI generates a project brief → builders send proposals → client picks a builder and deposits payment into a platform wallet (escrow) → builder configures the agent → client test-chats and approves or requests changes → payment is released to the builder → client downloads the agent and runs it themselves.
+- **Core flow:** client describes a need → AI generates a project brief → builders send proposals → client picks a builder and deposits payment into a platform wallet (escrow) → builder configures the agent → client test-chats and approves or requests changes → payment is released to the builder → the platform hosts the approved agent, and the client shares it with their own customers through a public chat link or a one-line website widget, paying per answer from the simulated wallet (optionally, the client downloads the agent and runs it themselves).
 - **Agent configuration (no-code):** builder starts from a template and fills in forms: instructions, sample answers, uploaded documents, human handoff rules, API actions (with a mock response mode). An agent can be split into skills; each skill is a capability for one kind of task (name, "when to use", its own instructions, documents and actions), loaded only when a question is relevant. Builders save skills to a personal library to reuse in later projects. The whole configuration is stored as JSON, and every submission is a new version.
 - **AI features:** AI brief generation; knowledge-grounded test chat (RAG) that picks the matching skill, searches the client's uploaded documents before answering, and can trigger handoff and API actions.
-- **Out of scope:** hosting or running agents on the platform, real payment gateways, custom code plugins from builders, real-time chat, source code export, a store of ready-made agents, model fine-tuning.
+- **Out of scope:** real payment gateways, custom code plugins from builders, real-time chat, source code export, a store of ready-made agents, model fine-tuning.
 - **Product scope reference:** the "Định hướng sản phẩm" section of `docs/onboarding/README.md` is the single source of truth for the 8 functional groups and the 2 AI features.
 - **Process:** Scrum. Tasks are tracked in Jira with the key `AF`.
 
 If a request conflicts with the scope above, stop and ask instead of expanding the scope.
 
+- **Design baseline:** before writing code, read `docs/analysis-and-design/README.md`. Architecture, modules, data model, API contract, permissions and state machines are fixed there and summarised in principles VI–X of the Spec Kit constitution (`src/.specify/memory/constitution.md`).
+
 ## 2. Repository structure
 
 ```
-src/                       # application source code
+src/                       # application source code: backend/, frontend/, specs/ (Spec Kit features), .specify/
 docs/
   onboarding/              # internal onboarding guides per member (Vietnamese)
   management/              # team contract, sprint documents, evidence
   requirements/            # proposal, app survey, use cases, specs
-  analysis-and-design/     # architecture, diagrams, UI design
+  analysis-and-design/     # architecture, modules, data model, API contract, conventions
   test/                    # test plans, test cases, test reports
   templates/               # document templates
 submissions/               # exported PDFs and zip files per assignment
@@ -49,7 +51,7 @@ submissions/               # exported PDFs and zip files per assignment
 
 - **Never commit API keys, passwords, tokens, or credentials.** Use `.env` (gitignored) and keep only variable names in `.env.example`.
 - Never print secret values in logs, docs, screenshots, or test fixtures.
-- Never hardcode the platform's AI provider key in exported agent packages; exported agents read keys from the client's own `.env`.
+- The platform's AI provider key is used only by the backend (brief generation, test chat and hosted agents). Never send it to the browser and never put it in exported agent packages; exported agents read keys from the client's own `.env`.
 - Outbound HTTP calls made on behalf of agents must allow only `https`, block private and local addresses, and use timeouts and response size limits.
 - If you find a secret already committed, stop and tell the user. Do not try to rewrite history yourself.
 
