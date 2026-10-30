@@ -3,7 +3,7 @@
 **Course:** CS300 - CSC13002 - Introduction to Software Engineering
 **Project Assignment:** PA1-2026 (working name: AgentForge)
 
-AgentForge is a web marketplace where clients hire builders to create custom AI agents. Clients describe their needs and AI turns them into a structured project brief. Builders send proposals, and the client picks one and deposits payment into a simulated platform wallet. The builder configures the agent without coding (instructions, sample answers, uploaded documents, human handoff rules, API actions with mock responses) and can split it into reusable skills saved in a personal skill library. Clients test the agent in a knowledge-grounded chat, approve it or request changes, and payment is then released to the builder. Approved agents are downloaded as ready-to-run packages that clients run themselves with their own API key.
+AgentForge is a web marketplace where clients hire builders to create custom AI agents. Clients describe their needs and AI turns them into a structured project brief. Builders send proposals, and the client picks one and deposits payment into a simulated platform wallet. The builder configures the agent without coding (instructions, sample answers, uploaded documents, human handoff rules, API actions with mock responses) and can split it into reusable skills saved in a personal skill library. Clients test the agent in a knowledge-grounded chat, approve it or request changes, and payment is then released to the builder. Approved agents run on the platform: the client shares them with their own customers through a public chat link or a one-line website widget, and each answer is charged to the client's simulated wallet. Clients can also download a ready-to-run package and run it themselves with their own API key.
 
 **New team members:** start with the onboarding guides in [docs/onboarding/](docs/onboarding/README.md).
 
@@ -72,6 +72,13 @@ All members work as full-stack engineers; roles define who leads each area.
 3. Create a branch `<type>/AF-<id>-<short-desc>` from `main`, e.g. `docs/AF-12-app-survey`.
 4. Start new documents from [docs/templates/section-template.md](docs/templates/section-template.md). Keep `Reviewed by: Nguyễn Văn Toàn` and fill in `Performed by` and `Edited by` under every heading.
 5. Open a pull request and request review from M1 (Nguyễn Văn Toàn). M5 proofreads via PR comments; M1 reviews and merges.
+
+## Spec Kit
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+Spec Kit is configured in `src/` for all 41 project-local integrations supported by version 1.2.2, including Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI and OpenCode. Start your agent in `src/`. Hermes uses a separate per-user installation.
+
+See the [Spec Kit setup guide](docs/onboarding/spec-kit.md) for commands, shared-skill limitations and Hermes setup. From the repository root, verify the configuration with `uv run scripts/setup-speckit.py --check`.
 
 ## Exporting Markdown to PDF
 > Performed by: _ | Reviewed by: _ | Edited by: _

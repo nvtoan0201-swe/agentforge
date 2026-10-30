@@ -1,0 +1,108 @@
+"""Live chat model: the OpenCode Go OpenAI-compatible API through the `openai` SDK.
+
+Rules (architecture.md, Section 5): 30 s timeout, one retry on timeout or HTTP 5xx,
+`AI_MAX_OUTPUT_TOKENS`, temperature 0.2. The provider's JSON mode is not used: the JSON-only
+instruction is added to the prompt, the first JSON object of the reply is parsed, and the model is
+asked once to repair an invalid reply. Prompts and replies are never logged.
+"""
+
+import logging
+
+from openai import APITimeoutError, InternalServerError, OpenAI, OpenAIError
+from openai.types.chat import ChatCompletionMessageParam
+
+from app.shared.ai.json_output import (
+    JSON_ONLY_INSTRUCTION,
+    JSON_REPAIR_INSTRUCTION,
+    extract_first_json_object,
+)
+from app.shared.ai.protocol import ChatMessage, ChatResult, ResponseFormat
+from app.shared.config import Settings
+from app.shared.errors import AppError
+
+logger = logging.getLogger(__name__)
+
+TEMPERATURE = 0.2
+MAX_ATTEMPTS = 2  # the first call and one retry
+
+
+class LiveChatModel:
+    def __init__(self, settings: Settings, client: OpenAI | None = None) -> None:
+        if not (settings.ai_base_url and settings.ai_api_key and settings.ai_model):
+            raise ValueError("AI_MODE=live requires AI_BASE_URL, AI_API_KEY and AI_MODEL")
+        self._model = settings.ai_model
+        self._max_tokens = settings.ai_max_output_tokens
+        self._client = client or OpenAI(
+            base_url=settings.ai_base_url,
+            api_key=settings.ai_api_key.get_secret_value(),
+            timeout=settings.ai_timeout_seconds,
+            max_retries=0,
+        )
+
+    def complete(
+        self, messages: list[ChatMessage], response_format: ResponseFormat = "text"
+    ) -> ChatResult:
+        if response_format == "text":
+            return ChatResult(content=self._call(messages))
+        prompt = _with_json_instruction(messages)
+        reply = self._call(prompt)
+        data = extract_first_json_object(reply)
+        if data is None:
+            logger.warning("AI reply was not valid JSON; asking the model to repair it")
+            repair_prompt = [
+                *prompt,
+                ChatMessage("assistant", reply),
+                ChatMessage("user", JSON_REPAIR_INSTRUCTION),
+            ]
+            reply = self._call(repair_prompt)
+            data = extract_first_json_object(reply)
+        if data is None:
+            logger.error("AI reply was not valid JSON after one repair attempt")
+            raise AppError("AI_PROVIDER_ERROR")
+        return ChatResult(content=reply, data=data)
+
+    def _call(self, messages: list[ChatMessage]) -> str:
+        for attempt in range(1, MAX_ATTEMPTS + 1):
+            try:
+                return self._create_completion(messages)
+            except (APITimeoutError, InternalServerError) as exc:
+                logger.warning(
+                    "AI provider call failed (attempt %d): %s", attempt, type(exc).__name__
+                )
+                if attempt == MAX_ATTEMPTS:
+                    code = (
+                        "AI_PROVIDER_TIMEOUT"
+                        if isinstance(exc, APITimeoutError)
+                        else ("AI_PROVIDER_ERROR")
+                    )
+                    raise AppError(code) from exc
+            except OpenAIError as exc:
+                logger.error("AI provider call failed: %s", type(exc).__name__)
+                raise AppError("AI_PROVIDER_ERROR") from exc
+        raise AssertionError("unreachable")
+
+    def _create_completion(self, messages: list[ChatMessage]) -> str:
+        params: list[ChatCompletionMessageParam] = [
+            {"role": m.role, "content": m.content}  # type: ignore[misc]  # role is a valid literal
+            for m in messages
+        ]
+        response = self._client.chat.completions.create(
+            model=self._model,
+            messages=params,
+            temperature=TEMPERATURE,
+            max_tokens=self._max_tokens,
+        )
+        content = response.choices[0].message.content if response.choices else None
+        if not content:
+            logger.error("AI provider returned an empty reply")
+            raise AppError("AI_PROVIDER_ERROR")
+        return content
+
+
+def _with_json_instruction(messages: list[ChatMessage]) -> list[ChatMessage]:
+    """Append the JSON-only instruction to the first system message (or add one)."""
+    for index, message in enumerate(messages):
+        if message.role == "system":
+            updated = ChatMessage("system", f"{message.content}\n\n{JSON_ONLY_INSTRUCTION}")
+            return [*messages[:index], updated, *messages[index + 1 :]]
+    return [ChatMessage("system", JSON_ONLY_INSTRUCTION), *messages]

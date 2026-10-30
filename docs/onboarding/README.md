@@ -8,7 +8,8 @@ Thư mục này là hướng dẫn nội bộ để mỗi thành viên biết m�
 
 1. Đọc hết file này, đặc biệt mục **Định hướng sản phẩm**. Đây là nguồn chuẩn duy nhất về sản phẩm.
 2. Đọc [AGENTS.md](../../AGENTS.md) và [CONTRIBUTING.md](../../CONTRIBUTING.md).
-3. Mở hướng dẫn của sprint hiện tại (bảng bên dưới) và tìm file của bạn.
+3. Trước khi code (PA3 trở đi): đọc bộ thiết kế [docs/analysis-and-design/](../analysis-and-design/README.md) theo thứ tự trong README của thư mục đó, rồi đọc [spec-kit.md](spec-kit.md). Lý do cần từng tài liệu xem ở [design-before-code.md](design-before-code.md).
+4. Mở hướng dẫn của sprint hiện tại (bảng bên dưới) và tìm file của bạn.
 
 ## Hướng dẫn theo sprint
 
@@ -34,7 +35,7 @@ Mọi người đều làm full-stack. Vai trò chỉ để xác định ai dẫ
 
 AgentForge là sàn web kết nối người thuê cần AI agent với builder tạo agent.
 
-**Luồng chính:** người thuê mô tả nhu cầu → AI tạo brief → builder báo giá → người thuê chọn builder và đặt cọc vào ví → builder cấu hình agent → người thuê chat thử, duyệt hoặc yêu cầu sửa → tiền chuyển cho builder → người thuê tải agent về tự chạy.
+**Luồng chính:** người thuê mô tả nhu cầu → AI tạo brief → builder báo giá → người thuê chọn builder và đặt cọc vào ví → builder cấu hình agent → người thuê chat thử, duyệt hoặc yêu cầu sửa → tiền chuyển cho builder → agent chạy luôn trên nền tảng, người thuê gửi link chat hoặc dán widget vào website cho khách của họ dùng (tùy chọn: tải agent về tự chạy).
 
 **Actor:** Client (người thuê), Builder, Admin.
 
@@ -46,7 +47,7 @@ AgentForge là sàn web kết nối người thuê cần AI agent với builder 
 4. **Agent Configuration (no-code):** builder chọn template rồi cấu hình bằng form: instructions, sample answers, uploaded documents, human handoff rules, API actions (có chế độ mock response). Builder có thể chia agent thành nhiều skill, mỗi skill là một gói năng lực cho một loại việc (tên, "dùng khi nào", hướng dẫn riêng, tài liệu và action riêng), agent chỉ nạp skill khi câu hỏi liên quan. Builder lưu skill vào thư viện cá nhân để dùng lại ở dự án sau. Toàn bộ cấu hình lưu thành JSON, mỗi lần nộp là một phiên bản.
 5. **Test Chat & Approval:** client chat thử phiên bản mới nhất (giới hạn số tin nhắn), duyệt hoặc yêu cầu sửa (tối đa 2 lần); khung ghi chú trao đổi trong dự án thay cho chat realtime.
 6. **Wallet & Escrow (simulated):** ví ảo, nạp tiền demo, giữ tiền khi chọn builder, duyệt thì chuyển 90% cho builder và 10% phí sàn, hủy trước khi nộp thì hoàn tiền, lịch sử giao dịch.
-7. **Delivery & Reviews:** tải agent đã duyệt dưới dạng zip (`agent.json`, `knowledge/`, `run_agent.py`, `requirements.txt`, `.env.example`, `README.md`), khách dùng API key của chính họ; hai bên chấm sao và nhận xét.
+7. **Delivery & Reviews:** agent đã duyệt được host trên nền tảng; người thuê chia sẻ bằng link chat công khai hoặc dán 1 dòng `<script>` widget vào website, không cần code; mỗi câu trả lời trừ tiền ảo trong ví người thuê; người thuê tạm dừng, đặt giới hạn tin nhắn/ngày, xem lượt dùng và hội thoại của khách. Tùy chọn tải zip (`agent.json`, `knowledge/`, `run_agent.py`, `requirements.txt`, `.env.example`, `README.md`) để tự chạy bằng API key của chính họ; hai bên chấm sao và nhận xét.
 8. **Administration:** duyệt/khóa builder, quản lý template, xử lý báo cáo vi phạm và quyết định tiền đang giữ, xem giao dịch.
 
 ### 2 tính năng AI
@@ -56,7 +57,7 @@ AgentForge là sàn web kết nối người thuê cần AI agent với builder 
 
 ### Ngoài phạm vi
 
-KHÔNG được đưa vào bài: host/chạy agent trên nền tảng, cổng thanh toán thật, plugin code tự viết của builder, chat realtime, xuất source code, cửa hàng agent làm sẵn, fine-tune mô hình.
+KHÔNG được đưa vào bài: cổng thanh toán thật, plugin code tự viết của builder, chat realtime, xuất source code, cửa hàng agent làm sẵn, fine-tune mô hình.
 
 ### App khảo sát
 

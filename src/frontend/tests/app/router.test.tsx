@@ -1,0 +1,92 @@
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { http, HttpResponse } from "msw";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import { describe, expect, it } from "vitest";
+
+import { MENU_ITEMS } from "@/app/layouts/menu";
+import { buildRoutes } from "@/app/router";
+import { AuthProvider } from "@/shared/auth/AuthProvider";
+import { resetSession, type SessionUser } from "@/shared/auth/session";
+
+import { makeAuthResult, makeUser } from "../fixtures";
+import { API, server } from "../msw/server";
+
+function renderAt(path: string, user: SessionUser) {
+  server.use(
+    http.post(`${API}/api/v1/auth/refresh`, () =>
+      HttpResponse.json({ data: makeAuthResult("token", user) }),
+    ),
+  );
+  const router = createMemoryRouter(buildRoutes(), { initialEntries: [path] });
+  render(
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>,
+  );
+}
+
+async function menuLabels(): Promise<string[]> {
+  const menu = await screen.findByRole("navigation", { name: "Main menu" });
+  return within(menu)
+    .getAllByRole("link")
+    .map((link) => link.textContent ?? "");
+}
+
+describe("app router", () => {
+  it("shows the client menu", async () => {
+    renderAt("/projects", makeUser("CLIENT"));
+
+    expect(await menuLabels()).toEqual([
+      "Projects",
+      "My requests",
+      "New request",
+      "Wallet",
+      "Account",
+    ]);
+  });
+
+  it("hides approval-only entries from a pending builder", async () => {
+    renderAt("/projects", makeUser("BUILDER", { builderApprovalStatus: "PENDING" }));
+
+    const labels = await menuLabels();
+    expect(labels).not.toContain("Browse requests");
+    expect(labels).toContain("Builder profile");
+  });
+
+  it("shows the admin menu", async () => {
+    renderAt("/admin/builders", makeUser("ADMIN"));
+
+    expect(await menuLabels()).toEqual([
+      "Builder approvals",
+      "Users",
+      "Reports",
+      "Templates",
+      "Transactions",
+      "Account",
+    ]);
+  });
+
+  it("registers a page for every menu entry", async () => {
+    for (const item of MENU_ITEMS) {
+      const role = item.roles[0];
+      if (!role) throw new Error(`Menu item ${item.label} has no role`);
+      renderAt(item.to, makeUser(role));
+      expect(await screen.findByText(/This page is a placeholder/)).toBeInTheDocument();
+      cleanup();
+      resetSession();
+    }
+  });
+
+  it("renders the public chat page without the app layout", async () => {
+    renderAt("/a/agt_abc", makeUser("CLIENT"));
+
+    expect(await screen.findByText(/publicKey: agt_abc/)).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Main menu" })).not.toBeInTheDocument();
+  });
+
+  it("shows the not-found page for unknown paths", async () => {
+    renderAt("/no-such-page", makeUser("CLIENT"));
+
+    expect(await screen.findByText("Page not found")).toBeInTheDocument();
+  });
+});
