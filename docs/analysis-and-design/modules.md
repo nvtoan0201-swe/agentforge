@@ -157,7 +157,7 @@ class RequestService:
 ```
 
 ### 5.3 proposals
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M2 - Dương Văn Phước
 
 ```python
 class ProjectSummary:
@@ -181,6 +181,8 @@ class ProjectService:
     def resolve_dispute(project_id: UUID, outcome: Literal["RELEASE", "REFUND", "DISMISS"]) -> None
         # called by admin; RELEASE requires a submitted version before the dispute
 ```
+
+`mark_submitted` locks the project row, validates its source state and increments `projects.latest_version_no` exactly once when changing the status to `SUBMITTED`. The calling agents service inserts the corresponding immutable version in the same transaction and rolls everything back on failure. Repeating the call while the project is already `SUBMITTED` is invalid and cannot increment the counter. This preserves the existing method signature and avoids a dependency from proposals to agents.
 
 All status methods raise `PROJECT_INVALID_STATE` when the transition is not allowed by [state-machines.md](state-machines.md).
 
