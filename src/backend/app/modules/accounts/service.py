@@ -56,6 +56,9 @@ STUB_CLIENT_ID = UUID("00000000-0000-4000-8000-000000000002")
 STUB_BUILDER_ID = UUID("00000000-0000-4000-8000-000000000003")
 STUB_PENDING_BUILDER_ID = UUID("00000000-0000-4000-8000-000000000004")
 STUB_BLOCKED_CLIENT_ID = UUID("00000000-0000-4000-8000-000000000005")
+# Second client of the shared seed (data-model.md, Section 6); feature 003 owns their published
+# request.
+STUB_CLIENT_OTHER_ID = UUID("00000000-0000-4000-8000-000000000006")
 
 _CREATED_AT = datetime(2026, 10, 23, tzinfo=UTC)
 _STUB_ACCOUNTS: dict[UUID, UserAccount] = {
@@ -97,6 +100,15 @@ _STUB_ACCOUNTS: dict[UUID, UserAccount] = {
             "Blocked Client",
             "CLIENT",
             "BLOCKED",
+            None,
+            _CREATED_AT,
+        ),
+        UserAccount(
+            STUB_CLIENT_OTHER_ID,
+            "client2@agentforge.test",
+            "Client Two",
+            "CLIENT",
+            "ACTIVE",
             None,
             _CREATED_AT,
         ),
