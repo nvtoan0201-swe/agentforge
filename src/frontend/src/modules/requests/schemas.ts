@@ -3,9 +3,7 @@ import { z } from "zod";
 /** `Brief` of api/openapi.yaml. The same limits apply to AI output and to client edits. */
 export const briefSchema = z.object({
   goal: z.string().trim().min(1, "Describe what the agent must achieve.").max(2000),
-  requiredDocuments: z
-    .array(z.string().trim().min(1).max(300))
-    .max(20, "At most 20 documents."),
+  requiredDocuments: z.array(z.string().trim().min(1).max(300)).max(20, "At most 20 documents."),
   sampleQuestions: z
     .array(z.string().trim().min(1).max(300))
     .min(1, "Add at least one sample question.")
@@ -27,10 +25,7 @@ export const descriptionFormSchema = z.object({
 export type DescriptionFormValues = z.infer<typeof descriptionFormSchema>;
 
 export const answersFormSchema = z.object({
-  answers: z
-    .array(z.string().trim().min(1, "Answer this question.").max(1000))
-    .min(2)
-    .max(3),
+  answers: z.array(z.string().trim().min(1, "Answer this question.").max(1000)).min(2).max(3),
 });
 
 export type AnswersFormValues = z.infer<typeof answersFormSchema>;
@@ -62,4 +57,39 @@ export function defaultDeadline(): string {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 14))
     .toISOString()
     .slice(0, 10);
+}
+
+export const EMPTY_BRIEF: BriefValues = {
+  goal: "",
+  requiredDocuments: [],
+  sampleQuestions: [],
+  scope: "",
+  outOfScope: [],
+};
+
+interface StoredBriefFields {
+  title: string | null;
+  brief: BriefValues | null;
+  budgetCents: number | null;
+  deadline: string | null;
+}
+
+/** Form values for a stored request; empty fields get the form's defaults. */
+export function briefFormValues(request: StoredBriefFields): BriefFormValues {
+  return {
+    title: request.title ?? "",
+    brief: request.brief ?? EMPTY_BRIEF,
+    budgetCents: request.budgetCents,
+    deadline: request.deadline ?? defaultDeadline(),
+  };
+}
+
+/** `RequestUpdate` body: every field is sent, and a cleared field is sent as `null`. */
+export function briefUpdateBody(values: BriefFormValues) {
+  return {
+    title: values.title.trim() || null,
+    brief: values.brief,
+    budgetCents: values.budgetCents,
+    deadline: values.deadline || null,
+  };
 }

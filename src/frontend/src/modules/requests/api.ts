@@ -6,6 +6,8 @@ import type { components } from "@/shared/api/schema";
 export type RequestRecord = components["schemas"]["Request"];
 export type RequestStatus = components["schemas"]["RequestStatus"];
 export type RequestSort =
+  | "createdAt"
+  | "-createdAt"
   | "publishedAt"
   | "-publishedAt"
   | "budgetCents"
@@ -31,9 +33,7 @@ export function useRequests(filters: RequestFilters) {
   return useQuery({
     queryKey: listKey(filters),
     queryFn: () =>
-      unwrapPage<RequestRecord>(
-        api.GET("/api/v1/requests", { params: { query: filters } }),
-      ),
+      unwrapPage<RequestRecord>(api.GET("/api/v1/requests", { params: { query: filters } })),
   });
 }
 
@@ -54,9 +54,7 @@ export function useCreateRequest() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (description: string) =>
-      unwrap<RequestRecord>(
-        api.POST("/api/v1/requests", { body: { description } }),
-      ),
+      unwrap<RequestRecord>(api.POST("/api/v1/requests", { body: { description } })),
     onSuccess: (request) => {
       queryClient.setQueryData(detailKey(request.id), request);
       void queryClient.invalidateQueries({ queryKey: ["requests", "list"] });

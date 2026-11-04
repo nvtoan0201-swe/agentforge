@@ -1,6 +1,6 @@
 """API tests for the seven `requests` endpoints (docs/test/003-requests-tests.md)."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from datetime import UTC, datetime, timedelta
 from typing import Any
 from uuid import UUID
@@ -13,10 +13,12 @@ from app.modules.accounts.service import (
     STUB_CLIENT_OTHER_ID,
     STUB_PENDING_BUILDER_ID,
 )
+from app.modules.requests import repository as requests_repository
 from app.modules.requests import service as requests_service
 from app.modules.requests.models import Request
 from app.shared.ai import ChatMessage, ChatResult
 from app.shared.ai.fake import FAKE_BRIEF, FakeChatModel
+from app.shared.ai.protocol import ResponseFormat
 from app.shared.auth import create_access_token
 from app.shared.errors import AppError
 from app.shared.events import RequestCancelled, clear_subscribers, subscribe
@@ -50,7 +52,7 @@ def _answer(
     client: TestClient,
     auth_headers: AuthHeaders,
     request_id: str,
-    answers: list[str | None],
+    answers: Sequence[str | None],
 ) -> Any:
     return client.post(
         f"{PREFIX}/{request_id}/answers",
@@ -75,7 +77,9 @@ class _FixedModel:
     def __init__(self, data: dict[str, Any] | None) -> None:
         self._data = data
 
-    def complete(self, messages: list[ChatMessage], response_format: str = "text") -> ChatResult:
+    def complete(
+        self, messages: list[ChatMessage], response_format: ResponseFormat = "text"
+    ) -> ChatResult:
         return ChatResult(content="{}", data=self._data)
 
 
@@ -83,7 +87,9 @@ class _FailingModel:
     def __init__(self, code: str) -> None:
         self._code = code
 
-    def complete(self, messages: list[ChatMessage], response_format: str = "text") -> ChatResult:
+    def complete(
+        self, messages: list[ChatMessage], response_format: ResponseFormat = "text"
+    ) -> ChatResult:
         raise AppError(self._code)
 
 
@@ -94,7 +100,9 @@ class _FlakyModel:
         self.calls = 0
         self._fake = FakeChatModel()
 
-    def complete(self, messages: list[ChatMessage], response_format: str = "text") -> ChatResult:
+    def complete(
+        self, messages: list[ChatMessage], response_format: ResponseFormat = "text"
+    ) -> ChatResult:
         self.calls += 1
         if self.calls == 1:
             raise AppError("AI_PROVIDER_ERROR")
@@ -375,14 +383,42 @@ def test_empty_update_is_rejected_and_changes_nothing(
     assert stored.title == "Kept title"
 
 
-def test_null_fields_and_unknown_fields_are_rejected(
+def test_null_clears_title_budget_and_deadline(
+    client: TestClient, auth_headers: AuthHeaders
+) -> None:
+    draft = _create(client, auth_headers)
+    client.patch(
+        f"{PREFIX}/{draft['id']}",
+        json={
+            "title": "Old title",
+            "budgetCents": 1_000,
+            "deadline": future_deadline().isoformat(),
+        },
+        headers=auth_headers(),
+    )
+
+    response = client.patch(
+        f"{PREFIX}/{draft['id']}",
+        json={"title": None, "budgetCents": None, "deadline": None},
+        headers=auth_headers(),
+    )
+
+    assert response.status_code == 200, response.text
+    data = response.json()["data"]
+    assert (data["title"], data["budgetCents"], data["deadline"]) == (None, None, None)
+    stored = read_request(UUID(draft["id"]))
+    assert stored is not None
+    assert (stored.title, stored.budget_cents, stored.deadline) == (None, None, None)
+
+
+def test_null_brief_and_unknown_fields_are_rejected(
     client: TestClient, auth_headers: AuthHeaders
 ) -> None:
     draft = _create(client, auth_headers)
 
     null_response = client.patch(
         f"{PREFIX}/{draft['id']}",
-        json={"title": None},
+        json={"brief": None},
         headers=auth_headers(),
     )
     unknown_response = client.patch(
@@ -710,7 +746,7 @@ def test_min_budget_greater_than_max_is_rejected_before_querying(
     def fail_if_called(*args: Any, **kwargs: Any) -> None:
         pytest.fail("repository.list_requests must not run for an invalid budget range")
 
-    monkeypatch.setattr(requests_service.repository, "list_requests", fail_if_called)
+    monkeypatch.setattr(requests_repository, "list_requests", fail_if_called)
 
     response = client.get(
         f"{PREFIX}?minBudgetCents=200&maxBudgetCents=100",
@@ -879,3 +915,39 @@ def test_regenerating_the_brief_keeps_the_client_edited_title(
         "Opening hours",
         "A human request",
     ]
+
+
+def test_list_survives_a_request_whose_client_is_unknown(
+    client: TestClient, auth_headers: AuthHeaders
+) -> None:
+    orphan = create_request(status="PUBLISHED", client_id=UUID(int=999), title="Orphan")
+
+    response = client.get(PREFIX, headers=auth_headers("ADMIN"))
+
+    assert response.status_code == 200, response.text
+    [item] = response.json()["data"]
+    assert item["id"] == str(orphan.id)
+    assert item["client"]["id"] == str(UUID(int=999))
+
+
+def test_client_can_list_newest_drafts_first(client: TestClient, auth_headers: AuthHeaders) -> None:
+    published = create_request(status="PUBLISHED", title="Published first")
+    draft = create_request(status="DRAFT", title="Draft later")
+
+    default = client.get(PREFIX, headers=auth_headers())
+    newest = client.get(f"{PREFIX}?sort=-createdAt", headers=auth_headers())
+
+    assert [item["id"] for item in default.json()["data"]] == [str(published.id), str(draft.id)]
+    assert [item["id"] for item in newest.json()["data"]] == [str(draft.id), str(published.id)]
+
+
+def test_keyword_wildcards_are_not_patterns(client: TestClient, auth_headers: AuthHeaders) -> None:
+    create_request(status="PUBLISHED", title="Bakery assistant")
+
+    underscore = client.get(f"{PREFIX}?q=bak_ry", headers=auth_headers("BUILDER"))
+    percent = client.get(f"{PREFIX}?q=%25", headers=auth_headers("BUILDER"))
+
+    assert underscore.status_code == 200
+    assert underscore.json()["data"] == []
+    assert percent.status_code == 200
+    assert percent.json()["data"] == []

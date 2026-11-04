@@ -76,7 +76,8 @@ export function RequestListPage() {
     ...(keyword ? { q: keyword } : {}),
     ...(minBudget !== null ? { minBudgetCents: minBudget } : {}),
     ...(maxBudget !== null ? { maxBudgetCents: maxBudget } : {}),
-    sort: "-publishedAt" as const,
+    // Clients see their newest requests first, so a new draft is not pushed below published ones.
+    sort: isBuilder ? ("-publishedAt" as const) : ("-createdAt" as const),
   };
 
   const query = useRequests(filters);
@@ -108,7 +109,12 @@ export function RequestListPage() {
     setStatusDraft(undefined);
     setMinBudgetDraft(null);
     setMaxBudgetDraft(null);
-    updateParams({ q: undefined, status: undefined, minBudgetCents: undefined, maxBudgetCents: undefined });
+    updateParams({
+      q: undefined,
+      status: undefined,
+      minBudgetCents: undefined,
+      maxBudgetCents: undefined,
+    });
   }
 
   function goToPage(nextPage: number) {
@@ -231,8 +237,7 @@ export function RequestListPage() {
 }
 
 function RequestCard({ request }: { request: RequestRecord }) {
-  const budget =
-    request.budgetCents !== null ? formatCents(request.budgetCents) : "Budget not set";
+  const budget = request.budgetCents !== null ? formatCents(request.budgetCents) : "Budget not set";
   const deadline = request.deadline ? formatDate(request.deadline) : "Deadline not set";
 
   return (

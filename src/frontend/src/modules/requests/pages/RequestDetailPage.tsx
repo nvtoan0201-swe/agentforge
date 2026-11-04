@@ -4,7 +4,6 @@ import { useForm } from "react-hook-form";
 import { Link, useParams } from "react-router";
 
 import { isApiError } from "@/shared/api/errors";
-import type { components } from "@/shared/api/schema";
 import { useAuth } from "@/shared/auth/AuthProvider";
 import { formatDate, formatDateTime } from "@/shared/lib/dates";
 import { applyServerErrors } from "@/shared/lib/forms";
@@ -26,14 +25,16 @@ import {
   toast,
 } from "@/shared/ui";
 
-import {
-  useCancelRequest,
-  usePublishRequest,
-  useRequest,
-  useUpdateRequest,
-} from "../api";
+import { useCancelRequest, usePublishRequest, useRequest, useUpdateRequest } from "../api";
 import { RequestBriefFields } from "../components/RequestBriefFields";
-import { briefFormSchema, defaultDeadline, type BriefFormValues } from "../schemas";
+import {
+  briefFormSchema,
+  briefFormValues,
+  briefUpdateBody,
+  defaultDeadline,
+  EMPTY_BRIEF,
+  type BriefFormValues,
+} from "../schemas";
 
 export function RequestDetailPage() {
   const { id = "" } = useParams<{ id: string }>();
@@ -50,13 +51,7 @@ export function RequestDetailPage() {
     resolver: zodResolver(briefFormSchema),
     defaultValues: {
       title: "",
-      brief: {
-        goal: "",
-        requiredDocuments: [],
-        sampleQuestions: [],
-        scope: "",
-        outOfScope: [],
-      },
+      brief: EMPTY_BRIEF,
       budgetCents: null,
       deadline: defaultDeadline(),
     },
@@ -97,41 +92,20 @@ export function RequestDetailPage() {
 
   function startEditing() {
     if (!request) return;
-    editForm.reset({
-      title: request.title ?? "",
-      brief: request.brief ?? {
-        goal: "",
-        requiredDocuments: [],
-        sampleQuestions: [],
-        scope: "",
-        outOfScope: [],
-      },
-      budgetCents: request.budgetCents,
-      deadline: request.deadline ?? defaultDeadline(),
-    });
+    editForm.reset(briefFormValues(request));
     setActionError(null);
     setEditing(true);
   }
 
-  function requestBody(values: BriefFormValues) {
-    const body: components["schemas"]["RequestUpdate"] = { brief: values.brief };
-    if (values.title.trim()) body.title = values.title.trim();
-    if (values.budgetCents !== null) body.budgetCents = values.budgetCents;
-    if (values.deadline) body.deadline = values.deadline;
-    return body;
-  }
-
   function handleActionError(error: unknown) {
     if (!applyServerErrors(editForm, error)) {
-      setActionError(
-        isApiError(error) ? error.message : "Something went wrong. Please try again.",
-      );
+      setActionError(isApiError(error) ? error.message : "Something went wrong. Please try again.");
     }
   }
 
   const saveEdit = editForm.handleSubmit((values) => {
     setActionError(null);
-    update.mutate(requestBody(values), {
+    update.mutate(briefUpdateBody(values), {
       onSuccess: () => {
         setEditing(false);
         toast.success("Draft saved");
@@ -179,7 +153,10 @@ export function RequestDetailPage() {
         actions={
           <>
             {canEdit && (
-              <Button variant="secondary" onClick={editing ? () => setEditing(false) : startEditing}>
+              <Button
+                variant="secondary"
+                onClick={editing ? () => setEditing(false) : startEditing}
+              >
                 {editing ? "Stop editing" : "Edit draft"}
               </Button>
             )}
@@ -288,9 +265,7 @@ export function RequestDetailPage() {
               {request.followUp.map((item, index) => (
                 <li key={`${item.question}-${index}`} className="flex flex-col gap-1">
                   <p className="text-body font-medium text-ink">{item.question}</p>
-                  <p className="text-body text-ink-muted">
-                    {item.answer ?? "Not answered yet."}
-                  </p>
+                  <p className="text-body text-ink-muted">{item.answer ?? "Not answered yet."}</p>
                 </li>
               ))}
             </ol>
@@ -321,8 +296,8 @@ export function RequestDetailPage() {
         title="Cancel this request?"
         description={
           <p>
-            Open proposals will be rejected. You cannot reopen this request; create a new one if
-            you still need a builder.
+            Open proposals will be rejected. You cannot reopen this request; create a new one if you
+            still need a builder.
           </p>
         }
         confirmLabel="Cancel request"

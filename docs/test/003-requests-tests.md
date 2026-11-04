@@ -55,3 +55,11 @@ Tests must obtain request and user IDs from fixture helpers. The test clock cont
 | TC-003-026 | API | A draft owner sends an empty update body | `PATCH /requests/{id}` runs | Response is `VALIDATION_FAILED`; request is unchanged |
 | TC-003-027 | Concurrency | A client publishes one request while another transaction cancels it | Both operations lock the request row and run concurrently | Exactly one transition commits; `RequestCancelled` is published only if cancellation wins, never twice |
 | TC-003-028 | Unit | Draft is missing budget, deadline or brief | Caller reads it through `get_request` | Optional summary fields are null without a type violation; `require_published` rejects the draft with `REQUEST_NOT_PUBLISHED` |
+| TC-003-029 | Concurrency | A draft's follow-up questions are being answered | The AI generates the brief | No row lock is held during the AI call; the draft is locked and checked again only to save the result |
+| TC-003-030 | Concurrency | The draft is cancelled in another transaction while the AI generates the brief | The brief is saved | Response is `REQUEST_NOT_EDITABLE`; the cancelled request keeps no brief |
+| TC-003-031 | API | A draft has a title, budget and deadline | Owner sends `PATCH` with `null` for each | All three are cleared; a `null` brief or an unknown field returns `VALIDATION_FAILED` |
+| TC-003-032 | API | A request belongs to a client unknown to `accounts` | Admin lists requests | The list still returns `200`; the request shows the client ID with a placeholder name |
+| TC-003-033 | API | A client owns a published request and a newer draft | Client lists with `sort=-createdAt` | The newer draft comes first |
+| TC-003-034 | API/Database | Published requests exist | Builder searches with `q` containing `_` or `%` | Characters are not treated as patterns; the full-text query can use `ix_requests_search` |
+| TC-003-035 | Frontend | The wizard created a draft | Client goes back, changes the description and continues | The old draft is cancelled before the new one is created |
+| TC-003-036 | Frontend | The brief was generated and edited | Client goes back to the questions and continues without changing answers | The brief is not regenerated and the edits are kept |

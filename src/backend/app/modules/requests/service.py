@@ -4,9 +4,10 @@ The module owns the `requests` table and calls the AI only through `shared.ai.Ch
 imports `proposals`; cancellation is announced with the `RequestCancelled` domain event.
 """
 
+import logging
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
-from typing import cast
+from typing import Any, cast
 from uuid import UUID
 
 from pydantic import ValidationError
@@ -38,6 +39,8 @@ from app.shared.errors import AppError, ErrorDetail
 from app.shared.events import RequestCancelled, publish
 from app.shared.pagination import Page, PageParams
 
+logger = logging.getLogger(__name__)
+
 DRAFT = "DRAFT"
 PUBLISHED = "PUBLISHED"
 ASSIGNED = "ASSIGNED"
@@ -47,6 +50,8 @@ CANCELLED = "CANCELLED"
 # give `requests` a way to count another module's rows. Return zero until proposals exposes a
 # contract-reviewed counter interface.
 PROPOSAL_COUNT = 0
+
+UNKNOWN_CLIENT_NAME = "Unknown client"
 
 
 @dataclass(frozen=True)
@@ -143,7 +148,9 @@ class RequestService:
         body: AnswersInput,
         chat_model: ChatModel | None = None,
     ) -> RequestOut:
-        row = _require_owned_draft(db, request_id, client_id)
+        # The AI call can take up to 30 s, so it runs before the row is locked; the draft is
+        # locked and checked again only to write the result.
+        row = _require_owned_draft(db, request_id, client_id, for_update=False)
         items = _follow_up(row)
         answers = [answer.strip() if answer is not None else "" for answer in body.answers]
         if len(answers) != len(items) or any(not answer for answer in answers):
@@ -159,6 +166,7 @@ class RequestService:
             [item.question for item in items],
             answers,
         )
+        row = _require_owned_draft(db, request_id, client_id)
         row.follow_up = [
             {"question": item.question, "answer": answer}
             for item, answer in zip(items, answers, strict=True)
@@ -182,13 +190,14 @@ class RequestService:
                 "VALIDATION_FAILED",
                 details=[ErrorDetail("deadline", "must be at least tomorrow (UTC)")],
             )
-        if body.title is not None:
+        fields = body.model_fields_set
+        if "title" in fields:
             row.title = body.title
         if body.brief is not None:
             row.brief = body.brief.model_dump(by_alias=True)
-        if body.budget_cents is not None:
+        if "budget_cents" in fields:
             row.budget_cents = body.budget_cents
-        if body.deadline is not None:
+        if "deadline" in fields:
             row.deadline = body.deadline
         repository.save_request(db, row)
         return _to_out(row, UserService().get_user(db, row.client_id))
@@ -271,7 +280,7 @@ class RequestService:
             limit=page.page_size,
         )
         users = UserService().get_users(db, list(dict.fromkeys(row.client_id for row in rows)))
-        items = [_to_out(row, users[row.client_id]) for row in rows]
+        items = [_to_out(row, users.get(row.client_id) or _unknown_client(row)) for row in rows]
         return Page[RequestOut].build(items, total, page)
 
 
@@ -339,15 +348,19 @@ def _not_published() -> AppError:
     )
 
 
-def _require_owned(db: Session, request_id: UUID, client_id: UUID) -> RequestRow:
-    row = repository.get_request(db, request_id, for_update=True)
+def _require_owned(
+    db: Session, request_id: UUID, client_id: UUID, *, for_update: bool = True
+) -> RequestRow:
+    row = repository.get_request(db, request_id, for_update=for_update)
     if row is None or row.client_id != client_id:
         raise AppError("NOT_FOUND")
     return row
 
 
-def _require_owned_draft(db: Session, request_id: UUID, client_id: UUID) -> RequestRow:
-    row = _require_owned(db, request_id, client_id)
+def _require_owned_draft(
+    db: Session, request_id: UUID, client_id: UUID, *, for_update: bool = True
+) -> RequestRow:
+    row = _require_owned(db, request_id, client_id, for_update=for_update)
     if row.status != DRAFT:
         raise AppError(
             REQUEST_NOT_EDITABLE,
@@ -364,7 +377,7 @@ def _follow_up(row: RequestRow) -> list[FollowUpItem]:
         raise AppError("INTERNAL_ERROR") from exc
 
 
-def _brief_from_json(value: dict) -> Brief:
+def _brief_from_json(value: dict[str, Any]) -> Brief:
     try:
         brief = BriefSchema.model_validate(value)
     except ValidationError as exc:
@@ -388,6 +401,13 @@ def _summary(row: RequestRow) -> RequestSummary:
         deadline=row.deadline,
         brief=_brief_from_json(row.brief) if row.brief is not None else None,
     )
+
+
+def _unknown_client(row: RequestRow) -> UserSummary:
+    """Owner placeholder when `accounts` no longer knows the client, so one row cannot break a
+    whole list."""
+    logger.warning("Request %s has an unknown client %s", row.id, row.client_id)
+    return UserSummary(row.client_id, UNKNOWN_CLIENT_NAME, "CLIENT", "ACTIVE")
 
 
 def _to_out(row: RequestRow, client: UserSummary) -> RequestOut:
@@ -432,10 +452,10 @@ def _is_complete(row: RequestRow) -> bool:
     if row.brief is None:
         return False
     try:
-        brief = BriefSchema.model_validate(row.brief)
+        BriefSchema.model_validate(row.brief)
     except ValidationError:
         return False
-    return bool(brief.goal and brief.scope and brief.sample_questions)
+    return True
 
 
 def _tomorrow_utc() -> date:

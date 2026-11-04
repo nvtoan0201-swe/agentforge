@@ -1,24 +1,15 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { useForm, type UseFormReturn } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 
 import { isApiError } from "@/shared/api/errors";
-import type { components } from "@/shared/api/schema";
 import { applyServerErrors } from "@/shared/lib/forms";
-import {
-  Button,
-  FormError,
-  Page,
-  PageHeader,
-  Spinner,
-  TextArea,
-  toast,
-  Wizard,
-} from "@/shared/ui";
+import { Button, FormError, Page, PageHeader, Spinner, TextArea, toast, Wizard } from "@/shared/ui";
 
 import {
   useAnswerQuestions,
+  useCancelRequest,
   useCreateRequest,
   usePublishRequest,
   useUpdateRequest,
@@ -28,7 +19,10 @@ import { RequestBriefFields } from "../components/RequestBriefFields";
 import {
   answersFormSchema,
   briefFormSchema,
+  briefFormValues,
+  briefUpdateBody,
   defaultDeadline,
+  EMPTY_BRIEF,
   descriptionFormSchema,
   tomorrowIso,
   type AnswersFormValues,
@@ -42,27 +36,18 @@ const STEPS = [
   { id: "brief", label: "Review the brief" },
 ];
 
-const EMPTY_BRIEF: BriefFormValues["brief"] = {
-  goal: "",
-  requiredDocuments: [],
-  sampleQuestions: [],
-  scope: "",
-  outOfScope: [],
-};
-
 function messageFor(error: unknown): string {
   return isApiError(error)
     ? error.message
     : "We could not reach the AI service. Check your connection and try again.";
 }
 
-function resetBrief(form: UseFormReturn<BriefFormValues>, request: RequestRecord) {
-  form.reset({
-    title: request.title ?? "",
-    brief: request.brief ?? EMPTY_BRIEF,
-    budgetCents: request.budgetCents,
-    deadline: request.deadline ?? defaultDeadline(),
-  });
+function sameAnswers(request: RequestRecord, answers: string[]): boolean {
+  return (
+    request.brief !== null &&
+    request.followUp.length === answers.length &&
+    request.followUp.every((item, index) => item.answer === answers[index]?.trim())
+  );
 }
 
 export function NewRequestPage() {
@@ -91,11 +76,13 @@ export function NewRequestPage() {
   });
 
   const createRequest = useCreateRequest();
+  const cancelDraft = useCancelRequest(created?.id ?? "");
   const answerQuestions = useAnswerQuestions(created?.id ?? "");
   const updateRequest = useUpdateRequest(created?.id ?? "");
   const publishRequest = usePublishRequest(created?.id ?? "");
   const pending =
     createRequest.isPending ||
+    cancelDraft.isPending ||
     answerQuestions.isPending ||
     updateRequest.isPending ||
     publishRequest.isPending;
@@ -106,11 +93,25 @@ export function NewRequestPage() {
       setStep(1);
       return;
     }
-    createRequest.mutate(description, {
-      onSuccess: (request) => {
-        setCreated(request);
-        answersForm.reset({ answers: request.followUp.map(() => "") });
-        setStep(1);
+    const createDraft = () =>
+      createRequest.mutate(description, {
+        onSuccess: (request) => {
+          setCreated(request);
+          answersForm.reset({ answers: request.followUp.map(() => "") });
+          setStep(1);
+        },
+        onError: (error) => setAiError(messageFor(error)),
+      });
+    if (!created) {
+      createDraft();
+      return;
+    }
+    // The description changed: the old draft's questions no longer apply, so cancel it instead of
+    // leaving an orphan draft behind.
+    cancelDraft.mutate(undefined, {
+      onSuccess: () => {
+        setCreated(null);
+        createDraft();
       },
       onError: (error) => setAiError(messageFor(error)),
     });
@@ -122,10 +123,15 @@ export function NewRequestPage() {
       return;
     }
     setAiError(null);
+    if (sameAnswers(created, answers)) {
+      // Nothing changed since the brief was generated; keep the client's edits.
+      setStep(2);
+      return;
+    }
     answerQuestions.mutate(answers, {
       onSuccess: (request) => {
         setCreated(request);
-        resetBrief(briefForm, request);
+        briefForm.reset(briefFormValues(request));
         setStep(2);
       },
       onError: (error) => setAiError(messageFor(error)),
@@ -138,18 +144,10 @@ export function NewRequestPage() {
     }
   }
 
-  function draftBody(values: BriefFormValues): components["schemas"]["RequestUpdate"] {
-    const body: components["schemas"]["RequestUpdate"] = { brief: values.brief };
-    if (values.title.trim()) body.title = values.title.trim();
-    if (values.budgetCents !== null) body.budgetCents = values.budgetCents;
-    if (values.deadline) body.deadline = values.deadline;
-    return body;
-  }
-
   const saveDraft = briefForm.handleSubmit((values) => {
     if (!created) return;
     setActionError(null);
-    updateRequest.mutate(draftBody(values), {
+    updateRequest.mutate(briefUpdateBody(values), {
       onSuccess: () => toast.success("Draft saved"),
       onError: handleActionError,
     });
@@ -177,7 +175,7 @@ export function NewRequestPage() {
     }
     if (!valid) return;
 
-    updateRequest.mutate(draftBody(values), {
+    updateRequest.mutate(briefUpdateBody(values), {
       onSuccess: () => {
         publishRequest.mutate(undefined, {
           onSuccess: (request) => {
@@ -245,11 +243,7 @@ export function NewRequestPage() {
             {actionError && <FormError errors={[actionError]} />}
             <RequestBriefFields form={briefForm} />
             <div className="flex justify-end">
-              <Button
-                variant="secondary"
-                disabled={pending}
-                onClick={() => void saveDraft()}
-              >
+              <Button variant="secondary" disabled={pending} onClick={() => void saveDraft()}>
                 Save draft
               </Button>
             </div>

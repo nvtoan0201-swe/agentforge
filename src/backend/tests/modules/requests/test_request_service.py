@@ -5,7 +5,7 @@ import time
 from typing import Any
 
 import pytest
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
 from app.modules.accounts.service import STUB_CLIENT_ID
@@ -15,6 +15,7 @@ from app.modules.requests.schemas import AnswersInput, RequestCreate
 from app.modules.requests.service import RequestService
 from app.shared.ai import ChatMessage, ChatResult
 from app.shared.ai.fake import FakeChatModel
+from app.shared.ai.protocol import ResponseFormat
 from app.shared.db import session_scope
 from app.shared.errors import AppError
 from app.shared.events import RequestCancelled, clear_subscribers, subscribe
@@ -31,7 +32,9 @@ class _FixedModel:
     def __init__(self, data: dict[str, Any] | None) -> None:
         self._data = data
 
-    def complete(self, messages: list[ChatMessage], response_format: str = "text") -> ChatResult:
+    def complete(
+        self, messages: list[ChatMessage], response_format: ResponseFormat = "text"
+    ) -> ChatResult:
         return ChatResult(content="{}", data=self._data)
 
 
@@ -333,3 +336,86 @@ def test_publish_and_cancel_are_serialized_and_publish_one_event(
         publisher.join(timeout=5)
         canceller.join(timeout=5)
         clear_subscribers()
+
+
+class _RowLockProbeModel(FakeChatModel):
+    """Checks, while the AI is "working", whether another transaction can lock the request row."""
+
+    def __init__(self, request_id: Any) -> None:
+        self._request_id = request_id
+        self.row_was_free: bool | None = None
+
+    def complete(
+        self, messages: list[ChatMessage], response_format: ResponseFormat = "text"
+    ) -> ChatResult:
+        with session_scope() as other:
+            locked = other.execute(
+                text("SELECT id FROM requests WHERE id = :id FOR UPDATE NOWAIT"),
+                {"id": self._request_id},
+            )
+            self.row_was_free = locked.first() is not None
+        return super().complete(messages, response_format=response_format)
+
+
+class _CancelDuringAiModel(FakeChatModel):
+    """Cancels the draft in another transaction while the brief is being generated."""
+
+    def __init__(self, request_id: Any) -> None:
+        self._request_id = request_id
+
+    def complete(
+        self, messages: list[ChatMessage], response_format: ResponseFormat = "text"
+    ) -> ChatResult:
+        with session_scope() as other:
+            RequestService().cancel_request(other, STUB_CLIENT_ID, self._request_id)
+        return super().complete(messages, response_format=response_format)
+
+
+def _answers() -> AnswersInput:
+    return AnswersInput(answers=["Customers", "Our price list", "When they ask for a refund"])
+
+
+def test_answer_questions_does_not_hold_the_row_lock_during_the_ai_call(db: Session) -> None:
+    request = create_request(status="DRAFT")
+    model = _RowLockProbeModel(request.id)
+
+    with session_scope() as session:
+        RequestService().answer_questions(
+            session, STUB_CLIENT_ID, request.id, _answers(), chat_model=model
+        )
+
+    assert model.row_was_free is True
+
+
+def test_answer_questions_discards_the_brief_when_the_draft_changed_during_the_ai_call(
+    db: Session,
+) -> None:
+    request = create_request(status="DRAFT")
+
+    with session_scope() as session, pytest.raises(AppError) as error:
+        RequestService().answer_questions(
+            session,
+            STUB_CLIENT_ID,
+            request.id,
+            _answers(),
+            chat_model=_CancelDuringAiModel(request.id),
+        )
+
+    assert error.value.code == "REQUEST_NOT_EDITABLE"
+    with session_scope() as session:
+        stored = session.get(Request, request.id)
+        assert stored is not None
+        assert stored.status == "CANCELLED"
+        assert stored.brief is None
+
+
+def test_keyword_search_uses_the_full_text_index(db: Session) -> None:
+    add_request(db, status="PUBLISHED", title="Bakery assistant")
+    db.execute(text("SET LOCAL enable_seqscan = off"))
+
+    statement = select(Request.id).where(repository._matches_keywords("bakery"))
+    compiled = statement.compile(db.get_bind())
+    explained = db.connection().exec_driver_sql(f"EXPLAIN {compiled}", compiled.params)
+    plan = [row[0] for row in explained]
+
+    assert any("ix_requests_search" in line for line in plan), plan

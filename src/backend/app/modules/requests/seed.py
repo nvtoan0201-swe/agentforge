@@ -4,6 +4,7 @@ IDs are deterministic UUIDv5 values because the `proposals` seed refers to the t
 requests: `uuid5(NAMESPACE_URL, "agentforge:request:<key>")`.
 """
 
+from collections.abc import Mapping
 from datetime import UTC, date, datetime, timedelta
 from uuid import NAMESPACE_URL, UUID, uuid5
 
@@ -114,7 +115,7 @@ def _published_request(
     client_id: UUID,
     title: str,
     description: str,
-    brief: dict[str, object],
+    brief: Mapping[str, object],
 ) -> Request:
     now = datetime.now(UTC)
     return Request(
@@ -129,7 +130,7 @@ def _published_request(
                 "answer": "The documents listed in the brief.",
             },
         ],
-        brief=brief,
+        brief=dict(brief),
         budget_cents=150_000,
         deadline=_future_deadline(now),
         status="PUBLISHED",

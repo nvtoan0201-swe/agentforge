@@ -1,13 +1,6 @@
 import { Controller, type UseFormReturn } from "react-hook-form";
 
-import {
-  DateInput,
-  FormRow,
-  MoneyInput,
-  TagInput,
-  TextArea,
-  TextField,
-} from "@/shared/ui";
+import { DateInput, FormRow, MoneyInput, TagInput, TextArea, TextField } from "@/shared/ui";
 
 import { tomorrowIso, type BriefFormValues } from "../schemas";
 
