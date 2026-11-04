@@ -78,7 +78,7 @@ Rules:
 | `/proposals` | My proposals | proposals | Builder |
 | `/projects` | My projects | proposals | Client, builder |
 | `/projects/:id` | Project overview: status, actions and links to the project pages below | proposals | Member |
-| `/projects/:id/agent` | No-code agent editor | agents | Builder (member) |
+| `/projects/:id/agent` | No-code agent editor for the builder; read-only list of submitted versions for the client (`?version=N` opens one) | agents | Member |
 | `/projects/:id/documents` | Project documents | agents | Member |
 | `/projects/:id/chat` | Test chat, approve, request changes, project notes | testchat | Member (chat, approve and request changes: client) |
 | `/projects/:id/delivery` | Hosted agent: share link, copy widget code, pause or resume, settings, usage, visitor conversations; download package; write review | delivery | Member, after approval (hosted agent: client only) |

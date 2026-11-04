@@ -1,21 +1,28 @@
 """Public interface of `agents` (modules.md, Section 5.4).
 
-STUB - replaced by feature 006. Every project has one fixed submitted version with one document;
-the runtime returns a fixed answer that cites that document.
+`AgentRuntime` answers one question with one submitted version, using `shared/ai/agent_core.py`
+for the steps, prompt and JSON protocol of architecture.md, Section 5.1. `TEST` mode returns each
+action's mock response; `LIVE` mode is implemented by feature 009 (hosted agents).
 """
 
-import uuid
+import logging
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Any, Literal
 from uuid import UUID
 
 from sqlalchemy.orm import Session
 
-RuntimeMode = Literal["TEST", "LIVE"]
+from app.modules.agents import errors, repository, rules
+from app.modules.agents.config_schema import AgentConfig
+from app.modules.agents.models import AgentVersion as AgentVersionRow
+from app.shared.ai import ChatModel, Embedder, agent_core, get_chat_model, get_embedder
+from app.shared.errors import AppError
+from app.shared.storage import get_storage
 
-STUB_DOCUMENT_ID = UUID("00000000-0000-4000-8000-000000000201")
-STUB_DOCUMENT_TEXT = "Sunrise Clinic is open 8:00-17:00, Monday to Saturday."
+logger = logging.getLogger(__name__)
+
+RuntimeMode = Literal["TEST", "LIVE"]
 
 
 @dataclass(frozen=True)
@@ -23,7 +30,7 @@ class AgentVersion:
     id: UUID
     project_id: UUID
     version_no: int
-    config: dict[str, Any]  # AgentConfig (data-model.md, Section 5), typed by feature 006
+    config: AgentConfig  # validated JSON, data-model.md, Section 5
     submitted_at: datetime
 
 
@@ -71,51 +78,126 @@ class AgentAnswer:
     handoff_key: str | None = None
 
 
-def _stub_config() -> dict[str, Any]:
-    return {
-        "schemaVersion": 1,
-        "name": "Clinic Booking Assistant",
-        "description": "Answers questions about opening hours.",
-        "instructions": "You are a polite assistant for Sunrise Clinic.",
-        "sampleAnswers": [],
-        "documentIds": [str(STUB_DOCUMENT_ID)],
-        "handoffRules": [],
-        "apiActions": [],
-        "skills": [],
-    }
-
-
 class AgentService:
     def get_latest_version(self, db: Session, project_id: UUID) -> AgentVersion:
-        return self.get_version(db, project_id, 1)
+        agent = repository.get_agent(db, project_id)
+        if agent is None or agent.latest_version_no == 0:
+            raise errors.no_version()
+        return self.get_version(db, project_id, agent.latest_version_no)
 
     def get_version(self, db: Session, project_id: UUID, version_no: int) -> AgentVersion:
-        return AgentVersion(
-            id=uuid.uuid5(uuid.NAMESPACE_URL, f"agent-version/{project_id}/{version_no}"),
-            project_id=project_id,
-            version_no=version_no,
-            config=_stub_config(),
-            submitted_at=datetime(2026, 10, 23, tzinfo=UTC),
-        )
+        agent = repository.get_agent(db, project_id)
+        row = repository.get_version(db, agent.id, version_no) if agent else None
+        if row is None:
+            raise AppError("NOT_FOUND")
+        return _version(project_id, row)
 
     def get_document_files(self, db: Session, version_id: UUID) -> list[DocumentFile]:
-        return [DocumentFile("opening-hours.txt", STUB_DOCUMENT_TEXT.encode())]
+        """The original files of every document the version references, for the package."""
+        config = _version_config(db, version_id)
+        storage = get_storage()
+        rows = {row.id: row for row in repository.get_documents(db, config.all_document_ids())}
+        return [
+            DocumentFile(rows[d].file_name, storage.read(rows[d].storage_key))
+            for d in config.all_document_ids()
+            if d in rows
+        ]
 
 
 class KnowledgeService:
+    def __init__(self, embedder: Embedder | None = None) -> None:
+        self._embedder = embedder
+
     def search(
         self, db: Session, version_id: UUID, query: str, skill_key: str | None, top_k: int = 8
     ) -> list[Chunk]:
-        return [Chunk(STUB_DOCUMENT_ID, "opening-hours.txt", 0, STUB_DOCUMENT_TEXT)][:top_k]
+        """The `top_k` chunks closest to `query` among the documents of the agent and of the
+        selected skill, closest first."""
+        config = _version_config(db, version_id)
+        document_ids = list(config.document_ids)
+        skill = next((s for s in config.skills if s.key == skill_key), None)
+        if skill is not None:
+            document_ids += skill.document_ids
+        if not document_ids:
+            return []
+        [embedding] = (self._embedder or get_embedder()).embed([query])
+        rows = repository.search_chunks(db, list(dict.fromkeys(document_ids)), embedding, top_k)
+        return [
+            Chunk(chunk.document_id, file_name, chunk.chunk_index, chunk.content)
+            for chunk, file_name in rows
+        ]
 
 
 class AgentRuntime:
+    def __init__(
+        self, chat_model: ChatModel | None = None, knowledge: KnowledgeService | None = None
+    ) -> None:
+        self._chat_model = chat_model
+        self._knowledge = knowledge or KnowledgeService()
+
     def answer(
         self, db: Session, version_id: UUID, history: list[Turn], question: str, mode: RuntimeMode
     ) -> AgentAnswer:
-        citation = Citation(STUB_DOCUMENT_ID, "opening-hours.txt", 0, STUB_DOCUMENT_TEXT)
-        return AgentAnswer(
-            content="We are open 8:00-17:00, Monday to Saturday.",
-            skill_key=None,
-            citations=[citation],
-        )
+        """Raises AI_PROVIDER_ERROR or AI_PROVIDER_TIMEOUT when the model fails."""
+        if mode == "LIVE":
+            raise NotImplementedError("LIVE mode is implemented by feature 009 (shared/net.py)")
+        config = _version_config(db, version_id)
+        found: dict[str, Chunk] = {}
+
+        def search(query: str, skill_key: str | None) -> list[agent_core.KnowledgeChunk]:
+            chunks = self._knowledge.search(
+                db, version_id, query, skill_key, agent_core.TOP_K_CHUNKS
+            )
+            found.clear()
+            found.update({f"K{i}": chunk for i, chunk in enumerate(chunks, start=1)})
+            return [agent_core.KnowledgeChunk(label, c.content) for label, c in found.items()]
+
+        try:
+            reply = agent_core.answer_question(
+                self._chat_model or get_chat_model(),
+                config.to_json(),
+                [agent_core.ConversationTurn(t.question, t.answer) for t in history],
+                question,
+                search,
+                _mock_action,
+            )
+        except agent_core.AgentProtocolError as exc:
+            logger.warning("Agent version %s: the model broke the protocol: %s", version_id, exc)
+            raise AppError("AI_PROVIDER_ERROR") from exc
+        return _agent_answer(reply, found)
+
+
+def _mock_action(action: dict[str, Any], parameters: dict[str, Any]) -> agent_core.ActionOutcome:
+    """TEST mode: return the configured mock response; no HTTP call is sent."""
+    return agent_core.ActionOutcome(action["key"], action.get("mockResponse"), ok=True)
+
+
+def _agent_answer(reply: agent_core.AgentReply, chunks: dict[str, Chunk]) -> AgentAnswer:
+    citations = [
+        Citation(c.document_id, c.file_name, c.chunk_index, c.content)
+        for c in (chunks[label] for label in reply.used_chunks if label in chunks)
+    ]
+    return AgentAnswer(
+        content=reply.answer,
+        skill_key=reply.skill_key,
+        citations=citations,
+        actions=[ActionUse(a.action_key, a.response, a.ok) for a in reply.actions],
+        handoff_key=reply.handoff_key,
+    )
+
+
+def _version_config(db: Session, version_id: UUID) -> AgentConfig:
+    row = repository.get_version_by_id(db, version_id)
+    if row is None:
+        raise AppError("NOT_FOUND")
+    return rules.stored_config(row.config)
+
+
+def _version(project_id: UUID, row: AgentVersionRow) -> AgentVersion:
+    return AgentVersion(
+        id=row.id,
+        project_id=project_id,
+        version_no=row.version_no,
+        config=rules.stored_config(row.config),
+        submitted_at=row.submitted_at,
+    )

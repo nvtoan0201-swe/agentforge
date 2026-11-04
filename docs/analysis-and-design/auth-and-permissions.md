@@ -125,7 +125,7 @@ Legend: ✅ allowed, **own** = only on the user's own resource, **member** = onl
 
 | Action | Endpoint | Client | Builder | Admin |
 |---|---|---|---|---|
-| List active templates | `GET /templates` | | approved | ✅ |
+| List or view active templates | `GET /templates`, `GET /templates/{id}` | | approved | ✅ |
 | Create, edit, deactivate templates | `POST /templates`, `PATCH /templates/{id}` | | | ✅ |
 | View agent draft and versions | `GET /projects/{id}/agent`, `GET /projects/{id}/agent/versions/{no}` | member (versions only) | member | ✅ |
 | Edit draft, import skill, submit version | `PUT /projects/{id}/agent/draft`, `POST /projects/{id}/agent/skills/import`, `POST /projects/{id}/agent/submit` | | member | |
