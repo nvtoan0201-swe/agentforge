@@ -16,6 +16,7 @@ import { API, server } from "../msw/server";
 const IMPLEMENTED_PAGES: Record<string, string> = {
   "/requests": "My requests",
   "/requests/new": "Describe your need",
+  "/skills": "Skill library",
 };
 
 function renderAt(path: string, user: SessionUser) {
@@ -23,6 +24,7 @@ function renderAt(path: string, user: SessionUser) {
     http.post(`${API}/api/v1/auth/refresh`, () =>
       HttpResponse.json({ data: makeAuthResult("token", user) }),
     ),
+    http.get(`${API}/api/v1/skills`, () => HttpResponse.json({ data: [] })),
     http.get(`${API}/api/v1/requests`, () =>
       HttpResponse.json({
         data: [],
@@ -94,9 +96,7 @@ describe("app router", () => {
           ? "Browse requests"
           : IMPLEMENTED_PAGES[item.to];
       if (heading) {
-        expect(
-          await screen.findByRole("heading", { level: 1, name: heading }),
-        ).toBeInTheDocument();
+        expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
       } else {
         expect(await screen.findByText(/This page is a placeholder/)).toBeInTheDocument();
       }

@@ -8,6 +8,23 @@ Quy trình chung xem [README.md](README.md).
 
 > Feature lớn nhất. Nên tách làm 2–3 PR trên cùng branch task: (a) DB, schema, template, draft, version, skill; (b) tài liệu và tìm kiếm; (c) runtime. Runtime (6.6) nằm trên **đường găng** của 008 và 009.
 
+## Trạng thái và quyết định khi triển khai
+
+Feature đã được code trên branch `feat/agent-configuration` (2026-11-04). Những điểm tài liệu thiết kế chưa nói rõ được chốt như sau; 008 và 009 dựa vào chúng:
+
+- **File trong module:** ngoài các file chuẩn có `config_schema.py` (`AgentConfig`), `documents.py` (đọc chữ, cắt chunk, làm sạch tên file), `rules.py` (quyền project, kiểm tra cấu hình, copy tài liệu), `workspace_service.py`, `document_service.py`, `library_service.py`. Module khác chỉ dùng `service.py`.
+- **Draft rỗng** có `name = "Untitled agent"` và `instructions` rỗng. Draft được phép thiếu `instructions`; nộp version thì bắt buộc (`AGENT_CONFIG_INVALID`, field `config.instructions`).
+- **Template** không được tham chiếu tài liệu (`documentIds` của agent và skill phải rỗng), vì tài liệu thuộc từng project.
+- **Draft** chỉ được tham chiếu tài liệu chưa xóa của chính project; sai thì `AGENT_CONFIG_INVALID` chỉ đúng đường dẫn, ví dụ `config.skills[0].documentIds[0]`.
+- **Upload** commit transaction trước khi trả response, vì background task đọc dòng `documents` bằng session riêng. Lỗi đọc file hoặc lỗi embedding đều chuyển tài liệu sang `FAILED`.
+- **Tìm kiếm** bật `hnsw.iterative_scan = strict_order` (pgvector 0.8) để lọc theo tài liệu của version mà vẫn đủ `top_k`.
+- **Xóa skill trong thư viện** xóa hẳn tài liệu và file của thư viện; project đã import vẫn giữ bản copy riêng. `AGENT_DOCUMENT_IN_USE` chưa dùng vì xóa tài liệu project là soft delete.
+- **Handler sự kiện** khóa version mới nhất; nếu version không ở trạng thái nguồn thì ném `PROJECT_INVALID_STATE` (không có version thì `AGENT_NO_VERSION`) để rollback transition của project.
+- **`AgentRuntime(chat_model=None, knowledge=None)`** và **`KnowledgeService(embedder=None)`** nhận model/embedder để test; mặc định dùng `shared/ai`. Model trả JSON sai giao thức thì `AI_PROVIDER_ERROR`. `mode="LIVE"` ném `NotImplementedError` cho 009.
+- **Trang `/projects/:id/agent`** mở cho cả client: builder thấy trình chỉnh sửa, client chỉ xem các version đã nộp (`?version=N`). `frontend-architecture.md` mục 3 đã cập nhật.
+- **Seed** dùng ID project UUIDv5 `agentforge:project:client2-builder1` và `agentforge:project:client1-builder2` (`data-model.md` mục 6); seed `proposals` (005) phải tạo project với đúng các ID này.
+- **Test:** `backend/tests/modules/agents/`, `backend/tests/shared/ai/test_agent_core.py`, `frontend/tests/modules/agents/`; test plan ở `docs/test/006-agents-tests.md`. Test tìm kiếm theo nghĩa dùng model thật (tự tải lần đầu).
+
 ## Đọc trước
 
 - [data-model.md](../../analysis-and-design/data-model.md): mục 3.4 (bảng agents), **mục 5 (`AgentConfig` và giới hạn từng trường)**, mục 6 (seed)
@@ -147,7 +164,7 @@ Constraints:
 - `agent_core.py` import code của platform (DB, FastAPI). File này phải chạy được một mình trong runner.
 
 ## Checklist trước PR
-- [ ] 16 endpoint đúng `openapi.yaml`
-- [ ] `agent_core.py` chỉ import thư viện chuẩn và `ChatModel` protocol
-- [ ] Runtime test bằng fake model pass; thử AI thật một lần nếu có key
+- [x] 16 endpoint đúng `openapi.yaml`
+- [x] `agent_core.py` chỉ import thư viện chuẩn và `ChatModel` protocol
+- [ ] Runtime test bằng fake model pass; thử AI thật một lần nếu có key (fake model pass; chưa thử AI thật)
 - [ ] Báo người làm 008 và 009 rằng `AgentRuntime` (TEST) đã có

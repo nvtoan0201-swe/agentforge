@@ -8,9 +8,10 @@ import { SkillLibraryPage } from "./pages/SkillLibraryPage";
 export const agentsRoutes: ModuleRoutes = {
   app: [
     {
+      // Builders edit the draft; clients see the submitted versions read-only.
       path: "/projects/:id/agent",
       element: (
-        <RequireRole roles={["BUILDER"]}>
+        <RequireRole roles={["CLIENT", "BUILDER"]}>
           <AgentEditorPage />
         </RequireRole>
       ),
