@@ -81,21 +81,22 @@ Constraints:
 
 ### 3.2 Backend AI hỏi lại và sinh brief 🟡
 - `POST /requests`: gọi AI sinh 2–3 câu hỏi (`follow_up` với `answer = null`) trước khi insert. Chỉ tạo request `DRAFT` sau khi câu hỏi hợp lệ. Nếu AI lỗi thì không có request row; frontend giữ nguyên mô tả đã nhập và cho gửi lại cùng payload.
-- `POST /requests/{id}/answers`: thiếu câu trả lời thì `REQUEST_QUESTIONS_UNANSWERED`; đủ thì gọi AI sinh `{"suggestedTitle": string, "brief": Brief}`. Validate `suggestedTitle` dài 1–120 ký tự và validate `brief` bằng schema `Brief`; chỉ lưu answers, brief và title sau khi output hợp lệ. Chỉ điền title từ `suggestedTitle` khi title hiện tại đang rỗng; không ghi đè title client đã sửa. Lỗi AI giữ nguyên request và dữ liệu trả lời đã có từ trước.
+- `POST /requests/{id}/answers`: thiếu câu trả lời thì `REQUEST_QUESTIONS_UNANSWERED`; đủ thì gọi AI sinh `{"suggestedTitle": string, "brief": Brief}`. Validate `suggestedTitle` dài 1–120 ký tự và validate `brief` bằng schema `Brief`; chỉ lưu answers, brief và title sau khi output hợp lệ. Chỉ điền title từ `suggestedTitle` khi title hiện tại đang rỗng; không ghi đè title client đã sửa. Lỗi AI giữ nguyên request và dữ liệu trả lời đã có từ trước. Gọi AI khi **chưa** khóa row; sau khi AI trả lời mới khóa lại row, kiểm tra vẫn `DRAFT` rồi ghi.
 - Prompt nằm trong `modules/requests/prompts.py`, nói rõ cấu trúc JSON mong muốn. Viết bằng tiếng Anh, yêu cầu brief cùng ngôn ngữ với mô tả của client.
 - AI lỗi thì trả `AI_PROVIDER_ERROR` hoặc `AI_PROVIDER_TIMEOUT`, dữ liệu đã lưu không mất.
 
 ### 3.3 Backend quản lý request 🟢
 - Mọi thao tác ghi lên request (`PATCH`, publish, cancel, `mark_assigned`) khóa request row trước khi kiểm tra trạng thái. Publish/cancel đồng thời vì thế chỉ một transition thắng và event hủy không phát lặp.
-- `PATCH /requests/{id}`: body phải có ít nhất một field; chỉ khi `DRAFT` (`REQUEST_NOT_EDITABLE`); kiểm tra budget > 0, deadline ít nhất là ngày mai theo ngày UTC.
+- `PATCH /requests/{id}`: body phải có ít nhất một field; chỉ khi `DRAFT` (`REQUEST_NOT_EDITABLE`); kiểm tra budget > 0, deadline ít nhất là ngày mai theo ngày UTC. Gửi `null` cho `title`, `budgetCents` hoặc `deadline` để xóa giá trị; `brief` không được `null`.
 - `POST /publish`: thiếu title, budget hoặc deadline, hoặc `brief` thiếu field, có `goal`/`scope` rỗng hay không có sample question thì `REQUEST_INCOMPLETE`; đặt `published_at`.
 - `POST /cancel`: từ `DRAFT` hoặc `PUBLISHED` sang `CANCELLED`, phát `RequestCancelled`.
-- `GET /requests`: client thấy request của mình; builder đã duyệt thấy request `PUBLISHED`; admin thấy tất cả. Lọc theo `status`, `minBudgetCents`, `maxBudgetCents`, `q`; nếu có cả hai budget bound thì `minBudgetCents <= maxBudgetCents`, sai trả `VALIDATION_FAILED`; phân trang; sort theo `openapi.yaml`.
+- `GET /requests`: client thấy request của mình; builder đã duyệt thấy request `PUBLISHED`; admin thấy tất cả. Lọc theo `status`, `minBudgetCents`, `maxBudgetCents`, `q`; nếu có cả hai budget bound thì `minBudgetCents <= maxBudgetCents`, sai trả `VALIDATION_FAILED`; phân trang; sort theo `openapi.yaml` (trang "My requests" của client dùng `-createdAt` để draft mới nằm đầu). `q` tìm full-text bằng đúng biểu thức của index `ix_requests_search`, không dùng `ILIKE`.
 - `GET /requests/{id}`: builder chỉ xem được request `PUBLISHED` hoặc request đã giao cho mình; không có quyền thì `NOT_FOUND`.
 - `RequestService` thật: `get_request` trả `RequestSummary` với các field bắt buộc-có-thể-null; `require_published` khóa row và trả `PublishedRequestSummary` đã non-null sau khi kiểm tra (`REQUEST_NOT_PUBLISHED`); `mark_assigned` chuyển `PUBLISHED` sang `ASSIGNED`, gọi trong transaction của 005.
 
 ### 3.4 Frontend wizard 🟡
 - 3 bước, có thanh tiến trình, quay lại được. Trong lúc AI xử lý thì hiện `Spinner` và khóa nút.
+- Quay lại bước 1 và đổi mô tả: hủy draft cũ (`POST /requests/{id}/cancel`) rồi mới tạo draft mới. Quay lại bước 2 mà không đổi câu trả lời: không gọi lại `/answers`, giữ chỉnh sửa brief.
 - Lỗi AI: hiện thông báo và nút thử lại, giữ nguyên nội dung đã nhập.
 - Bước 3: sửa brief (goal, danh sách tài liệu, câu hỏi mẫu, scope, out-of-scope), `MoneyInput` cho ngân sách, `DateInput` cho hạn chót, nút lưu nháp và nút đăng.
 

@@ -94,9 +94,7 @@ describe("app router", () => {
           ? "Browse requests"
           : IMPLEMENTED_PAGES[item.to];
       if (heading) {
-        expect(
-          await screen.findByRole("heading", { level: 1, name: heading }),
-        ).toBeInTheDocument();
+        expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
       } else {
         expect(await screen.findByText(/This page is a placeholder/)).toBeInTheDocument();
       }

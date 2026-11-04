@@ -1411,12 +1411,13 @@ export interface components {
             /** @description One answer per follow-up question, in the same order */
             answers: string[];
         };
+        /** @description Partial update of a DRAFT. null clears title, budgetCents or deadline; publishing still requires them. brief cannot be null. */
         RequestUpdate: {
-            title?: string;
+            title?: string | null;
             brief?: components["schemas"]["Brief"];
-            budgetCents?: number;
+            budgetCents?: number | null;
             /** Format: date */
-            deadline?: string;
+            deadline?: string | null;
         };
         Request: {
             /** Format: uuid */
@@ -2217,7 +2218,7 @@ export interface operations {
                 minBudgetCents?: number;
                 maxBudgetCents?: number;
                 deadlineBefore?: string;
-                sort?: "publishedAt" | "-publishedAt" | "budgetCents" | "-budgetCents" | "deadline" | "-deadline";
+                sort?: "createdAt" | "-createdAt" | "publishedAt" | "-publishedAt" | "budgetCents" | "-budgetCents" | "deadline" | "-deadline";
             };
             header?: never;
             path?: never;

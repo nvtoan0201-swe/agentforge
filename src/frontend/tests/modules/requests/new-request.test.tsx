@@ -83,4 +83,84 @@ describe("NewRequestPage", () => {
     expect(await screen.findByRole("heading", { name: "Answer questions" })).toBeInTheDocument();
     expect(screen.getByLabelText("Who will use the agent?")).toBeInTheDocument();
   });
+
+  it("cancels the old draft when the description changes", async () => {
+    const user = userEvent.setup();
+    const calls: string[] = [];
+    server.use(
+      http.post(`${API}/api/v1/requests`, async ({ request: httpRequest }) => {
+        const body = (await httpRequest.json()) as { description: string };
+        calls.push(`create:${body.description}`);
+        const id = calls.length === 1 ? request.id : "00000000-0000-0000-0000-000000000009";
+        return HttpResponse.json({ data: { ...request, id, description: body.description } });
+      }),
+      http.post(`${API}/api/v1/requests/:requestId/cancel`, ({ params }) => {
+        calls.push(`cancel:${String(params.requestId)}`);
+        return HttpResponse.json({ data: { ...request, status: "CANCELLED" } });
+      }),
+    );
+
+    renderPage();
+    const first = "I need an assistant for customer support.";
+    await user.type(screen.getByLabelText("Your need"), first);
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await screen.findByRole("heading", { name: "Answer questions" });
+
+    await user.click(screen.getByRole("button", { name: "Back" }));
+    await user.type(screen.getByLabelText("Your need"), " Also bookings.");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await screen.findByRole("heading", { name: "Answer questions" });
+
+    expect(calls).toEqual([
+      `create:${first}`,
+      `cancel:${request.id}`,
+      `create:${first} Also bookings.`,
+    ]);
+  });
+
+  it("keeps brief edits when the answers did not change", async () => {
+    const user = userEvent.setup();
+    let answerCalls = 0;
+    const answered: components["schemas"]["Request"] = {
+      ...request,
+      title: "Support assistant",
+      followUp: [
+        { question: "Who will use the agent?", answer: "Customers" },
+        { question: "Which documents should it use?", answer: "Price list" },
+      ],
+      brief: {
+        goal: "Answer customer questions.",
+        requiredDocuments: [],
+        sampleQuestions: ["When are you open?"],
+        scope: "Support questions.",
+        outOfScope: [],
+      },
+    };
+    server.use(
+      http.post(`${API}/api/v1/requests`, () => HttpResponse.json({ data: request })),
+      http.post(`${API}/api/v1/requests/:requestId/answers`, () => {
+        answerCalls += 1;
+        return HttpResponse.json({ data: answered });
+      }),
+    );
+
+    renderPage();
+    await user.type(
+      screen.getByLabelText("Your need"),
+      "I need an assistant for customer support.",
+    );
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.type(await screen.findByLabelText("Who will use the agent?"), "Customers");
+    await user.type(screen.getByLabelText("Which documents should it use?"), "Price list");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+
+    const title = await screen.findByLabelText("Title");
+    await user.clear(title);
+    await user.type(title, "Edited title");
+    await user.click(screen.getByRole("button", { name: "Back" }));
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+
+    expect(await screen.findByLabelText("Title")).toHaveValue("Edited title");
+    expect(answerCalls).toBe(1);
+  });
 });

@@ -15,6 +15,8 @@ from app.shared.schemas import CamelModel
 RequestStatus = Literal["DRAFT", "PUBLISHED", "ASSIGNED", "CANCELLED"]
 
 RequestSort = Literal[
+    "createdAt",
+    "-createdAt",
     "publishedAt",
     "-publishedAt",
     "budgetCents",
@@ -61,6 +63,9 @@ class AnswersInput(CamelModel):
 
 
 class RequestUpdate(CamelModel):
+    """A partial update of a draft. `null` clears `title`, `budgetCents` or `deadline`; publishing
+    still requires them. `brief` cannot be cleared."""
+
     model_config = ConfigDict(extra="forbid")
 
     title: Annotated[
@@ -74,8 +79,8 @@ class RequestUpdate(CamelModel):
     def require_at_least_one_value(self) -> "RequestUpdate":
         if not self.model_fields_set:
             raise ValueError("at least one field must be provided")
-        if any(getattr(self, name) is None for name in self.model_fields_set):
-            raise ValueError("provided fields must not be null")
+        if "brief" in self.model_fields_set and self.brief is None:
+            raise ValueError("brief must not be null")
         return self
 
 

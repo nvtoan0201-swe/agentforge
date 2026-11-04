@@ -10,6 +10,12 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from app.shared.db import Base, TimestampsMixin, UuidPrimaryKeyMixin
 
+# Full-text document of `ix_requests_search`; keyword filtering must use the same expression.
+SEARCH_CONFIG = "english"
+SEARCH_DOCUMENT = (
+    f"to_tsvector('{SEARCH_CONFIG}', coalesce(title, '') || ' ' || coalesce(brief->>'goal', ''))"
+)
+
 
 class Request(UuidPrimaryKeyMixin, TimestampsMixin, Base):
     __tablename__ = "requests"
@@ -44,9 +50,7 @@ class Request(UuidPrimaryKeyMixin, TimestampsMixin, Base):
         Index("ix_requests_status_published_at", "status", text("published_at DESC")),
         Index(
             "ix_requests_search",
-            text(
-                "to_tsvector('english', coalesce(title, '') || ' ' || coalesce(brief->>'goal', ''))"
-            ),
+            text(SEARCH_DOCUMENT),
             postgresql_using="gin",
         ),
     )
