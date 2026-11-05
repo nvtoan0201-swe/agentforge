@@ -388,7 +388,7 @@ Index on `approval_status`.
 Indexes: `(status, published_at desc)` for browsing, `client_id`, and a GIN full-text index on `title || brief.goal` for keyword filtering.
 
 ### 3.3 proposals
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M2 - Dương Văn Phước
 
 **`proposals`**
 
@@ -417,9 +417,12 @@ Unique `(request_id, builder_id)`: a builder sends at most one proposal per requ
 | `status` | text | yes | `IN_PROGRESS`, `SUBMITTED`, `REVISION_REQUESTED`, `APPROVED`, `CANCELLED`, `DISPUTED` |
 | `status_before_dispute` | text | no | Restored when a report is dismissed |
 | `revision_count` | int | yes | Default 0, maximum 2 |
+| `latest_version_no` | int | yes | Default 0, nonnegative. Number of committed submissions; incremented only by `ProjectService.mark_submitted` |
 | `approved_at`, `cancelled_at` | timestamptz | no | |
 
 Indexes: `client_id`, `builder_id`, `status`.
+
+`projects.latest_version_no` supplies the existing API field `Project.latestVersionNo` without reading agent-owned tables. It starts at 0 and increases by one for each successful submission, in the same transaction as the agent version insert. A failed submission rolls back both changes. Requests for changes, approvals, cancellations and dispute resolutions do not change this counter. Feature 006 must keep it consistent with its own version number; the approved seed project must have a counter of 1 matching its seeded version, while the in-progress seed project has a counter of 0. The counter is never derived from `revision_count`, because requesting a revision does not submit a new version.
 
 ### 3.4 agents
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
