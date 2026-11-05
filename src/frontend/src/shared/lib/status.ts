@@ -16,6 +16,7 @@ export const STATUS_TONE = {
   IN_PROGRESS: "progress",
   ASSIGNED: "progress",
   HELD: "progress",
+  PENDING: "warning",
   REVISION_REQUESTED: "warning",
   CHANGES_REQUESTED: "warning",
   APPROVED: "success",

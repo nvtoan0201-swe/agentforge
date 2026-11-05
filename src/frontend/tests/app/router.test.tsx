@@ -18,12 +18,21 @@ const IMPLEMENTED_PAGES: Record<string, string> = {
   "/requests/new": "Describe your need",
   "/skills": "Skill library",
   "/wallet": "Wallet",
+  "/account": "Account settings",
+  "/builder/profile": "My builder profile",
 };
 
 function renderAt(path: string, user: SessionUser) {
   server.use(
     http.post(`${API}/api/v1/auth/refresh`, () =>
       HttpResponse.json({ data: makeAuthResult("token", user) }),
+    ),
+    http.get(`${API}/api/v1/users/me`, () => HttpResponse.json({ data: user })),
+    http.get(`${API}/api/v1/builders/:userId`, () =>
+      HttpResponse.json(
+        { error: { code: "NOT_FOUND", message: "Not found.", details: [], traceId: "t" } },
+        { status: 404 },
+      ),
     ),
     http.get(`${API}/api/v1/skills`, () => HttpResponse.json({ data: [] })),
     http.get(`${API}/api/v1/wallet`, () =>
