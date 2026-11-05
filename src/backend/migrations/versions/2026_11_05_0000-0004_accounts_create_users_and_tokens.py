@@ -1,7 +1,7 @@
 """accounts: create users and tokens
 
 Revision ID: 0004
-Revises: 0003
+Revises: 50e6155b1ea4
 Create Date: 2026-11-05 00:00:00
 
 Creates the four tables owned by `accounts` (data-model.md, Section 3.1): `users`,
@@ -15,7 +15,7 @@ from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision: str = "0004"
-down_revision: str | None = "0003"
+down_revision: str | None = "50e6155b1ea4"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
