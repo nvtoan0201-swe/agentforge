@@ -1,4 +1,5 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { http, HttpResponse } from "msw";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { describe, expect, it } from "vitest";
@@ -11,17 +12,36 @@ import { resetSession, type SessionUser } from "@/shared/auth/session";
 import { makeAuthResult, makeUser } from "../fixtures";
 import { API, server } from "../msw/server";
 
+/** Menu entries whose module is implemented and no longer renders PlaceholderPage. */
+const IMPLEMENTED_PAGES: Record<string, string> = {
+  "/requests": "My requests",
+  "/requests/new": "Describe your need",
+  "/skills": "Skill library",
+};
+
 function renderAt(path: string, user: SessionUser) {
   server.use(
     http.post(`${API}/api/v1/auth/refresh`, () =>
       HttpResponse.json({ data: makeAuthResult("token", user) }),
     ),
+    http.get(`${API}/api/v1/skills`, () => HttpResponse.json({ data: [] })),
+    http.get(`${API}/api/v1/requests`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
+    ),
   );
   const router = createMemoryRouter(buildRoutes(), { initialEntries: [path] });
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
   render(
-    <AuthProvider>
-      <RouterProvider router={router} />
-    </AuthProvider>,
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
+    </QueryClientProvider>,
   );
 }
 
@@ -71,7 +91,15 @@ describe("app router", () => {
       const role = item.roles[0];
       if (!role) throw new Error(`Menu item ${item.label} has no role`);
       renderAt(item.to, makeUser(role));
-      expect(await screen.findByText(/This page is a placeholder/)).toBeInTheDocument();
+      const heading =
+        item.to === "/requests" && role === "BUILDER"
+          ? "Browse requests"
+          : IMPLEMENTED_PAGES[item.to];
+      if (heading) {
+        expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
+      } else {
+        expect(await screen.findByText(/This page is a placeholder/)).toBeInTheDocument();
+      }
       cleanup();
       resetSession();
     }

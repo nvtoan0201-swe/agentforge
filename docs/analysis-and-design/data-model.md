@@ -465,7 +465,7 @@ Indexes: `client_id`, `builder_id`, `status`.
 
 Check: exactly one of `project_id` and `library_skill_id` is set. At most 20 non-deleted documents per project.
 
-**`document_chunks`**: `id`, `document_id` (FK), `chunk_index`, `content` (about 400 characters with 80 characters of overlap, see ADR-004 in [architecture.md](architecture.md)), `embedding vector(384)`. HNSW index on `embedding` with cosine distance.
+**`document_chunks`**: `id`, `document_id` (FK), `chunk_index`, `content` (about 400 characters with 80 characters of overlap, see ADR-004 in [architecture.md](architecture.md)), `embedding vector(384)`. HNSW index on `embedding` with cosine distance. Searches filter by the version's documents, so they run with `hnsw.iterative_scan = strict_order` (pgvector 0.8 or later); otherwise the filter could leave fewer than `top_k` rows.
 
 **`library_skills`**: `id`, `builder_id` (FK), `name` (unique per builder), `when_to_use`, `config` (one `Skill` object, Section 5). Documents of the skill are stored in `documents` with `library_skill_id`.
 
@@ -653,6 +653,6 @@ The seed script `src/backend/scripts/seed.py` creates the same data on every mac
 
 Each module adds its own seed function in `backend/app/modules/<module>/seed.py`, and `seed.py` calls them in dependency order.
 
-Runtime rows use UUIDv4 as defined in Section 1. Seed rows that other modules must reference use deterministic UUIDv5 values derived from a documented seed key, for example `uuid5(NAMESPACE_URL, "agentforge:request:client1-draft")`. The same logical key produces the same ID on every machine, so later seed steps can reference earlier rows without querying non-unique display fields.
+Runtime rows use UUIDv4 as defined in Section 1. Seed rows that other modules must reference use deterministic UUIDv5 values derived from a documented seed key, for example `uuid5(NAMESPACE_URL, "agentforge:request:client1-draft")`. The same logical key produces the same ID on every machine, so later seed steps can reference earlier rows without querying non-unique display fields. The two projects use `agentforge:project:client2-builder1` (`IN_PROGRESS`) and `agentforge:project:client1-builder2` (`APPROVED`); the `proposals` seed creates them with these IDs and the `agents` seed attaches the draft agent and the approved version to them.
 
 Every seed step is idempotent. It checks its stable natural keys before inserting or moving money. In particular, the proposals seed skips an existing project with the same `request_id`; it never calls `hold` or `release` again for a project whose escrow already exists. Running the complete seed twice must produce the same rows and balances.

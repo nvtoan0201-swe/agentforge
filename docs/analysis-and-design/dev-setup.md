@@ -57,7 +57,7 @@ npm run gen:api                      # generates types from openapi.yaml
 npm run dev                          # http://localhost:5173
 ```
 
-The first upload of a document downloads the embedding model (about 220 MB) into `FASTEMBED_CACHE_DIR`. It is downloaded only once.
+The first seed run (or the first document upload, or the first `pytest` run) downloads the embedding model (about 220 MB) into `FASTEMBED_CACHE_DIR`. It is downloaded only once.
 
 Sign in with any seed account from [data-model.md](data-model.md), Section 6, using the `SEED_PASSWORD` from your `.env`.
 

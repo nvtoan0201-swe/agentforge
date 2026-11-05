@@ -199,7 +199,7 @@ paths:
         - { name: minBudgetCents, in: query, schema: { type: integer, minimum: 0 } }
         - { name: maxBudgetCents, in: query, schema: { type: integer, minimum: 0 } }
         - { name: deadlineBefore, in: query, schema: { type: string, format: date } }
-        - { name: sort, in: query, schema: { type: string, enum: [publishedAt, -publishedAt, budgetCents, -budgetCents, deadline, -deadline], default: -publishedAt } }
+        - { name: sort, in: query, schema: { type: string, enum: [createdAt, -createdAt, publishedAt, -publishedAt, budgetCents, -budgetCents, deadline, -deadline], default: -publishedAt } }
       responses:
         "200":
           description: Page of requests
@@ -1242,12 +1242,13 @@ components:
           items: { type: string, minLength: 1, maxLength: 1000 }
     RequestUpdate:
       type: object
+      description: Partial update of a DRAFT. null clears title, budgetCents or deadline; publishing still requires them. brief cannot be null.
       minProperties: 1
       properties:
-        title: { type: string, minLength: 1, maxLength: 120 }
+        title: { type: [string, "null"], minLength: 1, maxLength: 120 }
         brief: { $ref: "#/components/schemas/Brief" }
-        budgetCents: { type: integer, minimum: 1 }
-        deadline: { type: string, format: date }
+        budgetCents: { type: [integer, "null"], minimum: 1 }
+        deadline: { type: [string, "null"], format: date }
     Request:
       type: object
       required: [id, client, title, description, followUp, brief, budgetCents, deadline, status, proposalCount, publishedAt, createdAt, updatedAt]
