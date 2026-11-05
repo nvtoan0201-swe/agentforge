@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID
 
-from sqlalchemy import BigInteger, Select, cast, func, select
+from sqlalchemy import BigInteger, Select, cast, func, select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -45,7 +45,7 @@ def ensure_platform_wallet(db: Session) -> None:
     statement = (
         insert(Wallet)
         .values(id=uuid.uuid4(), user_id=None, kind="PLATFORM", balance_cents=0)
-        .on_conflict_do_nothing(index_elements=[Wallet.kind], index_where=Wallet.kind == "PLATFORM")
+        .on_conflict_do_nothing(index_elements=[Wallet.kind], index_where=text("kind = 'PLATFORM'"))
     )
     db.execute(statement)
 

@@ -12,7 +12,7 @@ export const proposalsRoutes: ModuleRoutes = {
     {
       path: "/requests/:id/proposals",
       element: (
-        <RequireRole roles={["CLIENT"]}>
+        <RequireRole roles={["CLIENT", "ADMIN"]}>
           <CompareProposalsPage />
         </RequireRole>
       ),
@@ -36,7 +36,7 @@ export const proposalsRoutes: ModuleRoutes = {
     {
       path: "/projects",
       element: (
-        <RequireRole roles={["CLIENT", "BUILDER"]}>
+        <RequireRole roles={["CLIENT", "BUILDER", "ADMIN"]}>
           <ProjectListPage />
         </RequireRole>
       ),
@@ -44,7 +44,7 @@ export const proposalsRoutes: ModuleRoutes = {
     {
       path: "/projects/:id",
       element: (
-        <RequireRole roles={["CLIENT", "BUILDER"]}>
+        <RequireRole roles={["CLIENT", "BUILDER", "ADMIN"]}>
           <ProjectOverviewPage />
         </RequireRole>
       ),
