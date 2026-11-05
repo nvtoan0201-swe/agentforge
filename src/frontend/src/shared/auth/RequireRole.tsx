@@ -48,14 +48,32 @@ export function RequireRole({ roles, approvedBuilder = false, children }: Requir
   return children;
 }
 
+interface RedirectLocationState {
+  from?: { pathname?: string; search?: string };
+}
+
 /** Guest-only pages (sign in, register, password reset) send signed-in users to their home. */
 export function RequireGuest({ children }: { children: ReactNode }) {
   const { status, user } = useAuth();
+  const location = useLocation();
 
   if (status === "loading") {
     return <Spinner label="Loading" />;
   }
   if (user !== null) {
+    const state = location.state as RedirectLocationState | null;
+    const fromPath = state?.from?.pathname;
+    const fromSearch = state?.from?.search ?? "";
+    if (fromPath && fromPath !== SIGN_IN_PATH) {
+      return <Navigate to={`${fromPath}${fromSearch}`} replace />;
+    }
+    if (
+      location.pathname === "/register" &&
+      user.role === "BUILDER" &&
+      user.builderApprovalStatus === null
+    ) {
+      return <Navigate to="/builder/profile" replace />;
+    }
     return <Navigate to={homePathFor(user.role)} replace />;
   }
   return children;
