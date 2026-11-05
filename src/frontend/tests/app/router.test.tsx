@@ -15,6 +15,8 @@ import { API, server } from "../msw/server";
 /** Menu entries whose module is implemented and no longer renders PlaceholderPage. */
 const IMPLEMENTED_PAGES: Record<string, string> = {
   "/requests": "My requests",
+  "/projects": "Projects",
+  "/proposals": "My proposals",
   "/requests/new": "Describe your need",
   "/skills": "Skill library",
   "/wallet": "Wallet",
@@ -33,6 +35,18 @@ function renderAt(path: string, user: SessionUser) {
         { error: { code: "NOT_FOUND", message: "Not found.", details: [], traceId: "t" } },
         { status: 404 },
       ),
+    ),
+    http.get(`${API}/api/v1/projects`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
+    ),
+    http.get(`${API}/api/v1/proposals/mine`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
     ),
     http.get(`${API}/api/v1/skills`, () => HttpResponse.json({ data: [] })),
     http.get(`${API}/api/v1/wallet`, () =>
