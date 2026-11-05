@@ -8,13 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.modules.accounts.service import (
-    STUB_ADMIN_ID,
-    STUB_BLOCKED_CLIENT_ID,
-    STUB_BUILDER_ID,
-    STUB_CLIENT_ID,
-    STUB_PENDING_BUILDER_ID,
-)
+from app.modules.accounts.service import UserService
 from app.modules.wallet.events import register_handlers
 from app.modules.wallet.models import Transaction, Wallet
 from app.modules.wallet.seed import SEED_CLIENT_BALANCE_CENTS, seed
@@ -176,12 +170,15 @@ def test_a_negative_balance_is_rejected_by_the_database(db: Session) -> None:
 
 
 def test_seed_funds_clients_once_and_creates_the_platform_wallet(db: Session) -> None:
+    users = UserService().list_users(db, None, None, None, 1, 100).data
+    client_ids = [user.id for user in users if user.role == "CLIENT"]
+
     seed(db)
     seed(db)
 
-    for client_id in (STUB_CLIENT_ID, STUB_BLOCKED_CLIENT_ID):
-        assert balance_of(db, client_id) == SEED_CLIENT_BALANCE_CENTS
-    for other_id in (STUB_ADMIN_ID, STUB_BUILDER_ID, STUB_PENDING_BUILDER_ID):
-        assert balance_of(db, other_id) == 0
+    assert client_ids
+    for user in users:
+        expected = SEED_CLIENT_BALANCE_CENTS if user.role == "CLIENT" else 0
+        assert balance_of(db, user.id) == expected
     assert platform_balance(db) == 0
-    assert count_transactions(db, "TOPUP") == 2
+    assert count_transactions(db, "TOPUP") == len(client_ids)

@@ -17,6 +17,7 @@ const IMPLEMENTED_PAGES: Record<string, string> = {
   "/requests": "My requests",
   "/requests/new": "Describe your need",
   "/skills": "Skill library",
+  "/wallet": "Wallet",
 };
 
 function renderAt(path: string, user: SessionUser) {
@@ -25,6 +26,15 @@ function renderAt(path: string, user: SessionUser) {
       HttpResponse.json({ data: makeAuthResult("token", user) }),
     ),
     http.get(`${API}/api/v1/skills`, () => HttpResponse.json({ data: [] })),
+    http.get(`${API}/api/v1/wallet`, () =>
+      HttpResponse.json({ data: { balanceCents: 0, heldCents: 0, currency: "USD" } }),
+    ),
+    http.get(`${API}/api/v1/wallet/transactions`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
+    ),
     http.get(`${API}/api/v1/requests`, () =>
       HttpResponse.json({
         data: [],
