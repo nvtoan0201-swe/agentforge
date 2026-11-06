@@ -217,7 +217,9 @@ class ProposalService:
         self, db: Session, request_id: UUID, builder_id: UUID, body: ProposalCreate
     ) -> ProposalOut:
         BuilderService().require_approved_builder(db, builder_id)
-        RequestService().require_published(db, request_id)
+        # Locks the published request first, so the duplicate check below is serialised; a
+        # rejected submission rolls the count back with the transaction.
+        RequestService().add_proposal(db, request_id)
         if repository.proposal_for_builder(db, request_id, builder_id) is not None:
             raise conflict(
                 "PROPOSAL_ALREADY_SUBMITTED", "You have already sent a proposal for this request."
@@ -225,7 +227,6 @@ class ProposalService:
         row = Proposal(request_id=request_id, builder_id=builder_id, **body.model_dump())
         db.add(row)
         db.flush()
-        RequestService().add_proposal(db, request_id)
         return self._outputs(db, [row])[0]
 
     def withdraw(self, db: Session, proposal_id: UUID, builder_id: UUID) -> ProposalOut:

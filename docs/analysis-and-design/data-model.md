@@ -365,9 +365,9 @@ erDiagram
 | `portfolio` | jsonb | yes | List of `{title, description, url}`, up to 10 items. Default `[]`. |
 | `approval_status` | text | yes | `PENDING`, `APPROVED`, `REJECTED`. Default `PENDING`. |
 | `reviewed_at` | timestamptz | no | When an admin approved or rejected the profile |
-| `rating_avg` | numeric(3,2) | yes | Default 0 |
+| `rating_avg` | numeric(3,2) | yes | Generated: 0 without ratings, otherwise `rating_sum / rating_count` rounded to 2 decimals. Never written by the application. |
 | `rating_count` | int | yes | Default 0 |
-| `rating_sum` | int | yes | Default 0. Exact total of all ratings, between `rating_count` and `5 * rating_count`; `rating_avg` is `rating_sum / rating_count` rounded to 2 decimals, so rounding never accumulates. |
+| `rating_sum` | int | yes | Default 0. Exact total of all ratings, between `rating_count` and `5 * rating_count`, so rounding never accumulates. |
 
 Index on `approval_status`.
 

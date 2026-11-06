@@ -5,7 +5,6 @@ import logging
 import secrets
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING, Any, Literal, cast
 from uuid import NAMESPACE_URL, UUID, uuid5
 
@@ -711,12 +710,9 @@ class BuilderService:
         if profile is None:
             raise AppError("NOT_FOUND")
 
-        # The row lock serializes concurrent reviews, so no update is lost. The average is
-        # derived from the exact sum, so rounding does not accumulate.
+        # The row lock serializes concurrent reviews, so no update is lost. PostgreSQL derives
+        # `rating_avg` from the exact sum, so rounding does not accumulate.
         profile.rating_sum += rating
         profile.rating_count += 1
-        profile.rating_avg = (Decimal(profile.rating_sum) / Decimal(profile.rating_count)).quantize(
-            Decimal("0.01"), rounding=ROUND_HALF_UP
-        )
         profile.updated_at = _utc_now()
         db.flush()

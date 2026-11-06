@@ -86,9 +86,12 @@ class DocumentService:
 
 
 def process_document(document_id: UUID, embedder: Embedder | None = None) -> None:
-    """Background task: extract text, split it into chunks, embed them, then READY or FAILED."""
+    """Background task: extract text, split it into chunks, embed them, then READY or FAILED.
+
+    The row stays locked while it is processed, so a second worker or the start-up resume skips it
+    instead of embedding it again."""
     with session_scope() as db:
-        row = repository.get_document(db, document_id)
+        row = repository.claim_document(db, document_id)
         if row is None or row.status != PROCESSING:
             return
         try:
@@ -108,7 +111,7 @@ def process_document(document_id: UUID, embedder: Embedder | None = None) -> Non
 
 def documents_left_processing() -> list[UUID]:
     """Documents a restart left PROCESSING: FastAPI background tasks do not survive the process.
-    Read once at start-up; the MVP runs a single backend instance, so no other process races."""
+    Read once at start-up; `process_document` skips a document another worker is processing."""
     with session_scope() as db:
         return repository.processing_document_ids(db)
 

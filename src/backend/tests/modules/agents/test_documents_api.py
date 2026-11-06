@@ -266,3 +266,15 @@ def test_the_app_resumes_left_documents_after_it_starts(
         pass  # leaving the block waits for the start-up work to finish
 
     assert _stored(str(left.id)).status == "READY"
+
+
+def test_a_document_being_processed_is_not_processed_twice(project_id: UUID) -> None:
+    left = create_document(project_id=project_id, status="PROCESSING")
+
+    with session_scope() as other_worker:
+        assert other_worker.scalar(select(Document).where(Document.id == left.id).with_for_update())
+        document_service.process_document(left.id)  # skipped: the row is locked elsewhere
+        assert _chunk_count(str(left.id)) == 0
+
+    document_service.process_document(left.id)
+    assert _stored(str(left.id)).status == "READY"

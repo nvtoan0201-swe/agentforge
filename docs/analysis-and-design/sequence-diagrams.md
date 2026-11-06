@@ -23,7 +23,7 @@ sequenceDiagram
     alt account lock is active (any password)
         ACC-->>FE: 401 AUTH_INVALID_CREDENTIALS
     else unknown email or wrong password
-        ACC->>DB: update failed-login window and count; lock after 5 in 15 minutes
+        ACC->>DB: update failed-login window and count, lock after 5 in 15 minutes
         ACC-->>FE: 401 AUTH_INVALID_CREDENTIALS
     else password is valid
         alt blocked user

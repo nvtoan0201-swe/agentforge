@@ -82,7 +82,6 @@ def create_builder_profile_row(
         skills=skills if skills is not None else ["RAG", "Customer Support"],
         portfolio=portfolio if portfolio is not None else [],
         approval_status=approval_status,
-        rating_avg=rating_avg,
         rating_count=rating_count,
         rating_sum=round(rating_avg * rating_count),
     )
