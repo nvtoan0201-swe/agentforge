@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { FormProvider, useForm, type Path, type UseFormReturn } from "react-hook-form";
 import { Link, useBlocker, useParams, useSearchParams } from "react-router";
 
-import { isApiError } from "@/shared/api/errors";
+import { isApiError, traceIdOf } from "@/shared/api/errors";
 import { TOAST_ON_ERROR } from "@/shared/api/query-meta";
 import { useAuth } from "@/shared/auth/AuthProvider";
 import { formatDateTime } from "@/shared/lib/dates";
@@ -98,7 +98,7 @@ export function AgentEditorPage() {
               ? "This project does not exist, or you are not one of its members."
               : "Check your connection and try again."
           }
-          traceId={isApiError(workspace.error) ? (workspace.error.traceId ?? undefined) : undefined}
+          traceId={traceIdOf(workspace.error)}
           onRetry={() => void workspace.refetch()}
         />
       </Page>

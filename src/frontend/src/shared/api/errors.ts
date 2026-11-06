@@ -43,12 +43,17 @@ export function isApiError(error: unknown): error is ApiError {
   return error instanceof ApiError;
 }
 
+/** The trace ID users can quote for `error`, when the server sent one. */
+export function traceIdOf(error: unknown): string | undefined {
+  return isApiError(error) ? (error.traceId ?? undefined) : undefined;
+}
+
 /** Props of `ErrorState` (or a `List` error) for a failed load: the server message and trace ID. */
 export function errorStateFor(title: string, error: unknown) {
   return {
     title,
     description: isApiError(error) ? error.message : NETWORK_ERROR_MESSAGE,
-    traceId: isApiError(error) ? (error.traceId ?? undefined) : undefined,
+    traceId: traceIdOf(error),
   };
 }
 

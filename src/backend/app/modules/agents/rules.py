@@ -15,7 +15,7 @@ from app.modules.agents import errors, repository
 from app.modules.agents.config_schema import AgentConfig, empty_config
 from app.modules.agents.models import Agent, Document, DocumentChunk
 from app.modules.agents.schemas import DocumentOut, DocumentStatus, UserSummaryOut
-from app.modules.proposals.service import ProjectService, ProjectSummary
+from app.modules.proposals.service import CLOSED_PROJECT_STATUSES, ProjectService, ProjectSummary
 from app.shared.auth import CurrentUser
 from app.shared.errors import AppError, ErrorDetail
 from app.shared.storage import get_storage
@@ -24,7 +24,6 @@ logger = logging.getLogger(__name__)
 
 MAX_PROJECT_DOCUMENTS = 20
 EDITABLE_PROJECT_STATUSES = ("IN_PROGRESS", "REVISION_REQUESTED")
-CLOSED_PROJECT_STATUSES = ("APPROVED", "CANCELLED")
 UNKNOWN_USER_NAME = "Unknown user"
 READY = "READY"
 

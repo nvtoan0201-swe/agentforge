@@ -27,6 +27,9 @@ from app.shared.errors import AppError
 from app.shared.events import ProjectApproved, ProjectChangesRequested, ProjectClosed, publish
 from app.shared.pagination import Page, PageParams
 
+# A project in these states never changes again (state-machines.md, Section 4).
+CLOSED_PROJECT_STATUSES: tuple[ProjectStatus, ...] = ("APPROVED", "CANCELLED")
+
 
 @dataclass(frozen=True)
 class ProjectSummary:

@@ -1,17 +1,14 @@
-import { QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
-import { MemoryRouter, Route, Routes } from "react-router";
 import { describe, expect, it } from "vitest";
 
-import { createQueryClient } from "@/app/query-client";
 import { RequestDetailPage } from "@/modules/requests/pages/RequestDetailPage";
 import type { components } from "@/shared/api/schema";
-import { AuthProvider } from "@/shared/auth/AuthProvider";
 import type { Role } from "@/shared/auth/session";
 
-import { makeAuthResult, makeUser } from "../../fixtures";
+import { makeUser } from "../../fixtures";
 import { API, server } from "../../msw/server";
+import { renderAs as renderAt } from "../../render";
 
 type Request = components["schemas"]["Request"];
 
@@ -42,26 +39,8 @@ function makeRequest(status: Request["status"]): Request {
 }
 
 function renderAs(role: Role, request: Request) {
-  server.use(
-    http.post(`${API}/api/v1/auth/refresh`, () =>
-      HttpResponse.json({
-        data: makeAuthResult("token", role === "CLIENT" ? OWNER : makeUser(role)),
-      }),
-    ),
-    http.get(`${API}/api/v1/requests/:id`, () => HttpResponse.json({ data: request })),
-  );
-  const queryClient = createQueryClient();
-  render(
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <MemoryRouter initialEntries={[`/requests/${request.id}`]}>
-          <Routes>
-            <Route path="/requests/:id" element={<RequestDetailPage />} />
-          </Routes>
-        </MemoryRouter>
-      </AuthProvider>
-    </QueryClientProvider>,
-  );
+  server.use(http.get(`${API}/api/v1/requests/:id`, () => HttpResponse.json({ data: request })));
+  renderAt(role, "/requests/:id", `/requests/${request.id}`, <RequestDetailPage />);
 }
 
 describe("RequestDetailPage", () => {

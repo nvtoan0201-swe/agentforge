@@ -2,7 +2,7 @@ import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 
-import { isApiError } from "@/shared/api/errors";
+import { isApiError, traceIdOf } from "@/shared/api/errors";
 import { useAuth } from "@/shared/auth/AuthProvider";
 import { formatDateTime } from "@/shared/lib/dates";
 import {
@@ -114,7 +114,7 @@ export function ProjectDocumentsPage() {
       ) : documents.isError ? (
         <ErrorState
           title="We could not load the documents"
-          traceId={isApiError(documents.error) ? (documents.error.traceId ?? undefined) : undefined}
+          traceId={traceIdOf(documents.error)}
           onRetry={() => void documents.refetch()}
         />
       ) : (

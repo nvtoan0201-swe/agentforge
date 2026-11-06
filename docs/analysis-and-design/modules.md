@@ -174,6 +174,8 @@ class ProjectSummary:
                     "APPROVED", "CANCELLED", "DISPUTED"]
     revision_count: int
 
+CLOSED_PROJECT_STATUSES = ("APPROVED", "CANCELLED")              # a project in these states never changes again
+
 class ProjectService:
     def get_project(project_id: UUID) -> ProjectSummary            # NOT_FOUND
     def require_member(project_id: UUID, user_id: UUID) -> ProjectSummary

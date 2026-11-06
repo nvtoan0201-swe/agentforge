@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useParams } from "react-router";
 
-import { isApiError } from "@/shared/api/errors";
+import { isApiError, traceIdOf } from "@/shared/api/errors";
 import { useAuth } from "@/shared/auth/AuthProvider";
 import { formatDate, formatDateTime } from "@/shared/lib/dates";
 import { applyServerErrors } from "@/shared/lib/forms";
@@ -77,7 +77,7 @@ export function RequestDetailPage() {
               ? "This request does not exist, or you do not have access to it."
               : "Check your connection and try again."
           }
-          traceId={isApiError(query.error) ? (query.error.traceId ?? undefined) : undefined}
+          traceId={traceIdOf(query.error)}
           onRetry={() => void query.refetch()}
         />
       </Page>

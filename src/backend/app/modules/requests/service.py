@@ -88,7 +88,7 @@ class RequestService:
         return _summary(row)
 
     def require_published(self, db: Session, request_id: UUID) -> PublishedRequestSummary:
-        row = _locked_published(db, request_id)
+        row = _published(db, request_id, lock=True)
         if (
             row.title is None
             or row.budget_cents is None
@@ -106,8 +106,10 @@ class RequestService:
         )
 
     def mark_assigned(self, db: Session, request_id: UUID, builder_id: UUID) -> None:
-        """Move a published request to ASSIGNED inside the caller's transaction (feature 005)."""
-        row = _locked_published(db, request_id)
+        """Move a published request to ASSIGNED inside the caller's transaction (feature 005).
+
+        The caller already holds the row lock from `require_published`, so it is not taken again."""
+        row = _published(db, request_id, lock=False)
         row.status = ASSIGNED
         row.assigned_builder_id = builder_id
         repository.save_request(db, row)
@@ -337,8 +339,8 @@ def _ai_error() -> AppError:
     return AppError("AI_PROVIDER_ERROR")
 
 
-def _locked_published(db: Session, request_id: UUID) -> RequestRow:
-    row = repository.get_request(db, request_id, for_update=True)
+def _published(db: Session, request_id: UUID, *, lock: bool) -> RequestRow:
+    row = repository.get_request(db, request_id, for_update=lock)
     if row is None:
         raise AppError("NOT_FOUND")
     if row.status != PUBLISHED:
@@ -347,7 +349,7 @@ def _locked_published(db: Session, request_id: UUID) -> RequestRow:
 
 
 def _change_proposal_count(db: Session, request_id: UUID, delta: int) -> None:
-    row = _locked_published(db, request_id)
+    row = _published(db, request_id, lock=True)
     row.proposal_count += delta
     repository.save_request(db, row)
 

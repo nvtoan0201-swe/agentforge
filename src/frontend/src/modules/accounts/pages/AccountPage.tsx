@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router";
 
-import { isApiError, NETWORK_ERROR_MESSAGE } from "@/shared/api/errors";
+import { isApiError, NETWORK_ERROR_MESSAGE, traceIdOf } from "@/shared/api/errors";
 import { useAuth } from "@/shared/auth/AuthProvider";
 import { formatDate } from "@/shared/lib/dates";
 import { applyServerErrors } from "@/shared/lib/forms";
@@ -135,7 +135,7 @@ export function AccountPage() {
         <ErrorState
           title="We could not load your account"
           description={errorMessage(meQuery.error)}
-          traceId={isApiError(meQuery.error) ? (meQuery.error.traceId ?? undefined) : undefined}
+          traceId={traceIdOf(meQuery.error)}
           onRetry={() => void meQuery.refetch()}
         />
       )}
