@@ -357,3 +357,16 @@ def test_builder_profile_put_endpoint_and_admin_service_helpers(client: TestClie
         with pytest.raises(AppError) as exc_info:
             BuilderService().require_approved_builder(session, pending_id)
         assert exc_info.value.code == "BUILDER_NOT_APPROVED"
+
+
+def test_record_rating_keeps_the_average_exact_over_many_reviews() -> None:
+    """Rebuilding the total from the rounded average drifted; the stored sum does not."""
+    with session_scope() as session:
+        builder = create_user_row(session, email="many.ratings@example.com", role="BUILDER")
+        create_builder_profile_row(session, user_id=builder.id)
+        for rating in [5, 4, 4] * 100:
+            BuilderService().record_rating(session, builder.id, rating)
+        profile = session.get(BuilderProfile, builder.id)
+        assert profile is not None
+        assert (profile.rating_count, profile.rating_sum) == (300, 1300)
+        assert float(profile.rating_avg) == 4.33

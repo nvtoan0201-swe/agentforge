@@ -24,6 +24,7 @@ logger = logging.getLogger(__name__)
 
 MAX_PROJECT_DOCUMENTS = 20
 EDITABLE_PROJECT_STATUSES = ("IN_PROGRESS", "REVISION_REQUESTED")
+CLOSED_PROJECT_STATUSES = ("APPROVED", "CANCELLED")
 UNKNOWN_USER_NAME = "Unknown user"
 READY = "READY"
 
@@ -51,6 +52,14 @@ def require_editable(project: ProjectSummary) -> None:
         raise errors.project_invalid_state(
             "The agent can be changed only while the project is in progress or a revision "
             "was requested."
+        )
+
+
+def require_open(project: ProjectSummary) -> None:
+    """Documents can change until the project is approved or cancelled."""
+    if project.status in CLOSED_PROJECT_STATUSES:
+        raise errors.project_invalid_state(
+            "Documents cannot be changed after the project is approved or cancelled."
         )
 
 

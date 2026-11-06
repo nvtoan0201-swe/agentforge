@@ -2,10 +2,10 @@ import { ReceiptText } from "lucide-react";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 
-import { isApiError } from "@/shared/api/errors";
+import { errorStateFor } from "@/shared/api/errors";
 import { useAuth } from "@/shared/auth/AuthProvider";
 import { formatDateTime } from "@/shared/lib/dates";
-import { Button, Card, List, MoneyText, Page, PageHeader, Skeleton } from "@/shared/ui";
+import { Button, Card, ErrorState, List, MoneyText, Page, PageHeader, Skeleton } from "@/shared/ui";
 
 import { TRANSACTIONS_PAGE_SIZE, useTransactions, useWallet, type Transaction } from "../api";
 import { TopUpDialog } from "../components/TopUpDialog";
@@ -46,14 +46,6 @@ function TransactionRow({ transaction }: { transaction: Transaction }) {
   );
 }
 
-function listError(error: unknown) {
-  return {
-    title: "We could not load your transactions",
-    description: isApiError(error) ? error.message : undefined,
-    traceId: isApiError(error) ? (error.traceId ?? undefined) : undefined,
-  };
-}
-
 export function WalletPage() {
   const { user } = useAuth();
   const isClient = user?.role === "CLIENT";
@@ -81,20 +73,27 @@ export function WalletPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <AmountCard
-          title="Balance"
-          cents={wallet.data?.balanceCents}
-          note="Money you can use now."
+      {wallet.isError ? (
+        <ErrorState
+          {...errorStateFor("We could not load your wallet", wallet.error)}
+          onRetry={() => void wallet.refetch()}
         />
-        {isClient && (
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2">
           <AmountCard
-            title="Held in escrow"
-            cents={wallet.data?.heldCents}
-            note="Paid into escrow for projects in progress."
+            title="Balance"
+            cents={wallet.data?.balanceCents}
+            note="Money you can use now."
           />
-        )}
-      </div>
+          {isClient && (
+            <AmountCard
+              title="Held in escrow"
+              cents={wallet.data?.heldCents}
+              note="Paid into escrow for projects in progress."
+            />
+          )}
+        </div>
+      )}
 
       <section className="flex flex-col gap-3" aria-labelledby="wallet-history">
         <h2 id="wallet-history" className="text-title text-ink">
@@ -106,7 +105,11 @@ export function WalletPage() {
           getKey={(item) => item.id}
           renderItem={(item) => <TransactionRow transaction={item} />}
           isLoading={transactions.isFetching}
-          error={transactions.isError ? listError(transactions.error) : null}
+          error={
+            transactions.isError
+              ? errorStateFor("We could not load your transactions", transactions.error)
+              : null
+          }
           onRetry={() => void transactions.refetch()}
           empty={{
             icon: <ReceiptText />,

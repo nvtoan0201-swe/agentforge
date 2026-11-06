@@ -165,4 +165,25 @@ describe("WalletPage", () => {
     expect(screen.queryByRole("button", { name: "Top up" })).not.toBeInTheDocument();
     expect(screen.queryByText("Held in escrow")).not.toBeInTheDocument();
   });
+
+  it("shows an error with a retry when the wallet cannot be loaded", async () => {
+    let calls = 0;
+    server.use(
+      http.get(`${API}/api/v1/wallet`, () => {
+        calls += 1;
+        return calls === 1
+          ? HttpResponse.json(errorBody("NOT_FOUND", "Not found."), { status: 404 })
+          : HttpResponse.json({ data: { balanceCents: 1_000, heldCents: 0, currency: "USD" } });
+      }),
+      http.get(`${API}/api/v1/wallet/transactions`, () => HttpResponse.json(page([]))),
+    );
+    renderWallet();
+    const user = userEvent.setup();
+
+    const alert = await screen.findByRole("alert");
+    expect(within(alert).getByText("We could not load your wallet")).toBeInTheDocument();
+    await user.click(within(alert).getByRole("button", { name: "Try again" }));
+
+    expect(await screen.findByText("$10.00")).toBeInTheDocument();
+  });
 });

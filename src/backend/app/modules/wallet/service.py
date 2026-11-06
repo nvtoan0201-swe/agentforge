@@ -153,10 +153,11 @@ class EscrowService:
     ) -> UUID:
         """Move `amount_cents` from the client's wallet into a new HELD escrow."""
         _require_positive(amount_cents)
+        client_wallet_id = _user_wallet_id(db, client_id)
+        # Check after the wallet lock, so two holds for the same project cannot both pass.
+        client_wallet = repository.lock_wallets(db, [client_wallet_id])[client_wallet_id]
         if repository.escrow_exists(db, project_id):
             raise AppError("CONFLICT", message="This project already has an escrow.")
-        client_wallet_id = _user_wallet_id(db, client_id)
-        client_wallet = repository.lock_wallets(db, [client_wallet_id])[client_wallet_id]
         if client_wallet.balance_cents < amount_cents:
             raise _insufficient_balance()
         escrow = repository.add_escrow(db, project_id, client_id, builder_id, amount_cents)

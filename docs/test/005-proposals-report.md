@@ -26,7 +26,7 @@ Verification uses Python 3.12, PostgreSQL 16 with pgvector in an isolated localh
 
 The backend tests cover validation and ownership, duplicate proposals, non-published requests, withdrawal, comparison with one bulk builder-card call, project visibility, insufficient funds, failure after escrow hold, simultaneous selection/submission/cancellation, all project lifecycle branches, the revision limit, event rollback, and version-counter consistency with the real agents module.
 
-Cases involving report creation and its partial unique index (TC-005-023 and TC-005-030), project-note insertion, and hosted deployment creation belong to the later admin/testchat/delivery implementations. This report verifies the project-service transitions and events they consume; it does not claim those later workflows are implemented. The request module's existing `proposalCount` placeholder remains outside this change and still needs a reviewed cross-module contract.
+Cases involving report creation and its partial unique index (TC-005-023 and TC-005-030), project-note insertion, and hosted deployment creation belong to the later admin/testchat/delivery implementations. This report verifies the project-service transitions and events they consume; it does not claim those later workflows are implemented. At the time of this run, the request module's `proposalCount` was still a placeholder. It is now kept by `proposals` through `RequestService.add_proposal` and `remove_proposal` (migration `0006`, TC-005-037).
 
 ## UI Evidence
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước

@@ -20,14 +20,14 @@ sequenceDiagram
     U->>FE: Enter email and password
     FE->>ACC: POST /auth/login
     ACC->>DB: Load user by email
-    alt unknown email or wrong password
+    alt account lock is active (any password)
+        ACC-->>FE: 401 AUTH_INVALID_CREDENTIALS
+    else unknown email or wrong password
         ACC->>DB: update failed-login window and count; lock after 5 in 15 minutes
         ACC-->>FE: 401 AUTH_INVALID_CREDENTIALS
     else password is valid
         alt blocked user
             ACC-->>FE: 403 USER_BLOCKED
-        else account lock is active
-            ACC-->>FE: 423 AUTH_ACCOUNT_LOCKED
         else active and unlocked
             ACC->>DB: Reset counter, insert refresh token hash
             ACC-->>FE: 200 {accessToken, user} + Set-Cookie af_refresh
@@ -115,7 +115,7 @@ sequenceDiagram
         else enough balance
             WAL->>DB: Debit wallet, insert ESCROW_HOLD, insert escrow HELD
             WAL-->>PRO: escrowId
-            PRO->>REQ: mark_assigned(requestId)
+            PRO->>REQ: mark_assigned(requestId, builderId)
             PRO->>DB: proposal ACCEPTED, others REJECTED
             PRO->>DB: COMMIT
             PRO-->>FE: 200 {project}

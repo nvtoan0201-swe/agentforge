@@ -8,7 +8,7 @@ import pytest
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
-from app.modules.accounts.service import STUB_CLIENT_ID
+from app.modules.accounts.service import STUB_BUILDER_ID, STUB_CLIENT_ID
 from app.modules.requests import repository
 from app.modules.requests.models import Request
 from app.modules.requests.schemas import AnswersInput, RequestCreate
@@ -234,12 +234,35 @@ def test_mark_assigned_moves_published_to_assigned_once(db: Session) -> None:
     request = add_request(db, status="PUBLISHED")
     service = RequestService()
 
-    service.mark_assigned(db, request.id)
+    service.mark_assigned(db, request.id, STUB_BUILDER_ID)
     db.refresh(request)
     assert request.status == "ASSIGNED"
+    assert request.assigned_builder_id == STUB_BUILDER_ID
 
     with pytest.raises(AppError) as error:
-        service.mark_assigned(db, request.id)
+        service.mark_assigned(db, request.id, STUB_BUILDER_ID)
+    assert error.value.code == "REQUEST_NOT_PUBLISHED"
+
+
+def test_add_and_remove_proposal_change_the_count(db: Session) -> None:
+    request = add_request(db, status="PUBLISHED")
+    service = RequestService()
+
+    service.add_proposal(db, request.id)
+    service.add_proposal(db, request.id)
+    service.remove_proposal(db, request.id)
+
+    db.refresh(request)
+    assert request.proposal_count == 1
+
+
+@pytest.mark.parametrize("status", ["DRAFT", "ASSIGNED", "CANCELLED"])
+def test_proposal_count_changes_only_while_published(db: Session, status: str) -> None:
+    request = add_request(db, status=status)
+
+    with pytest.raises(AppError) as error:
+        RequestService().add_proposal(db, request.id)
+
     assert error.value.code == "REQUEST_NOT_PUBLISHED"
 
 
@@ -250,7 +273,7 @@ def test_mark_assigned_rejects_an_unknown_request(db: Session) -> None:
     db.flush()
 
     with pytest.raises(AppError) as error:
-        RequestService().mark_assigned(db, request_id)
+        RequestService().mark_assigned(db, request_id, STUB_BUILDER_ID)
 
     assert error.value.code == "NOT_FOUND"
 

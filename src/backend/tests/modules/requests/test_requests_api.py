@@ -3,7 +3,7 @@
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime, timedelta
 from typing import Any
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import pytest
 from fastapi.testclient import TestClient
@@ -792,6 +792,9 @@ def test_detail_visibility(client: TestClient, auth_headers: AuthHeaders) -> Non
     draft = create_request(status="DRAFT", title="Draft")
     published = create_request(status="PUBLISHED", title="Published")
     assigned = create_request(status="ASSIGNED", title="Assigned")
+    assigned_to_other = create_request(
+        status="ASSIGNED", title="Assigned to another builder", assigned_builder_id=uuid4()
+    )
     other_published = create_request(
         status="PUBLISHED", client_id=STUB_CLIENT_OTHER_ID, title="Other"
     )
@@ -805,9 +808,10 @@ def test_detail_visibility(client: TestClient, auth_headers: AuthHeaders) -> Non
     builder_published = client.get(f"{PREFIX}/{published.id}", headers=auth_headers("BUILDER"))
     builder_other = client.get(f"{PREFIX}/{other_published.id}", headers=auth_headers("BUILDER"))
     builder_draft = client.get(f"{PREFIX}/{draft.id}", headers=auth_headers("BUILDER"))
-    # TODO(feature 005): an assigned builder must see their assigned request, but the fixed
-    # requests schema has no builder column and the proposals contract exposes no lookup.
     builder_assigned = client.get(f"{PREFIX}/{assigned.id}", headers=auth_headers("BUILDER"))
+    builder_not_assigned = client.get(
+        f"{PREFIX}/{assigned_to_other.id}", headers=auth_headers("BUILDER")
+    )
 
     assert owner.status_code == 200
     assert other_client.status_code == 404
@@ -816,7 +820,8 @@ def test_detail_visibility(client: TestClient, auth_headers: AuthHeaders) -> Non
     assert builder_published.status_code == 200
     assert builder_other.status_code == 200
     assert builder_draft.status_code == 404
-    assert builder_assigned.status_code == 404
+    assert builder_assigned.status_code == 200
+    assert builder_not_assigned.status_code == 404
     assert other_client.json()["error"]["code"] == "NOT_FOUND"
 
 

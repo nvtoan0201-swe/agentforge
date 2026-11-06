@@ -91,6 +91,8 @@ class BuilderProfile(TimestampsMixin, Base):
         Numeric(3, 2), nullable=False, server_default=text("0")
     )
     rating_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
+    # Exact total of all ratings; `rating_avg` is derived from it so rounding never accumulates.
+    rating_sum: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
 
     __table_args__ = (
         CheckConstraint("char_length(headline) BETWEEN 1 AND 120", name="headline_length"),
@@ -102,4 +104,7 @@ class BuilderProfile(TimestampsMixin, Base):
         ),
         CheckConstraint("rating_avg >= 0 AND rating_avg <= 5", name="rating_avg_range"),
         CheckConstraint("rating_count >= 0", name="rating_count_nonnegative"),
+        CheckConstraint(
+            "rating_sum BETWEEN rating_count AND 5 * rating_count", name="rating_sum_range"
+        ),
     )

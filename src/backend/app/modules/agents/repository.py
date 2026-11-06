@@ -94,6 +94,13 @@ def get_document(db: Session, document_id: UUID) -> Document | None:
     return db.get(Document, document_id)
 
 
+def processing_document_ids(db: Session) -> list[UUID]:
+    statement = (
+        select(Document.id).where(Document.status == "PROCESSING").order_by(Document.created_at)
+    )
+    return list(db.scalars(statement))
+
+
 def list_project_documents(db: Session, project_id: UUID) -> list[Document]:
     statement = (
         select(Document)

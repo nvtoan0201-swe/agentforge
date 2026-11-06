@@ -4,16 +4,18 @@ from datetime import date, datetime
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import BigInteger, CheckConstraint, Date, DateTime, Index, Text, text
+from sqlalchemy import BigInteger, CheckConstraint, Date, DateTime, Index, Integer, Text, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.shared.db import Base, TimestampsMixin, UuidPrimaryKeyMixin
 
 # Full-text document of `ix_requests_search`; keyword filtering must use the same expression.
+# Written the way PostgreSQL prints it back, so `alembic check` sees no difference.
 SEARCH_CONFIG = "english"
 SEARCH_DOCUMENT = (
-    f"to_tsvector('{SEARCH_CONFIG}', coalesce(title, '') || ' ' || coalesce(brief->>'goal', ''))"
+    f"to_tsvector('{SEARCH_CONFIG}'::regconfig, "
+    "(COALESCE(title, ''::text) || ' '::text) || COALESCE(brief ->> 'goal'::text, ''::text))"
 )
 
 
@@ -29,6 +31,9 @@ class Request(UuidPrimaryKeyMixin, TimestampsMixin, Base):
     deadline: Mapped[date | None] = mapped_column(Date, nullable=True)
     status: Mapped[str] = mapped_column(Text, nullable=False, server_default="DRAFT")
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Kept by `proposals` through RequestService, because `requests` must not call `proposals`.
+    proposal_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    assigned_builder_id: Mapped[UUID | None] = mapped_column(nullable=True)
 
     __table_args__ = (
         CheckConstraint(
@@ -38,6 +43,11 @@ class Request(UuidPrimaryKeyMixin, TimestampsMixin, Base):
         CheckConstraint(
             "budget_cents IS NULL OR budget_cents > 0",
             name="budget_positive",
+        ),
+        CheckConstraint("proposal_count >= 0", name="proposal_count_non_negative"),
+        CheckConstraint(
+            "(status = 'ASSIGNED') = (assigned_builder_id IS NOT NULL)",
+            name="assigned_builder",
         ),
         CheckConstraint(
             "char_length(description) BETWEEN 20 AND 5000",

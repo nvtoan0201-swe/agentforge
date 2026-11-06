@@ -4,6 +4,7 @@ import { FormProvider, useForm, type Path, type UseFormReturn } from "react-hook
 import { Link, useBlocker, useParams, useSearchParams } from "react-router";
 
 import { isApiError } from "@/shared/api/errors";
+import { TOAST_ON_ERROR } from "@/shared/api/query-meta";
 import { useAuth } from "@/shared/auth/AuthProvider";
 import { formatDateTime } from "@/shared/lib/dates";
 import {
@@ -77,7 +78,7 @@ export function AgentEditorPage() {
   const { user } = useAuth();
   const isBuilder = user?.role === "BUILDER";
   const workspace = useAgentWorkspace(projectId);
-  const documents = useProjectDocuments(projectId);
+  const documents = useProjectDocuments(projectId, TOAST_ON_ERROR);
 
   if (workspace.isPending) {
     return (
@@ -254,7 +255,7 @@ function BuilderEditor({
   const viewedVersion = versionParam(searchParams.get("version"));
   const version = useAgentVersion(projectId, viewedVersion);
   const templates = useTemplates(true);
-  const library = useLibrarySkills();
+  const library = useLibrarySkills(TOAST_ON_ERROR);
   const saveDraft = useSaveDraft(projectId);
   const startFromTemplate = useStartFromTemplate(projectId);
   const importSkill = useImportSkill(projectId);

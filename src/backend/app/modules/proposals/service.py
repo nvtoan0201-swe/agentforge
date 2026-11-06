@@ -225,12 +225,17 @@ class ProposalService:
         row = Proposal(request_id=request_id, builder_id=builder_id, **body.model_dump())
         db.add(row)
         db.flush()
+        RequestService().add_proposal(db, request_id)
         return self._outputs(db, [row])[0]
 
     def withdraw(self, db: Session, proposal_id: UUID, builder_id: UUID) -> ProposalOut:
-        row = proposal_row(db, proposal_id, lock=True)
-        if row.builder_id != builder_id:
+        # Lock the request before the proposal, in the same order as `select`.
+        candidate = proposal_row(db, proposal_id)
+        if candidate.builder_id != builder_id:
             raise AppError("NOT_FOUND")
+        require_active(candidate)
+        RequestService().remove_proposal(db, candidate.request_id)
+        row = proposal_row(db, proposal_id, lock=True)
         require_active(row)
         row.status = "WITHDRAWN"
         db.flush()
@@ -255,7 +260,7 @@ class ProposalService:
         db.add(project)
         db.flush()  # Escrow's project FK must resolve inside this same transaction.
         EscrowService().hold(db, project.id, client_id, row.builder_id, row.price_cents)
-        RequestService().mark_assigned(db, request.id)
+        RequestService().mark_assigned(db, request.id, row.builder_id)
         row.status = "ACCEPTED"
         db.flush()
         repository.reject_open(db, request.id, except_id=row.id)

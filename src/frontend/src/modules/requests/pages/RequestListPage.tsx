@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
-import { isApiError } from "@/shared/api/errors";
+import { errorStateFor } from "@/shared/api/errors";
 import { formatDate } from "@/shared/lib/dates";
 import { formatCents } from "@/shared/lib/money";
 import { useAuth } from "@/shared/auth/AuthProvider";
@@ -124,15 +124,7 @@ export function RequestListPage() {
     setSearchParams(next);
   }
 
-  const error = query.error
-    ? {
-        title: "We could not load requests",
-        description: isApiError(query.error)
-          ? query.error.message
-          : "Check your connection and try again.",
-        traceId: isApiError(query.error) ? (query.error.traceId ?? undefined) : undefined,
-      }
-    : null;
+  const error = query.error ? errorStateFor("We could not load requests", query.error) : null;
 
   return (
     <Page>

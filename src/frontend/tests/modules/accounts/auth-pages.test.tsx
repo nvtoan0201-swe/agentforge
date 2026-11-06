@@ -49,13 +49,8 @@ describe("authentication pages and session lifecycle (TC-002-020, TC-002-021)", 
       {
         code: "AUTH_INVALID_CREDENTIALS",
         status: 401,
-        expected: "Invalid email or password.",
-      },
-      {
-        code: "AUTH_ACCOUNT_LOCKED",
-        status: 423,
         expected:
-          "Too many failed sign-in attempts. Please wait 15 minutes or reset your password.",
+          "Invalid email or password. After five failed attempts, sign-in is paused for 15 minutes.",
       },
       {
         code: "USER_BLOCKED",

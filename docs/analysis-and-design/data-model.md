@@ -110,6 +110,7 @@ erDiagram
         text approval_status "PENDING | APPROVED | REJECTED"
         numeric rating_avg
         int rating_count
+        int rating_sum
     }
     requests {
         uuid id PK
@@ -121,6 +122,8 @@ erDiagram
         bigint budget_cents
         date deadline
         text status "DRAFT | PUBLISHED | ASSIGNED | CANCELLED"
+        int proposal_count
+        uuid assigned_builder_id
     }
     proposals {
         uuid id PK
@@ -364,6 +367,7 @@ erDiagram
 | `reviewed_at` | timestamptz | no | When an admin approved or rejected the profile |
 | `rating_avg` | numeric(3,2) | yes | Default 0 |
 | `rating_count` | int | yes | Default 0 |
+| `rating_sum` | int | yes | Default 0. Exact total of all ratings, between `rating_count` and `5 * rating_count`; `rating_avg` is `rating_sum / rating_count` rounded to 2 decimals, so rounding never accumulates. |
 
 Index on `approval_status`.
 
@@ -384,6 +388,10 @@ Index on `approval_status`.
 | `deadline` | date | no | At least tomorrow in UTC. Required before publishing. |
 | `status` | text | yes | `DRAFT`, `PUBLISHED`, `ASSIGNED`, `CANCELLED` |
 | `published_at` | timestamptz | no | |
+| `proposal_count` | int | yes | Default 0, never negative. Proposals received and not withdrawn; shown as `proposalCount`. |
+| `assigned_builder_id` | uuid | no | The selected builder. Set exactly when `status` is `ASSIGNED`, so that builder can still open the request. |
+
+`requests` may not call `proposals` ([modules.md](modules.md), Section 4), so `proposals` keeps `proposal_count` and `assigned_builder_id` up to date through `RequestService` in its own transactions.
 
 Indexes: `(status, published_at desc)` for browsing, `client_id`, and a GIN full-text index on `title || brief.goal` for keyword filtering.
 

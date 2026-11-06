@@ -89,6 +89,7 @@ export function RequestDetailPage() {
   const canEdit = isOwner && request.status === "DRAFT";
   const canPublish = canEdit;
   const canCancel = isOwner && (request.status === "DRAFT" || request.status === "PUBLISHED");
+  const canCompare = (isOwner || user?.role === "ADMIN") && request.status !== "DRAFT";
 
   function startEditing() {
     if (!request) return;
@@ -175,6 +176,11 @@ export function RequestDetailPage() {
                 <Link to={`/requests/${request.id}/propose`}>Send proposal</Link>
               </Button>
             )}
+            {canCompare && (
+              <Button asChild variant={request.status === "PUBLISHED" ? "primary" : "secondary"}>
+                <Link to={`/requests/${request.id}/proposals`}>Compare proposals</Link>
+              </Button>
+            )}
           </>
         }
       />
@@ -247,7 +253,10 @@ export function RequestDetailPage() {
               )}
               {request.status === "ASSIGNED" && (
                 <p className="text-body text-ink-muted">
-                  A builder has been selected and is working on this request.
+                  A builder has been selected and is working on this request.{" "}
+                  <Link to="/projects" className="text-forge-ink underline">
+                    Open your projects
+                  </Link>
                 </p>
               )}
               {request.status === "CANCELLED" && (

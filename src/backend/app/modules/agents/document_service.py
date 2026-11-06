@@ -41,6 +41,7 @@ class DocumentService:
         session after the response is sent.
         """
         project = rules.viewable_project(db, user, project_id)
+        rules.require_open(project)
         content_type = documents.content_type_for(file_name)
         if content_type is None:
             raise AppError("UNSUPPORTED_FILE_TYPE")
@@ -71,6 +72,7 @@ class DocumentService:
     ) -> None:
         """Soft delete, so that submitted versions keep the file, and remove it from the draft."""
         project = rules.viewable_project(db, user, project_id)
+        rules.require_open(project)
         agent = rules.ensure_agent(db, project.id, for_update=True)
         row = repository.get_document(db, document_id)
         if row is None or row.project_id != project.id or row.deleted_at is not None:
@@ -102,6 +104,20 @@ def process_document(document_id: UUID, embedder: Embedder | None = None) -> Non
         repository.replace_chunks(db, row.id, chunks)
         row.status = READY
         logger.info("Document %s is ready with %d chunks", document_id, len(chunks))
+
+
+def documents_left_processing() -> list[UUID]:
+    """Documents a restart left PROCESSING: FastAPI background tasks do not survive the process.
+    Read once at start-up; the MVP runs a single backend instance, so no other process races."""
+    with session_scope() as db:
+        return repository.processing_document_ids(db)
+
+
+def resume_processing(document_ids: list[UUID], embedder: Embedder | None = None) -> None:
+    """Process the documents found by `documents_left_processing`, one after another."""
+    for document_id in document_ids:
+        process_document(document_id, embedder)
+    logger.info("Resumed processing of %d documents", len(document_ids))
 
 
 def _embedded_chunks(row: Document, embedder: Embedder) -> list[DocumentChunk]:

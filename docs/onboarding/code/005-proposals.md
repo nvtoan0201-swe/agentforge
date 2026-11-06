@@ -30,7 +30,7 @@ Quy trình chung xem [README.md](README.md).
 | Cung cấp cho module khác | `ProjectService`: `get_project`, `require_member`, `mark_submitted`, `request_changes`, `approve`, `open_dispute`, `resolve_dispute` |
 | Event phát ra | `ProjectApproved`, `ProjectChangesRequested`, `ProjectClosed` |
 | Event nhận | `RequestCancelled` → từ chối báo giá `SUBMITTED` của request đó |
-| Dùng của module khác | `RequestService` (`require_published`, `mark_assigned`), `EscrowService` (`hold`, `release`, `refund`), `BuilderService` (`require_approved_builder`, `get_builder_card`), `UserService` |
+| Dùng của module khác | `RequestService` (`require_published`, `mark_assigned`, `add_proposal`, `remove_proposal`), `EscrowService` (`hold`, `release`, `refund`), `BuilderService` (`require_approved_builder`, `get_builder_card`), `UserService` |
 
 ## Yêu cầu triển khai
 

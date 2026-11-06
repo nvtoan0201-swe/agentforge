@@ -250,3 +250,33 @@ def test_failure_after_hold_rolls_back_wallet_and_all_rows(
     assert db.get(Proposal, pid).status == "SUBMITTED"
     assert balance_of(db, STUB_CLIENT_ID) == 50000
     assert count_transactions(db, "ESCROW_HOLD") == 0
+
+
+def test_request_counts_proposals(client: TestClient, auth_headers: Callable) -> None:
+    rid = funded_request()
+    path = f"/api/v1/requests/{rid}"
+
+    def proposal_count() -> int:
+        return int(client.get(path, headers=auth_headers()).json()["data"]["proposalCount"])
+
+    submitted = client.post(f"{path}/proposals", headers=auth_headers("BUILDER"), json=BODY)
+    assert proposal_count() == 1
+    client.post(
+        f"/api/v1/proposals/{submitted.json()['data']['id']}/withdraw",
+        headers=auth_headers("BUILDER"),
+    )
+    assert proposal_count() == 0
+
+
+def test_selected_builder_can_still_view_the_assigned_request(
+    client: TestClient, auth_headers: Callable
+) -> None:
+    rid = funded_request()
+    pid = proposal(rid)
+
+    assert client.post(f"/api/v1/proposals/{pid}/select", headers=auth_headers()).status_code == 200
+
+    response = client.get(f"/api/v1/requests/{rid}", headers=auth_headers("BUILDER"))
+    assert response.status_code == 200
+    assert response.json()["data"]["status"] == "ASSIGNED"
+    assert response.json()["data"]["proposalCount"] == 1
