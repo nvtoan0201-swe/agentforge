@@ -22,9 +22,7 @@ function loginErrorMessage(error: unknown): string {
   }
   switch (error.code) {
     case "AUTH_INVALID_CREDENTIALS":
-      return "Invalid email or password.";
-    case "AUTH_ACCOUNT_LOCKED":
-      return "Too many failed sign-in attempts. Please wait 15 minutes or reset your password.";
+      return "Invalid email or password. After five failed attempts, sign-in is paused for 15 minutes.";
     case "USER_BLOCKED":
       return "Your account has been blocked by an administrator.";
     case "RATE_LIMITED":

@@ -44,6 +44,7 @@ def _project(
         status="ACCEPTED",
     )
     db.add(proposal)
+    RequestService().add_proposal(db, request_id)
     if approved:
         db.add(
             Proposal(
@@ -56,6 +57,7 @@ def _project(
                 status="REJECTED",
             )
         )
+        RequestService().add_proposal(db, request_id)
     db.flush()
     row = Project(
         id=project_id,
@@ -71,7 +73,7 @@ def _project(
     db.add(row)
     db.flush()
     EscrowService().hold(db, row.id, client_id, builder_id, row.price_cents)
-    RequestService().mark_assigned(db, request_id)
+    RequestService().mark_assigned(db, request_id, builder_id)
     if approved:
         # The following agents seed creates the matching approved version. No runtime events here.
         EscrowService().release(db, row.id)

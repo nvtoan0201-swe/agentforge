@@ -14,6 +14,7 @@ from datetime import UTC, datetime
 from typing import Literal
 from uuid import UUID
 
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.modules.wallet import repository
@@ -153,13 +154,16 @@ class EscrowService:
     ) -> UUID:
         """Move `amount_cents` from the client's wallet into a new HELD escrow."""
         _require_positive(amount_cents)
-        if repository.escrow_exists(db, project_id):
-            raise AppError("CONFLICT", message="This project already has an escrow.")
         client_wallet_id = _user_wallet_id(db, client_id)
         client_wallet = repository.lock_wallets(db, [client_wallet_id])[client_wallet_id]
         if client_wallet.balance_cents < amount_cents:
             raise _insufficient_balance()
-        escrow = repository.add_escrow(db, project_id, client_id, builder_id, amount_cents)
+        try:
+            # The unique project_id of `escrows` decides between two holds for one project.
+            with db.begin_nested():
+                escrow = repository.add_escrow(db, project_id, client_id, builder_id, amount_cents)
+        except IntegrityError as exc:
+            raise AppError("CONFLICT", message="This project already has an escrow.") from exc
         repository.move_money(
             db,
             client_wallet,

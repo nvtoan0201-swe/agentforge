@@ -201,7 +201,7 @@ def test_tc_002_006_five_failed_sign_ins_lock_account_without_extending_on_furth
     client: TestClient,
 ) -> None:
     """TC-002-006: 5 failures in 15m lock for 15m; further wrong passwords do not extend lock;
-    only the correct password while locked returns AUTH_ACCOUNT_LOCKED."""
+    even the correct password while locked returns the generic AUTH_INVALID_CREDENTIALS."""
     with session_scope() as session:
         user = create_user_row(session, email="lockme@example.com")
         user_id = user.id
@@ -235,13 +235,16 @@ def test_tc_002_006_five_failed_sign_ins_lock_account_without_extending_on_furth
         assert after_sixth.failed_login_count == 5
         assert after_sixth.locked_until == initial_locked_until
 
-    # Correct password while locked exposes AUTH_ACCOUNT_LOCKED (423).
+    # The correct password while locked gets the same response as a wrong one.
     correct_while_locked = client.post(
         "/api/v1/auth/login",
         json={"email": "lockme@example.com", "password": DEFAULT_PASSWORD},
     )
-    assert correct_while_locked.status_code == 423
-    assert correct_while_locked.json()["error"]["code"] == "AUTH_ACCOUNT_LOCKED"
+    assert correct_while_locked.status_code == 401
+    assert correct_while_locked.json()["error"] == {
+        **sixth.json()["error"],
+        "traceId": correct_while_locked.json()["error"]["traceId"],
+    }
 
 
 def test_tc_002_007_blocked_user_rejected_with_user_blocked_and_refresh_tokens_revoked(

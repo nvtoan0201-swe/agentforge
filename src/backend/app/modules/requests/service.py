@@ -1,7 +1,8 @@
 """Public interface and business rules of `requests` (modules.md, Section 5.2).
 
 The module owns the `requests` table and calls the AI only through `shared.ai.ChatModel`. It never
-imports `proposals`; cancellation is announced with the `RequestCancelled` domain event.
+imports `proposals`; cancellation is announced with the `RequestCancelled` domain event, and
+`proposals` keeps the proposal count and the assigned builder through `RequestService`.
 """
 
 import logging
@@ -46,11 +47,6 @@ PUBLISHED = "PUBLISHED"
 ASSIGNED = "ASSIGNED"
 CANCELLED = "CANCELLED"
 
-# TODO(feature 005): the Request schema has proposalCount, but the fixed module boundaries do not
-# give `requests` a way to count another module's rows. Return zero until proposals exposes a
-# contract-reviewed counter interface.
-PROPOSAL_COUNT = 0
-
 UNKNOWN_CLIENT_NAME = "Unknown client"
 
 
@@ -92,11 +88,7 @@ class RequestService:
         return _summary(row)
 
     def require_published(self, db: Session, request_id: UUID) -> PublishedRequestSummary:
-        row = repository.get_request(db, request_id, for_update=True)
-        if row is None:
-            raise AppError("NOT_FOUND")
-        if row.status != PUBLISHED:
-            raise _not_published()
+        row = _published(db, request_id, lock=True)
         if (
             row.title is None
             or row.budget_cents is None
@@ -113,15 +105,22 @@ class RequestService:
             brief=_brief_from_json(row.brief),
         )
 
-    def mark_assigned(self, db: Session, request_id: UUID) -> None:
-        """Move a published request to ASSIGNED inside the caller's transaction (feature 005)."""
-        row = repository.get_request(db, request_id, for_update=True)
-        if row is None:
-            raise AppError("NOT_FOUND")
-        if row.status != PUBLISHED:
-            raise _not_published()
+    def mark_assigned(self, db: Session, request_id: UUID, builder_id: UUID) -> None:
+        """Move a published request to ASSIGNED inside the caller's transaction (feature 005).
+
+        The caller already holds the row lock from `require_published`, so it is not taken again."""
+        row = _published(db, request_id, lock=False)
         row.status = ASSIGNED
+        row.assigned_builder_id = builder_id
         repository.save_request(db, row)
+
+    def add_proposal(self, db: Session, request_id: UUID) -> None:
+        """Count a new proposal of a published request (feature 005)."""
+        _change_proposal_count(db, request_id, 1)
+
+    def remove_proposal(self, db: Session, request_id: UUID) -> None:
+        """Stop counting a withdrawn proposal of a published request (feature 005)."""
+        _change_proposal_count(db, request_id, -1)
 
     def create_request(
         self,
@@ -340,6 +339,21 @@ def _ai_error() -> AppError:
     return AppError("AI_PROVIDER_ERROR")
 
 
+def _published(db: Session, request_id: UUID, *, lock: bool) -> RequestRow:
+    row = repository.get_request(db, request_id, for_update=lock)
+    if row is None:
+        raise AppError("NOT_FOUND")
+    if row.status != PUBLISHED:
+        raise _not_published()
+    return row
+
+
+def _change_proposal_count(db: Session, request_id: UUID, delta: int) -> None:
+    row = _published(db, request_id, lock=True)
+    row.proposal_count += delta
+    repository.save_request(db, row)
+
+
 def _not_published() -> AppError:
     return AppError(
         REQUEST_NOT_PUBLISHED,
@@ -425,7 +439,7 @@ def _to_out(row: RequestRow, client: UserSummary) -> RequestOut:
         budget_cents=row.budget_cents,
         deadline=row.deadline,
         status=cast(RequestStatus, row.status),
-        proposal_count=PROPOSAL_COUNT,
+        proposal_count=row.proposal_count,
         published_at=row.published_at,
         created_at=row.created_at,
         updated_at=row.updated_at,
@@ -437,9 +451,7 @@ def _can_view(viewer: CurrentUser, row: RequestRow) -> bool:
         return True
     if viewer.role == "CLIENT":
         return row.client_id == viewer.id
-    # TODO(feature 005): an assigned builder is not stored in this table and the fixed interfaces
-    # do not expose the builder of a request, so only published requests are visible here.
-    return row.status == PUBLISHED
+    return row.status == PUBLISHED or row.assigned_builder_id == viewer.id
 
 
 def _is_complete(row: RequestRow) -> bool:

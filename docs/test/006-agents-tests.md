@@ -83,3 +83,4 @@ Until features 002 and 005 replace their stubs, every project ID resolves to an 
 | TC-006-052 | Frontend | The client opens the agent page | It loads | The submitted versions are shown read-only, without edit buttons |
 | TC-006-053 | Frontend | The documents page | A file is uploaded, an `.exe` is chosen, or the server refuses a file | The upload is sent as multipart and the status is polled until `Ready`; the `.exe` is refused locally; the server message is shown |
 | TC-006-054 | Frontend | The skill library | Skills load, one is deleted, or loading fails | The list, the empty state and the error state with the trace ID are shown |
+| TC-006-055 | API | A project is `APPROVED` or `CANCELLED` | A member uploads or deletes a document | Both return `PROJECT_INVALID_STATE`; the existing document is not deleted |

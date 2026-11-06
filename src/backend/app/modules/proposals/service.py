@@ -27,6 +27,9 @@ from app.shared.errors import AppError
 from app.shared.events import ProjectApproved, ProjectChangesRequested, ProjectClosed, publish
 from app.shared.pagination import Page, PageParams
 
+# A project in these states never changes again (state-machines.md, Section 4).
+CLOSED_PROJECT_STATUSES: tuple[ProjectStatus, ...] = ("APPROVED", "CANCELLED")
+
 
 @dataclass(frozen=True)
 class ProjectSummary:
@@ -217,7 +220,9 @@ class ProposalService:
         self, db: Session, request_id: UUID, builder_id: UUID, body: ProposalCreate
     ) -> ProposalOut:
         BuilderService().require_approved_builder(db, builder_id)
-        RequestService().require_published(db, request_id)
+        # Locks the published request first, so the duplicate check below is serialised; a
+        # rejected submission rolls the count back with the transaction.
+        RequestService().add_proposal(db, request_id)
         if repository.proposal_for_builder(db, request_id, builder_id) is not None:
             raise conflict(
                 "PROPOSAL_ALREADY_SUBMITTED", "You have already sent a proposal for this request."
@@ -228,9 +233,13 @@ class ProposalService:
         return self._outputs(db, [row])[0]
 
     def withdraw(self, db: Session, proposal_id: UUID, builder_id: UUID) -> ProposalOut:
-        row = proposal_row(db, proposal_id, lock=True)
-        if row.builder_id != builder_id:
+        # Lock the request before the proposal, in the same order as `select`.
+        candidate = proposal_row(db, proposal_id)
+        if candidate.builder_id != builder_id:
             raise AppError("NOT_FOUND")
+        require_active(candidate)
+        RequestService().remove_proposal(db, candidate.request_id)
+        row = proposal_row(db, proposal_id, lock=True)
         require_active(row)
         row.status = "WITHDRAWN"
         db.flush()
@@ -255,7 +264,7 @@ class ProposalService:
         db.add(project)
         db.flush()  # Escrow's project FK must resolve inside this same transaction.
         EscrowService().hold(db, project.id, client_id, row.builder_id, row.price_cents)
-        RequestService().mark_assigned(db, request.id)
+        RequestService().mark_assigned(db, request.id, row.builder_id)
         row.status = "ACCEPTED"
         db.flush()
         repository.reject_open(db, request.id, except_id=row.id)

@@ -137,6 +137,8 @@ stateDiagram-v2
 - An agent version's `config` never changes. Only its `status` changes, and only as a side effect of the project transitions above.
 - `CHANGES_REQUESTED` may become `APPROVED` only when an administrator resolves a disputed `REVISION_REQUESTED` project with `RELEASE`. A disputed `IN_PROGRESS` project has no version and can only be refunded or dismissed.
 - Document processing (text extraction, chunking, embedding) runs as a FastAPI background task right after the upload. The frontend polls `GET /projects/{id}/documents` until the status is `READY` or `FAILED`. A `FAILED` document can only be deleted and uploaded again.
+- Background tasks do not survive a restart, so after start-up the backend processes, in the background, every document still `PROCESSING`. A document is locked while it is processed, so it is never processed twice at the same time.
+- Members can upload and delete project documents until the project is `APPROVED` or `CANCELLED`; after that both return `PROJECT_INVALID_STATE`.
 
 ## 6. Escrow
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn

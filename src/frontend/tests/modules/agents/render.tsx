@@ -1,46 +1,8 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render } from "@testing-library/react";
-import { http, HttpResponse } from "msw";
-import type { ReactNode } from "react";
-import { createMemoryRouter, RouterProvider } from "react-router";
-
 import type { components } from "@/shared/api/schema";
-import { AuthProvider } from "@/shared/auth/AuthProvider";
-import type { Role } from "@/shared/auth/session";
-import { Toaster } from "@/shared/ui";
 
-import { makeAuthResult, makeUser } from "../../fixtures";
-import { API, server } from "../../msw/server";
+export { renderAs } from "../../render";
 
 export const PROJECT_ID = "11111111-1111-4111-8111-111111111111";
-
-/** Renders `element` at `path` (matched by `pattern`) for a signed-in user of `role`. */
-export function renderAs(role: Role, pattern: string, path: string, element: ReactNode) {
-  server.use(
-    http.post(`${API}/api/v1/auth/refresh`, () =>
-      HttpResponse.json({ data: makeAuthResult("token", makeUser(role)) }),
-    ),
-  );
-  const router = createMemoryRouter(
-    [
-      { path: pattern, element },
-      { path: "*", element: <p>Other page</p> },
-    ],
-    { initialEntries: [path] },
-  );
-  const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
-  });
-  render(
-    <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <RouterProvider router={router} />
-        <Toaster />
-      </AuthProvider>
-    </QueryClientProvider>,
-  );
-  return router;
-}
 
 export function makeConfig(
   overrides: Partial<components["schemas"]["AgentConfig"]> = {},

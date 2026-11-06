@@ -1,7 +1,7 @@
 import { Library, Trash2 } from "lucide-react";
 import { useState } from "react";
 
-import { isApiError } from "@/shared/api/errors";
+import { isApiError, traceIdOf } from "@/shared/api/errors";
 import { formatDateTime } from "@/shared/lib/dates";
 import {
   Button,
@@ -50,7 +50,7 @@ export function SkillLibraryPage() {
       ) : skills.isError ? (
         <ErrorState
           title="We could not load your skills"
-          traceId={isApiError(skills.error) ? (skills.error.traceId ?? undefined) : undefined}
+          traceId={traceIdOf(skills.error)}
           onRetry={() => void skills.refetch()}
         />
       ) : skills.data.length === 0 ? (

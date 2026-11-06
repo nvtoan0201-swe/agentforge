@@ -153,8 +153,12 @@ class PublishedRequestSummary:
 class RequestService:
     def get_request(request_id: UUID) -> RequestSummary            # NOT_FOUND
     def require_published(request_id: UUID) -> PublishedRequestSummary  # locks the row; REQUEST_NOT_PUBLISHED
-    def mark_assigned(request_id: UUID) -> None                    # caller already holds the request lock; PUBLISHED -> ASSIGNED
+    def mark_assigned(request_id: UUID, builder_id: UUID) -> None  # caller already holds the request lock; PUBLISHED -> ASSIGNED
+    def add_proposal(request_id: UUID) -> None                     # locks the row; proposal_count + 1; REQUEST_NOT_PUBLISHED
+    def remove_proposal(request_id: UUID) -> None                  # locks the row; proposal_count - 1 on withdrawal; REQUEST_NOT_PUBLISHED
 ```
+
+`requests` cannot ask `proposals` how many proposals a request has or who was selected, so `proposals` reports both through these methods. `withdraw` locks the request before the proposal, in the same order as `select`.
 
 ### 5.3 proposals
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M2 - Dương Văn Phước
@@ -169,6 +173,8 @@ class ProjectSummary:
     status: Literal["IN_PROGRESS", "SUBMITTED", "REVISION_REQUESTED",
                     "APPROVED", "CANCELLED", "DISPUTED"]
     revision_count: int
+
+CLOSED_PROJECT_STATUSES = ("APPROVED", "CANCELLED")              # a project in these states never changes again
 
 class ProjectService:
     def get_project(project_id: UUID) -> ProjectSummary            # NOT_FOUND

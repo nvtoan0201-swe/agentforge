@@ -84,11 +84,6 @@ def lock_escrow(db: Session, project_id: UUID) -> Escrow | None:
     return db.scalars(statement).one_or_none()
 
 
-def escrow_exists(db: Session, project_id: UUID) -> bool:
-    statement = select(Escrow.id).where(Escrow.project_id == project_id)
-    return db.scalars(statement).first() is not None
-
-
 def add_escrow(
     db: Session, project_id: UUID, client_id: UUID, builder_id: UUID, amount_cents: int
 ) -> Escrow:

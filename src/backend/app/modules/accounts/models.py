@@ -7,6 +7,7 @@ from uuid import UUID
 
 from sqlalchemy import (
     CheckConstraint,
+    Computed,
     DateTime,
     ForeignKey,
     Integer,
@@ -71,6 +72,12 @@ class PasswordResetToken(UuidPrimaryKeyMixin, CreatedAtMixin, Base):
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
+# Generated column `builder_profiles.rating_avg` (migration 0008).
+RATING_AVG = (
+    "CASE WHEN rating_count = 0 THEN 0 ELSE round(rating_sum::numeric / rating_count, 2) END"
+)
+
+
 class BuilderProfile(TimestampsMixin, Base):
     __tablename__ = "builder_profiles"
 
@@ -87,10 +94,10 @@ class BuilderProfile(TimestampsMixin, Base):
         Text, nullable=False, server_default="PENDING", index=True
     )
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
-    rating_avg: Mapped[Decimal] = mapped_column(
-        Numeric(3, 2), nullable=False, server_default=text("0")
-    )
     rating_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
+    # Exact total of all ratings. PostgreSQL derives `rating_avg` from it, so it never drifts.
+    rating_sum: Mapped[int] = mapped_column(Integer, nullable=False, server_default=text("0"))
+    rating_avg: Mapped[Decimal] = mapped_column(Numeric(3, 2), Computed(RATING_AVG, persisted=True))
 
     __table_args__ = (
         CheckConstraint("char_length(headline) BETWEEN 1 AND 120", name="headline_length"),
@@ -100,6 +107,8 @@ class BuilderProfile(TimestampsMixin, Base):
             "approval_status IN ('PENDING', 'APPROVED', 'REJECTED')",
             name="approval_status",
         ),
-        CheckConstraint("rating_avg >= 0 AND rating_avg <= 5", name="rating_avg_range"),
         CheckConstraint("rating_count >= 0", name="rating_count_nonnegative"),
+        CheckConstraint(
+            "rating_sum BETWEEN rating_count AND 5 * rating_count", name="rating_sum_range"
+        ),
     )
