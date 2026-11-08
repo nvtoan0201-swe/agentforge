@@ -49,7 +49,7 @@ describe("RequestListPage", () => {
   it("lists published requests by publication date for builders", async () => {
     const sorts = renderAs("BUILDER");
 
-    expect(await screen.findByRole("heading", { name: "Browse requests" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Find work" })).toBeInTheDocument();
     await waitFor(() => expect(sorts.at(-1)).toBe("-publishedAt"));
   });
 });

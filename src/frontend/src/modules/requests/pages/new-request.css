@@ -1,0 +1,168 @@
+/* NewRequest screen styles, from the "NewRequest" design board. Scoped under .af. */
+
+@layer components {
+  .af .nrw {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 22px;
+    align-items: start;
+  }
+  .af .nr-chat {
+    display: flex;
+    flex-direction: column;
+    min-height: 640px;
+    overflow: hidden;
+  }
+  .af .nr-h {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid #f0eeeb;
+  }
+  .af .nr-h b {
+    font-size: 16px;
+    font-weight: 650;
+    margin-right: auto;
+  }
+  .af .nr-m {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px;
+  }
+  .af .nr-m .bub {
+    animation: bd-rise 0.5s var(--ease) both;
+  }
+  .af .nr-m .bub:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .af .nr-m .bub:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  .af .nr-m .bub:nth-child(4) {
+    animation-delay: 0.3s;
+  }
+  .af .nr-m .bub:nth-child(5) {
+    animation-delay: 0.4s;
+  }
+  .af .nr-in {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 16px 16px;
+    height: 52px;
+    padding: 0 6px 0 16px;
+    border-radius: 14px;
+    border: 1.5px solid #c2410c;
+    box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.1);
+    color: #a8a29e;
+    font-size: 15px;
+  }
+  .af .nr-s {
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: #f0eeeb;
+    color: #a8a29e;
+  }
+  .af .nr-b {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+/* Live chat parts the board draws as static. */
+@layer components {
+  .af .nr-m {
+    overflow-y: auto;
+    max-height: 560px;
+  }
+  .af .nr-in {
+    color: var(--ink);
+  }
+  .af .nr-in textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    line-height: 22px;
+    color: var(--ink);
+    padding: 14px 0;
+    max-height: 120px;
+  }
+  .af .nr-in textarea::placeholder {
+    color: #a8a29e;
+  }
+  .af .nr-s {
+    border: 0;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  .af .nr-s.on {
+    background: linear-gradient(180deg, #ff7a2e, #d9480f);
+    color: #fff;
+  }
+  .af .nr-s:disabled {
+    cursor: not-allowed;
+  }
+  .af .bub .edit {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #d6d3d1;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  .af .bub.err {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
+  }
+  .af .dots3 {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .af .dots3 i {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #a8a29e;
+    animation: af-blink 1.2s ease-in-out infinite;
+  }
+  .af .dots3 i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .af .dots3 i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .af .nr-hint {
+    margin: -8px 18px 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .af .nr-err {
+    margin: -8px 18px 14px;
+    font-size: 13px;
+    color: #b91c1c;
+    font-weight: 500;
+  }
+  @media (max-width: 1100px) {
+    .af .nrw {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

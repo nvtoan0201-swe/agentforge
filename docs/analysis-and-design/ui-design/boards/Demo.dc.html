@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgentForge — demo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+.dm{--ease:cubic-bezier(.2,.7,.2,1);font-family:Geist,system-ui,sans-serif;color:#0c0a09;-webkit-font-smoothing:antialiased;width:1120px;border-radius:20px;background:rgba(28,25,23,.92);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 120px -20px rgba(0,0,0,.8),0 0 80px -20px rgba(255,106,26,.35);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bar i{width:11px;height:11px;border-radius:999px;background:rgba(255,255,255,.16)}
+.url{margin-left:14px;height:26px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;background:rgba(255,255,255,.06);font:500 12px/1 "Geist Mono",monospace;color:#a8a29e;min-width:300px}
+.rec{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#fca5a5}
+.rec b{width:8px;height:8px;border-radius:999px;background:#ef4444;animation:rec 1.6s ease-out infinite}
+@keyframes rec{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}100%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+.screen{position:relative;width:1092px;height:500px;margin:14px;border-radius:14px;background:#fafaf9;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.pg{position:absolute;inset:0;animation:pgin .55s var(--ease) both}
+@keyframes pgin{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.ab{position:absolute}
+.h{font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.035em}
+.crumb{font-size:13px;font-weight:500;color:#716a64}
+.ta{border-radius:14px;background:#fff;border:1.5px solid #e7e5e4;padding:16px 18px;font-size:19px;line-height:28px;letter-spacing:-.015em;box-sizing:border-box;transition:border-color .2s,box-shadow .2s}
+.ta.focus{border-color:#c2410c;box-shadow:0 0 0 5px rgba(194,65,12,.12)}
+.caret{display:inline-block;width:2px;height:22px;background:#c2410c;vertical-align:-4px;margin-left:1px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.ph{color:#a8a29e}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-size:15px;font-weight:600;transition:transform .12s var(--ease),filter .12s,box-shadow .2s;box-sizing:border-box}
+.btn-o{background:linear-gradient(180deg,#ff7a2e,#d9480f);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px -6px rgba(217,72,15,.6)}
+.btn-t{background:linear-gradient(180deg,#14b8a6,#0f766e);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 20px -6px rgba(15,118,110,.6)}
+.btn-d{background:#0c0a09;color:#fff}
+.btn.hov{filter:brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 28px -6px rgba(217,72,15,.75)}
+.btn.press{transform:scale(.95)}
+.chipf{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 8px;border-radius:10px;background:#fff;border:1px solid #e7e5e4;box-shadow:0 1px 2px rgba(12,10,9,.06);font-size:14px;font-weight:500;white-space:nowrap}
+.chipf b{font-size:10px;color:#fff;border-radius:5px;padding:3px 5px}
+.panel{border-radius:18px;background:#fff;border:1px solid #e7e5e4;box-shadow:0 1px 2px rgba(12,10,9,.05),0 24px 48px -20px rgba(12,10,9,.28);box-sizing:border-box}
+.sec{animation:pop .45s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.sec b{display:block;font-size:13px;font-weight:600;color:#716a64;margin-bottom:8px}
+.sec p{margin:0;font-size:16px;line-height:23px;letter-spacing:-.01em}
+.tg{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:9px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;font-weight:600;margin:0 6px 6px 0;white-space:nowrap}
+.tg.q{background:#f5f5f4;border-color:#e7e5e4;color:#292524}
+.bdg{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid;white-space:nowrap}
+.b-hold{background:#fff7ed;color:#c2410c;border-color:#fed7aa}.b-ok{background:#ecfdf3;color:#15803d;border-color:#bbf7d0}.b-wait{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.spin{width:12px;height:12px;border-radius:999px;border:2px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pc{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;padding:20px;display:flex;flex-direction:column;gap:12px}
+.pc.hov{transform:translateY(-8px);box-shadow:0 1px 2px rgba(12,10,9,.05),0 30px 60px -24px rgba(12,10,9,.4)}
+.pc.sel{border-color:#c2410c;box-shadow:0 0 0 4px rgba(194,65,12,.15),0 30px 60px -24px rgba(194,65,12,.45)}
+.pav{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;flex:none}
+.price{font-size:38px;line-height:42px;font-weight:650;letter-spacing:-.05em}
+.kv{display:flex;justify-content:space-between;font-size:14px;font-weight:500;color:#44403c}
+.stars{color:#f59e0b;font-size:13px;letter-spacing:1px}
+.toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:#0c0a09;color:#fff;font-size:14px;font-weight:500;box-shadow:0 16px 40px rgba(12,10,9,.35);animation:toast .4s var(--ease) both;white-space:nowrap}
+@keyframes toast{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+.cb{max-width:66%;padding:13px 17px;border-radius:18px;font-size:17px;line-height:24px;letter-spacing:-.01em;animation:pop .35s var(--ease) both}
+.cb.u{align-self:flex-end;background:#0c0a09;color:#fff;border-bottom-right-radius:6px}
+.cb.a{align-self:flex-start;background:#fff;border:1px solid #e7e5e4;border-bottom-left-radius:6px;box-shadow:0 8px 20px -12px rgba(12,10,9,.25)}
+.dots{display:flex;gap:5px;padding:16px 18px;align-self:flex-start;border-radius:18px;border:1px solid #e7e5e4;background:#fff;animation:pop .3s var(--ease) both}
+.dots i{width:7px;height:7px;border-radius:999px;background:#c8bfb0;animation:dot 1.1s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+.src{align-self:flex-start;height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 11px;border-radius:999px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:12px;font-weight:600;animation:pop .35s var(--ease) both}
+.inp{border-radius:14px;background:#fff;border:1.5px solid #e7e5e4;display:flex;align-items:center;padding:0 16px;font-size:16px;box-sizing:border-box;transition:border-color .2s,box-shadow .2s}
+.inp.focus{border-color:#c2410c;box-shadow:0 0 0 5px rgba(194,65,12,.12)}
+.amt{font-size:76px;line-height:78px;font-weight:650;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.amt span{color:#a8a29e;font-size:40px}
+.track{height:14px;border-radius:999px;background:#f0eeeb;overflow:hidden;box-shadow:inset 0 1px 2px rgba(12,10,9,.1)}
+.track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5eead4,#14b8a6,#0f766e);box-shadow:0 0 16px rgba(20,184,166,.7)}
+.chatp{display:flex;flex-direction:column;overflow:hidden}
+.chat-h{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #f0eeeb}
+.chat-n{font-size:16px;font-weight:600;letter-spacing:-.02em;margin-right:auto}
+.tav{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;background:linear-gradient(180deg,#ff7a2e,#d9480f);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 10px -4px rgba(217,72,15,.6)}
+.msgs{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:14px 18px;overflow:hidden}
+.msgs .cb{font-size:15px;line-height:21px;padding:10px 14px;max-width:80%}
+.row-a{display:flex;align-items:flex-end;gap:8px;animation:pop .35s var(--ease) both}
+.row-a .cb{animation:none;max-width:86%}
+.row-a .dots{animation:none;padding:12px 14px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.opt{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9px;background:#fff;border:1px solid #e7e5e4;font-size:13.5px;font-weight:550;color:#292524;white-space:nowrap;transition:border-color .2s,background-color .2s,box-shadow .2s,transform .12s,opacity .2s}
+.opt svg{display:none}
+.opt.hov{border-color:#fdba74;box-shadow:0 4px 12px -4px rgba(194,65,12,.3)}
+.opt.press{transform:scale(.95)}
+.opt.sel{background:#fff1e8;border-color:#c2410c;color:#9a3412;box-shadow:0 0 0 3px rgba(194,65,12,.12)}
+.opt.sel svg{display:block}
+.opt.dim{opacity:.4}
+.cin{display:flex;align-items:center;gap:10px;margin:0 14px 14px;min-height:50px;padding:6px 6px 6px 16px;border-radius:14px;background:#fff;border:1.5px solid #e7e5e4;box-sizing:border-box;transition:border-color .2s,box-shadow .2s}
+.cin.focus{border-color:#c2410c;box-shadow:0 0 0 5px rgba(194,65,12,.12)}
+.cin-t{flex:1;min-width:0;font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden}
+.cin-s{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;background:#f0eeeb;color:#a8a29e;transition:background .2s,color .2s,transform .12s}
+.cin-s.on{background:linear-gradient(180deg,#ff7a2e,#d9480f);color:#fff;box-shadow:0 6px 14px -6px rgba(217,72,15,.7)}
+.cin-s.press{transform:scale(.9)}
+.cursor{position:absolute;left:0;top:0;z-index:20;pointer-events:none;transition:transform 70ms linear;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.ripple{position:absolute;z-index:19;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:999px;border:2px solid #ff7a2e;animation:rip .55s ease-out both;pointer-events:none}
+@keyframes rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+.tf{position:absolute;left:0;top:0;z-index:18;pointer-events:none;transition:transform 90ms linear}
+.tf-in{transition:transform .25s ease-out;transform-origin:50% 100%}
+.ctrl{display:flex;align-items:center;gap:10px;padding:2px 16px 16px}
+.play{width:38px;height:38px;border-radius:999px;border:0;background:#fafaf9;color:#0c0a09;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.chap{flex:1;display:flex;flex-direction:column;gap:7px;border:0;background:transparent;padding:6px 4px;cursor:pointer;text-align:left}
+.chap-t{font:500 13px/16px Geist,system-ui,sans-serif;color:#78716c;transition:color .2s}
+.chap.on .chap-t,.chap:hover .chap-t{color:#fafaf9}
+.chap-bar{height:4px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.chap-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff8a3d,#ffd29e)}
+.play:focus-visible,.chap:focus-visible{outline:2px solid #ff8a3d;outline-offset:2px}
+.fox{display:inline-block;position:relative;height:calc(var(--fh) * 1.17);width:var(--fh);vertical-align:bottom;line-height:0}
+.fox .fx{position:absolute;left:50%;bottom:0;width:auto;max-width:none;opacity:0;transform:translateX(-50%) translateY(6%) scale(.96);transform-origin:50% 100%;transition:opacity .2s cubic-bezier(.2,.7,.2,1),transform .32s cubic-bezier(.2,.7,.2,1);pointer-events:none;user-select:none}
+.fox.s-idle .fx-idle,.fox.s-thinking .fx-thinking,.fox.s-building .fx-building,.fox.s-waiting .fx-waiting,.fox.s-happy .fx-happy,.fox.s-oops .fx-oops,.fox.s-sleeping .fx-sleeping{opacity:1;transform:translateX(-50%);animation:fx-bob 3.2s ease-in-out infinite}
+.fox.s-thinking .fx-thinking{animation-name:fx-tilt;animation-duration:3.6s}
+.fox.s-building .fx-building{animation-name:fx-work;animation-duration:.9s}
+.fox.s-waiting .fx-waiting{animation-name:fx-sway;animation-duration:4s}
+.fox.s-happy .fx-happy{animation-name:fx-hop;animation-duration:1.05s;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+.fox.s-oops .fx-oops{animation-name:fx-shiver;animation-duration:2.8s}
+.fox.s-sleeping .fx-sleeping{animation-name:fx-breathe;animation-duration:4s}
+@keyframes fx-bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3%)}}
+@keyframes fx-tilt{0%,100%{transform:translateX(-50%) rotate(-1.5deg)}50%{transform:translateX(-50%) rotate(1.5deg)}}
+@keyframes fx-work{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) translateY(.6%) scale(1.01,.99)}}
+@keyframes fx-sway{0%,100%{transform:translateX(-50%) rotate(-1.2deg)}50%{transform:translateX(-50%) rotate(1.2deg)}}
+@keyframes fx-hop{0%{transform:translateX(-50%) scale(1.04,.96)}18%{transform:translateX(-50%) translateY(-2%) scale(.98,1.03)}45%{transform:translateX(-50%) translateY(-9%) scale(.99,1.01)}75%{transform:translateX(-50%) translateY(-1%)}88%,100%{transform:translateX(-50%) scale(1.04,.96)}}
+@keyframes fx-shiver{0%,72%,100%{transform:translateX(-50%)}78%{transform:translateX(-51.5%)}84%{transform:translateX(-48.5%)}90%{transform:translateX(-51%)}96%{transform:translateX(-49.5%)}}
+@keyframes fx-breathe{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) scale(1.02,.975)}}
+@media (prefers-reduced-motion:reduce){.fox .fx{animation:none !important;transition:opacity .2s linear}}
+
+@media (prefers-reduced-motion:reduce){.pg,.sec,.cb,.toast,.ripple{animation:none}.cursor,.tf{transition:none}}
+</style>
+</helmet>
+<div class="dm" aria-label="Product demo: posting a request, hiring a builder, trying the agent and paying">
+<div class="bar"><i></i><i></i><i></i><span class="url">{{url}}</span><span class="rec"><b></b>Live demo</span></div>
+<div class="screen">
+
+<sc-if value="{{pA}}" hint-placeholder-val="{{ true }}">
+<div class="pg">
+<div class="ab panel chatp" style="left: 40px; top: 24px; width: 580px; height: 452px">
+<div class="chat-h"><span class="tav" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20"><rect x="0" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#fff" opacity=".55"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#fff"></rect></svg></span><span class="chat-n">New request</span><span class="bdg b-wait">{{stepLabel}}</span></div>
+<div class="msgs">
+<div class="row-a"><span class="tav" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20"><rect x="0" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#fff" opacity=".55"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#fff"></rect></svg></span><div class="cb a">Hi! What should your agent do for your business?</div></div>
+<sc-if value="{{m1}}" hint-placeholder-val="{{ false }}"><div class="cb u">Answer questions about opening hours, cake orders and delivery areas.</div></sc-if>
+<sc-if value="{{d1}}" hint-placeholder-val="{{ false }}"><div class="row-a"><span class="tav" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20"><rect x="0" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#fff" opacity=".55"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#fff"></rect></svg></span><div class="dots"><i></i><i></i><i></i></div></div></sc-if>
+<sc-if value="{{q1}}" hint-placeholder-val="{{ false }}"><div class="row-a"><span class="tav" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20"><rect x="0" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#fff" opacity=".55"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#fff"></rect></svg></span><div class="cb a">Got it. Which districts do you deliver to?<div class="opts"><span class="opt {{o1a}}">All of the city</span><span class="opt {{o1b}}" id="o1b"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>District 1, 3 and 7</span><span class="opt {{o1c}}">Only District 1</span></div></div></div></sc-if>
+<sc-if value="{{m2}}" hint-placeholder-val="{{ false }}"><div class="cb u">District 1, 3 and 7</div></sc-if>
+<sc-if value="{{d2}}" hint-placeholder-val="{{ false }}"><div class="row-a"><span class="tav" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20"><rect x="0" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#fff" opacity=".55"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#fff"></rect></svg></span><div class="dots"><i></i><i></i><i></i></div></div></sc-if>
+<sc-if value="{{q2}}" hint-placeholder-val="{{ false }}"><div class="row-a"><span class="tav" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20"><rect x="0" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#fff" opacity=".55"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#fff"></rect></svg></span><div class="cb a">Should custom cake orders go to you?<div class="opts"><span class="opt {{o2a}}">Yes, send them to Lan</span><span class="opt {{o2b}}">No, the agent handles them</span></div></div></div></sc-if>
+<sc-if value="{{m3}}" hint-placeholder-val="{{ false }}"><div class="cb u">Yes, but only orders over $50.</div></sc-if>
+<sc-if value="{{d3}}" hint-placeholder-val="{{ false }}"><div class="row-a"><span class="tav" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20"><rect x="0" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#fff" opacity=".55"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#fff"></rect></svg></span><div class="dots"><i></i><i></i><i></i></div></div></sc-if>
+<sc-if value="{{q3}}" hint-placeholder-val="{{ false }}"><div class="row-a"><span class="tav" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20"><rect x="0" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#fff"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#fff" opacity=".55"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#fff"></rect></svg></span><div class="cb a">Your brief is ready.<div class="opts"><span class="btn btn-o {{btnA}}" id="pub" style="height: 38px; padding: 0 16px; font-size: 14px">{{pubLabel}}</span><span class="opt">Edit brief</span></div></div></div></sc-if>
+</div>
+<div class="cin {{inFocusA}}"><span class="cin-t">{{typedA}}<sc-if value="{{caretA}}" hint-placeholder-val="{{ false }}"><i class="caret"></i></sc-if><sc-if value="{{phA}}" hint-placeholder-val="{{ true }}"><span class="ph">{{phText}}</span></sc-if></span><span class="cin-s {{sendA}}" id="sendA"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span></div>
+</div>
+<div class="ab panel" style="left: 644px; top: 24px; width: 408px; height: 452px; padding: 20px 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 17px; font-weight: 600; letter-spacing: -.02em">Brief</span>
+<sc-if value="{{drafting}}" hint-placeholder-val="{{ false }}"><span class="bdg b-hold"><i class="spin"></i>Drafting</span></sc-if>
+<sc-if value="{{drafted}}" hint-placeholder-val="{{ false }}"><span class="bdg b-ok">Ready to publish</span></sc-if>
+<sc-if value="{{briefIdle}}" hint-placeholder-val="{{ true }}"><span class="bdg b-wait">Waiting for you</span></sc-if></div>
+<sc-if value="{{sec1}}" hint-placeholder-val="{{ false }}"><div class="sec"><b>Goal</b><p>Answer questions about hours, cake orders and delivery.</p></div></sc-if>
+<sc-if value="{{sec2}}" hint-placeholder-val="{{ false }}"><div class="sec"><b>Must do</b><div><span class="tg">Menu prices only</span><span class="tg">Vietnamese + English</span></div></div></sc-if>
+<sc-if value="{{sec3}}" hint-placeholder-val="{{ false }}"><div class="sec"><b>Delivery</b><p>District 1, 3 and 7</p></div></sc-if>
+<sc-if value="{{sec4}}" hint-placeholder-val="{{ false }}"><div class="sec"><b>Custom cakes</b><p>Hand off to Lan when the order is over $50</p></div></sc-if>
+</div>
+<sc-if value="{{toastA}}" hint-placeholder-val="{{ false }}"><div class="toast"><span class="bdg b-ok" style="height: 22px">Live</span>Request published. Builders are on it.</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{pB}}" hint-placeholder-val="{{ false }}">
+<div class="pg">
+<div class="ab crumb" style="left: 40px; top: 30px">Lan’s Bakery support bot</div>
+<div class="ab h" style="left: 40px; top: 52px">3 builders want this job</div>
+<div class="ab panel pc {{c1}}" style="left: 40px; top: 108px; width: 320px; height: 300px"><div style="display: flex; gap: 12px; align-items: center"><span class="pav" style="background: #c2410c">MQ</span><div><div style="font-size: 16px; font-weight: 600">Minh Q.</div><span class="stars">★★★★★</span></div></div><div class="price">$1,350</div><div class="kv"><span>Delivery</span><span>6 days</span></div><div class="kv"><span>Skills matched</span><span>4 of 4</span></div><div class="btn btn-o {{btnB}}" style="height: 44px; margin-top: auto">{{hireLabel}}</div></div>
+<div class="ab panel pc" style="left: 386px; top: 108px; width: 320px; height: 300px; animation: pop .45s var(--ease) .1s both"><div style="display: flex; gap: 12px; align-items: center"><span class="pav" style="background: #0c0a09">TH</span><div><div style="font-size: 16px; font-weight: 600">Thu H.</div><span class="stars">★★★★☆</span></div></div><div class="price">$1,500</div><div class="kv"><span>Delivery</span><span>4 days</span></div><div class="kv"><span>Skills matched</span><span>3 of 4</span></div><div class="btn btn-d" style="height: 44px; margin-top: auto; opacity: .9">Hire Thu</div></div>
+<div class="ab panel pc" style="left: 732px; top: 108px; width: 320px; height: 300px; animation: pop .45s var(--ease) .2s both"><div style="display: flex; gap: 12px; align-items: center"><span class="pav" style="background: #0f766e">KD</span><div><div style="font-size: 16px; font-weight: 600">Khang D.</div><span class="stars">★★★★☆</span></div></div><div class="price">$1,200</div><div class="kv"><span>Delivery</span><span>9 days</span></div><div class="kv"><span>Skills matched</span><span>3 of 4</span></div><div class="btn btn-d" style="height: 44px; margin-top: auto; opacity: .9">Hire Khang</div></div>
+<sc-if value="{{toastB}}" hint-placeholder-val="{{ false }}"><div class="toast"><span class="bdg b-hold" style="height: 22px">On hold</span>Minh is hired. $1,350 is safe until you approve.</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{pC}}" hint-placeholder-val="{{ false }}">
+<div class="pg">
+<div class="ab" style="left: 40px; top: 26px; right: 40px; display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e7e5e4"><span style="font-size: 18px; font-weight: 600; letter-spacing: -.02em">Try your agent</span><span class="bdg b-wait">Version 3</span></div>
+<div class="ab" style="left: 40px; right: 40px; top: 90px; bottom: 96px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<sc-if value="{{msgU}}" hint-placeholder-val="{{ false }}"><div class="cb u">Do you deliver to District 7?</div></sc-if>
+<sc-if value="{{typingC}}" hint-placeholder-val="{{ false }}"><div class="dots"><i></i><i></i><i></i></div></sc-if>
+<sc-if value="{{msgA}}" hint-placeholder-val="{{ false }}"><div class="cb a">{{answer}}</div></sc-if>
+<sc-if value="{{srcC}}" hint-placeholder-val="{{ false }}"><div class="src">delivery-faq.docx · Areas</div></sc-if>
+</div>
+<div class="ab inp {{inFocus}}" style="left: 40px; top: 420px; width: 900px; height: 50px"><span>{{typedC}}</span><sc-if value="{{caretC}}" hint-placeholder-val="{{ false }}"><i class="caret"></i></sc-if><sc-if value="{{phC}}" hint-placeholder-val="{{ true }}"><span class="ph">Ask what your customers would ask…</span></sc-if></div>
+<div class="ab btn btn-o {{btnC}}" style="left: 956px; top: 420px; width: 96px; height: 50px">Send</div>
+</div>
+</sc-if>
+
+<sc-if value="{{pD}}" hint-placeholder-val="{{ false }}">
+<div class="pg">
+<div class="ab panel" style="left: 296px; top: 40px; width: 500px; height: 420px; padding: 30px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 17px; font-weight: 600">Payment</span><sc-if value="{{paid}}" hint-placeholder-val="{{ false }}"><span class="bdg b-ok">Paid</span></sc-if><sc-if value="{{notPaid}}" hint-placeholder-val="{{ true }}"><span class="bdg b-hold">On hold</span></sc-if></div>
+<div class="amt">{{payWhole}}<span>{{payCents}}</span></div>
+<div class="track"><i style="{{payFill}}"></i></div>
+<div style="display: flex; align-items: center; gap: 10px; font-size: 15px"><span class="pav" style="background: #c2410c; width: 28px; height: 28px; font-size: 10px">MQ</span><b>Minh Q.</b><span style="margin-left: auto; font-size: 22px; font-weight: 650; letter-spacing: -.03em; color: #0f766e">{{payIn}}</span></div>
+<div class="btn btn-t {{btnD}}" style="height: 52px; margin-top: auto">{{payLabel}}</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ripple}}" hint-placeholder-val="{{ false }}"><span class="ripple" style="{{rippleStyle}}"></span></sc-if>
+<div class="tf" style="{{tiloStyle}}" aria-hidden="true"><div class="tf-in" style="{{tiloTilt}}"><span class="fox {{mood}}" style="--fh: 83px" role="img" aria-label="AgentForge fox"><img class="fx fx-idle" src="./mascot/fox-idle.png" alt="" style="height: 79px"><img class="fx fx-thinking" src="./mascot/fox-thinking.png" alt="" style="height: 83px"><img class="fx fx-building" src="./mascot/fox-building.png" alt="" style="height: 76px"><img class="fx fx-waiting" src="./mascot/fox-waiting.png" alt="" style="height: 85px"><img class="fx fx-happy" src="./mascot/fox-happy.png" alt="" style="height: 97px"><img class="fx fx-oops" src="./mascot/fox-oops.png" alt="" style="height: 81px"><img class="fx fx-sleeping" src="./mascot/fox-sleeping.png" alt="" style="height: 75px"></span></div></div>
+<div class="cursor" style="{{cursorStyle}}" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.5 1.5L10 19z" fill="#0c0a09" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"></path></svg></div>
+</div>
+<div class="ctrl">
+<button class="play" type="button" onClick="{{toggle}}" aria-label="{{playLabel}}">
+<sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"></rect><rect x="14" y="5" width="4" height="14" rx="1.2"></rect></svg></sc-if>
+<sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg></sc-if>
+</button>
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="4"><button class="chap {{c.cls}}" type="button" onClick="{{c.go}}"><span class="chap-t">{{c.name}}</span><span class="chap-bar"><i style="{{c.fill}}"></i></span></button></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":590}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { t: 0, playing: true, tx: 900, ty: 420, vx: 0 };
+    this.timer = null;
+    this.last = 0;
+  }
+  componentDidMount() {
+    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ playing: false, t: 11000 }); }
+    this.last = Date.now();
+    this.timer = setInterval(() => this.tick(), 40);
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  tick() {
+    const now = Date.now(), dt = Math.min(80, now - this.last); this.last = now;
+    let { t, playing, tx, ty } = this.state;
+    if (playing) { t += dt; if (t >= this.T) t = 0; }
+    const c = this.cursorAt(t);
+    const gx = c[0] + (c[0] > 840 ? -84 : 34), gy = Math.min(c[1] + 22, 428);
+    const nx = tx + (gx - tx) * 0.09, ny = ty + (gy - ty) * 0.09;
+    this.setState({ t, tx: nx, ty: ny, vx: nx - tx });
+  }
+  get T() { return 28700; }
+  ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  cursorAt(t) {
+    const IN = [254, 437], SD = [579, 437], O1 = [291, 369], PB = [177, 367];
+    const A = [[0,900,440],[300,900,440],[800,...IN],[4000,300,437],[4300,...SD],[4500,...SD],[6200,...O1],[6700,...O1],[7900,...IN],[8100,...IN],[9600,300,437],[9900,...SD],[10900,...SD],[11500,...PB],[12500,...PB]];
+    const B = [[7600,560,450],[8300,200,220],[9300,210,230],[9900,200,375],[11800,200,375],[12300,600,300],[12800,300,445],[14500,560,445],[14900,1004,445],[17500,1004,445],[18200,546,428],[23500,546,428]].map(k => [k[0] + 5200, k[1], k[2]]);
+    const K = A.concat(B);
+    for (let i = 0; i < K.length - 1; i++) {
+      const a = K[i], b = K[i + 1];
+      if (t >= a[0] && t <= b[0]) { const p = this.ease((t - a[0]) / Math.max(1, b[0] - a[0])); return [a[1] + (b[1] - a[1]) * p, a[2] + (b[2] - a[2]) * p]; }
+    }
+    return [K[K.length - 1][1], K[K.length - 1][2]];
+  }
+  money(c) { return '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  type(text, t, start, ms) { if (t < start) return ''; return text.slice(0, Math.min(text.length, Math.floor((t - start) / ms))); }
+  tail(s, n) { return s.length > n ? '…' + s.slice(s.length - n) : s; }
+  renderVals() {
+    const { t, playing, tx, ty, vx } = this.state;
+    const u = t - 1800;
+    const clicks = [800, 4300, 6500, 8000, 9900, 11800, 15150, 18000, 20100, 23800];
+    const rc = clicks.find(c => t >= c && t < c + 550), cp = this.cursorAt(rc || t);
+    const pressed = c => t >= c && t < c + 160 ? 'press' : '';
+    const pA = t < 12600, pB = t >= 12600 && t < 17400, pC = t >= 17400 && t < 22900, pD = t >= 22900;
+    const typing1 = t < 4300 ? this.type('Answer questions about opening hours, cake orders and delivery areas.', t, 1000, 40) : '';
+    const typing2 = t >= 8000 && t < 9900 ? this.type('Yes, but only orders over $50.', t, 8200, 45) : '';
+    const typedA = this.tail(typing1 || typing2, 46);
+    const asking = (t >= 5400 && t < 6500) || (t >= 7400 && t < 9900);
+    const typedC = u < 18300 ? this.type('Do you deliver to District 7?', u, 16400, 55) : '';
+    const answer = this.type('Yes. We deliver to District 7 every day, 9:00 to 18:00. Orders over $30 ship free.', u, 19400, 18);
+    const raw = pD ? Math.min(1, Math.max(0, (u - 22100) / 1600)) : 0;
+    const p = 1 - Math.pow(1 - raw, 3);
+    const held = this.money(Math.round(135000 * p));
+    const paid = raw >= 1;
+    let mood = 's-idle';
+    if (pA) mood = t >= 10800 ? 's-happy' : (t >= 4400 && t < 5400) || (t >= 6600 && t < 7400) || (t >= 9950 && t < 10800) ? 's-thinking' : (t > 1000 && t < 4300) || (t >= 8000 && t < 9900) ? 's-waiting' : 's-idle';
+    if (pB) mood = u >= 13350 && u < 14800 ? 's-happy' : 's-waiting';
+    if (pC) mood = u >= 18300 && u < 19400 ? 's-thinking' : (u >= 19400 ? 's-happy' : 's-idle');
+    if (pD) mood = paid ? 's-happy' : (raw > 0 ? 's-building' : 's-waiting');
+    const tilt = Math.max(-14, Math.min(14, vx * 2.2));
+    const names = [['Describe', 0, 12600], ['Hire', 12600, 17400], ['Try it', 17400, 22900], ['Get paid', 22900, 28700]];
+    const nearSend = (t > 4100 && t < 4500) || (t > 9700 && t < 10100);
+    return {
+      url: pA ? 'agentforge.app/requests/new' : pB ? 'agentforge.app/requests/rq-2041/proposals' : pC ? 'agentforge.app/projects/af-128/try' : 'agentforge.app/projects/af-128/payment',
+      pA, pB, pC, pD,
+      stepLabel: t < 4350 ? 'Step 1 of 3' : t < 6600 ? 'Step 2 of 3' : t < 10800 ? 'Step 3 of 3' : 'Done',
+      m1: t >= 4350, d1: t >= 4500 && t < 5400, q1: t >= 5400,
+      o1a: t >= 6500 ? 'dim' : '', o1b: (t >= 6200 && t < 6500 ? 'hov ' : '') + pressed(6500) + (t >= 6500 ? ' sel' : ''), o1c: t >= 6500 ? 'dim' : '',
+      m2: t >= 6600, d2: t >= 6700 && t < 7400, q2: t >= 7400,
+      o2a: t >= 9950 ? 'dim' : '', o2b: t >= 9950 ? 'dim' : '',
+      m3: t >= 9950, d3: t >= 10050 && t < 10800, q3: t >= 10800,
+      typedA, caretA: (t >= 800 && t < 4300) || (t >= 8000 && t < 9900), phA: !typedA,
+      phText: asking ? 'Pick an answer or type your own…' : t >= 10800 ? 'Ask for a change…' : 'Describe it in your own words…',
+      inFocusA: (t >= 800 && t < 4400) || (t >= 8000 && t < 10000) ? 'focus' : '',
+      sendA: (typedA ? 'on ' : '') + pressed(4300) + ' ' + pressed(9900),
+      btnA: (t > 11300 && t < 11900 ? 'hov ' : '') + pressed(11800), pubLabel: t >= 11800 ? 'Published' : 'Publish request',
+      drafting: t >= 4400 && t < 10800, drafted: t >= 10800, briefIdle: t < 4400,
+      sec1: t >= 5000, sec2: t >= 5600, sec3: t >= 6800, sec4: t >= 10200,
+      toastA: t >= 11900 && t < 12600,
+      c1: (u >= 11700 && u < 13350 ? 'hov' : '') + (u >= 13350 ? ' sel' : ''),
+      btnB: (u > 13100 && u < 13500 ? 'hov ' : '') + pressed(15150), hireLabel: u >= 13350 ? 'Hired' : 'Hire Minh',
+      toastB: u >= 13500 && pB,
+      typedC, caretC: u >= 16200 && u < 18300, phC: u < 16400, inFocus: u >= 16200 && u < 18400 ? 'focus' : '',
+      btnC: (u > 18100 && u < 18500 ? 'hov ' : '') + pressed(20100),
+      msgU: u >= 18350, typingC: u >= 18500 && u < 19400, msgA: u >= 19400, answer, srcC: u >= 20400,
+      paid, notPaid: !paid, payWhole: held.slice(0, -3), payCents: held.slice(-3),
+      payFill: 'width: ' + (p * 100).toFixed(1) + '%', payIn: paid ? 'Paid in full' : raw > 0 ? 'Sending…' : '$1,500 on hold',
+      btnD: (u > 21700 && u < 22200 ? 'hov ' : '') + pressed(23800), payLabel: paid ? 'Paid · agent is live' : raw > 0 ? 'Sending payment…' : 'Approve and pay $1,500',
+      ripple: !!rc, rippleStyle: 'left: ' + cp[0].toFixed(0) + 'px; top: ' + cp[1].toFixed(0) + 'px',
+      cursorStyle: 'transform: translate(' + this.cursorAt(t)[0].toFixed(1) + 'px,' + this.cursorAt(t)[1].toFixed(1) + 'px)',
+      tiloStyle: 'transform: translate(' + tx.toFixed(1) + 'px,' + (ty - 20).toFixed(1) + 'px)',
+      tiloTilt: 'transform: rotate(' + tilt.toFixed(1) + 'deg)',
+      mood,
+      playing, paused: !playing, playLabel: playing ? 'Pause demo' : 'Play demo',
+      toggle: () => this.setState({ playing: !playing }),
+      chapters: names.map(n => ({ name: n[0], cls: t >= n[1] && t < n[2] ? 'on' : '', fill: 'width: ' + Math.max(0, Math.min(100, (t - n[1]) / (n[2] - n[1]) * 100)).toFixed(1) + '%', go: () => this.setState({ t: n[1] }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

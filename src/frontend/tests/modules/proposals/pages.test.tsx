@@ -144,7 +144,7 @@ describe("Proposals and projects", () => {
       <CompareProposalsPage />,
     );
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: "Select builder" }));
+    await user.click(await screen.findByRole("button", { name: /^Hire / }));
     const dialog = screen.getByRole("alertdialog");
     expect(dialog).toHaveTextContent("$1,500.00 will be held in escrow");
     expect(select).not.toHaveBeenCalled();
@@ -171,7 +171,7 @@ describe("Proposals and projects", () => {
       <CompareProposalsPage />,
     );
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: "Select builder" }));
+    await user.click(await screen.findByRole("button", { name: /^Hire / }));
     await user.click(screen.getByRole("button", { name: "Select and hold payment" }));
     await waitFor(() => expect(router.state.location.pathname).toBe(`/projects/${PROJECT}`));
   });
@@ -206,6 +206,11 @@ describe("Proposals and projects", () => {
         return HttpResponse.json({ data: current });
       }),
     );
+    server.use(
+      http.get(`${API}/api/v1/projects/${PROJECT}/documents`, () =>
+        HttpResponse.json({ data: [] }),
+      ),
+    );
     show("CLIENT", `/projects/${PROJECT}`, "/projects/:id", <ProjectOverviewPage />);
     const user = userEvent.setup();
     await screen.findByRole("button", { name: "Cancel project" });
@@ -229,8 +234,30 @@ describe("Proposals and projects", () => {
         HttpResponse.json({ data: { ...project, latestVersionNo: 1, status: "SUBMITTED" } }),
       ),
     );
+    server.use(
+      http.get(`${API}/api/v1/projects/${PROJECT}/documents`, () =>
+        HttpResponse.json({ data: [] }),
+      ),
+      http.get(`${API}/api/v1/projects/${PROJECT}/agent`, () =>
+        HttpResponse.json({
+          data: {
+            projectId: PROJECT,
+            templateId: null,
+            draftConfig: null,
+            latestVersionNo: 1,
+            versions: [{ versionNo: 1, status: "SUBMITTED", submittedAt: "2026-11-06T08:00:00Z" }],
+            updatedAt: "2026-11-06T08:00:00Z",
+          },
+        }),
+      ),
+      http.get(`${API}/api/v1/projects/${PROJECT}/chat/sessions`, () =>
+        HttpResponse.json({ data: [] }),
+      ),
+    );
     show("CLIENT", `/projects/${PROJECT}`, "/projects/:id", <ProjectOverviewPage />);
-    await screen.findByText("People");
+    expect(
+      await screen.findByRole("button", { name: "Approve and pay $1,500.00" }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Cancel project" })).not.toBeInTheDocument();
   });
 

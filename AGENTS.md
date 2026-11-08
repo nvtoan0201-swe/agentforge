@@ -91,6 +91,7 @@ submissions/               # exported PDFs and zip files per assignment
 - Validate all user input on the server side.
 - Configuration comes from environment variables, not hardcoded values.
 - Agent configurations are JSON files validated against a schema; never execute builder-provided code.
+- **Frontend screens must match the design boards exactly.** Before building or changing any screen in `src/frontend`, read `docs/analysis-and-design/ui-design/README.md`, then the board and preview for that screen. Do not redesign, restyle or reorder a board; if the board and the API disagree, follow section 7 of that guide and ask.
 
 ## 8. Testing
 

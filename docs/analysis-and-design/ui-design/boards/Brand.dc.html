@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgentForge — Logo and mascot</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+.af{--surface:#f2efe9;--raised:#fff;--sunken:#ece8e0;--line:#ddd6ca;--line-strong:#c8bfb0;--ink:#1a1714;--muted:#6b6358;--forge:#c2410c;--teal:#0f766e;--dark:#1a1714;--dark-ink:#f2ede5;--dark-forge:#f0803f;--dark-teal:#4cc2b4;--sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1);font-family:var(--sans);color:var(--ink);background:var(--surface);-webkit-font-smoothing:antialiased}
+.eyebrow{font:500 11px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--raised);box-shadow:0 1px 2px rgba(26,23,20,.05),0 6px 20px -6px rgba(26,23,20,.10);padding:28px;display:flex;flex-direction:column;gap:20px}
+.stage{border-radius:8px;display:flex;align-items:center;justify-content:center;gap:16px;height:150px}
+.light{background:var(--surface)}
+.darkbg{background:var(--dark);color:var(--dark-ink)}
+.word{font-size:30px;font-weight:600;letter-spacing:-.025em}
+.cap{font-size:14px;line-height:21px;color:var(--muted);margin:0}
+.cap b{color:var(--ink);font-weight:600}
+.sizes{display:flex;align-items:flex-end;gap:16px}
+.pose{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pose svg{animation:pop .6s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+.wave{transform-origin:94px 76px;animation:wave 1.6s var(--ease) 2}
+@media (prefers-reduced-motion:reduce){.pose svg,.wave{animation:none}}
+</style>
+</helmet>
+<div class="af" style="width: 1440px; height: 1180px; box-sizing: border-box; padding: 56px 64px; display: flex; flex-direction: column; gap: 36px">
+
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div>
+<p class="eyebrow">Brand</p>
+<h1 style="margin: 10px 0 0; font-size: 36px; line-height: 42px; font-weight: 600; letter-spacing: -.02em">Logo and mascot <span style="color: var(--muted)">built from the same tiles as the product.</span></h1>
+</div>
+<p class="cap" style="max-width: 360px">Every mark is built from rounded square tiles: an agent assembled from skills. Pick one logo; the fox works with all three.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+
+<section class="panel" aria-label="Logo option A">
+<p class="eyebrow">A · Tile mark</p>
+<div class="stage light">
+<svg width="44" height="44" viewBox="0 0 20 20" role="img" aria-label="AgentForge tile mark"><rect x="0" y="0" width="9" height="9" rx="2" fill="#c2410c"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#c2410c"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#1a1714"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#c2410c"></rect></svg>
+<span class="word">AgentForge</span>
+</div>
+<div class="stage darkbg">
+<svg width="44" height="44" viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="0" width="9" height="9" rx="2" fill="#f0803f"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#f0803f"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#f2ede5"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#f0803f"></rect></svg>
+<span class="word">AgentForge</span>
+</div>
+<p class="cap"><b>Calm and product-like.</b> Four skills, one still being fitted. Reads well at 16px; closest to Linear and Stripe in tone.</p>
+</section>
+
+<section class="panel" aria-label="Logo option B">
+<p class="eyebrow">B · Tile anvil</p>
+<div class="stage light">
+<svg width="56" height="44" viewBox="0 0 28 22" role="img" aria-label="AgentForge anvil mark"><rect x="0" y="0" width="6" height="6" rx="1.5" fill="#c2410c"></rect><rect x="7" y="0" width="6" height="6" rx="1.5" fill="#c2410c"></rect><rect x="14" y="0" width="6" height="6" rx="1.5" fill="#c2410c"></rect><rect x="21" y="0" width="6" height="6" rx="1.5" fill="#c2410c"></rect><rect x="10.5" y="7" width="6" height="6" rx="1.5" fill="#1a1714"></rect><rect x="7" y="14" width="13" height="7" rx="1.5" fill="#1a1714"></rect></svg>
+<span class="word">AgentForge</span>
+</div>
+<div class="stage darkbg">
+<svg width="56" height="44" viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="0" width="6" height="6" rx="1.5" fill="#f0803f"></rect><rect x="7" y="0" width="6" height="6" rx="1.5" fill="#f0803f"></rect><rect x="14" y="0" width="6" height="6" rx="1.5" fill="#f0803f"></rect><rect x="21" y="0" width="6" height="6" rx="1.5" fill="#f0803f"></rect><rect x="10.5" y="7" width="6" height="6" rx="1.5" fill="#f2ede5"></rect><rect x="7" y="14" width="13" height="7" rx="1.5" fill="#f2ede5"></rect></svg>
+<span class="word">AgentForge</span>
+</div>
+<p class="cap"><b>Says “forge” at a glance.</b> An anvil made of tiles: the workshop where agents are built. More character, a little heavier at small sizes.</p>
+</section>
+
+<section class="panel" aria-label="Logo option C">
+<p class="eyebrow">C · Assembled bubble</p>
+<div class="stage light">
+<svg width="46" height="44" viewBox="0 0 23 22" role="img" aria-label="AgentForge chat bubble mark"><rect x="0" y="0" width="7" height="7" rx="2" fill="#c2410c"></rect><rect x="8" y="0" width="7" height="7" rx="2" fill="#c2410c"></rect><rect x="16" y="0" width="7" height="7" rx="2" fill="#c2410c"></rect><rect x="0" y="8" width="7" height="7" rx="2" fill="#c2410c"></rect><rect x="8" y="8" width="7" height="7" rx="2" fill="#0f766e"></rect><rect x="16" y="8" width="7" height="7" rx="2" fill="#c2410c"></rect><rect x="0" y="16" width="7" height="6" rx="2" fill="#1a1714"></rect></svg>
+<span class="word">AgentForge</span>
+</div>
+<div class="stage darkbg">
+<svg width="46" height="44" viewBox="0 0 23 22" aria-hidden="true"><rect x="0" y="0" width="7" height="7" rx="2" fill="#f0803f"></rect><rect x="8" y="0" width="7" height="7" rx="2" fill="#f0803f"></rect><rect x="16" y="0" width="7" height="7" rx="2" fill="#f0803f"></rect><rect x="0" y="8" width="7" height="7" rx="2" fill="#f0803f"></rect><rect x="8" y="8" width="7" height="7" rx="2" fill="#4cc2b4"></rect><rect x="16" y="8" width="7" height="7" rx="2" fill="#f0803f"></rect><rect x="0" y="16" width="7" height="6" rx="2" fill="#f2ede5"></rect></svg>
+<span class="word">AgentForge</span>
+</div>
+<p class="cap"><b>Says “chat agent”.</b> A speech bubble assembled from tiles, the teal tile is the skill that answers. Doubles as the widget button icon.</p>
+</section>
+</div>
+
+<section class="panel" style="flex-direction: row; flex-wrap: wrap; align-items: center; gap: 40px" aria-label="Mascot">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
+<p class="eyebrow">Mascot</p>
+<h2 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -.015em">The fox, your builder. <span style="color: var(--muted)">Goggles on, hammer ready, teal cape from the money colour.</span></h2>
+<p class="cap">Appears only at moments that matter: empty states, the brief chat, waiting for the AI, and when a payment is released. Never in tables, forms or error messages about money.</p>
+</div>
+<div style="flex: 2 1 640px; display: flex; justify-content: space-around; align-items: flex-end; gap: 24px">
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="./mascot/fox-hero.png" alt="Fox holding a hammer and a blueprint" style="height: 230px; width: auto"><figcaption class="cap">Landing</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="./mascot/fox-thinking.png" alt="Fox thinking" style="height: 150px; width: auto"><figcaption class="cap">Drafting</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="./mascot/fox-happy.png" alt="Fox celebrating" style="height: 170px; width: auto"><figcaption class="cap">Paid</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="./mascot/fox-mouth-m.png" alt="Fox head avatar" style="height: 64px; width: 64px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 2px #c2410c; object-fit: cover"><figcaption class="cap">Avatar</figcaption></figure>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<section class="panel" style="flex: 1 1 420px" aria-label="Small sizes">
+<p class="eyebrow">Small sizes · favicon and widget button</p>
+<div class="sizes">
+<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="0" width="9" height="9" rx="2" fill="#c2410c"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#c2410c"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#1a1714"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#c2410c"></rect></svg>
+<svg width="24" height="24" viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="0" width="9" height="9" rx="2" fill="#c2410c"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#c2410c"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#1a1714"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#c2410c"></rect></svg>
+<svg width="32" height="32" viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="0" width="9" height="9" rx="2" fill="#c2410c"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#c2410c"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#1a1714"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#c2410c"></rect></svg>
+<span style="width: 1px; height: 40px; background: var(--line)"></span>
+<span style="width: 52px; height: 52px; border-radius: 999px; background: #c2410c; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(194,65,12,.35)"><svg width="24" height="23" viewBox="0 0 23 22" aria-hidden="true"><rect x="0" y="0" width="7" height="7" rx="2" fill="#fff"></rect><rect x="8" y="0" width="7" height="7" rx="2" fill="#fff"></rect><rect x="16" y="0" width="7" height="7" rx="2" fill="#fff"></rect><rect x="0" y="8" width="7" height="7" rx="2" fill="#fff"></rect><rect x="8" y="8" width="7" height="7" rx="2" fill="#fbe6d8"></rect><rect x="16" y="8" width="7" height="7" rx="2" fill="#fff"></rect><rect x="0" y="16" width="7" height="6" rx="2" fill="#fff"></rect></svg></span>
+</div>
+<p class="cap">Tiles stay at least 4px at 16px. On the widget button the bubble mark is white on forge orange.</p>
+</section>
+<section class="panel" style="flex: 1 1 420px" aria-label="Rules">
+<p class="eyebrow">Rules</p>
+<p class="cap"><b>Colours:</b> forge-orange tiles, one ink tile, teal for the skill that answers. On dark backgrounds the orange brightens and ink turns white. <b>Clear space:</b> one tile on every side. <b>Never:</b> gradients, outlines, rotated tiles, or tiles in other colours. The fox never appears beside money amounts or error messages.</p>
+</section>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

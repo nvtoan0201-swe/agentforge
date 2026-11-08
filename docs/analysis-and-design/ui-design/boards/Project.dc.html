@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgentForge — Project</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+.af{--bg:#fafaf9;--card:#fff;--card-2:#fafaf9;--sunken:#f5f5f4;--hover:#fafaf9;--border:#e7e5e4;--border-strong:#d6d3d1;--ink:#0c0a09;--ink-2:#44403c;--muted:#716a64;--forge:#c2410c;--forge-hover:#a3370a;--on-forge:#fff;--forge-tint:#fdeee4;--forge-ink:#a3370a;--teal:#0f766e;--teal-hover:#0b5f58;--on-teal:#fff;--teal-ink:#0b6159;--teal-tint:#e3f3f0;--ok:#166534;--ok-bg:#e7f5ec;--info:#1e4f9c;--info-bg:#e6eefb;--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--ease:cubic-bezier(.2,.7,.2,1);--shadow:0 1px 2px rgba(12,10,9,.05),0 1px 0 rgba(12,10,9,.02);position:relative;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+a{color:var(--forge-ink)}a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--forge);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cents{color:var(--muted)}
+.shell{display:flex;flex-wrap:wrap;min-height:1320px}
+.side{flex:1 1 220px;max-width:236px;box-sizing:border-box;background:#1a1714;color:#a8a095;padding:18px 12px;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em;padding:4px 10px 22px;color:#fff;text-decoration:none}
+.nav-i{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;font-size:14px;font-weight:500;color:#a8a095;text-decoration:none;transition:background-color .12s var(--ease),color .12s var(--ease)}
+.nav-i:hover{background:rgba(255,255,255,.05);color:#f2ede5}
+.nav-i.on{background:rgba(255,255,255,.09);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.nav-i.on svg{color:#f0803f}
+.nav-i svg{width:16px;height:16px;flex:none}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;height:60px;padding:0 28px;background:var(--card);border-bottom:1px solid var(--border)}
+.crumbs{font-size:14px;color:var(--muted);display:flex;gap:8px}
+.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.avatar{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;font:600 12px/1 var(--sans);background:#1a1714;color:#fff;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--border);flex:none}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
+.head{padding:28px 28px 24px;display:flex;flex-direction:column;gap:22px}
+.h-hero{font-size:32px;line-height:38px;font-weight:600;letter-spacing:-.035em;margin:0}
+.pill{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:999px;background:currentColor}
+.p-info{background:var(--info-bg);color:var(--info);box-shadow:inset 0 0 0 1px rgba(30,79,156,.14)}
+.p-ok{background:var(--ok-bg);color:var(--ok);box-shadow:inset 0 0 0 1px rgba(22,101,52,.14)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:22px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:500}
+.timeline{display:flex;align-items:flex-start;padding-top:22px;border-top:1px solid var(--border)}
+.step{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.step .row{display:flex;align-items:center}
+.step .dot{width:22px;height:22px;border-radius:999px;box-sizing:border-box;border:2px solid var(--border-strong);background:var(--card);flex:none;display:grid;place-items:center;transition:all .32s var(--ease)}
+.step .dot svg{width:12px;height:12px;opacity:0;transition:opacity .2s var(--ease)}
+.step .seg{flex:1;height:2px;background:var(--border);margin:0 8px;border-radius:2px;position:relative;overflow:hidden}
+.step .seg::after{content:"";position:absolute;inset:0;background:var(--forge);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.step.done .dot{background:var(--forge);border-color:var(--forge);color:#fff;box-shadow:0 2px 6px rgba(194,65,12,.35)}
+.step.done .dot svg{opacity:1}
+.step.done .seg::after{transform:scaleX(1)}
+.step.cur .dot{border-color:var(--forge);box-shadow:0 0 0 5px var(--forge-tint)}
+.step.cur .dot::after{content:"";width:8px;height:8px;border-radius:999px;background:var(--forge)}
+.step .lbl{font-size:14px;font-weight:500;color:var(--muted)}
+.step.done .lbl,.step.cur .lbl{color:var(--ink)}
+.step .when{font-size:12px;color:var(--muted)}
+.grid{display:flex;flex-wrap:wrap;gap:20px;padding:24px 28px 48px;align-items:flex-start}
+.left{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.right{flex:1 1 320px;max-width:380px;display:flex;flex-direction:column;gap:20px}
+.chat{overflow:hidden;display:flex;flex-direction:column}
+.chat-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.chat-h h2{margin:0;font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.01em}
+.log{background:linear-gradient(var(--card-2),var(--card-2));padding:24px;display:flex;flex-direction:column;gap:12px;height:430px;box-sizing:border-box;overflow:hidden}
+.note{align-self:center;font-size:12px;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:3px 10px}
+.bubble{max-width:72%;padding:11px 15px;border-radius:16px;font-size:15px;line-height:22px;animation:rise .45s var(--ease) both}
+.b-user{align-self:flex-end;background:#1a1714;color:#fff;border-bottom-right-radius:5px;box-shadow:0 2px 6px rgba(26,23,20,.18)}
+.b-agent{align-self:flex-start;background:var(--card);border:1px solid var(--border);border-bottom-left-radius:5px;box-shadow:0 1px 2px rgba(26,23,20,.06);color:var(--ink)}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--forge-ink);margin-top:-4px;text-decoration:none;background:var(--forge-tint);border-radius:999px;padding:3px 10px;align-self:flex-start}
+.typing{display:flex;gap:4px;align-self:flex-start;padding:14px 16px;border-radius:16px;border:1px solid var(--border);background:var(--card)}
+.typing i{width:6px;height:6px;border-radius:999px;background:var(--border-strong);animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.3}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.composer{display:flex;gap:8px;padding:14px;border-top:1px solid var(--border);align-items:center;background:var(--card)}
+.composer input{flex:1;height:42px;border-radius:10px;border:1px solid var(--border-strong);background:var(--card);padding:0 14px;font:400 15px/22px var(--sans);color:var(--ink);box-shadow:inset 0 1px 2px rgba(26,23,20,.05)}
+.composer input::placeholder{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid transparent;font:500 14px/16px var(--sans);cursor:pointer;text-decoration:none;transition:background-color .12s var(--ease),transform .12s var(--ease),opacity .2s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--forge);color:var(--on-forge);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(194,65,12,.35),0 4px 12px -2px rgba(194,65,12,.3)}.btn-primary:hover{background:var(--forge-hover);color:var(--on-forge)}
+.btn-money{background:var(--teal);color:var(--on-teal);height:46px;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(15,118,110,.35),0 6px 16px -4px rgba(15,118,110,.45)}.btn-money:hover{background:var(--teal-hover)}
+.btn-money:disabled{opacity:.7;cursor:default}
+.btn-sec{background:var(--card);color:var(--ink);border-color:var(--border-strong);box-shadow:0 1px 2px rgba(26,23,20,.06)}.btn-sec:hover{background:var(--hover)}
+.escrow{padding:24px;display:flex;flex-direction:column;gap:18px;border-color:var(--border-strong);box-shadow:0 1px 2px rgba(26,23,20,.06),0 16px 40px -12px rgba(26,23,20,.18)}
+.money-xl{font-size:44px;line-height:48px;font-weight:600;letter-spacing:-.04em}
+.money-xl .cents{font-size:26px}
+.track{height:10px;border-radius:999px;background:var(--sunken);overflow:hidden;position:relative;box-shadow:inset 0 1px 2px rgba(26,23,20,.08)}
+.fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#14b8a6,#0f766e);border-radius:999px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--border);font-size:14px}
+.kv span:first-child{color:var(--ink-2)}
+.kv span:last-child{font-weight:500}
+.sec{padding:20px}
+.sec h2{margin:0 0 6px;font-size:15px;line-height:22px;font-weight:600}
+.vlist{list-style:none;margin:0;padding:0}
+.vlist li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--border);font-size:14px;align-items:flex-start}
+.vlist li:first-child{border-top:0}
+.vtag{font:500 12px/20px var(--mono);color:var(--ink-2);background:var(--sunken);border-radius:6px;padding:0 7px;flex:none}
+.vlist .d{font-size:13px;color:var(--muted);margin-top:2px}
+.file{width:32px;height:38px;border-radius:6px;background:var(--forge-tint);color:var(--forge);display:grid;place-items:center;font:600 9px/1 var(--sans);flex:none;box-shadow:inset 0 0 0 1px rgba(194,65,12,.15)}
+.ready{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--ok);margin-left:auto;white-space:nowrap}
+.ready::before{content:"";width:6px;height:6px;border-radius:999px;background:currentColor}
+.toast{position:absolute;right:28px;bottom:28px;width:380px;display:flex;gap:12px;padding:16px;border-radius:14px;background:#1a1714;color:#f2ede5;box-shadow:0 20px 48px rgba(26,23,20,.35);animation:toast .4s var(--ease) both;z-index:5}
+.toast .sub{font-size:13px;color:#b0a698}
+@keyframes toast{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bubble,.toast{animation:none}.typing i{animation:none}.step .dot,.step .seg::after{transition:none}}
+
+/* v4: crisp neutral */
+.card{border-radius:12px !important}
+.ico{background:#fff !important;color:#44403c !important;border:1px solid #e7e5e4;box-shadow:0 1px 2px rgba(12,10,9,.05) !important;border-radius:9px !important}
+.logo{background:#fff !important;color:#292524 !important;border:1px solid #e7e5e4;box-shadow:0 1px 2px rgba(12,10,9,.05) !important;border-radius:9px !important;font-weight:600 !important}
+.pill{background:none !important;box-shadow:none !important;padding:0 !important;height:auto !important;font-size:13px !important;color:var(--ink-2) !important}
+.p-ok::before{background:#16a34a !important}.p-prog::before{background:#c2410c !important}.p-neu::before{background:#a8a29e !important}.p-info::before{background:#2563eb !important}
+td{white-space:nowrap}
+.tag{background:#fff !important;border-color:#e7e5e4 !important;border-radius:6px !important;color:#44403c !important}
+.match{display:inline-block;width:44px;height:4px;border-radius:2px;background:#e7e5e4;vertical-align:middle;margin-right:8px;overflow:hidden}
+.match i{display:block;height:100%;background:#0c0a09;border-radius:2px}
+.chip{border-radius:8px !important;box-shadow:none !important;border-color:#e7e5e4 !important}
+.chip.on{background:#0c0a09 !important;border-color:#0c0a09 !important}
+tbody tr.sel{background:#fafaf9 !important;box-shadow:inset 2px 0 0 #0c0a09 !important}
+.seg{background:#f5f5f4 !important;box-shadow:none !important;border:1px solid #e7e5e4}
+.delta{background:none !important;box-shadow:none !important;padding:0 !important}
+.q-head{background:#fff !important}
+.facts{border-radius:10px !important}
+.file{background:#fff !important;color:#44403c !important;box-shadow:0 1px 2px rgba(12,10,9,.05) !important;border:1px solid #e7e5e4}
+.src{background:#fff !important;border:1px solid #e7e5e4;color:#44403c !important}
+.card{border-color:#e2e0dd !important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(12,10,9,.015),0 1px 2px rgba(12,10,9,.05),0 4px 8px -2px rgba(12,10,9,.05),0 18px 36px -14px rgba(12,10,9,.14) !important}
+.fox{display:inline-block;position:relative;height:calc(var(--fh) * 1.17);width:var(--fh);vertical-align:bottom;line-height:0}
+.fox .fx{position:absolute;left:50%;bottom:0;width:auto;max-width:none;opacity:0;transform:translateX(-50%) translateY(6%) scale(.96);transform-origin:50% 100%;transition:opacity .2s cubic-bezier(.2,.7,.2,1),transform .32s cubic-bezier(.2,.7,.2,1);pointer-events:none;user-select:none}
+.fox.s-idle .fx-idle,.fox.s-thinking .fx-thinking,.fox.s-building .fx-building,.fox.s-waiting .fx-waiting,.fox.s-happy .fx-happy,.fox.s-oops .fx-oops,.fox.s-sleeping .fx-sleeping{opacity:1;transform:translateX(-50%);animation:fx-bob 3.2s ease-in-out infinite}
+.fox.s-thinking .fx-thinking{animation-name:fx-tilt;animation-duration:3.6s}
+.fox.s-building .fx-building{animation-name:fx-work;animation-duration:.9s}
+.fox.s-waiting .fx-waiting{animation-name:fx-sway;animation-duration:4s}
+.fox.s-happy .fx-happy{animation-name:fx-hop;animation-duration:1.05s;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+.fox.s-oops .fx-oops{animation-name:fx-shiver;animation-duration:2.8s}
+.fox.s-sleeping .fx-sleeping{animation-name:fx-breathe;animation-duration:4s}
+@keyframes fx-bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3%)}}
+@keyframes fx-tilt{0%,100%{transform:translateX(-50%) rotate(-1.5deg)}50%{transform:translateX(-50%) rotate(1.5deg)}}
+@keyframes fx-work{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) translateY(.6%) scale(1.01,.99)}}
+@keyframes fx-sway{0%,100%{transform:translateX(-50%) rotate(-1.2deg)}50%{transform:translateX(-50%) rotate(1.2deg)}}
+@keyframes fx-hop{0%{transform:translateX(-50%) scale(1.04,.96)}18%{transform:translateX(-50%) translateY(-2%) scale(.98,1.03)}45%{transform:translateX(-50%) translateY(-9%) scale(.99,1.01)}75%{transform:translateX(-50%) translateY(-1%)}88%,100%{transform:translateX(-50%) scale(1.04,.96)}}
+@keyframes fx-shiver{0%,72%,100%{transform:translateX(-50%)}78%{transform:translateX(-51.5%)}84%{transform:translateX(-48.5%)}90%{transform:translateX(-51%)}96%{transform:translateX(-49.5%)}}
+@keyframes fx-breathe{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) scale(1.02,.975)}}
+@media (prefers-reduced-motion:reduce){.fox .fx{animation:none !important;transition:opacity .2s linear}}
+
+.fill{background:linear-gradient(90deg,#5eead4,#14b8a6 40%,#0f766e) !important;box-shadow:0 0 12px rgba(20,184,166,.55)}
+.fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);background-size:60px 100%;background-repeat:no-repeat;animation:shine 1.2s linear infinite}
+@keyframes shine{from{background-position:-60px 0}to{background-position:400px 0}}
+.track{height:12px !important}
+.money-xl{background:linear-gradient(180deg,#0c0a09 30%,#44403c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.money-xl .cents{-webkit-text-fill-color:#a8a29e}
+.escrow{position:relative;overflow:hidden}
+.escrow::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#5eead4,#0f766e)}
+.mood{width:52px;height:60px;display:flex;align-items:flex-end;justify-content:center;flex:none}
+.chat-h{gap:14px !important}
+@media (prefers-reduced-motion:reduce){.fill::after{animation:none}}
+
+/* versions + documents */
+.vd{padding:20px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.vd-h{display:flex;align-items:center;justify-content:space-between}
+.vd-h h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.vd-link{font-size:13px;font-weight:500;color:#44403c;text-decoration:none;height:28px;display:inline-flex;align-items:center;padding:0 10px;border-radius:8px;border:1px solid #e7e5e4;box-shadow:0 1px 2px rgba(12,10,9,.05)}
+.vd-link:hover{background:#fafaf9;color:#0c0a09}
+.vd-count{font-size:12px;color:#716a64}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl-i{position:relative;padding:0 0 12px 26px}
+.tl-i::before{content:"";position:absolute;left:6px;top:14px;bottom:-2px;width:2px;background:linear-gradient(#e7e5e4,#e7e5e4)}
+.tl-i.cur::before{background:linear-gradient(#c2410c,#e7e5e4)}
+.tl-i.last::before{display:none}
+.tl-i.last{padding-bottom:0}
+.tl-node{position:absolute;left:0;top:10px;width:14px;height:14px;border-radius:999px;background:#fff;border:2px solid #d6d3d1;box-sizing:border-box}
+.tl-i.cur .tl-node{border-color:#c2410c;box-shadow:0 0 0 4px #fff1e8}
+.tl-i.cur .tl-node::after{content:"";position:absolute;inset:2px;border-radius:999px;background:#c2410c}
+.tl-card{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;transition:background-color .15s,box-shadow .15s}
+.tl-i.cur .tl-card{background:#fff;border:1px solid #e7e5e4;box-shadow:0 1px 2px rgba(12,10,9,.05),0 8px 18px -10px rgba(12,10,9,.18)}
+.tl-i:not(.cur) .tl-card:hover{background:#fafaf9}
+.tl-top{display:flex;align-items:center;gap:8px;min-width:0}
+.tl-top b{font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.02em;min-width:0}
+.tl-i:not(.cur) .tl-top b{font-weight:500;color:#44403c}
+.vchip{font:600 12px/22px Geist,system-ui,sans-serif;letter-spacing:-.01em;height:22px;padding:0 8px;border-radius:7px;background:linear-gradient(180deg,#292524,#0c0a09);color:#fff;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.tl-i:not(.cur) .vchip{background:#f5f5f4;color:#44403c;box-shadow:inset 0 0 0 1px #e7e5e4}
+.now{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:24px;font-size:12px;font-weight:600;color:#c2410c;background:#fff7ed;border:1px solid #fed7aa;border-radius:7px;padding:0 9px;flex:none}.now::before{content:"";width:6px;height:6px;border-radius:999px;background:#ff7a2e;box-shadow:0 0 0 3px rgba(255,122,46,.2)}
+.tl-meta{display:flex;align-items:center;gap:6px;font-size:12px;color:#716a64}
+.av-s{width:24px;height:24px;border-radius:999px;display:inline-grid;place-items:center;color:#fff;font-size:9px;font-weight:700;flex:none}
+.changes{display:flex;flex-wrap:wrap;gap:8px}
+.chg{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 11px 0 9px;border-radius:8px;font-size:13px;font-weight:550;letter-spacing:-.01em;white-space:nowrap;border:1px solid}.chg svg{flex:none}
+.chg.add{background:#ecfdf3;color:#15803d;border-color:#bbf7d0}
+.chg.mod{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.quote{display:flex;gap:10px;align-items:center;font-size:14px;line-height:20px;letter-spacing:-.01em;color:#292524;background:#fafaf9;border:1px solid #e7e5e4;border-radius:10px 10px 10px 3px;padding:8px 10px}
+.docs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.doc{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;border:1px solid #e7e5e4;background:#fff;box-shadow:0 1px 2px rgba(12,10,9,.04);transition:transform .15s,box-shadow .15s}
+.doc:hover{transform:translateY(-1px);box-shadow:0 1px 2px rgba(12,10,9,.05),0 10px 20px -10px rgba(12,10,9,.2)}
+.ficon{flex:none;filter:drop-shadow(0 2px 3px rgba(12,10,9,.08))}
+.doc-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.doc-t{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.doc-t b{font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ok-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#166534;background:#ecfdf3;border-radius:999px;padding:2px 8px;box-shadow:inset 0 0 0 1px rgba(22,101,52,.15);flex:none}
+.doc-bar{height:4px;border-radius:999px;background:#f0eeeb;overflow:hidden}
+.doc-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5eead4,#0f766e);transform-origin:left;animation:dgrow 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes dgrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.doc-m{display:flex;justify-content:space-between;font-size:12px;color:#716a64}
+.doc-m b{color:#0c0a09;font-weight:600}
+.drop{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:12px;border:1.5px dashed #d6d3d1;background:#fafaf9;color:#44403c;font:500 13px/16px Geist,system-ui,sans-serif;cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.drop span{color:#a8a29e;font-weight:400}
+.drop:hover{border-color:#c2410c;background:#fff1e8;color:#a3370a}
+.toast{left:50% !important;right:auto !important;transform:translateX(-50%)}
+@keyframes toast{from{opacity:0;transform:translate(-50%,16px) scale(.98)}to{opacity:1;transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.doc-bar i{animation:none}}
+
+/* badges and fact chips (replace dot-text and helper sentences) */
+.bdg{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 7px;border-radius:7px;font:600 12px/1 Geist,system-ui,sans-serif;letter-spacing:-.005em;white-space:nowrap;border:1px solid;box-shadow:0 1px 2px rgba(12,10,9,.06);vertical-align:middle}
+.bdg svg{width:12px;height:12px;flex:none}
+.b-ok{background:#ecfdf3;color:#15803d;border-color:#bbf7d0}
+.b-wait{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.b-hold{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.b-neu{background:#fafaf9;color:#57534e;border-color:#e7e5e4}
+.facts-row{display:flex;flex-wrap:wrap;gap:8px}
+.fact{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px 0 9px;border-radius:9px;background:#fff;border:1px solid #e7e5e4;box-shadow:0 1px 2px rgba(12,10,9,.05);font:500 13px/1 Geist,system-ui,sans-serif;color:#0c0a09;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fact svg{width:14px;height:14px;color:#716a64;flex:none}
+.fact .fav{width:20px;height:20px;border-radius:999px;display:grid;place-items:center;color:#fff;font-size:8px;font-weight:700;margin-left:-4px}
+
+/* v5 color + type polish */
+.side{background:radial-gradient(120% 35% at 0% 0%,rgba(255,106,26,.22),transparent 60%),radial-gradient(100% 30% at 100% 100%,rgba(20,184,166,.12),transparent 60%),linear-gradient(180deg,#1c1917,#0c0a09) !important}
+.nav-i.on{background:linear-gradient(90deg,rgba(255,138,61,.22),rgba(255,138,61,.06)) !important;box-shadow:inset 0 0 0 1px rgba(255,138,61,.25) !important}
+.main{background:radial-gradient(55% 28% at 100% 0%,rgba(255,138,61,.10),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(20,184,166,.07),transparent 70%)}
+.top{background:rgba(255,255,255,.75) !important;backdrop-filter:blur(10px)}
+.h1,.h-hero{background:linear-gradient(180deg,#0c0a09 35%,#57534e);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes rise2{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.card{animation:rise2 .6s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+
+.ftip{display:inline-flex;align-items:flex-end;gap:6px;animation:ftipin .6s cubic-bezier(.2,.7,.2,1) .3s both}
+.ftip .fox{filter:drop-shadow(0 8px 10px rgba(12,10,9,.18))}
+.ftip-b{position:relative;margin-bottom:22px;padding:10px 14px;border-radius:14px;border-bottom-left-radius:4px;background:#0c0a09;color:#fafaf9;font-size:14px;line-height:19px;font-weight:550;letter-spacing:-.01em;max-width:260px;box-shadow:0 12px 26px -12px rgba(12,10,9,.5)}
+.ftip-b b{color:#ff8a3d;font-weight:650}
+@keyframes ftipin{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ftip{animation:none}}
+</style>
+</helmet>
+<div class="af">
+<div class="shell">
+
+<nav class="side" aria-label="Main">
+<a class="brand" href="#home"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="0" width="9" height="9" rx="2" fill="#f0803f"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#f0803f"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#ffffff"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#f0803f"></rect></svg>AgentForge</a>
+<a class="nav-i" href="#requests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>My requests</a>
+<a class="nav-i on" href="#projects" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path></svg>Projects</a>
+<a class="nav-i" href="#agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Live agents</a>
+<a class="nav-i" href="#wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>Wallet</a>
+</nav>
+
+<div class="main">
+<div class="top">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="#projects">Projects</a><span aria-hidden="true">/</span><span style="color: var(--ink); font-weight: 500" aria-current="page">Lan’s Bakery support bot</span></nav>
+<span class="avatar" style="margin-left: auto" role="img" aria-label="Lan N.">LN</span>
+</div>
+
+<div style="padding: 24px 28px 0">
+<section class="card head" aria-label="Project">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<h1 class="h-hero">Lan’s Bakery support bot</h1>
+<sc-if value="{{released}}" hint-placeholder-val="{{ false }}"><span class="bdg b-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Approved</span></sc-if>
+<sc-if value="{{notReleased}}" hint-placeholder-val="{{ true }}"><span class="bdg b-wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Ready for review</span></sc-if>
+</div>
+<div class="facts-row"><span class="fact"><span class="fav" style="background: #c2410c">MQ</span>Minh Q.</span><span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg>Due Nov 14</span><span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>1 of 2 changes left</span></div>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 16px"><div class="ftip" role="note"><span class="fox s-waiting" style="--fh: 56px" aria-hidden="true"><img class="fx fx-idle" src="./mascot/fox-idle.png" alt="" style="height: 53px"><img class="fx fx-thinking" src="./mascot/fox-thinking.png" alt="" style="height: 56px"><img class="fx fx-building" src="./mascot/fox-building.png" alt="" style="height: 51px"><img class="fx fx-waiting" src="./mascot/fox-waiting.png" alt="" style="height: 57px"><img class="fx fx-happy" src="./mascot/fox-happy.png" alt="" style="height: 65px"><img class="fx fx-oops" src="./mascot/fox-oops.png" alt="" style="height: 54px"><img class="fx fx-sleeping" src="./mascot/fox-sleeping.png" alt="" style="height: 50px"></span><div class="ftip-b"><b>Version 3 is ready.</b> Try it, then approve.</div></div><button class="btn btn-sec" type="button">Message Minh</button></div>
+</div>
+<div class="timeline" aria-label="Project progress">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<div class="step {{s.cls}}" aria-current="{{s.current}}">
+<div class="row"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="seg" style="{{s.segStyle}}"></span></div>
+<span class="lbl">{{s.label}}</span>
+<span class="when">{{s.when}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+
+<div class="grid">
+<div class="left">
+<section class="card chat" aria-label="Try your agent">
+<div class="chat-h">
+<span class="fox s-{{mood}}" style="--fh: 53px" role="img" aria-label="AgentForge fox"><img class="fx fx-idle" src="./mascot/fox-idle.png" alt="" style="height: 50px"><img class="fx fx-thinking" src="./mascot/fox-thinking.png" alt="" style="height: 53px"><img class="fx fx-building" src="./mascot/fox-building.png" alt="" style="height: 48px"><img class="fx fx-waiting" src="./mascot/fox-waiting.png" alt="" style="height: 54px"><img class="fx fx-happy" src="./mascot/fox-happy.png" alt="" style="height: 62px"><img class="fx fx-oops" src="./mascot/fox-oops.png" alt="" style="height: 51px"><img class="fx fx-sleeping" src="./mascot/fox-sleeping.png" alt="" style="height: 48px"></span><div style="flex: 1; display: flex; align-items: center; gap: 10px"><h2>Try your agent</h2><span class="bdg b-neu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>Uses your documents</span></div>
+<span class="num" style="font-size: 13px; color: var(--muted)">18 / 50</span>
+</div>
+<div class="log" role="log" aria-label="Conversation">
+<span class="note">Version 3 · Nov 5</span>
+<div class="bubble b-user">Do you deliver to District 7?</div>
+<div class="bubble b-agent" style="animation-delay: .08s">Yes. We deliver to District 7 every day from 9:00 to 18:00. Orders over $30.00 ship free.</div>
+<a class="src" href="#doc-faq"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg>delivery-faq.docx · Areas</a>
+<div class="bubble b-user" style="animation-delay: .16s">Can I order a custom birthday cake for Saturday?</div>
+<div class="bubble b-agent" style="animation-delay: .24s">Custom cakes need two days’ notice, so Saturday works if you order by Thursday. I’ll pass you to Lan to confirm the design.</div>
+<span class="note" style="animation: rise .4s var(--ease) .3s both">Handed off to Lan</span>
+<div class="typing" aria-label="The agent is typing"><i></i><i></i><i></i></div>
+</div>
+<div class="composer">
+<label for="msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message</label>
+<input id="msg" placeholder="Ask anything about your bakery…">
+<button class="btn btn-primary" type="button" aria-label="Send message" style="width: 42px; height: 42px; padding: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 3 9-3 9 19-9Z"></path><path d="M6 12h16"></path></svg></button>
+</div>
+</section>
+</div>
+
+<div class="right">
+<section class="card escrow" aria-label="Payment">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 14px; font-weight: 600">Payment</span>
+<sc-if value="{{released}}" hint-placeholder-val="{{ false }}"><span class="bdg b-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Paid</span></sc-if><sc-if value="{{notReleased}}" hint-placeholder-val="{{ true }}"><span class="bdg b-hold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>On hold</span></sc-if>
+</div>
+<div>
+<div class="money-xl num">{{heldWhole}}<span class="cents">{{heldCents}}</span></div>
+
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="color: var(--ink-2)">Sent to Minh Q.</span><span class="num" style="color: var(--teal-ink); font-weight: 600">{{builderText}}</span></div>
+<div class="track" role="img" aria-label="{{flowLabel}}"><span class="fill" style="{{fillStyle}}"></span></div>
+</div>
+<div>
+<div class="kv"><span>Minh receives</span><span class="num">$1,350.00</span></div>
+<div class="kv" style="border-bottom: 1px solid var(--border)"><span>Service fee</span><span class="num">$150.00</span></div>
+</div>
+<sc-if value="{{notReleased}}" hint-placeholder-val="{{ true }}">
+<button class="btn btn-money" type="button" onClick="{{approve}}" disabled="{{busy}}">{{approveLabel}}</button>
+<button class="btn btn-sec" type="button">Request changes</button>
+</sc-if>
+<sc-if value="{{released}}" hint-placeholder-val="{{ false }}">
+<a class="btn btn-primary" href="#delivery" style="height: 46px">Put it on your website<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<button class="btn btn-sec" type="button" onClick="{{reset}}">Replay</button>
+</sc-if>
+</section>
+
+<section class="card vd" aria-label="Versions">
+<div class="vd-h"><h2>Versions</h2><a class="vd-link" href="#compare">Compare</a></div>
+<ol class="tl">
+<li class="tl-i cur">
+<span class="tl-node" aria-hidden="true"></span>
+<div class="tl-card">
+<div class="tl-top"><span class="vchip">V3</span><b>Delivery fees and Sunday hours</b><span class="now">Current</span></div>
+<div class="changes"><span class="chg add"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Delivery fee rules</span><span class="chg add"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Sunday hours</span><span class="chg mod"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>Handoff message</span></div>
+</div>
+</li>
+<li class="tl-i">
+<span class="tl-node" aria-hidden="true"></span>
+<div class="tl-card">
+<div class="tl-top"><span class="vchip">V2</span><b>Custom cakes go to Lan</b></div>
+<div class="quote"><span class="av-s" style="background: #0c0a09">LN</span><span>“Custom cakes need a person, please hand those off.”</span></div>
+</div>
+</li>
+<li class="tl-i last">
+<span class="tl-node" aria-hidden="true"></span>
+<div class="tl-card">
+<div class="tl-top"><span class="vchip">V1</span><b>First version from the brief</b></div>
+</div>
+</li>
+</ol>
+</section>
+
+<section class="card vd" aria-label="Documents">
+<div class="vd-h"><h2>Documents</h2><span class="vd-count">2 files · 15 pages</span></div>
+<ul class="docs">
+<li class="doc">
+<span class="ficon" aria-hidden="true"><svg width="34" height="40" viewBox="0 0 34 40"><path d="M4 0h18l12 12v24a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#fff" stroke="#d6d3d1"></path><path d="M22 0v8a4 4 0 0 0 4 4h8" fill="#f5f5f4" stroke="#d6d3d1"></path><rect x="3" y="22" width="22" height="12" rx="3" fill="#c2410c"></rect><text x="14" y="31" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Geist,system-ui,sans-serif">PDF</text></svg></span>
+<div class="doc-b">
+<div class="doc-t"><b>menu-autumn-2026.pdf</b><span class="ok-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Ready</span></div>
+<div class="doc-bar" aria-hidden="true"><i style="width: 100%"></i></div>
+</div>
+</li>
+<li class="doc">
+<span class="ficon" aria-hidden="true"><svg width="34" height="40" viewBox="0 0 34 40"><path d="M4 0h18l12 12v24a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z" fill="#fff" stroke="#d6d3d1"></path><path d="M22 0v8a4 4 0 0 0 4 4h8" fill="#f5f5f4" stroke="#d6d3d1"></path><rect x="3" y="22" width="22" height="12" rx="3" fill="#0c0a09"></rect><text x="14" y="31" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Geist,system-ui,sans-serif">DOC</text></svg></span>
+<div class="doc-b">
+<div class="doc-t"><b>delivery-faq.docx</b><span class="ok-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Ready</span></div>
+<div class="doc-bar" aria-hidden="true"><i style="width: 100%; animation-delay: .2s"></i></div>
+</div>
+</li>
+</ul>
+<button class="drop" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>Add documents<span>PDF, DOCX, TXT</span></button>
+</section>
+</div>
+</div>
+</div>
+
+</div>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+<div class="toast" role="status">
+<span class="fox s-happy" style="--fh: 51px; flex: none; margin: -18px 4px -6px -4px" role="img" aria-label="AgentForge fox"><img class="fx fx-idle" src="./mascot/fox-idle.png" alt="" style="height: 48px"><img class="fx fx-thinking" src="./mascot/fox-thinking.png" alt="" style="height: 51px"><img class="fx fx-building" src="./mascot/fox-building.png" alt="" style="height: 47px"><img class="fx fx-waiting" src="./mascot/fox-waiting.png" alt="" style="height: 52px"><img class="fx fx-happy" src="./mascot/fox-happy.png" alt="" style="height: 59px"><img class="fx fx-oops" src="./mascot/fox-oops.png" alt="" style="height: 49px"><img class="fx fx-sleeping" src="./mascot/fox-sleeping.png" alt="" style="height: 46px"></span>
+<div><div style="font-size: 14px; font-weight: 600">Payment sent to Minh Q.</div><div class="sub">$1,350.00 is on its way. Your agent is ready to go live.</div></div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { p: 0, phase: 'held' };
+    this.timer = null;
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  money(c) { return '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  approve() {
+    if (this.state.phase !== 'held') return;
+    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ p: 1, phase: 'released' }); return; }
+    this.setState({ phase: 'releasing' });
+    const start = Date.now(), dur = 1500;
+    this.timer = setInterval(() => {
+      const t = Math.min(1, (Date.now() - start) / dur);
+      const p = 1 - Math.pow(1 - t, 3);
+      if (t >= 1) { clearInterval(this.timer); this.timer = null; this.setState({ p: 1, phase: 'released' }); }
+      else this.setState({ p });
+    }, 30);
+  }
+  reset() { this.setState({ p: 0, phase: 'held' }); }
+  renderVals() {
+    const { p, phase } = this.state;
+    const released = phase === 'released';
+    const labels = [['Builder hired', 'Oct 21'], ['In progress', 'Oct 22'], ['Ready for review', 'Nov 5'], ['Approved', released ? 'Today' : 'Next'], ['Live', released ? 'Next' : '']];
+    const cur = released ? 4 : 2;
+    const steps = labels.map((l, i) => ({
+      label: l[0], when: l[1],
+      cls: i < cur ? 'done' : i === cur ? 'cur' : '',
+      current: i === cur ? 'step' : 'false',
+      segStyle: i === labels.length - 1 ? 'visibility: hidden' : ''
+    }));
+    const held = Math.round(150000 * (1 - p));
+    const heldText = this.money(held);
+    return {
+      steps,
+      released,
+      notReleased: !released,
+      busy: phase === 'releasing',
+      toast: released,
+      approve: () => this.approve(),
+      reset: () => this.reset(),
+      approveLabel: phase === 'releasing' ? 'Sending payment…' : 'Approve and pay $1,500.00',
+      heldWhole: heldText.slice(0, -3),
+      heldCents: heldText.slice(-3),
+      heldNote: released ? 'Paid today. Nothing left on hold.' : 'On hold since Oct 21. Paid out when you approve.',
+      builderText: '+' + this.money(Math.round(135000 * p)),
+      fillStyle: 'width: ' + (p * 100).toFixed(1) + '%',
+      flowLabel: 'Paid ' + Math.round(p * 100) + ' percent',
+      mood: released ? 'happy' : phase === 'releasing' ? 'thinking' : 'waiting',
+      escrowState: released ? 'Paid' : 'On hold',
+      escrowStateStyle: released ? 'background: var(--ok-bg); color: var(--ok)' : 'background: var(--forge-tint); color: var(--forge-ink)'
+    };
+  }
+}
+</script>
+</body>
+</html>

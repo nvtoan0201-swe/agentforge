@@ -1,0 +1,99 @@
+/* MyRequests screen styles, from the "MyRequests" design board. Scoped under .af. */
+
+@layer components {
+  .af .rqi {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: #fff1e8;
+    color: #c2410c;
+    flex: none;
+  }
+  .af .flowrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid #ece9e4;
+  }
+  .af .flowrow i {
+    flex: 1;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #e7e5e4 0 6px, transparent 6px 12px);
+  }
+  .af .fr-i {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #a8a29e;
+    background: #fafaf9;
+    border: 1px solid #ece9e4;
+  }
+  .af .fr-i.done {
+    color: #15803d;
+    background: #ecfdf3;
+    border-color: #bbf7d0;
+  }
+  .af .fr-i.cur {
+    color: #fff;
+    background: #0c0a09;
+    border-color: #0c0a09;
+    box-shadow: 0 0 0 4px rgba(12, 10, 9, 0.08);
+  }
+}
+
+/* Find work layout and list footer (the board's .content sits outside .pc). */
+@layer components {
+  .af .content-fw {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .af .content-fw .quick {
+    position: sticky;
+    top: 84px;
+  }
+  .af .pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--card-2);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .af .pager .btn {
+    height: 32px;
+  }
+  .af .rq-link {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .af .rq-link:hover {
+    color: var(--forge-ink);
+  }
+  .af a.t {
+    text-decoration: none;
+  }
+  .af .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+  }
+  .af button.fact {
+    cursor: pointer;
+  }
+}

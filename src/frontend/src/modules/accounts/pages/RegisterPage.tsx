@@ -1,22 +1,15 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router";
+import { useNavigate, useSearchParams } from "react-router";
 
 import { isApiError, NETWORK_ERROR_MESSAGE } from "@/shared/api/errors";
 import { useAuth } from "@/shared/auth/AuthProvider";
 import { homePathFor } from "@/shared/auth/RequireRole";
 import { applyServerErrors } from "@/shared/lib/forms";
-import {
-  Button,
-  ButtonSpinner,
-  Card,
-  Form,
-  Page,
-  PageHeader,
-  Select,
-  TextField,
-} from "@/shared/ui";
+import { Button, ButtonSpinner, Select, TextField } from "@/shared/ui";
+
+import { AuthShell, SubmitArrow } from "../components/AuthShell";
 
 import { useRegister } from "../api";
 import { registerFormSchema, type RegisterFormValues } from "../schemas";
@@ -42,6 +35,7 @@ function registerErrorMessage(error: unknown): string {
 
 export function RegisterPage() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const { signIn } = useAuth();
   const registerMutation = useRegister();
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -52,7 +46,7 @@ export function RegisterPage() {
       displayName: "",
       email: "",
       password: "",
-      role: "CLIENT",
+      role: params.get("role") === "BUILDER" ? "BUILDER" : "CLIENT",
     },
   });
 
@@ -88,69 +82,60 @@ export function RegisterPage() {
   });
 
   return (
-    <Page width="narrow">
-      <PageHeader
-        title="Register"
-        description="Create a client account to post AI agent requests, or apply as a builder to deliver no-code agents."
-      />
-      <Card>
-        <Form
-          onSubmit={onSubmit}
-          errors={submitError ? [submitError] : []}
-          actions={
-            <Button type="submit" disabled={registerMutation.isPending}>
-              {registerMutation.isPending && <ButtonSpinner />}
-              Create account
-            </Button>
-          }
-        >
-          <div className="flex flex-col gap-4">
-            <Controller
-              control={form.control}
-              name="role"
-              render={({ field, fieldState }) => (
-                <Select
-                  label="Account role"
-                  help="Builders set up a profile after registration for administrator approval."
-                  options={ROLE_OPTIONS}
-                  value={field.value}
-                  onValueChange={field.onChange}
-                  error={fieldState.error?.message}
-                />
-              )}
-            />
-            <TextField
-              label="Display name"
-              autoComplete="name"
-              placeholder="Linh Tran"
-              error={form.formState.errors.displayName?.message}
-              {...form.register("displayName")}
-            />
-            <TextField
-              label="Email"
-              type="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-              error={form.formState.errors.email?.message}
-              {...form.register("email")}
-            />
-            <TextField
-              label="Password"
-              type="password"
-              autoComplete="new-password"
-              help="At least 8 characters, including at least one letter and one number."
-              error={form.formState.errors.password?.message}
-              {...form.register("password")}
-            />
+    <AuthShell mode="up">
+      <form noValidate onSubmit={onSubmit} aria-label="Register">
+        {submitError && (
+          <div role="alert" className="auth-err">
+            {submitError}
           </div>
-        </Form>
-      </Card>
-      <p className="text-center text-body-sm text-ink-muted">
-        Already have an account?{" "}
-        <Link to="/sign-in" className="font-medium text-forge-ink hover:underline">
-          Sign in
-        </Link>
-      </p>
-    </Page>
+        )}
+        <Controller
+          control={form.control}
+          name="role"
+          render={({ field, fieldState }) => (
+            <Select
+              label="Account role"
+              help="Builders set up a profile after registration for administrator approval."
+              options={ROLE_OPTIONS}
+              value={field.value}
+              onValueChange={field.onChange}
+              error={fieldState.error?.message}
+            />
+          )}
+        />
+        <TextField
+          label="Display name"
+          autoComplete="name"
+          placeholder="Linh Tran"
+          error={form.formState.errors.displayName?.message}
+          {...form.register("displayName")}
+        />
+        <TextField
+          label="Email"
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          error={form.formState.errors.email?.message}
+          {...form.register("email")}
+        />
+        <TextField
+          label="Password"
+          type="password"
+          autoComplete="new-password"
+          help="At least 8 characters, including at least one letter and one number."
+          error={form.formState.errors.password?.message}
+          {...form.register("password")}
+        />
+        <Button
+          type="submit"
+          disabled={registerMutation.isPending}
+          className="h-12 w-full text-[15px]"
+        >
+          {registerMutation.isPending ? <ButtonSpinner /> : null}
+          Create account
+          <SubmitArrow />
+        </Button>
+      </form>
+    </AuthShell>
   );
 }

@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Hammer, Store } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router";
@@ -7,7 +8,9 @@ import { isApiError, NETWORK_ERROR_MESSAGE } from "@/shared/api/errors";
 import { useAuth } from "@/shared/auth/AuthProvider";
 import { homePathFor } from "@/shared/auth/RequireRole";
 import { applyServerErrors } from "@/shared/lib/forms";
-import { Button, ButtonSpinner, Card, Form, Page, PageHeader, TextField } from "@/shared/ui";
+import { Button, ButtonSpinner, TextField } from "@/shared/ui";
+
+import { AuthShell, SubmitArrow } from "../components/AuthShell";
 
 import { useLogin } from "../api";
 import { loginFormSchema, type LoginFormValues } from "../schemas";
@@ -79,52 +82,62 @@ export function SignInPage() {
   });
 
   return (
-    <Page width="narrow">
-      <PageHeader
-        title="Sign in"
-        description="Enter your email and password to access your AgentForge workspace."
-      />
-      <Card>
-        <Form
-          onSubmit={onSubmit}
-          errors={activeError ? [activeError] : []}
-          actions={
-            <>
-              <Button asChild variant="ghost">
-                <Link to="/forgot-password">Forgot password?</Link>
-              </Button>
-              <Button type="submit" disabled={login.isPending}>
-                {login.isPending && <ButtonSpinner />}
-                Sign in
-              </Button>
-            </>
-          }
-        >
-          <div className="flex flex-col gap-4">
-            <TextField
-              label="Email"
-              type="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-              error={form.formState.errors.email?.message}
-              {...form.register("email")}
-            />
-            <TextField
-              label="Password"
-              type="password"
-              autoComplete="current-password"
-              error={form.formState.errors.password?.message}
-              {...form.register("password")}
-            />
+    <AuthShell mode="in">
+      <form noValidate onSubmit={onSubmit} aria-label="Sign in">
+        {activeError && (
+          <div role="alert" className="auth-err">
+            {activeError}
           </div>
-        </Form>
-      </Card>
-      <p className="text-center text-body-sm text-ink-muted">
-        New to AgentForge?{" "}
-        <Link to="/register" className="font-medium text-forge-ink hover:underline">
-          Create an account
+        )}
+        <TextField
+          label="Email"
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          error={form.formState.errors.email?.message}
+          {...form.register("email")}
+        />
+        <div style={{ position: "relative" }}>
+          <TextField
+            label="Password"
+            type="password"
+            autoComplete="current-password"
+            error={form.formState.errors.password?.message}
+            {...form.register("password")}
+          />
+          <Link
+            to="/forgot-password"
+            style={{
+              position: "absolute",
+              top: 0,
+              right: 0,
+              fontSize: 13,
+              fontWeight: 600,
+              color: "#c2410c",
+            }}
+          >
+            Forgot password?
+          </Link>
+        </div>
+        <Button type="submit" disabled={login.isPending} className="h-12 w-full text-[15px]">
+          {login.isPending ? <ButtonSpinner /> : null}
+          Sign in
+          <SubmitArrow />
+        </Button>
+      </form>
+      <div className="or">
+        <span>or join as</span>
+      </div>
+      <div className="g2x">
+        <Link to="/register" className="role" style={{ textDecoration: "none" }}>
+          <Store aria-hidden width={18} height={18} />
+          <b>Shop owner</b>
         </Link>
-      </p>
-    </Page>
+        <Link to="/register?role=BUILDER" className="role" style={{ textDecoration: "none" }}>
+          <Hammer aria-hidden width={18} height={18} />
+          <b>Builder</b>
+        </Link>
+      </div>
+    </AuthShell>
   );
 }

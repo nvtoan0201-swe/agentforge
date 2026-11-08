@@ -164,7 +164,7 @@ describe("authentication pages and session lifecycle (TC-002-020, TC-002-021)", 
     );
 
     const { router } = renderAppAt("/forgot-password");
-    await screen.findByRole("heading", { level: 1, name: "Forgot password" });
+    await screen.findByRole("heading", { level: 1, name: "Forgot your password?" });
 
     await user.type(screen.getByLabelText("Email"), "unknown@example.com");
     await user.click(screen.getByRole("button", { name: "Send reset link" }));
