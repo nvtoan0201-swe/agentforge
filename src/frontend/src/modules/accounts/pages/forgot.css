@@ -1,0 +1,31 @@
+/* Forgot screen styles, from the "Forgot" design board. Scoped under .af .pg-forgot (set on the page). */
+
+@layer components {
+  .af .pg-forgot .fpw {
+    min-height: 640px;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(700px 400px at 50% 0%, rgba(255, 122, 46, 0.12), transparent 70%), #fafaf9;
+  }
+  .af .pg-forgot .fpw-c {
+    width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  .af .pg-forgot .sentx {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+    font-size: 14px;
+  }
+}

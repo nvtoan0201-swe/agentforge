@@ -38,3 +38,7 @@ Rules:
 - Statuses only through `<StatusBadge status="IN_PROGRESS" />`. Money only through `<MoneyText cents={…} />` and `<MoneyInput />`, always integer cents.
 - Dark theme: set `data-theme="dark"` on `<html>`.
 - `shared/ui` is owned by M3. Changes go through a pull request reviewed by M3. New shadcn/ui components are added with `npx shadcn@latest add <name>` (see `components.json`) and then restyled with the tokens.
+
+## Screens and the design boards
+
+Every screen is built from a design board in [`docs/analysis-and-design/ui-design/`](../../docs/analysis-and-design/ui-design/README.md), and must match it. That guide lists which board belongs to which route and page file, how the board styles are organised (`src/styles/board.css`, `board-app.css` and one stylesheet next to each page), how to build a new screen and compare it with its board, and which parts of the boards still wait for an API. `scripts/ui-port/` has the tools that turn a board into a stylesheet and a JSX draft. The Rules above still hold for components in `shared/ui`; the board decides how a screen looks.

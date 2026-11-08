@@ -18,3 +18,15 @@ export function formatDate(value: string): string {
 export function formatDateTime(value: string): string {
   return dateTimeFormat.format(new Date(value));
 }
+
+const shortFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+
+/** formatShortDate("2026-11-14") -> "Nov 14". For lists, where the year is obvious. */
+export function formatShortDate(value: string): string {
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.exec(value);
+  if (dateOnly) {
+    const [year, month, day] = value.split("-").map(Number) as [number, number, number];
+    return shortFormat.format(new Date(year, month - 1, day));
+  }
+  return shortFormat.format(new Date(value));
+}

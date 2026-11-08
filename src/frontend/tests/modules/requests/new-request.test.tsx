@@ -7,8 +7,9 @@ import { render, screen, waitFor } from "@testing-library/react";
 
 import type { components } from "@/shared/api/schema";
 import { NewRequestPage } from "@/modules/requests/pages/NewRequestPage";
+import { AuthProvider } from "@/shared/auth/AuthProvider";
 
-import { errorBody } from "../../fixtures";
+import { errorBody, makeAuthResult, makeUser } from "../../fixtures";
 import { API, server } from "../../msw/server";
 
 const request: components["schemas"]["Request"] = {
@@ -35,14 +36,21 @@ const request: components["schemas"]["Request"] = {
 };
 
 function renderPage() {
+  server.use(
+    http.post(`${API}/api/v1/auth/refresh`, () =>
+      HttpResponse.json({ data: makeAuthResult("token", makeUser("CLIENT")) }),
+    ),
+  );
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={["/requests/new"]}>
-        <NewRequestPage />
-      </MemoryRouter>
+      <AuthProvider>
+        <MemoryRouter initialEntries={["/requests/new"]}>
+          <NewRequestPage />
+        </MemoryRouter>
+      </AuthProvider>
     </QueryClientProvider>,
   );
 }
@@ -68,10 +76,10 @@ describe("NewRequestPage", () => {
     const description = "I need an assistant for customer support.";
     const input = screen.getByLabelText("Your need");
     await user.type(input, description);
-    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.click(screen.getByRole("button", { name: "Send" }));
 
     expect(await screen.findByText("Asking the AI for follow-up questions...")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Continue" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
     expect(input).toHaveValue(description);
 
     resolveFirst(HttpResponse.json({ error: errorBody("AI_UNAVAILABLE").error }, { status: 503 }));
@@ -80,8 +88,7 @@ describe("NewRequestPage", () => {
 
     await user.click(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(createCalls).toBe(2));
-    expect(await screen.findByRole("heading", { name: "Answer questions" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Who will use the agent?")).toBeInTheDocument();
+    expect(await screen.findByLabelText("Who will use the agent?")).toBeInTheDocument();
   });
 
   it("cancels the old draft when the description changes", async () => {
@@ -103,13 +110,14 @@ describe("NewRequestPage", () => {
     renderPage();
     const first = "I need an assistant for customer support.";
     await user.type(screen.getByLabelText("Your need"), first);
-    await user.click(screen.getByRole("button", { name: "Continue" }));
-    await screen.findByRole("heading", { name: "Answer questions" });
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    await screen.findByLabelText("Who will use the agent?");
 
-    await user.click(screen.getByRole("button", { name: "Back" }));
+    await user.click(screen.getByRole("button", { name: "Edit" }));
+    expect(screen.getByLabelText("Your need")).toHaveValue(first);
     await user.type(screen.getByLabelText("Your need"), " Also bookings.");
-    await user.click(screen.getByRole("button", { name: "Continue" }));
-    await screen.findByRole("heading", { name: "Answer questions" });
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    await screen.findByLabelText("Who will use the agent?");
 
     expect(calls).toEqual([
       `create:${first}`,
@@ -118,9 +126,9 @@ describe("NewRequestPage", () => {
     ]);
   });
 
-  it("keeps brief edits when the answers did not change", async () => {
+  it("asks the follow-up questions one by one, then shows the brief to edit", async () => {
     const user = userEvent.setup();
-    let answerCalls = 0;
+    const sent: string[][] = [];
     const answered: components["schemas"]["Request"] = {
       ...request,
       title: "Support assistant",
@@ -138,8 +146,8 @@ describe("NewRequestPage", () => {
     };
     server.use(
       http.post(`${API}/api/v1/requests`, () => HttpResponse.json({ data: request })),
-      http.post(`${API}/api/v1/requests/:requestId/answers`, () => {
-        answerCalls += 1;
+      http.post(`${API}/api/v1/requests/:requestId/answers`, async ({ request: httpRequest }) => {
+        sent.push(((await httpRequest.json()) as { answers: string[] }).answers);
         return HttpResponse.json({ data: answered });
       }),
     );
@@ -147,20 +155,17 @@ describe("NewRequestPage", () => {
     renderPage();
     await user.type(
       screen.getByLabelText("Your need"),
-      "I need an assistant for customer support.",
+      "I need an assistant for customer support.{Enter}",
     );
-    await user.click(screen.getByRole("button", { name: "Continue" }));
-    await user.type(await screen.findByLabelText("Who will use the agent?"), "Customers");
-    await user.type(screen.getByLabelText("Which documents should it use?"), "Price list");
-    await user.click(screen.getByRole("button", { name: "Continue" }));
+    await user.type(await screen.findByLabelText("Who will use the agent?"), "Customers{Enter}");
+    expect(screen.queryByLabelText("Title")).not.toBeInTheDocument();
+    await user.type(
+      await screen.findByLabelText("Which documents should it use?"),
+      "Price list{Enter}",
+    );
 
-    const title = await screen.findByLabelText("Title");
-    await user.clear(title);
-    await user.type(title, "Edited title");
-    await user.click(screen.getByRole("button", { name: "Back" }));
-    await user.click(screen.getByRole("button", { name: "Continue" }));
-
-    expect(await screen.findByLabelText("Title")).toHaveValue("Edited title");
-    expect(answerCalls).toBe(1);
+    expect(await screen.findByLabelText("Title")).toHaveValue("Support assistant");
+    expect(sent).toEqual([["Customers", "Price list"]]);
+    expect(screen.getByRole("button", { name: "Publish request" })).toBeInTheDocument();
   });
 });

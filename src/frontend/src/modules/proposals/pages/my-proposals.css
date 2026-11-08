@@ -1,0 +1,14 @@
+/* MyProposals screen styles, from the "MyProposals" design board. Scoped under .af .pg-myproposals (set on the page). */
+
+@layer components {
+  .af .pg-myproposals .nextx {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 22px;
+    border-radius: 18px;
+    background:
+      radial-gradient(400px 160px at 0% 50%, rgba(255, 122, 46, 0.14), transparent 70%), #fff;
+    border: 1px solid #ece9e4;
+  }
+}

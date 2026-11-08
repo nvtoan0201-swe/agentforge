@@ -1,4 +1,4 @@
-import { Inbox, Moon, Puzzle, Sun } from "lucide-react";
+import { CalendarDays, Clock, Inbox, Moon, Puzzle, Sun, Wallet } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { STATUS_TONE, type Status } from "@/shared/lib/status";
 import {
@@ -6,6 +6,11 @@ import {
   ButtonSpinner,
   Card,
   Chat,
+  Chip,
+  FactChip,
+  FactRow,
+  FoxTip,
+  Mascot,
   ConfirmDialog,
   DateInput,
   Detail,
@@ -41,6 +46,7 @@ import {
   Wizard,
   type ChatMessage,
   type FileDropItem,
+  type MascotMood,
 } from "@/shared/ui";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -127,6 +133,17 @@ const firstMessages: ChatMessage[] = [
 ];
 
 /** Living reference for every shared/ui component, in both themes. Not a product screen. */
+const MOODS: MascotMood[] = [
+  "idle",
+  "thinking",
+  "building",
+  "waiting",
+  "happy",
+  "oops",
+  "sleeping",
+  "pointing",
+];
+
 export function DesignSystemPage() {
   const [dark, setDark] = useState(false);
   const [confirm, setConfirm] = useState(false);
@@ -223,6 +240,35 @@ export function DesignSystemPage() {
             toast.success("Payment released", "$1,350.00 sent to the builder.");
           }}
         />
+      </Section>
+
+      <Section title="Mascot">
+        <div className="flex flex-wrap items-end gap-6">
+          {MOODS.map((mood) => (
+            <figure key={mood} className="flex flex-col items-center gap-2">
+              <Mascot mood={mood} size={72} />
+              <figcaption className="font-mono text-xs text-ink-muted">{mood}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <FoxTip mood="pointing">
+          <b>12 new jobs</b> match your skills. Lan’s Bakery pays best.
+        </FoxTip>
+      </Section>
+
+      <Section title="Chips and facts">
+        <div className="flex flex-wrap gap-2">
+          <Chip selected count={12}>
+            All
+          </Chip>
+          <Chip count={5}>Customer support</Chip>
+          <Chip count={3}>Bookings</Chip>
+        </div>
+        <FactRow>
+          <FactChip icon={<Wallet aria-hidden />}>$1,500.00</FactChip>
+          <FactChip icon={<CalendarDays aria-hidden />}>Due 14 Nov</FactChip>
+          <FactChip icon={<Clock aria-hidden />}>6 days</FactChip>
+        </FactRow>
       </Section>
 
       <Section title="Status and money">

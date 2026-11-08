@@ -69,7 +69,9 @@ describe("AccountPage, BuilderProfileEditPage, and BuilderProfilePage", () => {
     await user.click(screen.getByRole("button", { name: "Save display name" }));
 
     // Header user indicator in AppLayout updates immediately!
-    expect(await screen.findByText("Linh Nguyen")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("button", { name: "Account menu for Linh Nguyen" }),
+    ).toBeInTheDocument();
 
     const passwordForm = screen.getByRole("form", { name: "Change password" });
     await user.type(within(passwordForm).getByLabelText("Current password"), "WrongPass1");

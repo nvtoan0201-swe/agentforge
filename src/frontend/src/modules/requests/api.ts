@@ -127,3 +127,19 @@ export function useCancelRequest(requestId: string) {
     },
   });
 }
+
+export type RequestProposal = components["schemas"]["Proposal"];
+
+/** Proposals on one request, for the owner's detail page (cheapest first). */
+export function useRequestProposals(requestId: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ["proposals", "request", requestId, "detail-preview"],
+    queryFn: () =>
+      unwrapPage<RequestProposal>(
+        api.GET("/api/v1/requests/{requestId}/proposals", {
+          params: { path: { requestId }, query: { page: 1, pageSize: 5, sort: "priceCents" } },
+        }),
+      ),
+    enabled: Boolean(requestId) && enabled,
+  });
+}

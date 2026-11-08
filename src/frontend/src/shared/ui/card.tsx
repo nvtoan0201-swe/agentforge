@@ -26,7 +26,7 @@ export function Card({
   return (
     <Tag
       className={cn(
-        "flex flex-col gap-3 rounded-lg border border-line bg-surface-raised p-4 shadow-raised sm:p-6",
+        "flex animate-rise flex-col gap-3 rounded-lg border border-line bg-surface-raised p-4 shadow-raised sm:p-6",
         className,
       )}
     >
@@ -34,7 +34,7 @@ export function Card({
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             {title && <h3 className="text-title text-ink">{title}</h3>}
-            {meta && <div className="text-body-sm text-ink-muted">{meta}</div>}
+            {meta && <div className="mt-0.5 text-body-sm text-ink-muted">{meta}</div>}
           </div>
           {action}
         </div>

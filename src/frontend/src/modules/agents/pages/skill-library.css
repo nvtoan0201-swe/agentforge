@@ -1,0 +1,106 @@
+/* SkillLibrary screen styles, from the "SkillLibrary" design board. Scoped under .af .pg-skilllibrary (set on the page). */
+
+@layer components {
+  .af .pg-skilllibrary .skg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .af .pg-skilllibrary .skc {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid #ece9e4;
+    box-shadow: 0 1px 2px rgba(12, 10, 9, 0.05);
+    transition:
+      transform 0.3s var(--ease),
+      box-shadow 0.3s var(--ease);
+  }
+  .af .pg-skilllibrary .skc:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 50px -24px rgba(12, 10, 9, 0.35);
+  }
+  .af .pg-skilllibrary .skic {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+  }
+  .af .pg-skilllibrary .skc b {
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  .af .pg-skilllibrary .skm {
+    font-size: 14px;
+    color: #716a64;
+  }
+  .af .pg-skilllibrary .skf {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 1px solid #f0eeeb;
+    font-size: 13px;
+    font-weight: 600;
+    color: #57534e;
+  }
+  .af .pg-skilllibrary .skc.add {
+    border-style: dashed;
+    background: transparent;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@layer components {
+  .af .pg-skilllibrary {
+    flex: 1;
+  }
+  .af .pg-skilllibrary .skc {
+    position: relative;
+  }
+  .af .pg-skilllibrary .skc .skuse {
+    font-size: 14px;
+    line-height: 21px;
+    color: #44403c;
+    margin: 0;
+  }
+  .af .pg-skilllibrary .skc details {
+    font-size: 13px;
+    color: #57534e;
+  }
+  .af .pg-skilllibrary .skc summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #292524;
+  }
+  .af .pg-skilllibrary .skc .icon-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+  }
+  .af .pg-skilllibrary .sk-docs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 1100px) {
+    .af .pg-skilllibrary .skg {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 700px) {
+    .af .pg-skilllibrary .skg {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

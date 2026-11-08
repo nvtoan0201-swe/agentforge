@@ -17,7 +17,7 @@ const IMPLEMENTED_PAGES: Record<string, string> = {
   "/requests": "My requests",
   "/projects": "Projects",
   "/proposals": "My proposals",
-  "/requests/new": "Describe your need",
+  "/requests/new": "New request",
   "/skills": "Skill library",
   "/wallet": "Wallet",
   "/account": "Account settings",
@@ -89,33 +89,26 @@ describe("app router", () => {
   it("shows the client menu", async () => {
     renderAt("/projects", makeUser("CLIENT"));
 
-    expect(await menuLabels()).toEqual([
-      "Projects",
-      "My requests",
-      "New request",
-      "Wallet",
-      "Account",
-    ]);
+    expect(await menuLabels()).toEqual(["My requests", "Projects", "Wallet"]);
   });
 
   it("hides approval-only entries from a pending builder", async () => {
     renderAt("/projects", makeUser("BUILDER", { builderApprovalStatus: "PENDING" }));
 
     const labels = await menuLabels();
-    expect(labels).not.toContain("Browse requests");
-    expect(labels).toContain("Builder profile");
+    expect(labels).not.toContain("Find work");
+    expect(labels).toContain("My proposals");
   });
 
   it("shows the admin menu", async () => {
     renderAt("/admin/builders", makeUser("ADMIN"));
 
     expect(await menuLabels()).toEqual([
-      "Builder approvals",
+      "Builders",
       "Users",
       "Reports",
       "Templates",
       "Transactions",
-      "Account",
     ]);
   });
 
@@ -126,8 +119,10 @@ describe("app router", () => {
       renderAt(item.to, makeUser(role));
       const heading =
         item.to === "/requests" && role === "BUILDER"
-          ? "Browse requests"
-          : IMPLEMENTED_PAGES[item.to];
+          ? "Find work"
+          : item.to === "/wallet" && role === "BUILDER"
+            ? "Earnings"
+            : IMPLEMENTED_PAGES[item.to];
       if (heading) {
         expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
       } else {
