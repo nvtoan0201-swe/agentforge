@@ -22,14 +22,14 @@ All paths are relative to `src/`. Run backend commands in `src/backend` and fron
 
 ## File Ownership
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 A phase changes only the files listed for it. The shared `admin` files are split so that no two phases edit the same file.
 
 | Phase | Owns |
 |---|---|
-| Setup | `backend/app/modules/proposals/service.py` (one field), `backend/app/modules/accounts/service.py` (two methods), their tests, `docs/analysis-and-design/modules.md` 5.1 and 5.3, `backend/app/modules/admin/router.py`, empty `users_router.py` and `reports_router.py`, `backend/tests/modules/admin/__init__.py` and `conftest.py` |
-| AF-55 | `backend/app/modules/admin/models.py`, the `admin:` migration, `users_service.py`, `users_router.py`, `backend/tests/modules/admin/test_violation_reports_table.py`, `test_builders_api.py`, `test_users_api.py` |
+| Setup | `backend/app/modules/proposals/service.py` (one method), `backend/app/modules/accounts/service.py` (one method), their tests, `docs/analysis-and-design/modules.md` 5.1 and 5.3, `backend/app/modules/admin/router.py`, empty `users_router.py` and `reports_router.py`, `backend/tests/modules/admin/__init__.py` and `conftest.py` |
+| AF-55 | `backend/app/modules/admin/models.py`, the `admin:` migration, `service.py`, `users_router.py`, `backend/tests/modules/admin/test_violation_reports_table.py`, `test_builders_api.py`, `test_users_api.py` |
 | AF-56 | `backend/app/modules/admin/repository.py`, `schemas.py`, `reports_service.py`, `reports_router.py`, `backend/tests/modules/admin/test_reports_api.py`, `test_resolve_api.py`, `test_report_concurrency.py`, `test_reports_service_unit.py`, `test_transactions_api.py` |
 | AF-57 | `frontend/src/modules/admin/api.ts`, `pages/AdminBuildersPage.tsx`, `pages/AdminUsersPage.tsx`, `pages/AdminTransactionsPage.tsx` and their stylesheets, `frontend/tests/modules/admin/AdminBuildersPage.test.tsx`, `AdminUsersPage.test.tsx`, `AdminTransactionsPage.test.tsx` |
 | AF-58 | `frontend/src/modules/admin/reportsApi.ts`, `templatesApi.ts`, `schemas.ts`, `components/ResolvePanel.tsx`, `components/TemplateForm.tsx`, `pages/AdminReportsPage.tsx`, `pages/ReportViolationPage.tsx`, `pages/AdminTemplatesPage.tsx` and their stylesheets, `frontend/tests/modules/admin/AdminReportsPage.test.tsx`, `ReportViolationPage.test.tsx`, `AdminTemplatesPage.test.tsx` |
@@ -40,15 +40,15 @@ A phase changes only the files listed for it. The shared `admin` files are split
 
 ## Phase 1: Setup (Shared, merged first)
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
-**Purpose**: Interface additions R1 and R2 ([research.md](research.md)) and the file split that lets four people work in parallel. One small pull request, reviewed by M1, M2 (`proposals`) and M3 (`accounts`). The frontend phases can start before it is merged by using the Prism mock (`npm run mock`).
+**Purpose**: Interface additions R1 and R2 ([research.md](research.md)) and the file split that lets four people work in parallel. Done by the AF-55 assignee (M2) as one small pull request before the AF-55 code, reviewed by M1 (also for `proposals`, which M2 owns) and M3 (`accounts`). The frontend phases can start before it is merged by using the Prism mock (`npm run mock`).
 
-- [ ] T001 Add `title: str` to `ProjectSummary` and fill it in `ProjectService.get_project` (and therefore `require_member`) from the request title, using `RequestService().get_request(db, row.request_id)` and the fallback `"Untitled request"` exactly as `list_projects` builds `ProjectOut.title`, in backend/app/modules/proposals/service.py
-- [ ] T002 [P] Add a test that `get_project` and `require_member` return the request title and the fallback for an empty title, in backend/tests/modules/proposals/test_project_summary_title.py
-- [ ] T003 Add `BuilderService.list_builder_profiles(db, approval_status: str | None, page: int, page_size: int) -> Page[BuilderProfileOut]` (same query as `list_builders`, mapped with `_to_builder_profile_out`) and `BuilderService.get_builder_profile(db, user_id) -> BuilderProfileOut` (`NOT_FOUND` when the user has no builder profile), in backend/app/modules/accounts/service.py
-- [ ] T004 [P] Add tests for both new methods (filter by `PENDING`, `APPROVED`, `REJECTED`, `None`; pagination; `NOT_FOUND`) in backend/tests/modules/accounts/test_builder_profile_interface.py
-- [ ] T005 [P] Document `ProjectSummary.title` in Section 5.3 and the two `BuilderService` methods in Section 5.1 of docs/analysis-and-design/modules.md (add your name to "Edited by")
+- [ ] T001 Add `ProjectService.get_project_titles(db, project_ids: list[UUID]) -> dict[UUID, str]` (unknown ids left out), using `RequestService().get_request(db, row.request_id)` and the fallback `"Untitled request"` exactly as `_outputs` builds `ProjectOut.title`; leave `ProjectSummary` and `get_project` unchanged, in backend/app/modules/proposals/service.py
+- [ ] T002 [P] Add a test that `get_project_titles` returns the request title, the fallback for an empty title, and leaves out unknown ids, in backend/tests/modules/proposals/test_project_titles.py
+- [ ] T003 Add `BuilderService.list_builder_profiles(db, approval_status: str | None, page: int, page_size: int) -> Page[BuilderProfileOut]` (same query as `list_builders`, mapped with `_to_builder_profile_out`), in backend/app/modules/accounts/service.py
+- [ ] T004 [P] Add tests for `list_builder_profiles` (filter by `PENDING`, `APPROVED`, `REJECTED`, `None`; pagination; `BuilderProfileOut` fields) in backend/tests/modules/accounts/test_builder_profile_interface.py
+- [ ] T005 [P] Document `ProjectService.get_project_titles` in Section 5.3, and `BuilderService.list_builder_profiles`, `BuilderService.get_profile_for_viewer` and `UserService.get_me` (all called by `admin`) in Section 5.1 of docs/analysis-and-design/modules.md (add your name to "Edited by")
 - [ ] T006 Create backend/app/modules/admin/users_router.py and backend/app/modules/admin/reports_router.py, each with only `router = APIRouter(tags=["admin"])`, and make backend/app/modules/admin/router.py include both with `router.include_router(...)` (keep the exported name `router`, which `app/main.py` already registers)
 - [ ] T007 [P] Create backend/tests/modules/admin/__init__.py (empty) and backend/tests/modules/admin/conftest.py with an `admin_headers` fixture and a `member_headers(project_id, role)` helper that reuse `tests/modules/accounts/helpers.py` (`create_user_row`, `bearer_for`) and `tests/modules/proposals/helpers.py` (`selected_project`)
 
@@ -66,7 +66,7 @@ A phase changes only the files listed for it. The shared `admin` files are split
 
 ### Tests for AF-55
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 - [ ] T008 [P] [US4] Test the table: migration upgrade and downgrade, the partial unique index (a second `OPEN` row for one project is rejected, a second row after the first is `RESOLVED` is allowed), and each `CHECK` (bad `reason`, `status`, `resolution`; `RESOLVED` without `resolution`), in backend/tests/modules/admin/test_violation_reports_table.py
 - [ ] T009 [P] [US1] Test `GET /admin/builders` (filter by each `approvalStatus`, pagination meta, `BuilderProfile` fields), `POST /admin/builders/{userId}/approve` (from `PENDING` and from `REJECTED`), `POST /admin/builders/{userId}/reject` (from `PENDING`; 409 `CONFLICT` from `APPROVED`; 404 for an unknown user and for a client), and 403 `FORBIDDEN` for client and builder on all three, in backend/tests/modules/admin/test_builders_api.py
@@ -74,12 +74,12 @@ A phase changes only the files listed for it. The shared `admin` files are split
 
 ### Implementation for AF-55
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 - [ ] T011 [US4] Write the `ViolationReport` model in backend/app/modules/admin/models.py with the columns of [data-model.md](data-model.md): `reason` "`NON_DELIVERY`, `POOR_QUALITY`, `ABUSE`, `OTHER`", `description` "20–2,000 characters", `status` "`OPEN`, `RESOLVED`", `resolution` "`RELEASE`, `REFUND`, `DISMISS`" (nullable), `resolution_note`, `resolved_by`, `resolved_at` (nullable), FKs to `projects.id` and `users.id`, the partial unique index on `(project_id)` where `status = 'OPEN'`, the index `(status, created_at)` and the open/resolved consistency `CHECK`
 - [ ] T012 [US4] Write the migration `admin: create violation_reports` with `down_revision` set to the current head of `main` (`uv run alembic heads`; `0009` on 2026-11-09), matching T011 exactly, with a working `downgrade`, in backend/migrations/versions/2026_11_09_0000-<rev>_admin_create_violation_reports.py; check with `uv run alembic check`
-- [ ] T013 [US1] Implement `AdminBuilderService.list_builders(db, approval_status, page, page_size)`, `approve(db, user_id)` and `reject(db, user_id)` in backend/app/modules/admin/users_service.py; approve and reject call `BuilderService.set_approval` then return `BuilderService.get_builder_profile` (T003)
-- [ ] T014 [US2] Implement `AdminUserService.list_users(db, role, status, q, page, page_size)`, `block(db, user_id)` and `unblock(db, user_id)` in backend/app/modules/admin/users_service.py; block and unblock call `UserService.block_user` / `unblock_user` then return `UserService.get_me`
+- [ ] T013 [US1] Implement `AdminBuilderService.list_builders(db, approval_status, page, page_size)` (calls `list_builder_profiles`, T003), `approve(db, admin, user_id)` and `reject(db, admin, user_id)` in backend/app/modules/admin/service.py; approve and reject call `BuilderService.set_approval` then return `BuilderService.get_profile_for_viewer(db, admin, user_id)` with the admin's `CurrentUser`
+- [ ] T014 [US2] Implement `AdminUserService.list_users(db, role, status, q, page, page_size)`, `block(db, user_id)` and `unblock(db, user_id)` in backend/app/modules/admin/service.py; block and unblock call `UserService.block_user` / `unblock_user` then return `UserService.get_me`
 - [ ] T015 [US1] [US2] Add the six endpoints `GET /admin/builders`, `POST /admin/builders/{userId}/approve`, `POST /admin/builders/{userId}/reject`, `GET /admin/users`, `POST /admin/users/{userId}/block`, `POST /admin/users/{userId}/unblock` to backend/app/modules/admin/users_router.py, each with `Depends(require_roles("ADMIN"))`, `page_params`, query parameters typed as in `openapi.yaml` (`approvalStatus`, `role`, `status`, `q` with `max_length=100`), responses `Page[BuilderProfileOut]`, `DataResponse[BuilderProfileOut]`, `Page[MeOut]`, `DataResponse[MeOut]`
 
 **Checkpoint**: T008–T010 pass; `tests/shared/test_route_auth.py` passes.
@@ -98,22 +98,22 @@ A phase changes only the files listed for it. The shared `admin` files are split
 
 ### Tests for AF-56
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 - [ ] T016 [P] [US3] Test `POST /projects/{projectId}/reports`: 201 for the client and for the builder of an `IN_PROGRESS`, `SUBMITTED` and `REVISION_REQUESTED` project, with the `ViolationReport` body (`projectTitle`, `reporter`, `status: OPEN`) and the project now `DISPUTED`; after a report, `POST /projects/{projectId}/cancel` by the client returns 409 `PROJECT_INVALID_STATE` (FR-015); 400 for a missing `reason`, a description of 19 and of 2,001 characters (20 and 2,000 accepted); 404 for a non-member and an unknown project; 409 `REPORT_ALREADY_OPEN` for a second report; 409 `PROJECT_INVALID_STATE` for `APPROVED` and `CANCELLED` projects, in backend/tests/modules/admin/test_reports_api.py
 - [ ] T017 [P] [US4] Test `GET /admin/reports` (open first, then newest; `status` filter; pagination) and `POST /admin/reports/{reportId}/resolve`: `RELEASE` after a submitted version (builder +90%, platform +10%, project `APPROVED`), `RELEASE` without a submitted version (409 `PROJECT_INVALID_STATE`, report still `OPEN`, no money moved), `REFUND` (client +100%, project `CANCELLED`), `DISMISS` (no money, project back to its previous status); after each of release, refund and dismiss, the sum of all wallet balances plus all `HELD` escrows is unchanged (SC-002); the response has `resolution`, `resolutionNote`, `resolvedAt`; a second resolve → 409 `REPORT_ALREADY_RESOLVED`; missing or 2,001-character note → 400; unknown report → 404; 403 `FORBIDDEN` for client and builder, in backend/tests/modules/admin/test_resolve_api.py
 - [ ] T018 [P] [US3] [US4] Test concurrency with two PostgreSQL sessions behind a barrier (reuse `run_concurrent_sessions` from tests/modules/accounts/helpers.py): two reports on one project → one 201 and one `REPORT_ALREADY_OPEN`; two resolves of one report → one success and one `REPORT_ALREADY_RESOLVED`, exactly one set of escrow transactions, in backend/tests/modules/admin/test_report_concurrency.py
 - [ ] T019 [P] [US4] Unit-test `ReportService` with stubbed `ProjectService`, `UserService` and `WalletService`: the call order report → `require_member` → insert → `open_dispute`; resolve locks the report before calling `resolve_dispute`; an error from `resolve_dispute` leaves the report `OPEN`, in backend/tests/modules/admin/test_reports_service_unit.py
-- [ ] T020 [P] [US5] Test `GET /admin/transactions`: newest first, filters `type`, `userId`, `projectId` alone and together, the `user` summary on user rows and `null` on platform rows, pagination, 403 for client and builder, in backend/tests/modules/admin/test_transactions_api.py
+- [ ] T020 [P] [US5] Test `GET /admin/transactions`: newest first, filters `type`, `userId`, `projectId` alone and together, the `user` summary on user rows and no `user` key on platform rows (`projectId: null` still present), pagination, 403 for client and builder, in backend/tests/modules/admin/test_transactions_api.py
 
 ### Implementation for AF-56
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 - [ ] T021 [P] [US3] [US4] Write queries on `violation_reports` only: `has_open_report(project_id)`, `insert_report(...)` inside `db.begin_nested()` translating `IntegrityError` on the partial unique index into `AppError(REPORT_ALREADY_OPEN, status=409, ...)`, `lock_report(report_id)` with `SELECT ... FOR UPDATE` and `populate_existing`, `list_reports(status, offset, limit)` ordered `status = 'OPEN'` first then `created_at DESC`, in backend/app/modules/admin/repository.py
-- [ ] T022 [P] [US3] [US4] [US5] Write `ReportIn` (`reason` enum; `description` "minLength 20, maxLength 2000"), `ResolveIn` (`resolution` enum; `note` "minLength 1, maxLength 2000"), `ViolationReportOut` (fields of `ViolationReport`), `AdminTransactionOut` (wallet `Transaction` fields plus `user: UserSummary | None`) and the report `status` query enum, in backend/app/modules/admin/schemas.py
-- [ ] T023 [US3] Implement `ReportService.report(db, project_id, reporter, body)`: `ProjectService.require_member` → open-report check (`REPORT_ALREADY_OPEN`) → insert `OPEN` → `ProjectService.open_dispute`, all in the request transaction, returning `ViolationReportOut` with `projectTitle` from `ProjectSummary.title`, in backend/app/modules/admin/reports_service.py
-- [ ] T024 [US4] Implement `ReportService.list_reports(db, status, page, page_size)` (one `UserService.get_users` call per page for reporters; `ProjectService.get_project` per row for titles) and `ReportService.resolve(db, report_id, admin_id, body)`: `lock_report` (`NOT_FOUND`) → `status == 'OPEN'` else `REPORT_ALREADY_RESOLVED` (409) → `ProjectService.resolve_dispute(project_id, resolution)` → set `RESOLVED`, `resolution`, `resolution_note`, `resolved_by`, `resolved_at`, in backend/app/modules/admin/reports_service.py
+- [ ] T022 [P] [US3] [US4] [US5] Write `ReportIn` (`reason` enum; `description` "minLength 20, maxLength 2000"), `ResolveIn` (`resolution` enum; `note` "minLength 1, maxLength 2000"), `ViolationReportOut` (fields of `ViolationReport`), `AdminTransactionOut` (wallet `Transaction` fields plus an optional `user: UserSummary`, left out of the JSON on platform rows because `openapi.yaml` does not allow `null` there; do not use a global `exclude_none`, which would also drop the required `projectId: null`) and the report `status` query enum, in backend/app/modules/admin/schemas.py
+- [ ] T023 [US3] Implement `ReportService.report(db, project_id, reporter, body)`: `ProjectService.require_member` → open-report check (`REPORT_ALREADY_OPEN`) → insert `OPEN` → `ProjectService.open_dispute`, all in the request transaction, returning `ViolationReportOut` with `projectTitle` from `ProjectService.get_project_titles(db, [project_id])`, in backend/app/modules/admin/reports_service.py
+- [ ] T024 [US4] Implement `ReportService.list_reports(db, status, page, page_size)` (one `UserService.get_users` call per page for reporters; one `ProjectService.get_project_titles` call per page for titles) and `ReportService.resolve(db, report_id, admin_id, body)`: `lock_report` (`NOT_FOUND`) → `status == 'OPEN'` else `REPORT_ALREADY_RESOLVED` (409) → `ProjectService.resolve_dispute(project_id, resolution)` → set `RESOLVED`, `resolution`, `resolution_note`, `resolved_by`, `resolved_at`, in backend/app/modules/admin/reports_service.py
 - [ ] T025 [US5] Implement `AdminTransactionService.list_transactions(db, type, user_id, project_id, page, page_size)` calling `WalletService.list_all_transactions` with `TransactionFilter` and adding `user` from one `UserService.get_users` call, in backend/app/modules/admin/reports_service.py
 - [ ] T026 [US3] [US4] [US5] Add `POST /projects/{projectId}/reports` (`get_current_user`, 201), `GET /admin/reports`, `POST /admin/reports/{reportId}/resolve` and `GET /admin/transactions` (all `require_roles("ADMIN")`, `page_params`, query types as in `openapi.yaml`) to backend/app/modules/admin/reports_router.py
 
@@ -123,9 +123,9 @@ A phase changes only the files listed for it. The shared `admin` files are split
 
 ## Phase 4: AF-57 Frontend: builders, users, transactions
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
-**Goal**: `/admin/builders`, `/admin/users` and `/admin/transactions` replace their placeholders and match the boards `AdminBuilders`, `AdminUsers` and `AdminTransactions` (guide Section 7.4; `ui-design/README.md` Sections 3–6).
+**Goal**: `/admin/builders`, `/admin/users` and `/admin/transactions` replace their placeholders and match the boards `AdminBuilders`, `AdminUsers` and `AdminTransactions` (guide Section 7.4; `ui-design/README.md` Sections 3–6). Port each board with `src/frontend/scripts/ui-port` (see its README) to get the stylesheet and a JSX draft.
 
 **Independent Test**: With the Prism mock or the AF-55/AF-56 backend, an admin approves a pending builder, blocks and unblocks a user, and filters transactions by type; each confirmation names the user; filters and page stay in the URL after reload.
 
@@ -153,29 +153,29 @@ A phase changes only the files listed for it. The shared `admin` files are split
 
 ## Phase 5: AF-58 Frontend: reports, report form, templates
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
-**Goal**: `/admin/reports`, `/projects/:id/report` and `/admin/templates` replace their placeholders and match the boards `AdminReports`, `Report` and `AdminTemplates` (guide Section 7.5).
+**Goal**: `/admin/reports`, `/projects/:id/report` and `/admin/templates` replace their placeholders and match the boards `AdminReports`, `Report` and `AdminTemplates` (guide Section 7.5). Port each board with `src/frontend/scripts/ui-port` (see its README) to get the stylesheet and a JSX draft.
 
 **Independent Test**: A client files a report from the project's Report tab; the admin sees it first in the list, refunds it after a confirmation that names the amount, and the report shows as resolved. The admin creates a template, sees `TEMPLATE_NAME_TAKEN` on a duplicate name, and deactivates it.
 
 ### Tests for AF-58
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 - [ ] T035 [P] [US3] Test the report form: reason and description validation (20–2,000 characters) before sending; success redirects to the project; 409 `REPORT_ALREADY_OPEN` and `PROJECT_INVALID_STATE` shown as messages; 404 shows not found, in frontend/tests/modules/admin/ReportViolationPage.test.tsx
-- [ ] T036 [P] [US4] Test the reports page: open reports first; status filter in the URL; the resolve panel requires a note; release, refund and dismiss open `ConfirmDialog` naming the project and amount; 409 `REPORT_ALREADY_RESOLVED`, `PROJECT_INVALID_STATE` and `ESCROW_NOT_HELD` shown without closing the report, in frontend/tests/modules/admin/AdminReportsPage.test.tsx
+- [ ] T036 [P] [US4] Test the reports page: open reports first; status filter in the URL; the resolve panel requires a note; release, refund and dismiss open `ConfirmDialog` naming the project and the amount (`priceCents` from a mocked `GET /projects/{projectId}`); 409 `REPORT_ALREADY_RESOLVED`, `PROJECT_INVALID_STATE` and `ESCROW_NOT_HELD` shown without closing the report, in frontend/tests/modules/admin/AdminReportsPage.test.tsx
 - [ ] T037 [P] [US6] Test the templates page: list with inactive templates (`includeInactive=true`); create and edit; `TEMPLATE_NAME_TAKEN` on the name field; `AGENT_CONFIG_INVALID` details on their fields; deactivate and reactivate, in frontend/tests/modules/admin/AdminTemplatesPage.test.tsx
 
 ### Implementation for AF-58
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 - [ ] T038 [P] [US3] [US4] Write hooks `useReportViolation`, `useAdminReports`, `useResolveReport` (invalidate `["admin"]`, `["projects"]` and `["wallet"]` after resolve), in frontend/src/modules/admin/reportsApi.ts
 - [ ] T039 [P] [US6] Write hooks `useAdminTemplates` (`includeInactive=true`), `useCreateTemplate`, `useUpdateTemplate` calling the `agents` `/templates` endpoints, in frontend/src/modules/admin/templatesApi.ts
 - [ ] T040 [P] [US3] [US4] [US6] Write Zod schemas: report form (`reason` enum; `description` "min 20, max 2000"), resolve form (`resolution` enum; `note` "min 1, max 2000"), template form (`name` "1–80", `description` "up to 500", `config`), in frontend/src/modules/admin/schemas.ts
 - [ ] T041 [US3] Build the report form from board `Report`, scoped `.af .pg-report`, with React Hook Form and `applyServerErrors`, in frontend/src/modules/admin/pages/ReportViolationPage.tsx and frontend/src/modules/admin/pages/report.css
-- [ ] T042 [US4] Build the resolve panel (decision, note, `ConfirmDialog` naming the project and amount) in frontend/src/modules/admin/components/ResolvePanel.tsx
+- [ ] T042 [US4] Build the resolve panel (decision, note, `ConfirmDialog` naming the project and the amount; `ViolationReport` has no amount, so read `priceCents` from `GET /projects/{projectId}`, which admins may call) in frontend/src/modules/admin/components/ResolvePanel.tsx
 - [ ] T043 [US4] Build the reports page from board `AdminReports`, scoped `.af .pg-adminreports`, using `ResolvePanel`, in frontend/src/modules/admin/pages/AdminReportsPage.tsx and frontend/src/modules/admin/pages/admin-reports.css
 - [ ] T044 [US6] Build the template form (name, description, a simple configuration editor, `applyServerErrors` for `AGENT_CONFIG_INVALID` and `TEMPLATE_NAME_TAKEN`) in frontend/src/modules/admin/components/TemplateForm.tsx
 - [ ] T045 [US6] Build the templates page from board `AdminTemplates`, scoped `.af .pg-admintemplates`, with activate and deactivate, in frontend/src/modules/admin/pages/AdminTemplatesPage.tsx and frontend/src/modules/admin/pages/admin-templates.css
@@ -223,11 +223,11 @@ flowchart LR
 
 ## Parallel Examples
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 ```text
 # Setup: T002, T004, T005, T007 together after T001 and T003
-# AF-55: T008, T009, T010 together; then T011 → T012; T013 and T014 share users_service.py, so one after the other
+# AF-55: T008, T009, T010 together; then T011 → T012; T013 and T014 share service.py, so one after the other
 # AF-56: T016–T020 together; T021 and T022 together; then T023 → T024 → T025 → T026
 # AF-57: T027–T029 together; T030; then T031, T032, T033 together
 # AF-58: T035–T037 together; T038, T039, T040 together; then T041, T042 → T043, T044 → T045

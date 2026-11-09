@@ -30,7 +30,7 @@ Expected: all pass, including `tests/modules/admin/` (forbidden cases for every 
 
 ## Manual Scenarios
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 | # | Steps | Expected result | Spec |
 |---|---|---|---|
@@ -38,7 +38,7 @@ Expected: all pass, including `tests/modules/admin/` (forbidden cases for every 
 | 2 | Open `/admin/users`, search `client2`, block and confirm; in another browser `client2` reloads | `client2` is signed out with the blocked message and cannot sign in; unblock restores access | US2 |
 | 3 | As `client2`, open the in-progress project, Report tab, choose a reason and write 20+ characters | Report created; project shows `DISPUTED`; a second report is refused | US3 |
 | 4 | As admin, open `/admin/reports`, open the report, choose Refund, write a note, confirm | Report `RESOLVED (REFUND)`; project `CANCELLED`; `client2` wallet +150,000 cents; resolving again is refused | US4 |
-| 5 | Repeat 3 on a project with a submitted version, then Release | Builder +90%, platform +10%; project `APPROVED` | US4 |
+| 5 | The seed has no other open project with a submitted version, so make one: as `client1` publish a request, as `builder1` send a proposal, as `client1` select it (top up the wallet first if needed), as `builder1` submit the agent; then report it as in 3 and resolve with Release | Builder +90%, platform +10%; project `APPROVED` | US4 |
 | 6 | Open `/admin/transactions`, filter by `ESCROW_REFUND` and by `client2` | Only the matching lines, newest first | US5 |
 | 7 | Open `/admin/templates`, create a template, deactivate it; as `builder1` start a new agent | Deactivated template is not offered; existing agents unchanged | US6 |
 

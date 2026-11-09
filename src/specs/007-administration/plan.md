@@ -75,7 +75,7 @@ specs/007-administration/
 
 ### Source Code (repository root: `src/`)
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 ```text
 backend/
@@ -86,12 +86,12 @@ backend/
 │   ├── errors.py            # REPORT_ALREADY_OPEN, REPORT_ALREADY_RESOLVED (exist)
 │   ├── router.py            # Setup: includes users_router and reports_router
 │   ├── users_router.py      # AF-55: endpoints 2–7
-│   ├── users_service.py     # AF-55: AdminBuilderService, AdminUserService
+│   ├── service.py           # AF-55: AdminBuilderService, AdminUserService
 │   ├── reports_router.py    # AF-56: endpoints 1 and 8–10
 │   ├── reports_service.py   # AF-56: ReportService, AdminTransactionService
 │   └── seed.py              # stays empty (research R6)
-├── app/modules/accounts/service.py    # Setup: list_builder_profiles, get_builder_profile (R2)
-├── app/modules/proposals/service.py   # Setup: ProjectSummary.title (R1)
+├── app/modules/accounts/service.py    # Setup: list_builder_profiles (R2)
+├── app/modules/proposals/service.py   # Setup: get_project_titles (R1)
 ├── migrations/versions/2026_11_09_0000-<rev>_admin_create_violation_reports.py
 └── tests/modules/admin/
     ├── conftest.py                       # Setup
@@ -121,19 +121,19 @@ frontend/
 └── tests/modules/admin/      # one test file per page
 ```
 
-**Structure Decision**: Web application with the existing modular layout. All new code stays in the `admin` folders. The only edits outside them are the two interface additions of the setup step, each reviewed by the owning module (M2 for `proposals`, M3 for `accounts`), and the update of `modules.md` Sections 5.1 and 5.3 in the same PR. Routes and menu entries already exist; pages replace the placeholders.
+**Structure Decision**: Web application with the existing modular layout. All new code stays in the `admin` folders. The only edits outside them are the two interface additions of the setup step and the update of `modules.md` Sections 5.1 and 5.3 in the same PR. The AF-55 assignee (M2) writes the setup step; M1 reviews the `proposals` part (M2 owns it) and M3 the `accounts` part. Routes and menu entries already exist; pages replace the placeholders.
 
 ## Implementation Approach
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 Four members build 007 in parallel (`tasks.md` phases AF-55 to AF-58). The `admin` router, service and API files are split per phase (see the tree above), so the phases share no source file; the only shared file is the `IMPLEMENTED_PAGES` list in `frontend/tests/app/router.test.tsx`.
 
-1. **Setup (before the four phases):** interface additions R1 and R2; migration `admin: create violation_reports`; `models.py`.
-2. **AF-55 Backend users and builders:** endpoints 2–7. Router uses `require_roles("ADMIN")`; service calls `BuilderService` and `UserService`, then returns the fresh profile or `Me`.
-3. **AF-56 Backend reports and transactions:** endpoints 1 and 8–10. Report: `require_member` → open-report check → insert in a savepoint (`IntegrityError` → `REPORT_ALREADY_OPEN`) → `open_dispute`. Resolve: lock report → `REPORT_ALREADY_RESOLVED` check → `resolve_dispute(outcome)` → set `RESOLVED`, `resolution`, `resolution_note`, `resolved_by`, `resolved_at`. Lists add `projectTitle` from `get_project` and `reporter`/`user` from `UserService.get_users` (one call per page).
-4. **AF-57 Frontend builders, users, transactions:** boards `AdminBuilders`, `AdminUsers`, `AdminTransactions`; filters and page in the URL; `ConfirmDialog` for approve, reject, block, unblock.
-5. **AF-58 Frontend reports, report form, templates:** boards `AdminReports`, `Report`, `AdminTemplates`; `ConfirmDialog` for release, refund, dismiss naming the amount; template form maps `AGENT_CONFIG_INVALID` and `TEMPLATE_NAME_TAKEN` to fields.
+1. **Setup (first PR of the AF-55 assignee, before the four phases):** interface additions R1 and R2, the router split and the test fixtures. The migration `admin: create violation_reports` and `models.py` follow in AF-55.
+2. **AF-55 Backend users and builders:** endpoints 2–7. Router uses `require_roles("ADMIN")`; `service.py` calls `BuilderService` and `UserService`, then returns the fresh profile (`get_profile_for_viewer` with the admin as viewer) or `Me`.
+3. **AF-56 Backend reports and transactions:** endpoints 1 and 8–10. Report: `require_member` → open-report check → insert in a savepoint (`IntegrityError` → `REPORT_ALREADY_OPEN`) → `open_dispute`. Resolve: lock report → `REPORT_ALREADY_RESOLVED` check → `resolve_dispute(outcome)` → set `RESOLVED`, `resolution`, `resolution_note`, `resolved_by`, `resolved_at`. Lists add `projectTitle` from `get_project_titles` and `reporter`/`user` from `UserService.get_users` (one call each per page).
+4. **AF-57 Frontend builders, users, transactions:** boards `AdminBuilders`, `AdminUsers`, `AdminTransactions`, ported with `scripts/ui-port`; filters and page in the URL; `ConfirmDialog` for approve, reject, block, unblock.
+5. **AF-58 Frontend reports, report form, templates:** boards `AdminReports`, `Report`, `AdminTemplates`, ported with `scripts/ui-port`; `ConfirmDialog` for release, refund, dismiss naming the amount (`priceCents` from `GET /projects/{projectId}`); template form maps `AGENT_CONFIG_INVALID` and `TEMPLATE_NAME_TAKEN` to fields.
 
 Testing follows `docs/onboarding/code/007-admin.md` "Test bắt buộc": forbidden case for every `/admin/*` endpoint; `NOT_FOUND` for non-members; `REPORT_ALREADY_OPEN`; `PROJECT_INVALID_STATE` on an approved project; release, refund and dismiss with exact balances; double and concurrent resolve; refresh tokens revoked on block; unit tests with stubs of `ProjectService`, `UserService` and `WalletService`.
 
