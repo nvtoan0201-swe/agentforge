@@ -4,7 +4,7 @@
 
 ## Table Owned by `admin`: `violation_reports`
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 Created by the migration `admin: create violation_reports`, after the latest head on `main`.
 
@@ -26,7 +26,7 @@ Constraints and indexes:
 
 - Partial unique index on `(project_id)` where `status = 'OPEN'`: at most one open report per project, also under concurrent requests.
 - Index on `(status, created_at)` for the admin list (open first, then newest).
-- `CHECK ((status = 'OPEN' AND resolution IS NULL AND resolved_at IS NULL) OR (status = 'RESOLVED' AND resolution IS NOT NULL AND resolution_note IS NOT NULL AND resolved_by IS NOT NULL AND resolved_at IS NOT NULL))`.
+- `CHECK ((status = 'OPEN' AND resolution IS NULL AND resolution_note IS NULL AND resolved_by IS NULL AND resolved_at IS NULL) OR (status = 'RESOLVED' AND resolution IS NOT NULL AND resolution_note IS NOT NULL AND resolved_by IS NOT NULL AND resolved_at IS NOT NULL))`.
 - Foreign keys to `projects` and `users` are allowed because both tables exist on `main` (features 002 and 005 are merged).
 
 ## State Transitions
@@ -51,15 +51,15 @@ stateDiagram-v2
 
 ## Data Read Through Other Modules
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 `admin` never reads these tables directly. It calls the owner's service (modules.md Sections 5.1, 5.3, 5.6).
 
 | Data | Owner | Called method | Used by |
 |---|---|---|---|
 | Users (`Me` fields) | `accounts` | `UserService.list_users`, `block_user`, `unblock_user`, `get_me`, `get_users` | users page, report and transaction rows |
-| Builder profiles | `accounts` | `BuilderService.list_builder_profiles`*, `get_builder_profile`*, `set_approval` | builders page |
-| Project summary and title | `proposals` | `ProjectService.require_member`, `get_project` (with `title`*), `open_dispute`, `resolve_dispute` | report form, reports page |
+| Builder profiles | `accounts` | `BuilderService.list_builder_profiles`*, `get_profile_for_viewer` (with the admin as viewer), `set_approval` | builders page |
+| Project summary and title | `proposals` | `ProjectService.require_member`, `get_project`, `get_project_titles`*, `open_dispute`, `resolve_dispute` | report form, reports page |
 | Transactions | `wallet` | `WalletService.list_all_transactions` | transactions page |
 | Templates | `agents` | `/templates` endpoints, from the frontend only | templates page |
 

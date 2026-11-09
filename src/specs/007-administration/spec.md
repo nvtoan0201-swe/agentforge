@@ -76,7 +76,7 @@ The client or the builder of a project that is in progress, submitted, or waitin
 
 ### User Story 4 - Resolve a violation report (Priority: P1)
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 An administrator lists reports with open reports first, opens one to read the project summary, the reporter, the reason and the description, and resolves it with one of three decisions and a note (1 to 2,000 characters) explaining the decision:
 
@@ -92,7 +92,7 @@ Every money decision is applied exactly once, even if the administrator clicks t
 
 **Acceptance Scenarios**:
 
-1. **Given** an open report on a disputed project whose builder has submitted a version, **When** the administrator releases with a note and confirms, **Then** the builder receives the payment minus the 10% platform fee, the project becomes approved, and the report shows "resolved, release" with the note, the administrator and the time.
+1. **Given** an open report on a disputed project whose builder has submitted a version, **When** the administrator releases with a note and confirms, **Then** the builder receives the payment minus the 10% platform fee, the project becomes approved, and the report shows "resolved, release" with the note and the time.
 2. **Given** an open report on a disputed project, **When** the administrator refunds with a note and confirms, **Then** the client receives the full held amount, the project becomes cancelled, and the report is resolved as refund.
 3. **Given** an open report on a disputed project, **When** the administrator dismisses with a note and confirms, **Then** no money moves, the project returns to the status it had before the report, and the report is resolved as dismiss.
 4. **Given** an open report on a project whose builder has not submitted any version, **When** the administrator tries to release, **Then** the release is refused, the report stays open and no money moves.

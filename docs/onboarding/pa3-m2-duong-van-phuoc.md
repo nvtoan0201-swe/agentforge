@@ -106,7 +106,7 @@ Cuối file thêm bảng **coverage**: mỗi yêu cầu chức năng trong Visio
 
 1. Đợi AF-54 merge. `git switch main && git pull`, tạo nhánh `feat/AF-55-admin-users-builders`.
 2. Mở Claude Code ở `src/`, chạy prompt mẫu 7.4.
-3. Chỉ làm task trong nhóm AF-55. M1 làm nhóm AF-56 cùng module, nên **merge sớm** (PR ngay khi có migration và router), để M1 không bị conflict ở `router.py` và migration.
+3. Làm phase Setup (T001–T007) trước, mở thành một PR nhỏ riêng: M1 review phần `proposals` (vì bạn là owner), M3 review phần `accounts`. Sau đó chỉ làm task trong nhóm AF-55. M1 làm nhóm AF-56 cùng module, nên **merge sớm** (PR ngay khi có migration và router), để M1 không bị conflict ở `router.py` và migration.
 4. Chạy đủ lệnh kiểm tra ở `code/README.md` Bước 5 và ghi kết quả vào PR.
 
 ### Đạt yêu cầu khi
@@ -195,7 +195,7 @@ Read AGENTS.md, docs/onboarding/code/README.md and docs/onboarding/code/007-admi
 /speckit-implement only the tasks in the phase titled "AF-55 ..." in tasks.md (and the shared setup tasks if they are not done yet). Do not implement tasks of other phases.
 
 Constraints:
-- Only touch backend/app/modules/admin/, backend/tests/modules/admin/ and the migration "admin: create violation_reports".
+- Only touch backend/app/modules/admin/, backend/tests/modules/admin/ and the migration "admin: create violation_reports". Exception for the setup tasks T001–T007 only: also backend/app/modules/proposals/service.py, backend/app/modules/accounts/service.py, their tests and docs/analysis-and-design/modules.md Sections 5.1 and 5.3.
 - Call UserService and BuilderService from accounts; never read the users or builder_profiles tables.
 - Every endpoint uses require_roles("ADMIN") and matches docs/analysis-and-design/api/openapi.yaml exactly.
 - Tick each finished task in tasks.md.
