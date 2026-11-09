@@ -123,7 +123,7 @@ A phase changes only the files listed for it. The shared `admin` files are split
 
 ## Phase 4: AF-57 Frontend: builders, users, transactions
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn, M3 - Nguyễn Thế Phát
 
 **Goal**: `/admin/builders`, `/admin/users` and `/admin/transactions` replace their placeholders and match the boards `AdminBuilders`, `AdminUsers` and `AdminTransactions` (guide Section 7.4; `ui-design/README.md` Sections 3–6). Port each board with `src/frontend/scripts/ui-port` (see its README) to get the stylesheet and a JSX draft.
 
@@ -131,21 +131,21 @@ A phase changes only the files listed for it. The shared `admin` files are split
 
 ### Tests for AF-57
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M3 - Nguyễn Thế Phát
 
-- [ ] T027 [P] [US1] Test the builders page with MSW: status tabs change the `approvalStatus` query and the URL; approve and reject open `ConfirmDialog` and call the endpoint; the 409 `CONFLICT` on reject shows a toast; empty and error states, in frontend/tests/modules/admin/AdminBuildersPage.test.tsx
-- [ ] T028 [P] [US2] Test the users page: search and role/status filters in the URL; block and unblock through `ConfirmDialog`; the row status updates; empty and error states, in frontend/tests/modules/admin/AdminUsersPage.test.tsx
-- [ ] T029 [P] [US5] Test the transactions page: type, user and project filters in the URL; signed amounts; platform rows without a user; pagination; empty and error states, in frontend/tests/modules/admin/AdminTransactionsPage.test.tsx
+- [x] T027 [P] [US1] Test the builders page with MSW: status tabs change the `approvalStatus` query and the URL; approve and reject open `ConfirmDialog` and call the endpoint; the 409 `CONFLICT` on reject shows a toast; empty and error states, in frontend/tests/modules/admin/AdminBuildersPage.test.tsx
+- [x] T028 [P] [US2] Test the users page: search and role/status filters in the URL; block and unblock through `ConfirmDialog`; the row status updates; empty and error states, in frontend/tests/modules/admin/AdminUsersPage.test.tsx
+- [x] T029 [P] [US5] Test the transactions page: type, user and project filters in the URL; signed amounts; platform rows without a user; pagination; empty and error states, in frontend/tests/modules/admin/AdminTransactionsPage.test.tsx
 
 ### Implementation for AF-57
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M3 - Nguyễn Thế Phát
 
-- [ ] T030 [US1] [US2] [US5] Write the query keys `["admin", ...]` and hooks `useAdminBuilders`, `useApproveBuilder`, `useRejectBuilder`, `useAdminUsers`, `useBlockUser`, `useUnblockUser`, `useAdminTransactions` on the shared `api` client, in frontend/src/modules/admin/api.ts
-- [ ] T031 [P] [US1] Build the builders page from board `AdminBuilders` (preview `docs/analysis-and-design/ui-design/previews/AdminBuilders.png`) with `ScreenHeader`, `StatusPill`, `Avatar` from `shared/ui/screen.tsx`, `ConfirmDialog`, and page styles scoped `.af .pg-adminbuilders`, in frontend/src/modules/admin/pages/AdminBuildersPage.tsx and frontend/src/modules/admin/pages/admin-builders.css
-- [ ] T032 [P] [US2] Build the users page from board `AdminUsers`, scoped `.af .pg-adminusers`, in frontend/src/modules/admin/pages/AdminUsersPage.tsx and frontend/src/modules/admin/pages/admin-users.css
-- [ ] T033 [P] [US5] Build the transactions page from board `AdminTransactions` with `Cents` for signed amounts, scoped `.af .pg-admintransactions`, in frontend/src/modules/admin/pages/AdminTransactionsPage.tsx and frontend/src/modules/admin/pages/admin-transactions.css
-- [ ] T034 [US1] [US2] [US5] Add `/admin/builders`, `/admin/users`, `/admin/transactions` with their page headings and mock handlers to `IMPLEMENTED_PAGES` in frontend/tests/app/router.test.tsx (shared exception, see File Ownership)
+- [x] T030 [US1] [US2] [US5] Write the query keys `["admin", ...]` and hooks `useAdminBuilders`, `useApproveBuilder`, `useRejectBuilder`, `useAdminUsers`, `useBlockUser`, `useUnblockUser`, `useAdminTransactions` on the shared `api` client, in frontend/src/modules/admin/api.ts
+- [x] T031 [P] [US1] Build the builders page from board `AdminBuilders` (preview `docs/analysis-and-design/ui-design/previews/AdminBuilders.png`) with `ScreenHeader`, `StatusPill`, `Avatar` from `shared/ui/screen.tsx`, `ConfirmDialog`, and page styles scoped `.af .pg-adminbuilders`, in frontend/src/modules/admin/pages/AdminBuildersPage.tsx and frontend/src/modules/admin/pages/admin-builders.css
+- [x] T032 [P] [US2] Build the users page from board `AdminUsers`, scoped `.af .pg-adminusers`, in frontend/src/modules/admin/pages/AdminUsersPage.tsx and frontend/src/modules/admin/pages/admin-users.css
+- [x] T033 [P] [US5] Build the transactions page from board `AdminTransactions` with `Cents` for signed amounts, scoped `.af .pg-admintransactions`, in frontend/src/modules/admin/pages/AdminTransactionsPage.tsx and frontend/src/modules/admin/pages/admin-transactions.css
+- [x] T034 [US1] [US2] [US5] Add `/admin/builders`, `/admin/users`, `/admin/transactions` with their page headings and mock handlers to `IMPLEMENTED_PAGES` in frontend/tests/app/router.test.tsx (shared exception, see File Ownership)
 
 **Checkpoint**: T027–T029 pass; each page compared with its preview at 1440 px and checked at 360 px.
 
