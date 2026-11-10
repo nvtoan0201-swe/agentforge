@@ -21,6 +21,7 @@ import {
 import { REPORT_REASON_LABELS, RESOLUTION_LABELS, ResolvePanel } from "../components/ResolvePanel";
 import {
   REPORTS_PAGE_SIZE,
+  useAdminReportCount,
   useAdminReports,
   type ReportStatus,
   type ViolationReport,
@@ -55,10 +56,9 @@ export function AdminReportsPage() {
   const items = query.data?.data ?? [];
   const meta = query.data?.meta;
   const totalItems = meta?.totalItems ?? items.length;
-  const openCount =
-    statusFilter === "OPEN"
-      ? totalItems
-      : items.filter((report) => report.status === "OPEN").length;
+  const openTotal = useAdminReportCount("OPEN");
+  const openCount = statusFilter === "OPEN" ? totalItems : (openTotal ?? 0);
+  const countsLoaded = statusFilter === "OPEN" || openTotal !== undefined;
 
   const selectedReport =
     selectedId !== null
@@ -70,7 +70,7 @@ export function AdminReportsPage() {
       <ScreenHeader
         title="Reports"
         facts={
-          query.data ? (
+          query.data && countsLoaded ? (
             <>
               <FactPill icon={Flag}>
                 {totalItems} {totalItems === 1 ? "report" : "reports"}
@@ -80,7 +80,7 @@ export function AdminReportsPage() {
           ) : undefined
         }
         tip={
-          query.data && items.length > 0 ? (
+          query.data && countsLoaded && items.length > 0 ? (
             openCount > 0 ? (
               <Tip mood="oops">
                 <b>

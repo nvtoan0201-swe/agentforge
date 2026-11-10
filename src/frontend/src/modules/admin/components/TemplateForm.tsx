@@ -107,7 +107,7 @@ export function TemplateForm({ template, onCancel, onSaved }: TemplateFormProps)
 
   function onSubmit(values: TemplateFormValues) {
     setServerErrors([]);
-    const payload = templateFormToPayload(values);
+    const payload = templateFormToPayload(values, template?.config ?? null);
     if (template) {
       updateMutation.mutate(
         { templateId: template.id, body: payload },

@@ -151,4 +151,27 @@ describe("AdminUsersPage", () => {
 
     expect(await screen.findByText("No users match")).toBeInTheDocument();
   });
+
+  it("counts blocked users across all pages, not only the visible page", async () => {
+    server.use(
+      http.get(`${API}/api/v1/admin/users`, ({ request }) => {
+        if (new URL(request.url).searchParams.get("status") === "BLOCKED") {
+          return HttpResponse.json({
+            data: [BLOCKED_CLIENT],
+            meta: { page: 1, pageSize: 1, totalItems: 3, totalPages: 3 },
+          });
+        }
+        // The visible page holds only active users.
+        return HttpResponse.json({
+          data: [ACTIVE_CLIENT],
+          meta: { page: 1, pageSize: 20, totalItems: 30, totalPages: 2 },
+        });
+      }),
+    );
+
+    renderAs("ADMIN", "/admin/users", "/admin/users", <AdminUsersPage />);
+
+    expect(await screen.findByText("3 blocked")).toBeInTheDocument();
+    expect(screen.queryByText(/No new flags/)).not.toBeInTheDocument();
+  });
 });

@@ -302,4 +302,45 @@ describe("AdminTemplatesPage", () => {
 
     expect(await screen.findByText("We could not load templates")).toBeInTheDocument();
   });
+
+  it("keeps the documentIds of the template and its skills when saving an edit", async () => {
+    const user = userEvent.setup();
+    const documentId = "44444444-4444-4444-8444-444444444401";
+    const skillDocumentId = "44444444-4444-4444-8444-444444444402";
+    const withDocuments: AgentTemplate = {
+      ...ACTIVE_TEMPLATE,
+      config: makeConfig({
+        documentIds: [documentId],
+        skills: [
+          {
+            key: "billing",
+            name: "Billing questions",
+            whenToUse: "The customer asks about an invoice.",
+            instructions: "",
+            documentIds: [skillDocumentId],
+            apiActions: [],
+          },
+        ],
+      }),
+    };
+    const updatedBodies: TemplateUpdate[] = [];
+    server.use(
+      http.get(`${API}/api/v1/templates`, () => HttpResponse.json({ data: [withDocuments] })),
+      http.patch(`${API}/api/v1/templates/:templateId`, async ({ request }) => {
+        updatedBodies.push((await request.json()) as TemplateUpdate);
+        return HttpResponse.json({ data: withDocuments });
+      }),
+    );
+
+    renderTemplatesPage();
+
+    const card = await screen.findByRole("article", { name: "FAQ Assistant" });
+    await user.click(within(card).getByRole("button", { name: "Edit" }));
+    const form = await screen.findByRole("form", { name: "Edit template" });
+    await user.click(within(form).getByRole("button", { name: "Save template" }));
+
+    await waitFor(() => expect(updatedBodies).toHaveLength(1));
+    expect(updatedBodies[0]?.config?.documentIds).toEqual([documentId]);
+    expect(updatedBodies[0]?.config?.skills[0]?.documentIds).toEqual([skillDocumentId]);
+  });
 });
