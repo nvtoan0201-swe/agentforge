@@ -22,6 +22,12 @@ def get_project(db: Session, project_id: UUID, *, lock: bool = False) -> Project
     return db.scalar(query)
 
 
+def projects_by_ids(db: Session, project_ids: list[UUID]) -> list[Project]:
+    if not project_ids:
+        return []
+    return list(db.scalars(select(Project).where(Project.id.in_(set(project_ids)))))
+
+
 def proposal_for_builder(db: Session, request_id: UUID, builder_id: UUID) -> Proposal | None:
     return db.scalar(
         select(Proposal).where(Proposal.request_id == request_id, Proposal.builder_id == builder_id)

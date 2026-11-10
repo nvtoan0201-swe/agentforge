@@ -91,6 +91,14 @@ class ProjectService:
             raise AppError("NOT_FOUND")
         return project
 
+    def get_project_titles(self, db: Session, project_ids: list[UUID]) -> dict[UUID, str]:
+        """The request title of each project, as in `ProjectOut.title`; unknown ids are left out."""
+        rows = repository.projects_by_ids(db, project_ids)
+        return {
+            row.id: RequestService().get_request(db, row.request_id).title or "Untitled request"
+            for row in rows
+        }
+
     def mark_submitted(self, db: Session, project_id: UUID) -> None:
         row = project_row(db, project_id, lock=True)
         require_state(row, "IN_PROGRESS", "REVISION_REQUESTED")

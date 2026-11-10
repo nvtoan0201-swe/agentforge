@@ -675,6 +675,24 @@ class BuilderService:
         items = [_to_builder_card(profile, user) for profile, user in rows]
         return Page[BuilderCard].build(items, total, params)
 
+    def list_builder_profiles(
+        self,
+        db: Session,
+        approval_status: str | None,
+        page: int,
+        page_size: int,
+    ) -> Page[BuilderProfileOut]:
+        """Full profiles in the order of `list_builders`. Called by `admin`."""
+        params = PageParams(page=page, page_size=page_size)
+        rows, total = repository.list_builders_page(
+            db,
+            approval_status=approval_status,
+            offset=params.offset,
+            limit=params.page_size,
+        )
+        items = [_to_builder_profile_out(profile, user) for profile, user in rows]
+        return Page[BuilderProfileOut].build(items, total, params)
+
     def set_approval(self, db: Session, user_id: UUID, approved: bool) -> None:
         current_time = _utc_now()
         user = repository.get_user_by_id(db, user_id)
