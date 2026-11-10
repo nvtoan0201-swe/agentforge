@@ -22,6 +22,9 @@ const IMPLEMENTED_PAGES: Record<string, string> = {
   "/wallet": "Wallet",
   "/account": "Account settings",
   "/builder/profile": "My builder profile",
+  "/admin/builders": "Builder approvals",
+  "/admin/users": "Users",
+  "/admin/transactions": "Transactions",
 };
 
 function renderAt(path: string, user: SessionUser) {
@@ -59,6 +62,24 @@ function renderAt(path: string, user: SessionUser) {
       }),
     ),
     http.get(`${API}/api/v1/requests`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
+    ),
+    http.get(`${API}/api/v1/admin/builders`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
+    ),
+    http.get(`${API}/api/v1/admin/users`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
+    ),
+    http.get(`${API}/api/v1/admin/transactions`, () =>
       HttpResponse.json({
         data: [],
         meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
