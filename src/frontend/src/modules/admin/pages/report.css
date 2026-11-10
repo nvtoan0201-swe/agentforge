@@ -1,0 +1,74 @@
+/* Report screen styles, from the "Report" design board. Scoped under .af .pg-report (set on the page). */
+
+@layer components {
+  .af .pg-report .repf {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .af .pg-report .opt2 {
+    cursor: pointer;
+    user-select: none;
+    transition:
+      border-color 0.12s var(--ease),
+      background-color 0.12s var(--ease),
+      box-shadow 0.12s var(--ease);
+  }
+
+  .af .pg-report .opt2:hover {
+    border-color: #d6d3d1;
+  }
+
+  .af .pg-report .opt2.on:hover {
+    border-color: #c2410c;
+  }
+
+  .af .pg-report .opt2:focus-within {
+    outline: 2px solid var(--forge);
+    outline-offset: 2px;
+  }
+
+  .af .pg-report .rep-ta {
+    width: 100%;
+    min-height: 120px;
+    box-sizing: border-box;
+    resize: vertical;
+    font-family: var(--sans);
+  }
+
+  .af .pg-report .rep-ta:focus {
+    outline: none;
+    border-color: #c2410c;
+    box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+  }
+
+  .af .pg-report .rep-ta[aria-invalid="true"] {
+    border-color: #b91c1c;
+  }
+
+  .af .pg-report .lbl-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .af .pg-report .cnt {
+    font: 500 12px/1 var(--mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .af .pg-report .cnt.over {
+    color: #b91c1c;
+  }
+
+  @media (max-width: 900px) {
+    .af .pg-report .g2 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

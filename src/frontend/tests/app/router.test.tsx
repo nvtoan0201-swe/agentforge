@@ -22,6 +22,8 @@ const IMPLEMENTED_PAGES: Record<string, string> = {
   "/wallet": "Wallet",
   "/account": "Account settings",
   "/builder/profile": "My builder profile",
+  "/admin/reports": "Reports",
+  "/admin/templates": "Agent templates",
 };
 
 function renderAt(path: string, user: SessionUser) {
@@ -64,6 +66,13 @@ function renderAt(path: string, user: SessionUser) {
         meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
       }),
     ),
+    http.get(`${API}/api/v1/admin/reports`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
+    ),
+    http.get(`${API}/api/v1/templates`, () => HttpResponse.json({ data: [] })),
   );
   const router = createMemoryRouter(buildRoutes(), { initialEntries: [path] });
   const queryClient = new QueryClient({

@@ -153,7 +153,7 @@ A phase changes only the files listed for it. The shared `admin` files are split
 
 ## Phase 5: AF-58 Frontend: reports, report form, templates
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn, M3 - Nguyễn Thế Phát
 
 **Goal**: `/admin/reports`, `/projects/:id/report` and `/admin/templates` replace their placeholders and match the boards `AdminReports`, `Report` and `AdminTemplates` (guide Section 7.5). Port each board with `src/frontend/scripts/ui-port` (see its README) to get the stylesheet and a JSX draft.
 
@@ -161,25 +161,25 @@ A phase changes only the files listed for it. The shared `admin` files are split
 
 ### Tests for AF-58
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn, M3 - Nguyễn Thế Phát
 
-- [ ] T035 [P] [US3] Test the report form: reason and description validation (20–2,000 characters) before sending; success redirects to the project; 409 `REPORT_ALREADY_OPEN` and `PROJECT_INVALID_STATE` shown as messages; 404 shows not found, in frontend/tests/modules/admin/ReportViolationPage.test.tsx
-- [ ] T036 [P] [US4] Test the reports page: open reports first; status filter in the URL; the resolve panel requires a note; release, refund and dismiss open `ConfirmDialog` naming the project and the amount (`priceCents` from a mocked `GET /projects/{projectId}`); 409 `REPORT_ALREADY_RESOLVED`, `PROJECT_INVALID_STATE` and `ESCROW_NOT_HELD` shown without closing the report, in frontend/tests/modules/admin/AdminReportsPage.test.tsx
-- [ ] T037 [P] [US6] Test the templates page: list with inactive templates (`includeInactive=true`); create and edit; `TEMPLATE_NAME_TAKEN` on the name field; `AGENT_CONFIG_INVALID` details on their fields; deactivate and reactivate, in frontend/tests/modules/admin/AdminTemplatesPage.test.tsx
+- [x] T035 [P] [US3] Test the report form: reason and description validation (20–2,000 characters) before sending; success redirects to the project; 409 `REPORT_ALREADY_OPEN` and `PROJECT_INVALID_STATE` shown as messages; 404 shows not found, in frontend/tests/modules/admin/ReportViolationPage.test.tsx
+- [x] T036 [P] [US4] Test the reports page: open reports first; status filter in the URL; the resolve panel requires a note; release, refund and dismiss open `ConfirmDialog` naming the project and the amount (`priceCents` from a mocked `GET /projects/{projectId}`); 409 `REPORT_ALREADY_RESOLVED`, `PROJECT_INVALID_STATE` and `ESCROW_NOT_HELD` shown without closing the report, in frontend/tests/modules/admin/AdminReportsPage.test.tsx
+- [x] T037 [P] [US6] Test the templates page: list with inactive templates (`includeInactive=true`); create and edit; `TEMPLATE_NAME_TAKEN` on the name field; `AGENT_CONFIG_INVALID` details on their fields; deactivate and reactivate, in frontend/tests/modules/admin/AdminTemplatesPage.test.tsx
 
 ### Implementation for AF-58
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn, M3 - Nguyễn Thế Phát
 
-- [ ] T038 [P] [US3] [US4] Write hooks `useReportViolation`, `useAdminReports`, `useResolveReport` (invalidate `["admin"]`, `["projects"]` and `["wallet"]` after resolve), in frontend/src/modules/admin/reportsApi.ts
-- [ ] T039 [P] [US6] Write hooks `useAdminTemplates` (`includeInactive=true`), `useCreateTemplate`, `useUpdateTemplate` calling the `agents` `/templates` endpoints, in frontend/src/modules/admin/templatesApi.ts
-- [ ] T040 [P] [US3] [US4] [US6] Write Zod schemas: report form (`reason` enum; `description` "min 20, max 2000"), resolve form (`resolution` enum; `note` "min 1, max 2000"), template form (`name` "1–80", `description` "up to 500", `config`), in frontend/src/modules/admin/schemas.ts
-- [ ] T041 [US3] Build the report form from board `Report`, scoped `.af .pg-report`, with React Hook Form and `applyServerErrors`, in frontend/src/modules/admin/pages/ReportViolationPage.tsx and frontend/src/modules/admin/pages/report.css
-- [ ] T042 [US4] Build the resolve panel (decision, note, `ConfirmDialog` naming the project and the amount; `ViolationReport` has no amount, so read `priceCents` from `GET /projects/{projectId}`, which admins may call) in frontend/src/modules/admin/components/ResolvePanel.tsx
-- [ ] T043 [US4] Build the reports page from board `AdminReports`, scoped `.af .pg-adminreports`, using `ResolvePanel`, in frontend/src/modules/admin/pages/AdminReportsPage.tsx and frontend/src/modules/admin/pages/admin-reports.css
-- [ ] T044 [US6] Build the template form (name, description, a simple configuration editor, `applyServerErrors` for `AGENT_CONFIG_INVALID` and `TEMPLATE_NAME_TAKEN`) in frontend/src/modules/admin/components/TemplateForm.tsx
-- [ ] T045 [US6] Build the templates page from board `AdminTemplates`, scoped `.af .pg-admintemplates`, with activate and deactivate, in frontend/src/modules/admin/pages/AdminTemplatesPage.tsx and frontend/src/modules/admin/pages/admin-templates.css
-- [ ] T046 [US4] [US6] Add `/admin/reports` and `/admin/templates` with their page headings and mock handlers to `IMPLEMENTED_PAGES` in frontend/tests/app/router.test.tsx (shared exception, see File Ownership)
+- [x] T038 [P] [US3] [US4] Write hooks `useReportViolation`, `useAdminReports`, `useResolveReport` (invalidate `["admin"]`, `["projects"]` and `["wallet"]` after resolve), in frontend/src/modules/admin/reportsApi.ts
+- [x] T039 [P] [US6] Write hooks `useAdminTemplates` (`includeInactive=true`), `useCreateTemplate`, `useUpdateTemplate` calling the `agents` `/templates` endpoints, in frontend/src/modules/admin/templatesApi.ts
+- [x] T040 [P] [US3] [US4] [US6] Write Zod schemas: report form (`reason` enum; `description` "min 20, max 2000"), resolve form (`resolution` enum; `note` "min 1, max 2000"), template form (`name` "1–80", `description` "up to 500", `config`), in frontend/src/modules/admin/schemas.ts
+- [x] T041 [US3] Build the report form from board `Report`, scoped `.af .pg-report`, with React Hook Form and `applyServerErrors`, in frontend/src/modules/admin/pages/ReportViolationPage.tsx and frontend/src/modules/admin/pages/report.css
+- [x] T042 [US4] Build the resolve panel (decision, note, `ConfirmDialog` naming the project and the amount; `ViolationReport` has no amount, so read `priceCents` from `GET /projects/{projectId}`, which admins may call) in frontend/src/modules/admin/components/ResolvePanel.tsx
+- [x] T043 [US4] Build the reports page from board `AdminReports`, scoped `.af .pg-adminreports`, using `ResolvePanel`, in frontend/src/modules/admin/pages/AdminReportsPage.tsx and frontend/src/modules/admin/pages/admin-reports.css
+- [x] T044 [US6] Build the template form (name, description, a simple configuration editor, `applyServerErrors` for `AGENT_CONFIG_INVALID` and `TEMPLATE_NAME_TAKEN`) in frontend/src/modules/admin/components/TemplateForm.tsx
+- [x] T045 [US6] Build the templates page from board `AdminTemplates`, scoped `.af .pg-admintemplates`, with activate and deactivate, in frontend/src/modules/admin/pages/AdminTemplatesPage.tsx and frontend/src/modules/admin/pages/admin-templates.css
+- [x] T046 [US4] [US6] Add `/admin/reports` and `/admin/templates` with their page headings and mock handlers to `IMPLEMENTED_PAGES` in frontend/tests/app/router.test.tsx (shared exception, see File Ownership)
 
 **Checkpoint**: T035–T037 pass; each page compared with its preview at 1440 px and checked at 360 px.
 

@@ -1,0 +1,82 @@
+/* AdminTemplates screen styles, from the "AdminTemplates" design board. Scoped under .af .pg-admintemplates (set on the page). */
+
+@layer components {
+  .af .pg-admintemplates .tplg {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .af .pg-admintemplates .tpl {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid #ece9e4;
+    transition:
+      transform 0.3s var(--ease),
+      box-shadow 0.3s var(--ease);
+  }
+
+  .af .pg-admintemplates .tpl:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 50px -24px rgba(12, 10, 9, 0.35);
+  }
+
+  .af .pg-admintemplates .tpl b {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .af .pg-admintemplates .tpl > span {
+    font-size: 14px;
+    color: #716a64;
+  }
+
+  .af .pg-admintemplates .skic2 {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+  }
+
+  .af .pg-admintemplates .tpf {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #f0eeeb;
+    font-size: 13px;
+    font-weight: 600;
+    color: #57534e;
+  }
+
+  .af .pg-admintemplates button.swx {
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: background-color 0.16s var(--ease);
+  }
+
+  .af .pg-admintemplates button.swx:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 1180px) {
+    .af .pg-admintemplates .tplg {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .af .pg-admintemplates .tplg {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
