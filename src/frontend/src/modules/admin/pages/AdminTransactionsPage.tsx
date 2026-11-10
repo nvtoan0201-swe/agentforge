@@ -127,7 +127,7 @@ export function AdminTransactionsPage() {
     .filter((t) => t.amountCents < 0)
     .reduce((sum, t) => sum + Math.abs(t.amountCents), 0);
   const platformOnPage = items
-    .filter((t) => t.type === "PLATFORM_FEE" || (!t.user && t.type === "USAGE_REVENUE"))
+    .filter((t) => t.type === "PLATFORM_FEE")
     .reduce((sum, t) => sum + Math.max(t.amountCents, 0), 0);
 
   const maxStat = Math.max(creditsOnPage, debitsOnPage, platformOnPage, 1);

@@ -53,6 +53,12 @@ export function useAdminBuilders(filters: AdminBuilderFilters) {
   });
 }
 
+/** Total builders in one approval status across all pages (one-row page, reads `meta.totalItems`). */
+export function useAdminBuilderCount(approvalStatus: ApprovalStatus) {
+  const query = useAdminBuilders({ page: 1, pageSize: 1, approvalStatus });
+  return query.data?.meta.totalItems;
+}
+
 export function useApproveBuilder() {
   const queryClient = useQueryClient();
   return useMutation({
@@ -93,6 +99,12 @@ export function useAdminUsers(filters: AdminUserFilters) {
     queryFn: () =>
       unwrapPage<AdminUserRecord>(api.GET("/api/v1/admin/users", { params: { query: filters } })),
   });
+}
+
+/** Total users in one status across all pages (one-row page, reads `meta.totalItems`). */
+export function useAdminUserCount(status: UserStatus) {
+  const query = useAdminUsers({ page: 1, pageSize: 1, status });
+  return query.data?.meta.totalItems;
 }
 
 export function useBlockUser() {

@@ -181,4 +181,28 @@ describe("AdminTransactionsPage", () => {
     await user.click(emptyClearButtons[0] ?? screen.getByRole("button", { name: "Clear filters" }));
     await waitFor(() => expect(router.state.location.search).toBe(""));
   });
+
+  it("counts only PLATFORM_FEE rows as service fees", async () => {
+    const usageRevenue: AdminTransactionRecord = {
+      ...PLATFORM_FEE_TX,
+      id: "tx-4",
+      type: "USAGE_REVENUE",
+      amountCents: 500,
+      balanceAfterCents: 6_500,
+      projectId: null,
+      description: "Hosted answer",
+    };
+    server.use(
+      http.get(`${API}/api/v1/admin/transactions`, () =>
+        HttpResponse.json({
+          data: [usageRevenue, PLATFORM_FEE_TX],
+          meta: { page: 1, pageSize: 20, totalItems: 2, totalPages: 1 },
+        }),
+      ),
+    );
+
+    renderAs("ADMIN", "/admin/transactions", "/admin/transactions", <AdminTransactionsPage />);
+
+    expect(await screen.findByText("$60 fees on page")).toBeInTheDocument();
+  });
 });

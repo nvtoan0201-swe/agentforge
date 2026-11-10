@@ -75,6 +75,12 @@ export function useAdminReports(filters: AdminReportsFilters) {
   });
 }
 
+/** Total reports in one status across all pages (one-row page, reads `meta.totalItems`). */
+export function useAdminReportCount(status: ReportStatus) {
+  const query = useAdminReports({ page: 1, pageSize: 1, status });
+  return query.data?.meta.totalItems;
+}
+
 export function useResolveReport() {
   const queryClient = useQueryClient();
   return useMutation({

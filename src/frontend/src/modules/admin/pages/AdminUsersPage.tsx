@@ -21,6 +21,7 @@ import {
 } from "@/shared/ui";
 
 import {
+  useAdminUserCount,
   useAdminUsers,
   useBlockUser,
   useUnblockUser,
@@ -105,8 +106,9 @@ export function AdminUsersPage() {
   const items = query.data?.data ?? [];
   const meta = query.data?.meta;
   const total = meta?.totalItems ?? 0;
-  const blockedOnPage = items.filter((u) => u.status === "BLOCKED").length;
-  const blockedCount = status === "BLOCKED" ? total : blockedOnPage;
+  const blockedTotal = useAdminUserCount("BLOCKED");
+  const blockedCount = status === "BLOCKED" ? total : (blockedTotal ?? 0);
+  const countsLoaded = !query.isPending && (status === "BLOCKED" || blockedTotal !== undefined);
   const hasFilters = Boolean(q || role || status);
 
   function confirmAction() {
@@ -163,7 +165,7 @@ export function AdminUsersPage() {
               </b>{" "}
               blocked.
             </Tip>
-          ) : !query.isPending ? (
+          ) : countsLoaded ? (
             <Tip mood="idle" fh={52}>
               All quiet today. <b>No new flags.</b>
             </Tip>

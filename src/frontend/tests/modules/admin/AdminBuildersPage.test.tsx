@@ -200,4 +200,38 @@ describe("AdminBuildersPage", () => {
 
     expect(await screen.findByText("No builder profiles match")).toBeInTheDocument();
   });
+
+  it("counts waiting builders across all pages, not only the visible page", async () => {
+    server.use(
+      http.get(`${API}/api/v1/admin/builders`, ({ request }) => {
+        const status = new URL(request.url).searchParams.get("approvalStatus");
+        if (status === "PENDING") {
+          return HttpResponse.json({
+            data: [PENDING_BUILDER],
+            meta: { page: 1, pageSize: 1, totalItems: 5, totalPages: 5 },
+          });
+        }
+        if (status === "APPROVED") {
+          return HttpResponse.json({
+            data: [APPROVED_BUILDER],
+            meta: { page: 1, pageSize: 1, totalItems: 7, totalPages: 7 },
+          });
+        }
+        // The visible page holds no pending builder; the others are on later pages.
+        return HttpResponse.json({
+          data: [APPROVED_BUILDER],
+          meta: { page: 1, pageSize: 20, totalItems: 25, totalPages: 2 },
+        });
+      }),
+    );
+
+    renderAs("ADMIN", "/admin/builders", "/admin/builders", <AdminBuildersPage />);
+
+    expect(await screen.findByText("5 waiting")).toBeInTheDocument();
+    expect(screen.getByText("7 approved")).toBeInTheDocument();
+    expect(screen.getByText(/are waiting for you/)).toHaveTextContent(
+      "5 builders are waiting for you.",
+    );
+    expect(screen.queryByText(/All caught up/)).not.toBeInTheDocument();
+  });
 });

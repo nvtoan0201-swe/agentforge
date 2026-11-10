@@ -20,6 +20,7 @@ import {
 } from "@/shared/ui";
 
 import {
+  useAdminBuilderCount,
   useAdminBuilders,
   useApproveBuilder,
   useRejectBuilder,
@@ -78,9 +79,11 @@ export function AdminBuildersPage() {
   const items = query.data?.data ?? [];
   const meta = query.data?.meta;
   const total = meta?.totalItems ?? 0;
-  const pendingOnPage = items.filter((b) => b.approvalStatus === "PENDING").length;
-  const approvedOnPage = items.filter((b) => b.approvalStatus === "APPROVED").length;
-  const waitingCount = approvalStatus === "PENDING" ? total : pendingOnPage;
+  const pendingTotal = useAdminBuilderCount("PENDING");
+  const approvedTotal = useAdminBuilderCount("APPROVED");
+  const waitingCount = approvalStatus === "PENDING" ? total : (pendingTotal ?? 0);
+  const countsLoaded =
+    !query.isPending && (approvalStatus === "PENDING" || pendingTotal !== undefined);
 
   function confirmDecision() {
     if (!decisionTarget) return;
@@ -122,8 +125,10 @@ export function AdminBuildersPage() {
                 <FactPill icon={Users}>
                   {total} {total === 1 ? "builder" : "builders"}
                 </FactPill>
-                {pendingOnPage > 0 && <FactPill icon={Users}>{pendingOnPage} waiting</FactPill>}
-                {approvedOnPage > 0 && <FactPill icon={Check}>{approvedOnPage} approved</FactPill>}
+                {waitingCount > 0 && <FactPill icon={Users}>{waitingCount} waiting</FactPill>}
+                {approvedTotal !== undefined && approvedTotal > 0 && (
+                  <FactPill icon={Check}>{approvedTotal} approved</FactPill>
+                )}
               </>
             )}
           </>
@@ -136,7 +141,7 @@ export function AdminBuildersPage() {
               </b>{" "}
               {waitingCount === 1 ? "is" : "are"} waiting for you.
             </Tip>
-          ) : !query.isPending ? (
+          ) : countsLoaded ? (
             <Tip mood="idle" fh={56}>
               All caught up. <b>No builders waiting.</b>
             </Tip>

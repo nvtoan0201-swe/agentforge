@@ -275,4 +275,28 @@ describe("AdminReportsPage", () => {
 
     expect(await screen.findByText("We could not load reports")).toBeInTheDocument();
   });
+
+  it("counts open reports across all pages, not only the visible page", async () => {
+    server.use(
+      http.get(`${API}/api/v1/admin/reports`, ({ request }) => {
+        if (new URL(request.url).searchParams.get("status") === "OPEN") {
+          return HttpResponse.json({
+            data: [OPEN_REPORT],
+            meta: { page: 1, pageSize: 1, totalItems: 4, totalPages: 4 },
+          });
+        }
+        // The visible page holds only a resolved report.
+        return HttpResponse.json({
+          data: [RESOLVED_REPORT],
+          meta: { page: 1, pageSize: 20, totalItems: 24, totalPages: 2 },
+        });
+      }),
+    );
+
+    renderReportsPage();
+
+    expect(await screen.findByText("4 open")).toBeInTheDocument();
+    expect(screen.getByText(/need a decision/)).toHaveTextContent("4 reports need a decision.");
+    expect(screen.queryByText(/All caught up/)).not.toBeInTheDocument();
+  });
 });

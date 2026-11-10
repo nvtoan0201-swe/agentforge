@@ -251,7 +251,14 @@ export function templateToFormValues(template: {
   };
 }
 
-export function templateFormToPayload(values: TemplateFormValues): {
+/**
+ * Builds the template body. The form has no document picker, so `documentIds` of the agent and of
+ * each skill (matched by key) are kept from `original` instead of being cleared on edit.
+ */
+export function templateFormToPayload(
+  values: TemplateFormValues,
+  original: AgentConfig | null = null,
+): {
   name: string;
   description: string;
   config: AgentConfig;
@@ -267,7 +274,7 @@ export function templateFormToPayload(values: TemplateFormValues): {
       description,
       instructions: values.config.instructions,
       sampleAnswers: values.config.sampleAnswers,
-      documentIds: [],
+      documentIds: original?.documentIds ?? [],
       handoffRules: values.config.handoffRules,
       apiActions: values.config.apiActions.map(actionFromForm),
       skills: values.config.skills.map((s) => ({
@@ -275,7 +282,7 @@ export function templateFormToPayload(values: TemplateFormValues): {
         name: s.name,
         whenToUse: s.whenToUse,
         instructions: s.instructions,
-        documentIds: [],
+        documentIds: original?.skills.find((o) => o.key === s.key)?.documentIds ?? [],
         apiActions: s.apiActions.map(actionFromForm),
       })),
     },
