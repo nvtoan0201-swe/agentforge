@@ -391,7 +391,7 @@ The agent configuration is a declarative JSON document. The platform validates i
      *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
 
 ## UC-006-07 Save skill to library
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 **ID:** UC-006-07
 
@@ -427,7 +427,8 @@ The agent configuration is a declarative JSON document. The platform validates i
   1. The system shows the problems as in UC-006-02, A2 or A5; the skill is not copied.
   2. The use case resumes at step 1 after the builder fixes them.
 - **A4 – A document of the skill is not ready** (at step 3): a document of the skill is still being read or has failed.
-  1. TODO: the merged code and test case TC-006-028 refuse the copy with `AGENT_DOCUMENT_NOT_READY`, but `openapi.yaml` lists only `SKILL_NAME_TAKEN` and `NOT_FOUND` for `POST /skills`. Confirm with M1 before this branch is described.
+  1. The system refuses the copy (`AGENT_DOCUMENT_NOT_READY`) and shows "Some documents are still processing or failed. Wait or remove them first."
+  2. The builder waits until the document is ready, or removes it from the skill (UC-006-03, A6), and the use case resumes at step 1.
 - **A5 – Delete a saved skill** (at step 5).
   1. The builder clicks the delete button of a skill.
   2. The system asks "Delete “<skill name>”?" and explains that projects that already imported the skill keep their own copy and its documents.

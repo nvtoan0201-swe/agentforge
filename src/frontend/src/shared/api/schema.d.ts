@@ -656,7 +656,7 @@ export interface paths {
         put?: never;
         /**
          * Save a skill from a project draft into the library (documents are copied)
-         * @description Builder member of the project. Errors: SKILL_NAME_TAKEN, NOT_FOUND (skill key not in draft).
+         * @description Builder member of the project. Errors: SKILL_NAME_TAKEN, NOT_FOUND (skill key not in draft), AGENT_DOCUMENT_NOT_READY (a document of the skill is still processing, failed or removed).
          */
         post: operations["saveSkillToLibrary"];
         delete?: never;
