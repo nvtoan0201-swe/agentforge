@@ -1,0 +1,92 @@
+/* AdminBuilders screen styles, from the "AdminBuilders" design board. Scoped under .af .pg-adminbuilders. */
+@layer components {
+  .af .pg-adminbuilders tbody tr {
+    cursor: default;
+  }
+
+  .af .pg-adminbuilders .tabs2 {
+    overflow-x: auto;
+  }
+
+  .af .pg-adminbuilders .tabs2 a {
+    white-space: nowrap;
+  }
+
+  .af .pg-adminbuilders th,
+  .af .pg-adminbuilders td {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .af .pg-adminbuilders .ab-who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .af .pg-adminbuilders .ab-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .af .pg-adminbuilders .ab-name {
+    font-weight: 600;
+    color: #0c0a09;
+    text-decoration: none;
+  }
+
+  .af .pg-adminbuilders a.ab-name:hover {
+    color: var(--forge-ink);
+  }
+
+  .af .pg-adminbuilders .ab-sub {
+    font-size: 13px;
+    color: #716a64;
+    max-width: 210px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .af .pg-adminbuilders .ab-skills {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .af .pg-adminbuilders .ab-rating {
+    font-variant-numeric: tabular-nums;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+
+  .af .pg-adminbuilders .ab-rating .stars2 {
+    margin-right: 4px;
+  }
+
+  .af .pg-adminbuilders .ab-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .af .pg-adminbuilders .pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--card-2);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .af .pg-adminbuilders .pager .btn {
+    height: 32px;
+  }
+}
