@@ -9,14 +9,14 @@
 This document defines feature `007`: platform administration. Administrators supervise marketplace activity by approving or blocking builder accounts, managing agent configuration templates, reviewing violation reports, deciding how held escrow funds are handled when resolving reported issues, and inspecting simulated wallet transaction records.
 
 ## Actors and Rules
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 | Actor | Responsibility |
 |---|---|
 | Administrator | Approves or blocks builders, manages templates, reviews violation reports, decides escrow outcomes on disputes, and inspects transaction records. |
 | Builder | Subject to approval, blocking and template availability; cannot perform administrator actions. |
 | Client | Indirectly affected by builder approval/blocking and dispute outcomes; cannot perform administrator actions. |
-| System | Enforces that only administrators can access administration endpoints; records all administration actions in transaction history. |
+| System | Enforces that only administrators can access administration endpoints, and records every money movement of a dispute decision in the transaction history. |
 
 Only administrators may change builder account status, builder approval status, template availability, or dispute resolution outcomes. Administration screens belong to feature 007; the underlying dispute state transitions are owned by feature 005 (`ProjectService`).
 
@@ -60,14 +60,14 @@ Only administrators may change builder account status, builder approval status, 
 **Special Requirements:** Administrator-only action through `UserService.block_user` / `unblock_user`.
 
 ### UC-007-03 Manage templates
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 **ID:** UC-007-03  
 **Actors:** Administrator  
 **Description:** The administrator manages the agent configuration templates available to builders.  
 **Preconditions:** Caller is an administrator; administrator opens the template management screen.  
 **Basic Flow:**  
-1. Administrator adds, edits, enables, disables or removes a starter agent configuration template.  
+1. Administrator adds, edits, enables or disables a starter agent configuration template. Templates are never deleted; a disabled template is hidden from builders but kept for agents that already use it.  
 2. System updates the template catalog.  
 3. Builders see only available (enabled) templates when starting a new agent configuration.  
 
@@ -75,7 +75,7 @@ Only administrators may change builder account status, builder approval status, 
 - A1 (invalid template): Invalid template data returns a validation error and no catalog change occurs.  
 
 **Postconditions:** Template catalog is updated; builders see enabled templates.  
-**Special Requirements:** Administrator-only; templates are starter configurations used by feature 003/005 agent configuration.
+**Special Requirements:** Administrator-only; templates are starter configurations used by feature 006 agent configuration.
 
 ### UC-007-04 Review violation report
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
@@ -115,7 +115,7 @@ Only administrators may change builder account status, builder approval status, 
 **Special Requirements:** Administrator-only; fund movement runs through the wallet service inside the project transaction; release requires a submitted version before the dispute.
 
 ### UC-007-06 Inspect transaction records
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 **ID:** UC-007-06  
 **Actors:** Administrator  
@@ -129,10 +129,10 @@ Only administrators may change builder account status, builder approval status, 
 - A1 (permission): A non-administrator is rejected by the API permission layer.  
 
 **Postconditions:** Matching transactions are returned with pagination.  
-**Special Requirements:** Read-only; administrator-only access; records remain auditable in the transaction history log.
+**Special Requirements:** Read-only; administrator-only access. Transaction rows are append-only, so the list is a complete record of wallet and escrow movements. Approval, blocking and template changes are not money movements and do not appear in it.
 
 ## Traceability
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 
 | Use case | API or service | State contract | Events | Test cases |
 |---|---|---|---|---|
@@ -142,3 +142,5 @@ Only administrators may change builder account status, builder approval status, 
 | UC-007-04 | Dispute report view | `DISPUTED`, report `OPEN` | None | `TC-007-009`, `TC-007-010` |
 | UC-007-05 | `ProjectService` dispute methods | Dispute release/refund/dismiss | Approval and closure events when resolved | `TC-007-011` through `TC-007-014` |
 | UC-007-06 | `WalletService.list_all_transactions` | Read only | None | `TC-007-015`, `TC-007-016` |
+
+TODO: The `TC-007-*` test cases are not written yet. Add them to `docs/test/` (as for `docs/test/004-wallet-tests.md`) and keep these IDs.
