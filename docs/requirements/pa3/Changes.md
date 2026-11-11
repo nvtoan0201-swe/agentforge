@@ -47,48 +47,34 @@ The PA2 Project Plan (`docs/requirements/pa2/project-plan.md`) was revised into 
 - **Build Plan (4.4).** A build is redefined as **a state of `main`** containing finished functional groups, tagged in GitHub and tested by a member who did not write the features; builds now run on the local Docker setup in `docs/analysis-and-design/dev-setup.md`. The PA2 note "Build 1 contains only Accounts & Profiles and Request Posting" is replaced by an explanation that, because 002–006 were built between Sprint 2 and Sprint 3, **Build 1 contains five functional groups** and later builds are renumbered. The build table gains a **Status** column and lists the actual merges/PRs that make up each build (Build 1 = foundation + 002–006, built, `TODO: tag build-1`; Build 2 = +007 on 11/11; Build 3 = +008/009; Release build = fixes).
 
 ## Section B: Changes to the Vision Document
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-**Status: pending AF-59.** The PA3 revision of the Vision Document is owned by AF-59 ("Revise the Vision Document: requirements, alternatives and user environments", M2, due 09/11/2026). As of this writing, no `docs/requirements/pa3/vision-document.md` exists in the repository, so the PA3 changes cannot yet be compared to the PA2 Vision Document (`docs/requirements/pa2/vision-document.md`). The entries below record the planned scope of AF-59 and must be completed with the actual PA2 → PA3 differences once that file is merged.
+The revised document is [vision-document.md](vision-document.md). The comparison baseline is [the PA2 Vision Document](../pa2/vision-document.md). This revision does not use or claim to address TA feedback. It details the existing scope and reconciles the vision with the available analysis and design baseline; it does not add a functional group or a third AI feature. Requirements and quality figures are targets, not evidence of implementation or successful testing.
 
-### B.1 Introduction and References
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+| Revised section | PA2 baseline | PA3 revision and reason |
+|---|---|---|
+| Header; 1.1 Purpose | PA2 initial submission, with a comment anticipating TA feedback. | Identify the PA3 second submission, state that no TA feedback is used, distinguish requirements from achieved results, and link this shared change record. |
+| 1.2 References | Product, survey, management and repository guidance. | Add the PA3 assignment and analysis/design references used to detail permissions, states, data limits and errors. |
+| 3.1 Stakeholders | Visitors were described as indirect users rather than a stakeholder group. | Recognize affected visitors as stakeholders without introducing a fourth authenticated marketplace role. |
+| 3.3 User Environment | General desktop/mobile, hosted use and optional package description. | Add a role/task/resource matrix, embedding restrictions, provider/network dependencies, upload formats and processing states, and failure expectations. Keep browser and runtime versions as testable compatibility targets. |
+| 3.4 User Needs | BuilderPack tool test mode discussed alongside observed UI patterns. | Clarify that action definitions and simulated tests come from documented instructions, preserving the survey's access limitation. |
+| 3.5 Alternatives and Competition | Long vendor descriptions and a combined positioning statement. | Replace with an evidence-bounded comparison, distinguish observed screens from inaccessible flows, preserve M4's Not observed conclusion for reusable skill bundles, and add a clearly identified separate-procurement process alternative. No new vendor survey or performance advantage is claimed. |
+| 4.2 Assumptions and Dependencies | Simulated payments, external AI, browser and optional Python runtime. | State the existing out-of-scope boundaries and distinguish the standard export runner from application source-code export; retain human confirmation of briefs and acceptance. |
+| 5.1 Accounts & Profiles | General registration, profiles and approval description. | Add FR-01–FR-03 and FR-32 for role selection, approval-gated participation and server-enforced resource access. |
+| 5.2 Proposals & Builder Selection | Publication and proposal comparison described at a high level. | Add FR-04–FR-07 and FR-33–FR-34 for publication prerequisites, proposal uniqueness/withdrawal, sufficient credit, atomic selection and cancellation of published requests. |
+| 5.3 Agent Configuration | Form configuration, skills and versions. | Add FR-08–FR-10 for assigned-builder ownership, schema validation, library privacy, ready documents and immutable submitted configuration. |
+| 5.4 Test Chat & Approval | Latest-version test chat, two revisions and notes. | Add FR-11–FR-14 for client-only sessions, client-message counting, superseded sessions, written revision feedback and approval effects. |
+| 5.5 Wallet & Escrow | Hold, 90/10 release, refund and usage charges. | Add FR-15–FR-18 for client demo top-ups, own-account visibility, cancellation only before any submission, and charging successful hosted answers. |
+| 5.6 Delivery & Reviews | Hosted sharing, controls, optional ZIP and mutual reviews. | Add FR-19–FR-23 for approved-version delivery, visitor isolation, availability checks, key rotation, client-key exports and post-approval reviews. |
+| 5.7 Administration | Builder/template/report/transaction oversight. | Add FR-24–FR-27 for account blocking, one open violation report, guarded release/refund/dismiss outcomes and oversight permissions. |
+| 5.8 Workflow Diagrams | Success-path marketplace and RAG diagrams. | Retain both diagrams and fixed numbering, and link alternative paths to the detailed requirements and state machines. |
+| 5.9–5.10 AI Features | Brief generation and knowledge-grounded chat descriptions. | Add FR-28–FR-31 for explicit client publication, generation failure, document-grounded skill routing and mock/live action separation. Retain exactly two AI features. |
+| 6 Non-Functional Requirements | Quantified quality requirements without explicit verification guidance. | Identify the figures as acceptance targets, define when a page is considered loaded, and add NFR-01–NFR-05 verification methods covering format, load, boundary limits, security, environments, integrity, immutability and mock isolation. |
+| 6.2 Performance Requirements | Upload count per agent and undifferentiated message limits. | Align the document count with the design's 20 non-deleted project documents and specify 50 client messages per test session and 50 visitor messages per public conversation. |
+| 6.3 Security Requirements | Secret handling, validation, action safety and public access. | Make project ownership and visitor-conversation privacy explicit; clarify that allowed-origin checks supplement authentication and abuse controls, and require a conversation token for existing conversation access rather than for initial metadata and conversation creation. |
+| 6.4 Platform Requirements | Browser and OS lists could be read as requiring every browser on every desktop OS. | Separate Safari/macOS from the other desktop combinations and specify mobile pairs; replace unconfirmed numeric version targets with confirmation TODOs and require evidence of the pairs actually tested. |
+| 5.11 Functional Requirements | No consolidated requirement register. | Centralize FR-01–FR-34 with their feature-section references so AF-62 can trace every agreed use case. |
+| 3.3 Demo environment | General web access. | Add the 1440 px UI board reference, phone layout and local Docker Compose demo environment from the design baseline. |
+| Attribution lines | Original section authors and reviewers. | Preserve original authors and editors, append M2 to edited sections, and retain M1 as reviewer. |
 
-TODO: Confirm whether Section 1 (Introduction, References) changes in PA3. The PA2 References table points to the PA2 sources; update it if a PA3 source (for example `docs/requirements/pa3/Changes.md`) is added.
-
-### B.2 Positioning
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
-
-TODO: List any change to Section 2 (Problem Statement, Product Position Statement) in PA3.
-
-### B.3 Stakeholder and User Descriptions (Requirements, Alternatives, User Environments)
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
-
-This is the main scope of AF-59. Planned revision areas, to be confirmed against the merged PA3 file:
-
-- **3.3 User Environment:** update the environments and compatibility notes.
-- **3.5 Alternatives and Competition:** update the comparison with the surveyed products.
-- **Requirements:** update the stakeholder and user needs where they changed.
-
-TODO: Replace this note with the actual PA2 → PA3 changes per subsection once `docs/requirements/pa3/vision-document.md` is merged.
-
-### B.4 Product Overview
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
-
-TODO: List any change to Section 4 (Product Perspective, Assumptions and Dependencies) in PA3.
-
-### B.5 Product Features
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
-
-TODO: List any change to Section 5 (eight functional groups, workflow diagrams, AI features) in PA3.
-
-### B.6 Non-Functional Requirements
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
-
-TODO: List any change to Section 6 (standards, performance, security, platform, quality attributes) in PA3.
-
-<!--
-NOTE: Section A is complete and matches the diff between docs/requirements/pa2/project-plan.md
-and docs/requirements/pa3/project-plan.md (AF-60). Section B stays pending until AF-59 merges
-docs/requirements/pa3/vision-document.md; do not invent changes before that file exists.
--->
+The positioning, product perspective and success-path diagrams are retained. Unsupported PA2 performance and compatibility numbers are replaced by explicit TODOs; design-defined document, chat, rate, timeout and security limits remain normative. The PA2 files remain unchanged so that the comparison can be reviewed directly. Section A remains the Project Plan change record authored by M5; it is preserved verbatim by AF-59.
