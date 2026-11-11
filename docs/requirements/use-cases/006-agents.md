@@ -70,9 +70,19 @@ The agent configuration is a declarative JSON document. The platform validates i
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens captured from the running application with the seed data and a test project.
+
+![Step 2 - Start from a template](prototypes/006/uc-006-01-02-choose-template.png)
+*Figure 006-01-1: The blank agent of a new project shows the active templates and Start from scratch (basic flow, step 2).*
+
+![Step 4 - Template loaded](prototypes/006/uc-006-01-04-template-loaded.png)
+*Figure 006-01-2: After Use this template, the draft is filled from Customer Support Agent and the toast says Template loaded (basic flow, step 4).*
+
+![A1 - Start from scratch](prototypes/006/uc-006-01-a1-start-from-scratch.png)
+*Figure 006-01-3: Start from scratch hides the templates and shows the empty sections (alternative flow A1).*
+
+![A5 - Client view](prototypes/006/uc-006-09-a7-client-versions.png)
+*Figure 006-01-4: The client opening the Agent tab sees only submitted versions, never the draft (alternative flow A5).*
 
 ## UC-006-02 Configure instructions and sample answers
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -133,9 +143,22 @@ The agent configuration is a declarative JSON document. The platform validates i
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens captured from the running application with the seed data and a test project.
+
+![Step 3 - General and instructions](prototypes/006/uc-006-02-03-general-and-instructions.png)
+*Figure 006-02-1: The builder fills in the name, description and instructions; counters show the limits (basic flow, step 3).*
+
+![Step 4 - Sample answers](prototypes/006/uc-006-02-04-sample-answers.png)
+*Figure 006-02-2: Two question–answer pairs added with Add sample answer (basic flow, step 4).*
+
+![Step 6 - Draft saved](prototypes/006/uc-006-02-06-draft-saved.png)
+*Figure 006-02-3: Save draft stores the draft, shows Draft saved and updates the Ready to submit panel (basic flow, step 6).*
+
+![A1 - Invalid field](prototypes/006/uc-006-02-a1-field-error.png)
+*Figure 006-02-4: An empty name is shown under the field and the draft is not sent (alternative flow A1).*
+
+![A4 - Leave without saving](prototypes/006/uc-006-02-a4-leave-without-saving.png)
+*Figure 006-02-5: Leaving with unsaved changes asks Leave without saving? (alternative flow A4).*
 
 ## UC-006-03 Upload documents
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -183,8 +206,8 @@ The agent configuration is a declarative JSON document. The platform validates i
   2. The use case ends.
 - **A6 – Remove a document** (after step 2).
   1. The builder clicks the remove button of a document.
-  2. The system asks "Remove <file name>?".
-  3. The builder confirms.
+  2. The system asks "Remove <file name>?" and explains that the agent draft stops using it while submitted versions keep their copy.
+  3. The builder clicks **Remove document** (or **Keep document** to cancel).
   4. The system removes the document from the list and from the draft (agent and skills), and shows "<file name> removed". Versions that were already submitted keep the file.
   5. The use case resumes at step 2.
 - **A7 – The client removes a document they did not upload** (at A6, step 4).
@@ -209,9 +232,31 @@ The agent configuration is a declarative JSON document. The platform validates i
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens captured from the running application with the seed data and a test project.
+
+![Step 2 - Documents page](prototypes/006/uc-006-03-02-documents-page.png)
+*Figure 006-03-1: The documents page with the drop area and the file count (basic flow, step 2).*
+
+![Step 4 - Reading](prototypes/006/uc-006-03-04-document-reading.png)
+*Figure 006-03-2: Three files uploaded; each one is Reading while the text is extracted and indexed (basic flow, steps 4 and 5).*
+
+![Step 6 - Ready](prototypes/006/uc-006-03-06-documents-ready.png)
+*Figure 006-03-3: All three documents are Ready to be searched (basic flow, step 6).*
+
+![A1 - Unsupported file type](prototypes/006/uc-006-03-a1-unsupported-type.png)
+*Figure 006-03-4: A CSV file is listed under Some files were not added (alternative flow A1).*
+
+![A2 - File too large](prototypes/006/uc-006-03-a2-file-too-large.png)
+*Figure 006-03-5: A file over 10 MB is refused (alternative flow A2).*
+
+![A3 - Document limit](prototypes/006/uc-006-03-a3-document-limit.png)
+*Figure 006-03-6: With 20 documents, one more is refused: The project already has 20 documents (alternative flow A3).*
+
+![A4 - Unreadable file](prototypes/006/uc-006-03-a4-document-failed.png)
+*Figure 006-03-7: A broken PDF ends as Failed and can only be removed (alternative flow A4).*
+
+![A6 - Remove a document](prototypes/006/uc-006-03-a6-remove-document.png)
+*Figure 006-03-8: Removing a document asks for confirmation; submitted versions keep their copy (alternative flow A6).*
 
 ## UC-006-04 Configure handoff rules
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -263,9 +308,13 @@ The agent configuration is a declarative JSON document. The platform validates i
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens captured from the running application with the seed data and a test project.
+
+![Step 3 - Handoff rules](prototypes/006/uc-006-04-03-handoff-rules.png)
+*Figure 006-04-1: A second handoff rule with key, condition (When) and message (basic flow, step 3).*
+
+![A1 - Duplicate key](prototypes/006/uc-006-04-a1-duplicate-key.png)
+*Figure 006-04-2: Two rules with the same key: Another handoff rule already uses this key (alternative flow A1).*
 
 ## UC-006-05 Configure API actions with mock responses
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -290,15 +339,15 @@ The agent configuration is a declarative JSON document. The platform validates i
 3. The builder clicks **Add action** and enters the **Key** (lower-case kebab case, up to 40 characters, unique), the **Name** (1–80 characters), **When to use** (1–500 characters), the **Method** (`GET` or `POST`) and the **URL** (must start with `https://`, up to 500 characters).
 4. The builder adds up to 10 **Parameters**, each with a name (letters, digits and underscores, not starting with a digit, up to 40 characters), a type (`string`, `number` or `boolean`), a description (up to 300 characters) and whether it is required.
 5. The builder types the **Mock response**, a JSON value of up to 20 KB.
-6. The system checks the mock response while the builder types and shows "Valid JSON".
+6. The system shows, under the field, that the test chat returns this JSON instead of calling the URL (at most 20 KB).
 7. The builder clicks **Save draft**.
 8. The system checks the action, saves the draft and shows "Draft saved".
 9. The use case ends.
 
 **Alternative Flows:**
 
-- **A1 – Mock response is not valid JSON** (at step 6).
-  1. The system shows the problem under the **Mock response** field and does not send the draft.
+- **A1 – Mock response is not valid JSON** (at step 7).
+  1. The system shows "Enter valid JSON" under the **Mock response** field and does not send the draft.
   2. The use case resumes at step 5.
 - **A2 – Invalid field in the form** (at step 7): the URL does not start with `https://`, a parameter name is invalid, two actions or two parameters share a key or name, or a limit is exceeded (more than 10 actions for the agent or for one skill, more than 10 parameters).
   1. The system shows the message under the field and does not send the draft.
@@ -326,9 +375,19 @@ The agent configuration is a declarative JSON document. The platform validates i
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens captured from the running application with the seed data and a test project.
+
+![Steps 3 to 6 - API action](prototypes/006/uc-006-05-06-action-valid-json.png)
+*Figure 006-05-1: An action with key, name, when to use, method, HTTPS URL, one parameter and a mock response (basic flow, steps 3 to 6).*
+
+![A1 - Invalid JSON](prototypes/006/uc-006-05-a1-invalid-json.png)
+*Figure 006-05-2: A mock response that is not valid JSON is refused under the field (alternative flow A1).*
+
+![A2 - URL not HTTPS](prototypes/006/uc-006-05-a2-http-url.png)
+*Figure 006-05-3: An http:// URL is refused under the field (alternative flow A2).*
+
+![A3 - Mock response too large](prototypes/006/uc-006-05-a3-mock-too-large.png)
+*Figure 006-05-4: A mock response over 20 KB is refused: The mock response must be at most 20 KB (alternative flow A3).*
 
 ## UC-006-06 Manage skills
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -386,9 +445,13 @@ The agent configuration is a declarative JSON document. The platform validates i
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens captured from the running application with the seed data and a test project.
+
+![Steps 3 and 4 - Skill](prototypes/006/uc-006-06-03-skill.png)
+*Figure 006-06-1: A skill with key, name, when to use, its own instructions and its own document (basic flow, steps 3 and 4).*
+
+![A1 - Duplicate skill key](prototypes/006/uc-006-06-a1-duplicate-skill-key.png)
+*Figure 006-06-2: Two skills with the same key: Another skill already uses this key (alternative flow A1).*
 
 ## UC-006-07 Save skill to library
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
@@ -418,7 +481,7 @@ The agent configuration is a declarative JSON document. The platform validates i
 **Alternative Flows:**
 
 - **A1 – Name already in the library** (at step 3): the library already has a skill with this name.
-  1. The system refuses the copy (`SKILL_NAME_TAKEN`) and shows "The builder's library already has a skill with this name."
+  1. The system refuses the copy (`SKILL_NAME_TAKEN`) and shows "Your library already has a skill with this name."
   2. The builder renames the skill in the editor and the use case resumes at step 1.
 - **A2 – Skill not in the saved draft** (at step 3): for example, the skill was removed or its key changed in another tab.
   1. The system refuses the copy (`NOT_FOUND`) and shows the message.
@@ -436,7 +499,7 @@ The agent configuration is a declarative JSON document. The platform validates i
   4. The system deletes the skill and its document copies from the library and shows "“<skill name>” deleted".
   5. The use case ends.
 - **A6 – Empty library** (at step 5).
-  1. The system shows "No saved skills yet" and the hint "Open an agent, then “Save to library”."
+  1. The system shows "No saved skills yet" and the hint "In the agent editor, use “Save to library” on a skill to reuse it in later projects."
   2. The use case ends.
 - **A7 – Another user's skill** (at step 5 or A5): the skill does not belong to the builder.
   1. The system shows the "not found" page (`NOT_FOUND`); other builders' libraries are private.
@@ -454,9 +517,22 @@ The agent configuration is a declarative JSON document. The platform validates i
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens captured from the running application with the seed data and a test project.
+
+![Step 3 - Saved to library](prototypes/006/uc-006-07-03-saved-to-library.png)
+*Figure 006-07-1: Save to library copies the skill and its document into the builder's library (basic flow, step 3).*
+
+![Step 5 - Skill library](prototypes/006/uc-006-07-05-skill-library.png)
+*Figure 006-07-2: The skill library lists the saved skill (basic flow, step 5).*
+
+![A1 - Name already in the library](prototypes/006/uc-006-07-a1-name-taken.png)
+*Figure 006-07-3: Saving the same skill again: Your library already has a skill with this name (alternative flow A1).*
+
+![A5 - Delete a saved skill](prototypes/006/uc-006-07-a5-delete-skill.png)
+*Figure 006-07-4: Deleting asks for confirmation; projects that imported the skill keep their copy (alternative flow A5).*
+
+![A6 - Empty library](prototypes/006/uc-006-07-a6-empty-library.png)
+*Figure 006-07-5: A builder without saved skills sees No saved skills yet (alternative flow A6).*
 
 ## UC-006-08 Import skill from library
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -514,9 +590,16 @@ The agent configuration is a declarative JSON document. The platform validates i
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens captured from the running application with the seed data and a test project.
+
+![Step 2 - Choose a library skill](prototypes/006/uc-006-08-02-choose-library-skill.png)
+*Figure 006-08-1: Import from library lists the builder's saved skills (basic flow, steps 1 to 3).*
+
+![Step 5 - Skill imported](prototypes/006/uc-006-08-05-skill-imported.png)
+*Figure 006-08-2: The imported skill appears in the Skills section with its document (basic flow, steps 4 and 5).*
+
+![A1 - Same skill key](prototypes/006/uc-006-08-a1-duplicate-skill.png)
+*Figure 006-08-3: Importing the same skill again is refused: the draft already has a skill with this key (alternative flow A1).*
 
 ## UC-006-09 Submit agent version
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -584,9 +667,19 @@ The agent configuration is a declarative JSON document. The platform validates i
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens captured from the running application with the seed data and a test project.
+
+![Step 2 - Confirm submission](prototypes/006/uc-006-09-02-confirm-submit.png)
+*Figure 006-09-1: Submit version 1? explains that a submitted version cannot be changed (basic flow, steps 1 to 3).*
+
+![Step 6 - Version submitted](prototypes/006/uc-006-09-06-version-submitted.png)
+*Figure 006-09-2: Version 1 submitted; V1 is In review in the version list (basic flow, step 6).*
+
+![A1 - Form check fails](prototypes/006/uc-006-09-a1-fix-before-submit.png)
+*Figure 006-09-3: Without instructions, Fix this to continue lists the problem and no dialog opens (alternative flow A1).*
+
+![A7 - Client views a version](prototypes/006/uc-006-09-a7-client-versions.png)
+*Figure 006-09-4: The client sees the submitted version read-only, with the list of versions (alternative flow A7).*
 
 ## UC-006-10 Manage templates
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -651,9 +744,28 @@ The agent configuration is a declarative JSON document. The platform validates i
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens captured from the running application with the seed data and a test project.
+
+![Step 2 - Template list](prototypes/006/uc-006-10-02-template-list.png)
+*Figure 006-10-1: Administration › Templates lists every template with its on/off switch (basic flow, step 2).*
+
+![Step 4 - New template form](prototypes/006/uc-006-10-04-new-template-form.png)
+*Figure 006-10-2: The New template form with name, description and the configuration sections (basic flow, steps 3 to 5).*
+
+![Step 6 - Template created](prototypes/006/uc-006-10-06-template-created.png)
+*Figure 006-10-3: The new template is saved and shown in the list (basic flow, step 6).*
+
+![A1 - Edit a template](prototypes/006/uc-006-10-a1-edit-template.png)
+*Figure 006-10-4: Edit opens the same form for an existing template (alternative flow A1).*
+
+![A2 - Deactivate a template](prototypes/006/uc-006-10-a2-template-deactivated.png)
+*Figure 006-10-5: The switch turns the template off; builders no longer see it (alternative flow A2).*
+
+![A3 - Invalid field](prototypes/006/uc-006-10-a3-invalid-field.png)
+*Figure 006-10-6: An empty template name is refused under the field (alternative flow A3).*
+
+![A5 - Name already used](prototypes/006/uc-006-10-a5-name-taken.png)
+*Figure 006-10-7: A template with this name already exists (alternative flow A5).*
 
 ## Traceability
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
