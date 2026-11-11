@@ -24,7 +24,7 @@ Only administrators may change builder account status, builder approval status, 
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 ### UC-007-01 Approve or reject builder
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-007-01  
 **Actors:** Administrator  
@@ -41,8 +41,21 @@ Only administrators may change builder account status, builder approval status, 
 **Postconditions:** Builder approval status and review time are updated.  
 **Special Requirements:** Administrator-only action through `BuilderService.set_approval`.
 
+**Prototype:**
+
+Screens captured from the running application.
+
+![Step 1 - Builder approvals list](prototypes/007/uc-007-01-01-builder-approvals-list.png)
+*Figure 007-01-1: Builder approvals lists builder profiles with status tabs (`All`, `Pending`, `Approved`, `Rejected`), skills, portfolio counts, ratings, and Reject / Approve actions (basic flow, step 1).*
+
+![Step 1 - Approve builder confirmation dialog](prototypes/007/uc-007-01-01-approve-confirm.png)
+*Figure 007-01-2: Clicking Approve opens a confirmation dialog before updating the builder's marketplace approval status (basic flow, step 1).*
+
+![Step 2 - Updated builder approval statuses](prototypes/007/uc-007-01-02-builder-approved-and-rejected.png)
+*Figure 007-01-3: After approving Thu Hà and rejecting Khang Đỗ, each row reflects its updated `Approved` or `Rejected` status badge and review timestamp (basic flow, steps 2–3).*
+
 ### UC-007-02 Block or unblock user
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-007-02  
 **Actors:** Administrator  
@@ -59,8 +72,21 @@ Only administrators may change builder account status, builder approval status, 
 **Postconditions:** User status changes; blocking revokes all refresh tokens.  
 **Special Requirements:** Administrator-only action through `UserService.block_user` / `unblock_user`.
 
+**Prototype:**
+
+Screens captured from the running application.
+
+![Step 1 - Admin users directory](prototypes/007/uc-007-02-01-admin-users-list.png)
+*Figure 007-02-1: Users lists platform accounts with search, role and status filters, showing `Active` and `Blocked` badges alongside Block / Unblock actions while marking the signed-in admin row as `You` (basic flow, step 1).*
+
+![Step 1 - Block user confirmation dialog](prototypes/007/uc-007-02-01-block-confirm.png)
+*Figure 007-02-2: Clicking Block opens a confirmation dialog warning that blocking signs the user out and revokes active sessions (basic flow, step 1).*
+
+![Step 2 - Updated account statuses](prototypes/007/uc-007-02-02-user-status-updated.png)
+*Figure 007-02-3: Confirming Block or Unblock updates the user row between `Blocked` and `Active` immediately (basic flow, steps 2–3).*
+
 ### UC-007-03 Manage templates
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn, M3 - Nguyễn Thế Phát
 
 **ID:** UC-007-03  
 **Actors:** Administrator  
@@ -77,8 +103,24 @@ Only administrators may change builder account status, builder approval status, 
 **Postconditions:** Template catalog is updated; builders see enabled templates.  
 **Special Requirements:** Administrator-only; templates are starter configurations used by feature 006 agent configuration.
 
+**Prototype:**
+
+Screens captured from the running application.
+
+![Step 1 - Agent templates catalog](prototypes/007/uc-007-03-01-templates-catalog.png)
+*Figure 007-03-1: Agent templates displays starter template cards with availability switches, summary counts, New template, and Edit actions without any delete option (basic flow, step 1).*
+
+![Step 1 - Template configuration editor](prototypes/007/uc-007-03-01-template-editor-form.png)
+*Figure 007-03-2: Opening Edit or New template displays the structured form for name, slug, category, starter instructions, sample answers, handoff rules, and availability toggle (basic flow, step 1).*
+
+![Step 2 - Template catalog updated](prototypes/007/uc-007-03-02-template-toggled-saved.png)
+*Figure 007-03-3: Saving changes or toggling availability updates the template catalog and active count shown to builders (basic flow, steps 2–3).*
+
+![A1 - Template validation error](prototypes/007/uc-007-03-a1-template-validation-error.png)
+*Figure 007-03-4: Invalid template configuration data surfaces field-level `AGENT_CONFIG_INVALID` validation errors without altering the catalog (alternative flow A1).*
+
 ### UC-007-04 Review violation report
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-007-04  
 **Actors:** Administrator  
@@ -94,8 +136,18 @@ Only administrators may change builder account status, builder approval status, 
 **Postconditions:** Report details and pre-dispute project state are displayed to the administrator.  
 **Special Requirements:** Read-only review; resolution is performed in UC-007-05.
 
+**Prototype:**
+
+Screens captured from the running application.
+
+![Step 1 - Reviewing an open violation report](prototypes/007/uc-007-04-01-review-open-report.png)
+*Figure 007-04-1: Selecting Review on an `Open` report opens the detail side panel displaying the reporter, linked project, held escrow amount of \$1,200.00, and full report statement (basic flow, steps 1–2).*
+
+![A1 - No open violation reports](prototypes/007/uc-007-04-a1-no-open-reports.png)
+*Figure 007-04-2: When no open reports exist under the `Open` tab, Reports displays the all-clear empty state so no report can be opened for review (alternative flow A1).*
+
 ### UC-007-05 Resolve dispute (release, refund or dismiss)
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-007-05  
 **Actors:** Administrator  
@@ -114,8 +166,24 @@ Only administrators may change builder account status, builder approval status, 
 **Postconditions:** Release approves and releases escrow, refund cancels and refunds the client, or dismiss restores `status_before_dispute`.  
 **Special Requirements:** Administrator-only; fund movement runs through the wallet service inside the project transaction; release requires a submitted version before the dispute.
 
+**Prototype:**
+
+Screens captured from the running application.
+
+![Step 2 - Release escrow confirmation dialog](prototypes/007/uc-007-05-02-release-confirm.png)
+*Figure 007-05-1: Choosing Release with a decision note opens a confirmation dialog before approving the project and releasing escrow minus the platform fee to the builder (basic flow, step 2).*
+
+![Step 3 - Refund client confirmation dialog](prototypes/007/uc-007-05-03-refund-confirm.png)
+*Figure 007-05-2: Choosing Refund opens a confirmation dialog before cancelling the project and returning the full held escrow to the client wallet (basic flow, step 3).*
+
+![Step 4 - Resolved report status](prototypes/007/uc-007-05-04-report-resolved.png)
+*Figure 007-05-3: After confirming an outcome (`Release`, `Refund`, or `Dismiss`), the report transitions to `Resolved` and records the administrator's decision (basic flow, steps 2–4).*
+
+![A1 / A2 - Release rejected when no version was submitted](prototypes/007/uc-007-05-a1-release-no-submitted-version.png)
+*Figure 007-05-4: Attempting to release escrow on a project that was disputed from `IN_PROGRESS` without a submitted agent version is rejected with an error banner requiring Refund or Dismiss instead (alternative flows A1, A2).*
+
 ### UC-007-06 Inspect transaction records
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn, M3 - Nguyễn Thế Phát
 
 **ID:** UC-007-06  
 **Actors:** Administrator  
@@ -130,6 +198,16 @@ Only administrators may change builder account status, builder approval status, 
 
 **Postconditions:** Matching transactions are returned with pagination.  
 **Special Requirements:** Read-only; administrator-only access. Transaction rows are append-only, so the list is a complete record of wallet and escrow movements. Approval, blocking and template changes are not money movements and do not appear in it.
+
+**Prototype:**
+
+Screens captured from the running application.
+
+![Step 1 - Admin transaction ledger](prototypes/007/uc-007-06-01-admin-transactions.png)
+*Figure 007-06-1: Transactions displays append-only wallet and escrow rows across the platform with page summary totals, type/user/project filters, amounts, and `Balance after` columns (basic flow, steps 1–2).*
+
+![A1 - Non-administrator blocked from /admin/transactions](prototypes/007/uc-007-06-a1-non-admin-forbidden.png)
+*Figure 007-06-2: A non-administrator attempting to open `/admin/transactions` is blocked from accessing administration transaction records (alternative flow A1).*
 
 ## Traceability
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn

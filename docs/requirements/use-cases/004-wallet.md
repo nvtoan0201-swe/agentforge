@@ -26,7 +26,7 @@ Rows in `wallets` and `escrows` are locked before a balance or status is checked
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 ### UC-004-01 Create user wallet
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-004-01  
 **Actors:** System  
@@ -43,8 +43,12 @@ Rows in `wallets` and `escrows` are locked before a balance or status is checked
 **Postconditions:** A `USER` wallet with a zero balance exists for the user.  
 **Special Requirements:** Wallet rows are locked before a balance or status is checked and changed; wallet rows are locked in a deterministic order; transaction rows are append-only and each write records `balance_after_cents`.
 
+**Prototype:**
+
+No screen of its own; it runs inside UC-002-01 (see the prototype in [002-accounts.md](002-accounts.md)).
+
 ### UC-004-02 Top up
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-004-02  
 **Actors:** Client  
@@ -63,8 +67,24 @@ Rows in `wallets` and `escrows` are locked before a balance or status is checked
 **Postconditions:** Client balance increases by the top-up amount and one `TOPUP` transaction exists.  
 **Special Requirements:** Wallet rows are locked before a balance or status is checked and changed; transaction rows are append-only with `balance_after_cents`.
 
+**Prototype:**
+
+Screens captured from the running application.
+
+![Step 1 - Top-up amount dialog](prototypes/004/uc-004-02-01-top-up-dialog.png)
+*Figure 004-02-1: Clicking Top up opens Add demo money? with a valid dollar amount inside the 1–1,000,000 cent range (basic flow, step 1).*
+
+![Step 4 - Wallet balance increased and TOPUP appended](prototypes/004/uc-004-02-04-top-up-completed.png)
+*Figure 004-02-2: After confirming Top up, the client's available balance increases by \$2,000.00 and a new `Top-up` transaction row appears (basic flow, steps 3–4).*
+
+![A1 - Builder Earnings view without Top up](prototypes/004/uc-004-02-a1-builder-no-top-up.png)
+*Figure 004-02-3: Builders see Earnings without a Top up control, and non-client calls are rejected server-side (alternative flow A1).*
+
+![A2 - Top-up amount outside allowed range](prototypes/004/uc-004-02-a2-invalid-amount.png)
+*Figure 004-02-4: Entering an amount above \$10,000.00 (1,000,000 cents) shows inline validation without changing the balance (alternative flow A2).*
+
 ### UC-004-03 View wallet
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-004-03  
 **Actors:** Signed-in user  
@@ -80,8 +100,18 @@ Rows in `wallets` and `escrows` are locked before a balance or status is checked
 **Postconditions:** Balance and held escrow total are returned to the owner only.  
 **Special Requirements:** Wallet rows are locked before a balance or status is checked and changed.
 
+**Prototype:**
+
+Screens captured from the running application.
+
+![Step 2 - Client wallet balance and held escrow overview](prototypes/004/uc-004-03-02-client-wallet-overview.png)
+*Figure 004-03-1: The Client Wallet screen displaying the owner's available balance, held escrow total, and activity summary (basic flow, step 2).*
+
+![Step 2 - Builder earnings balance view](prototypes/004/uc-004-02-a1-builder-no-top-up.png)
+*Figure 004-03-2: A signed-in Builder viewing `/wallet` sees their own Earnings balance and released payouts (basic flow, step 2).*
+
 ### UC-004-04 View transactions
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-004-04  
 **Actors:** Signed-in user  
@@ -97,8 +127,18 @@ Rows in `wallets` and `escrows` are locked before a balance or status is checked
 **Postconditions:** Own transactions are returned newest first with pagination.  
 **Special Requirements:** Wallet rows are locked before a balance or status is checked and changed; transaction rows are append-only.
 
+**Prototype:**
+
+Screens captured from the running application.
+
+![Step 2 - Paginated transaction history](prototypes/004/uc-004-04-02-transactions-history.png)
+*Figure 004-04-1: The owner's transaction list ordered newest first with status badges, signed amounts, and pagination controls (basic flow, step 2).*
+
+![Step 2 - Empty transaction history](prototypes/004/uc-004-04-02-empty-transactions.png)
+*Figure 004-04-2: A newly created wallet with zero movements displays `No transactions yet` (basic flow, step 2).*
+
 ### UC-004-05 Hold escrow
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-004-05  
 **Actors:** Proposals module  
@@ -117,8 +157,12 @@ Rows in `wallets` and `escrows` are locked before a balance or status is checked
 **Postconditions:** Client balance decreases, escrow is `HELD`, and one `ESCROW_HOLD` entry is appended.  
 **Special Requirements:** Runs in the caller's database transaction; wallet service never commits the transaction itself; rows locked in deterministic order.
 
+**Prototype:**
+
+No screen of its own; it runs inside UC-005-05 (see the prototype in [005-proposals.md](005-proposals.md)).
+
 ### UC-004-06 Release escrow
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-004-06  
 **Actors:** Proposals module via `ProjectService`  
@@ -138,8 +182,12 @@ Rows in `wallets` and `escrows` are locked before a balance or status is checked
 **Postconditions:** Builder receives amount minus fee, platform receives fee, escrow becomes `RELEASED`.  
 **Special Requirements:** Runs in the caller's database transaction; rows locked in deterministic order.
 
+**Prototype:**
+
+No screen of its own; it runs inside UC-008-02 and UC-007-05 (see the prototypes in [008-testchat.md](008-testchat.md) and [007-administration.md](007-administration.md)).
+
 ### UC-004-07 Refund escrow
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-004-07  
 **Actors:** Proposals module via `ProjectService`  
@@ -158,8 +206,12 @@ Rows in `wallets` and `escrows` are locked before a balance or status is checked
 **Postconditions:** Client receives the full amount and escrow becomes `REFUNDED`.  
 **Special Requirements:** Runs in the caller's database transaction; rows locked in deterministic order.
 
+**Prototype:**
+
+No screen of its own; it runs inside UC-005-08 and UC-007-05 (see the prototypes in [005-proposals.md](005-proposals.md) and [007-administration.md](007-administration.md)).
+
 ### UC-004-08 Check hosted-answer payment
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-004-08  
 **Actors:** Delivery module  
@@ -176,8 +228,12 @@ Rows in `wallets` and `escrows` are locked before a balance or status is checked
 **Postconditions:** `can_pay` reports whether the balance covers one answer.  
 **Special Requirements:** Read-only operation; does not lock wallet rows or reserve funds.
 
+**Prototype:**
+
+No screen of its own; it runs inside UC-009-06 (see the prototype in [009-delivery.md](009-delivery.md)).
+
 ### UC-004-09 Charge hosted answer
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-004-09  
 **Actors:** Delivery module  
@@ -196,8 +252,12 @@ Rows in `wallets` and `escrows` are locked before a balance or status is checked
 **Postconditions:** Client is debited, platform is credited, and both transaction rows are appended.  
 **Special Requirements:** Wallet rows locked in deterministic order; transaction rows append-only with `balance_after_cents`.
 
+**Prototype:**
+
+No screen of its own; it runs inside UC-009-06 (see the prototype in [009-delivery.md](009-delivery.md)).
+
 ### UC-004-10 List all transactions
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 **ID:** UC-004-10  
 **Actors:** Administrator  
@@ -213,6 +273,10 @@ Rows in `wallets` and `escrows` are locked before a balance or status is checked
 
 **Postconditions:** Matching transactions are returned with pagination.  
 **Special Requirements:** Read-only; API permission layer enforces administrator-only access.
+
+**Prototype:**
+
+No screen of its own; it runs inside UC-007-06 (see the prototype in [007-administration.md](007-administration.md)).
 
 ## Traceability
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
