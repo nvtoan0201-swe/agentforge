@@ -1,0 +1,824 @@
+/* Editor screen styles, from the "Editor" design board. Scoped under .af .pg-editor (set on the page). */
+@keyframes bd-shine2 {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes bd-toast2 {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes bd-spin2 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@layer components {
+  .af .pg-editor .shell {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 1040px;
+  }
+  .af .pg-editor .ed {
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr) 340px;
+    gap: 26px;
+    padding: 24px 28px 40px;
+    align-items: start;
+  }
+  .af .pg-editor .crumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .af .pg-editor .crumb b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .af .pg-editor .etop {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 28px 0;
+  }
+  .af .pg-editor .etop h1 {
+    margin: 0;
+    font-size: 30px;
+    line-height: 36px;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+  }
+  .af .pg-editor .saved {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .af .pg-editor .vchip2 {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: #f5f5f4;
+    border: 1px solid #e7e5e4;
+    font-size: 13px;
+    font-weight: 600;
+    color: #44403c;
+  }
+  .af .pg-editor .toc {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .af .pg-editor .toc button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font: 500 14px/1 var(--sans);
+    color: var(--muted);
+    cursor: pointer;
+    text-align: left;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .af .pg-editor .toc button:hover {
+    background: #f5f5f4;
+    color: var(--ink);
+  }
+  .af .pg-editor .toc button.on {
+    background: #fff;
+    color: var(--ink);
+    box-shadow:
+      0 1px 2px rgba(12, 10, 9, 0.08),
+      0 0 0 1px #ece9e4;
+  }
+  .af .pg-editor .toc .tk {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .af .pg-editor .toc .tk.done {
+    background: #0f766e;
+    color: #fff;
+  }
+  .af .pg-editor .toc .tk.todo {
+    box-shadow: inset 0 0 0 2px #d6d3d1;
+    color: #a8a29e;
+  }
+  .af .pg-editor .toc .cnt {
+    margin-left: auto;
+    font-size: 12px;
+    color: #a8a29e;
+    font-weight: 600;
+  }
+  .af .pg-editor .toc .rail {
+    width: 2px;
+    height: 14px;
+    margin-left: 21px;
+    background: #e7e5e4;
+  }
+  .af .pg-editor .sec2 {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 26px 0;
+    border-top: 1px solid #ece9e4;
+    scroll-margin-top: 20px;
+    animation: bd-rise 0.5s var(--ease) both;
+  }
+  .af .pg-editor .sec2:first-child {
+    border-top: 0;
+    padding-top: 4px;
+  }
+  .af .pg-editor .sh {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .af .pg-editor .sh .no {
+    font: 600 13px/1 var(--sans);
+    color: #c2410c;
+    background: #fff1e8;
+    border-radius: 7px;
+    padding: 5px 8px;
+  }
+  .af .pg-editor .sh h2 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+  .af .pg-editor .sh .act {
+    margin-left: auto;
+  }
+  .af .pg-editor .fld {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .af .pg-editor .fld label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #44403c;
+  }
+  .af .pg-editor .inp2 {
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid #e2ded8;
+    background: #fff;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    box-shadow: inset 0 1px 2px rgba(12, 10, 9, 0.04);
+  }
+  .af .pg-editor .ta2 {
+    border-radius: 12px;
+    border: 1px solid #e2ded8;
+    background: #fff;
+    padding: 12px 14px;
+    font-size: 15px;
+    line-height: 23px;
+    color: #292524;
+    box-shadow: inset 0 1px 2px rgba(12, 10, 9, 0.04);
+    position: relative;
+  }
+  .af .pg-editor .ta2 .cnt2 {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    font-size: 12px;
+    color: #a8a29e;
+    font-weight: 500;
+  }
+  .af .pg-editor .row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .af .pg-editor .pill2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid #e2ded8;
+    font-size: 13px;
+    font-weight: 550;
+    color: #292524;
+  }
+  .af .pg-editor .pill2.on {
+    background: #0c0a09;
+    border-color: #0c0a09;
+    color: #fff;
+  }
+  .af .pg-editor .qa {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 14px;
+    align-items: start;
+    padding: 12px 0;
+    border-bottom: 1px dashed #e7e5e4;
+  }
+  .af .pg-editor .qa:last-of-type {
+    border-bottom: 0;
+  }
+  .af .pg-editor .qa .qq {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0c0a09;
+    line-height: 22px;
+  }
+  .af .pg-editor .qa .aa {
+    font-size: 15px;
+    color: #57534e;
+    line-height: 22px;
+  }
+  .af .pg-editor .ghostb {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px dashed #d6d3d1;
+    background: transparent;
+    font: 600 13px/1 var(--sans);
+    color: #57534e;
+    cursor: pointer;
+  }
+  .af .pg-editor .ghostb:hover {
+    border-color: #c2410c;
+    color: #c2410c;
+  }
+  .af .pg-editor .rule {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #ece9e4;
+    box-shadow: 0 1px 2px rgba(12, 10, 9, 0.04);
+  }
+  .af .pg-editor .rule .w {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+  }
+  .af .pg-editor .rule .w b {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .af .pg-editor .rule .w span {
+    font-size: 14px;
+    color: #57534e;
+  }
+  .af .pg-editor .sw {
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    background: #d6d3d1;
+    position: relative;
+    border: 0;
+    cursor: pointer;
+    flex: none;
+    transition: background 0.2s;
+  }
+  .af .pg-editor .sw::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s var(--ease);
+  }
+  .af .pg-editor .sw.on {
+    background: #0f766e;
+  }
+  .af .pg-editor .sw.on::after {
+    transform: translateX(18px);
+  }
+  .af .pg-editor .action {
+    border-radius: 14px;
+    border: 1px solid #ece9e4;
+    background: #fff;
+    overflow: hidden;
+  }
+  .af .pg-editor .ah {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .af .pg-editor .meth {
+    font: 700 11px/1 var(--mono);
+    color: #fff;
+    background: #0f766e;
+    border-radius: 6px;
+    padding: 5px 7px;
+  }
+  .af .pg-editor .ah code {
+    font: 500 13px/1 var(--mono);
+    color: #44403c;
+  }
+  .af .pg-editor .json {
+    margin: 0;
+    padding: 14px 16px;
+    background: #141110;
+    color: #e7e5e4;
+    font: 500 13px/20px var(--mono);
+    position: relative;
+  }
+  .af .pg-editor .json .k {
+    color: #ffb37a;
+  }
+  .af .pg-editor .json .s {
+    color: #7fd1c6;
+  }
+  .af .pg-editor .jok {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font: 600 12px/1 var(--sans);
+    color: #86efac;
+    background: rgba(22, 163, 74, 0.15);
+    border-radius: 999px;
+    padding: 5px 9px;
+  }
+  .af .pg-editor .skills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .af .pg-editor .sk {
+    padding: 16px;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid #ece9e4;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition:
+      transform 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+  .af .pg-editor .sk:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 30px -18px rgba(12, 10, 9, 0.35);
+  }
+  .af .pg-editor .sk .ic {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+  }
+  .af .pg-editor .sk b {
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .af .pg-editor .sk .m {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .af .pg-editor .sk .m span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #57534e;
+    background: #f5f5f4;
+    border-radius: 7px;
+    padding: 4px 8px;
+  }
+  .af .pg-editor .sk.add {
+    border-style: dashed;
+    align-items: center;
+    justify-content: center;
+    color: #57534e;
+    font-weight: 600;
+    font-size: 14px;
+    background: transparent;
+  }
+  .af .pg-editor .rp {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .af .pg-editor .panel2 {
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid #ece9e4;
+    box-shadow:
+      0 1px 2px rgba(12, 10, 9, 0.05),
+      0 20px 40px -24px rgba(12, 10, 9, 0.3);
+    overflow: hidden;
+  }
+  .af .pg-editor .ph2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0eeeb;
+  }
+  .af .pg-editor .ph2 b {
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .af .pg-editor .ph2 .u {
+    margin-left: auto;
+    font-size: 12px;
+    color: #a8a29e;
+    font-weight: 600;
+  }
+  .af .pg-editor .fhead {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: #fff6ec;
+    box-shadow: 0 0 0 2px #ff7a2e;
+    overflow: hidden;
+    flex: none;
+  }
+  .af .pg-editor .fhead img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    transform: scale(1.15) translateY(4%);
+  }
+  .af .pg-editor .tchat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+  }
+  .af .pg-editor .tm {
+    max-width: 85%;
+    padding: 10px 13px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .af .pg-editor .tm.u {
+    align-self: flex-end;
+    background: #0c0a09;
+    color: #fff;
+    border-bottom-right-radius: 5px;
+  }
+  .af .pg-editor .tm.a {
+    align-self: flex-start;
+    background: #fafaf9;
+    border: 1px solid #ece9e4;
+    border-bottom-left-radius: 5px;
+  }
+  .af .pg-editor .tsrc {
+    align-self: flex-start;
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #9a3412;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+  .af .pg-editor .tin {
+    margin: 0 16px 16px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid #e2ded8;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    color: #a8a29e;
+    font-size: 14px;
+  }
+  .af .pg-editor .ck {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+  .af .pg-editor .ck .i {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #292524;
+  }
+  .af .pg-editor .ck .d {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .af .pg-editor .ck .d.ok {
+    background: #ecfdf3;
+    color: #15803d;
+    box-shadow: inset 0 0 0 1px #bbf7d0;
+  }
+  .af .pg-editor .ck .d.wt {
+    background: #fff7ed;
+    color: #c2410c;
+    box-shadow: inset 0 0 0 1px #fed7aa;
+  }
+  .af .pg-editor .pbar {
+    height: 6px;
+    border-radius: 999px;
+    background: #f0eeeb;
+    overflow: hidden;
+    margin: 2px 0 0 32px;
+  }
+  .af .pg-editor .pbar i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ffb37a, #ff7a2e);
+    transition: width 0.25s linear;
+  }
+  .af .pg-editor .subwrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 0 16px 16px;
+  }
+  .af .pg-editor .subwrap .btn {
+    flex: 1;
+    height: 46px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .af .pg-editor .btn[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .af .pg-editor .sending {
+    position: relative;
+    overflow: hidden;
+  }
+  .af .pg-editor .sending::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    animation: bd-shine2 1s linear infinite;
+  }
+  .af .pg-editor .toast2 {
+    position: absolute;
+    left: 50%;
+    top: 18px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 18px 10px 10px;
+    border-radius: 16px;
+    background: #0c0a09;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 550;
+    box-shadow: 0 20px 50px -10px rgba(12, 10, 9, 0.5);
+    animation: bd-toast2 0.5s var(--ease) both;
+    z-index: 5;
+  }
+  .af .pg-editor .docs2 {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .af .pg-editor .dr {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #ece9e4;
+  }
+  .af .pg-editor .dr .nm {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .af .pg-editor .dr .nm b {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .af .pg-editor .st {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .af .pg-editor .st.ok {
+    background: #ecfdf3;
+    color: #15803d;
+    border-color: #bbf7d0;
+  }
+  .af .pg-editor .st.wt {
+    background: #fff7ed;
+    color: #c2410c;
+    border-color: #fed7aa;
+  }
+  .af .pg-editor .spin2 {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    animation: bd-spin2 0.8s linear infinite;
+  }
+  .af .pg-editor .ftipc {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .af .pg-editor .ftipc .ftip-b {
+    margin-bottom: 18px;
+    max-width: 240px;
+  }
+}
+
+/* Live editor additions: real fields inside the board sections, versions panel, phone layout. */
+@layer components {
+  .af .pg-editor {
+    flex: 1;
+    min-width: 0;
+  }
+  .af .pg-editor .sec2 {
+    scroll-margin-top: 80px;
+  }
+  .af .pg-editor .sec2 .sh p {
+    margin: 0;
+  }
+  .af .pg-editor .sec-help {
+    margin: -6px 0 14px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .af .pg-editor .sec-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .af .pg-editor .errs {
+    border-radius: 12px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+  .af .pg-editor .errs ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+  }
+  .af .pg-editor .rp {
+    position: sticky;
+    top: 80px;
+  }
+  .af .pg-editor .rp .btn {
+    width: 100%;
+  }
+  .af .pg-editor .vl {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px 16px 16px;
+  }
+  .af .pg-editor .vl a,
+  .af .pg-editor .vl span.vrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .af .pg-editor .vl a:hover {
+    background: #f5f5f4;
+  }
+  .af .pg-editor .vl .vchip2 {
+    flex: none;
+  }
+  .af .pg-editor .tpl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .af .pg-editor .tpl-c {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid #ece9e4;
+    background: #fafaf9;
+  }
+  .af .pg-editor .tpl-c b {
+    font-size: 15px;
+  }
+  .af .pg-editor .tpl-c p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .af .pg-editor .viewing {
+    margin: 0 28px;
+  }
+  @media (max-width: 1200px) {
+    .af .pg-editor .ed {
+      grid-template-columns: minmax(0, 1fr) 300px;
+    }
+    .af .pg-editor .toc {
+      display: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .af .pg-editor .ed {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 18px 16px 32px;
+    }
+    .af .pg-editor .etop {
+      padding: 18px 16px 0;
+      flex-wrap: wrap;
+    }
+    .af .pg-editor .rp {
+      position: static;
+    }
+  }
+}
+
+@layer components {
+  .af .pg-editor .subwrap .btn {
+    flex: none;
+  }
+  .af .pg-editor .subwrap .btn-sec {
+    height: 40px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}

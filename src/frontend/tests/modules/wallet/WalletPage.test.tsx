@@ -78,12 +78,12 @@ describe("WalletPage", () => {
     serve({ balanceCents: 350_000, heldCents: 150_000, currency: "USD" }, [HOLD, TOP_UP]);
     renderWallet();
 
-    const balance = await amountCard("Balance");
+    const balance = await amountCard("Available balance");
     await waitFor(() => expect(balance).toHaveTextContent("$3,500.00"));
     expect(await amountCard("Held in escrow")).toHaveTextContent("$1,500.00");
-    const rows = within(await screen.findByRole("list", { name: "Transactions" })).getAllByRole(
-      "listitem",
-    );
+    const rows = within(await screen.findByRole("table", { name: "Transactions" }))
+      .getAllByRole("row")
+      .slice(1);
     expect(rows).toHaveLength(2);
     expect(rows[0]).toHaveTextContent("Payment held in escrow for a project");
     expect(rows[0]).toHaveTextContent("−$1,500.00");
@@ -137,7 +137,8 @@ describe("WalletPage", () => {
     await user.type(within(dialog).getByLabelText("Amount"), "25.50");
     await user.click(within(dialog).getByRole("button", { name: "Top up" }));
 
-    expect(await screen.findByText("$35.50")).toBeInTheDocument();
+    const card = await amountCard("Available balance");
+    await waitFor(() => expect(card).toHaveTextContent("$35.50"));
     expect(sent).toEqual([{ amountCents: 2_550 }]);
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
   });
@@ -161,8 +162,31 @@ describe("WalletPage", () => {
     serve({ balanceCents: 135_000, heldCents: 0, currency: "USD" }, []);
     renderWallet("BUILDER");
 
-    expect(await screen.findByText("$1,350.00")).toBeInTheDocument();
+    const card = await amountCard("Balance");
+    await waitFor(() => expect(card).toHaveTextContent("$1,350.00"));
     expect(screen.queryByRole("button", { name: "Top up" })).not.toBeInTheDocument();
     expect(screen.queryByText("Held in escrow")).not.toBeInTheDocument();
+  });
+
+  it("shows an error with a retry when the wallet cannot be loaded", async () => {
+    let calls = 0;
+    server.use(
+      http.get(`${API}/api/v1/wallet`, () => {
+        calls += 1;
+        return calls === 1
+          ? HttpResponse.json(errorBody("NOT_FOUND", "Not found."), { status: 404 })
+          : HttpResponse.json({ data: { balanceCents: 1_000, heldCents: 0, currency: "USD" } });
+      }),
+      http.get(`${API}/api/v1/wallet/transactions`, () => HttpResponse.json(page([]))),
+    );
+    renderWallet();
+    const user = userEvent.setup();
+
+    const alert = await screen.findByRole("alert");
+    expect(within(alert).getByText("We could not load your wallet")).toBeInTheDocument();
+    await user.click(within(alert).getByRole("button", { name: "Try again" }));
+
+    const card = await amountCard("Available balance");
+    await waitFor(() => expect(card).toHaveTextContent("$10.00"));
   });
 });

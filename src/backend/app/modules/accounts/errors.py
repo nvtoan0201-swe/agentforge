@@ -6,7 +6,6 @@ Raise them as `AppError(CODE, status=..., message=...)` with the HTTP status fro
 from app.shared.errors import AppError
 
 AUTH_INVALID_CREDENTIALS = "AUTH_INVALID_CREDENTIALS"
-AUTH_ACCOUNT_LOCKED = "AUTH_ACCOUNT_LOCKED"
 AUTH_REFRESH_INVALID = "AUTH_REFRESH_INVALID"
 AUTH_RESET_TOKEN_INVALID = "AUTH_RESET_TOKEN_INVALID"
 AUTH_EMAIL_TAKEN = "AUTH_EMAIL_TAKEN"
@@ -17,14 +16,6 @@ BUILDER_PROFILE_EXISTS = "BUILDER_PROFILE_EXISTS"
 
 def invalid_credentials_error(message: str = "Invalid email or password.") -> AppError:
     return AppError(AUTH_INVALID_CREDENTIALS, status=401, message=message)
-
-
-def account_locked_error() -> AppError:
-    return AppError(
-        AUTH_ACCOUNT_LOCKED,
-        status=423,
-        message="Your account is temporarily locked after too many failed sign-in attempts.",
-    )
 
 
 def refresh_invalid_error() -> AppError:

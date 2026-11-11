@@ -58,7 +58,7 @@ Scenario fixtures must assert their own assumptions before the action under test
 | Feature | Operation | Allowed caller | Required state | Main documented failures |
 |---|---|---|---|---|
 | 002 | Register | Visitor | Email unused | `VALIDATION_FAILED`, `AUTH_EMAIL_TAKEN`, `RATE_LIMITED` |
-| 002 | Sign in | Visitor | Account not locked or blocked | `AUTH_INVALID_CREDENTIALS`, `AUTH_ACCOUNT_LOCKED`, `USER_BLOCKED`, `RATE_LIMITED` |
+| 002 | Sign in | Visitor | Account not locked or blocked | `AUTH_INVALID_CREDENTIALS`, `USER_BLOCKED`, `RATE_LIMITED` |
 | 002 | Refresh or reload | Holder of refresh cookie | Token active and unreused | `AUTH_REFRESH_INVALID`; reuse revokes all user tokens |
 | 002 | Read or edit own account | Signed-in user | User remains active | `UNAUTHENTICATED`, `USER_BLOCKED`, validation errors |
 | 002 | Edit builder profile | Builder | Builder role | Validation errors; new or rejected profile becomes `PENDING` |

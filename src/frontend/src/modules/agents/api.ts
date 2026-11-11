@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { api, apiBaseUrl, apiFetch, unwrap } from "@/shared/api/client";
+import { type AppQueryMeta, TOAST_ON_ERROR } from "@/shared/api/query-meta";
 import type { components } from "@/shared/api/schema";
 
 export type AgentConfig = components["schemas"]["AgentConfig"];
@@ -50,6 +51,7 @@ export function useTemplates(enabled: boolean) {
   return useQuery({
     queryKey: templatesKey,
     queryFn: () => unwrap<AgentTemplate[]>(api.GET("/api/v1/templates", {})),
+    meta: TOAST_ON_ERROR, // only the agent editor loads templates, and it shows no error for them
     enabled,
   });
 }
@@ -119,8 +121,10 @@ export function useSubmitVersion(projectId: string) {
   });
 }
 
-export function useProjectDocuments(projectId: string) {
+/** The agent editor passes `TOAST_ON_ERROR`; the documents page shows the error itself. */
+export function useProjectDocuments(projectId: string, meta?: AppQueryMeta) {
   return useQuery({
+    meta,
     queryKey: documentsKey(projectId),
     queryFn: () =>
       unwrap<ProjectDocument[]>(
@@ -168,11 +172,12 @@ export function useDeleteDocument(projectId: string) {
   });
 }
 
-export function useLibrarySkills(enabled = true) {
+/** The agent editor passes `TOAST_ON_ERROR`; the library page shows the error itself. */
+export function useLibrarySkills(meta?: AppQueryMeta) {
   return useQuery({
+    meta,
     queryKey: skillsKey,
     queryFn: () => unwrap<LibrarySkill[]>(api.GET("/api/v1/skills", {})),
-    enabled,
   });
 }
 

@@ -30,7 +30,7 @@ Quy trình chung xem [README.md](README.md).
 | Cung cấp cho module khác | `ProjectService`: `get_project`, `require_member`, `mark_submitted`, `request_changes`, `approve`, `open_dispute`, `resolve_dispute` |
 | Event phát ra | `ProjectApproved`, `ProjectChangesRequested`, `ProjectClosed` |
 | Event nhận | `RequestCancelled` → từ chối báo giá `SUBMITTED` của request đó |
-| Dùng của module khác | `RequestService` (`require_published`, `mark_assigned`), `EscrowService` (`hold`, `release`, `refund`), `BuilderService` (`require_approved_builder`, `get_builder_card`), `UserService` |
+| Dùng của module khác | `RequestService` (`require_published`, `mark_assigned`, `add_proposal`, `remove_proposal`), `EscrowService` (`hold`, `release`, `refund`), `BuilderService` (`require_approved_builder`, `get_builder_card`), `UserService` |
 
 ## Yêu cầu triển khai
 
@@ -131,3 +131,11 @@ Constraints:
 - [ ] Test chuyển trạng thái và test đồng thời pass
 - [ ] Test case `TC-005-*` trong test plan pass
 - [ ] Báo người làm 006, 007, 008 rằng `ProjectService` thật đã có
+
+## Ghi chú triển khai 005
+
+Code hiện thực nằm trong `src/backend/app/modules/proposals/` và `src/frontend/src/modules/proposals/`; migration `0005` nối sau `0004`. `ProjectService` giữ nguyên 7 interface công khai để 006–009 sử dụng. Các thao tác của service dùng transaction do caller mở, không tự commit.
+
+Counter `projects.latest_version_no` triển khai theo [PR thiết kế #59](https://github.com/nvtoan0201-swe/agentforge/pull/59), cần review trước khi merge code. Các module nộp agent phải ghi version và gọi `mark_submitted` trong cùng transaction; nếu có lỗi thì cả hai counter cùng rollback.
+
+Xem [báo cáo kiểm thử 005](../../test/005-proposals-report.md) để biết kết quả, ảnh giao diện và những phần tích hợp thuộc 007–009 chưa triển khai. Không coi các trang đích hiện còn placeholder là chức năng đã hoàn tất của 005.

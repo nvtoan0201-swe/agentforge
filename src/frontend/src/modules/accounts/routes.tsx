@@ -11,11 +11,9 @@ import { ResetPasswordPage } from "./pages/ResetPasswordPage";
 import { SignInPage } from "./pages/SignInPage";
 
 export const accountsRoutes: ModuleRoutes = {
+  // The landing page brings its own dark header, so it sits outside PublicLayout.
+  bare: [{ path: "/", element: <LandingPage /> }],
   public: [
-    {
-      path: "/",
-      element: <LandingPage />,
-    },
     {
       path: "/sign-in",
       element: (

@@ -1,0 +1,92 @@
+/* AdminUsers screen styles, from the "AdminUsers" design board. Scoped under .af .pg-adminusers. */
+@layer components {
+  .af .pg-adminusers tbody tr {
+    cursor: default;
+  }
+
+  .af .pg-adminusers .au-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .af .pg-adminusers .au-search {
+    flex: 1 1 260px;
+    max-width: 420px;
+  }
+
+  .af .pg-adminusers .au-select {
+    appearance: none;
+    height: 38px;
+    padding: 0 32px 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23716a64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 10px center;
+    color: var(--ink);
+    font: 500 14px/20px var(--sans);
+    box-shadow: 0 1px 2px rgba(26, 23, 20, 0.04);
+    cursor: pointer;
+  }
+
+  .af .pg-adminusers .au-who {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .af .pg-adminusers .au-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .af .pg-adminusers .au-name {
+    font-weight: 600;
+    color: #0c0a09;
+    text-decoration: none;
+  }
+
+  .af .pg-adminusers a.au-name:hover {
+    color: var(--forge-ink);
+  }
+
+  .af .pg-adminusers .au-sub {
+    font-size: 13px;
+    color: #716a64;
+  }
+
+  .af .pg-adminusers .au-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .af .pg-adminusers .au-you {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .af .pg-adminusers button.fact {
+    cursor: pointer;
+  }
+
+  .af .pg-adminusers .pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--card-2);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .af .pg-adminusers .pager .btn {
+    height: 32px;
+  }
+}

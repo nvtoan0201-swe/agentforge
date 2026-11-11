@@ -81,6 +81,22 @@ def test_two_concurrent_charges_never_make_the_balance_negative(
     assert count_transactions(db, "USAGE_REVENUE") == 1
 
 
+def test_two_concurrent_holds_for_one_project_create_one_escrow(
+    db: Session, platform_wallet: None
+) -> None:
+    client_id = committed(lambda session: new_user_wallet(session, 1_000))
+    builder_id = committed(new_user_wallet)
+    project_id = uuid4()
+
+    outcomes = run_concurrently(
+        lambda session: EscrowService().hold(session, project_id, client_id, builder_id, 100)
+    )
+
+    assert outcomes == ["CONFLICT", "OK"]
+    assert balance_of(db, client_id) == 900
+    assert count_transactions(db, "ESCROW_HOLD") == 1
+
+
 def test_concurrent_hold_and_charge_never_overspend(db: Session, platform_wallet: None) -> None:
     client_id = committed(lambda session: new_user_wallet(session, 100))
     builder_id = committed(new_user_wallet)

@@ -78,7 +78,7 @@ stateDiagram-v2
 | `SUBMITTED` | `REJECTED` | Other proposal accepted, or request cancelled | System | — | — |
 
 ## 4. Project
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M2 - Dương Văn Phước
 
 ```mermaid
 stateDiagram-v2
@@ -103,10 +103,10 @@ stateDiagram-v2
 | From | To | Event | Who | Conditions | Side effects |
 |---|---|---|---|---|---|
 | — | `IN_PROGRESS` | Select builder | Client | Section 3 | `EscrowService.hold`. The `agents` module creates the project's agent row with an empty draft the first time the agent is opened, because `proposals` may not call `agents` |
-| `IN_PROGRESS`, `REVISION_REQUESTED` | `SUBMITTED` | Submit version | Builder (member) | Draft is valid; all referenced documents are `READY` | New `agent_versions` row; older `OPEN` chat sessions are `CLOSED` |
+| `IN_PROGRESS`, `REVISION_REQUESTED` | `SUBMITTED` | Submit version | Builder (member) | Draft is valid; all referenced documents are `READY` | `ProjectService.mark_submitted` increments `projects.latest_version_no`; the agents module inserts the matching `agent_versions` row in the same transaction; older `OPEN` chat sessions are `CLOSED` |
 | `SUBMITTED` | `REVISION_REQUESTED` | Request changes | Client (member) | `revision_count < 2` (`REVISION_LIMIT_REACHED`); feedback is 1–2,000 characters | `revision_count + 1`; `ProjectChangesRequested` published and the latest version becomes `CHANGES_REQUESTED`; feedback saved as a project note |
 | `SUBMITTED` | `APPROVED` | Approve | Client (member) | — | `EscrowService.release`; `ProjectApproved` and `ProjectClosed` published; the latest version becomes `APPROVED`; `delivery` creates an `ACTIVE` deployment |
-| `IN_PROGRESS` | `CANCELLED` | Cancel | Client (member) | No version ever submitted (`PROJECT_ALREADY_SUBMITTED`) | `EscrowService.refund`; `ProjectClosed` published |
+| `IN_PROGRESS` | `CANCELLED` | Cancel | Client (member) | `projects.latest_version_no = 0`; otherwise `PROJECT_ALREADY_SUBMITTED` | `EscrowService.refund`; `ProjectClosed` published |
 | `IN_PROGRESS`, `SUBMITTED`, `REVISION_REQUESTED` | `DISPUTED` | Report violation | Client or builder (member) | No open report (`REPORT_ALREADY_OPEN`) | `status_before_dispute` saved |
 | `DISPUTED` | `APPROVED` | Resolve: release | Admin | Report is `OPEN`; `status_before_dispute` is `SUBMITTED` or `REVISION_REQUESTED`, so a submitted version exists | `EscrowService.release`; events as for approval |
 | `DISPUTED` | `CANCELLED` | Resolve: refund | Admin | Report is `OPEN` | `EscrowService.refund`; `ProjectClosed` published |
@@ -137,6 +137,8 @@ stateDiagram-v2
 - An agent version's `config` never changes. Only its `status` changes, and only as a side effect of the project transitions above.
 - `CHANGES_REQUESTED` may become `APPROVED` only when an administrator resolves a disputed `REVISION_REQUESTED` project with `RELEASE`. A disputed `IN_PROGRESS` project has no version and can only be refunded or dismissed.
 - Document processing (text extraction, chunking, embedding) runs as a FastAPI background task right after the upload. The frontend polls `GET /projects/{id}/documents` until the status is `READY` or `FAILED`. A `FAILED` document can only be deleted and uploaded again.
+- Background tasks do not survive a restart, so after start-up the backend processes, in the background, every document still `PROCESSING`. A document is locked while it is processed, so it is never processed twice at the same time.
+- Members can upload and delete project documents until the project is `APPROVED` or `CANCELLED`; after that both return `PROJECT_INVALID_STATE`.
 
 ## 6. Escrow
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn

@@ -1,4 +1,4 @@
-import { ExternalLink, MessageSquareQuote, UserX } from "lucide-react";
+import { Briefcase, ExternalLink, MessageSquareQuote, Sparkles, Star, UserX } from "lucide-react";
 import { Link, useParams, useSearchParams } from "react-router";
 
 import { isApiError, NETWORK_ERROR_MESSAGE } from "@/shared/api/errors";
@@ -6,18 +6,20 @@ import { useAuth } from "@/shared/auth/AuthProvider";
 import { homePathFor } from "@/shared/auth/RequireRole";
 import { formatDate } from "@/shared/lib/dates";
 import {
+  Avatar,
   Button,
-  Card,
-  Detail,
-  DetailSection,
   EmptyState,
   ErrorState,
+  FactPill,
   Page,
-  PageHeader,
   Pagination,
   Rating,
   Spinner,
+  StatusBadge,
+  Tip,
 } from "@/shared/ui";
+
+import "./builder-public.css";
 
 import { useBuilderProfile, useBuilderReviews } from "../api";
 
@@ -100,145 +102,174 @@ export function BuilderProfilePage() {
   const reviewsMeta = reviewsQuery.data?.meta;
 
   return (
-    <Page>
-      <PageHeader
-        title={profile.user.displayName}
-        description={profile.headline}
-        status={showStatusBadge ? profile.approvalStatus : undefined}
-        actions={
-          isOwnProfile ? (
-            <Button asChild variant="secondary">
-              <Link to="/builder/profile">Edit profile</Link>
-            </Button>
-          ) : undefined
-        }
-      />
-
-      <Detail
-        facts={[
-          {
-            label: "Rating",
-            value:
-              profile.ratingCount > 0 ? (
-                <Rating value={profile.ratingAvg} count={profile.ratingCount} />
+    <main className="pc pg-builderpublic">
+      <div className="contents">
+        <div className="hero2">
+          <Avatar name={profile.user.displayName} id={profile.user.id} size={72} />
+          <div style={{ display: "flex", flexDirection: "column", gap: 10, flex: 1, minWidth: 0 }}>
+            <h1 className="h1" style={{ margin: 0 }}>
+              {profile.user.displayName}
+            </h1>
+            {profile.headline && (
+              <p style={{ margin: 0, color: "var(--muted)" }}>{profile.headline}</p>
+            )}
+            <div className="facts-row">
+              <FactPill icon={Star}>
+                {profile.ratingCount > 0 ? (
+                  <>
+                    <Rating value={profile.ratingAvg} count={profile.ratingCount} />
+                  </>
+                ) : (
+                  "No reviews yet"
+                )}
+              </FactPill>
+              <FactPill icon={Sparkles}>
+                {profile.skills.length} {profile.skills.length === 1 ? "skill" : "skills"}
+              </FactPill>
+              <FactPill icon={Briefcase}>
+                {profile.portfolio.length} {profile.portfolio.length === 1 ? "item" : "items"}
+              </FactPill>
+              <FactPill>Updated {formatDate(profile.updatedAt)}</FactPill>
+              {showStatusBadge && <StatusBadge status={profile.approvalStatus} />}
+            </div>
+          </div>
+          <div className="tipwrap">
+            <Tip mood="happy" fh={56}>
+              {profile.ratingCount > 0 ? (
+                <>
+                  Rated <b>{profile.ratingAvg.toFixed(1)}</b> by clients.
+                </>
               ) : (
-                <span className="text-ink-muted">No reviews yet</span>
-              ),
-          },
-          {
-            label: "Skills",
-            value: `${profile.skills.length} ${profile.skills.length === 1 ? "skill" : "skills"}`,
-          },
-          {
-            label: "Portfolio",
-            value: `${profile.portfolio.length} ${profile.portfolio.length === 1 ? "item" : "items"}`,
-          },
-          {
-            label: "Updated",
-            value: formatDate(profile.updatedAt),
-          },
-        ]}
-      >
-        <DetailSection title="About">
-          {profile.bio ? (
-            <p className="whitespace-pre-line text-body text-ink">{profile.bio}</p>
-          ) : (
-            <p className="text-body-sm text-ink-muted">This builder has not added a bio yet.</p>
-          )}
-        </DetailSection>
-
-        <DetailSection title="Skills">
-          <ul aria-label="Builder skills" className="flex flex-wrap gap-2">
-            {profile.skills.map((skill) => (
-              <li
-                key={skill}
-                className="rounded-sm border border-line bg-surface-sunken px-2.5 py-1 text-body-sm font-medium text-ink"
-              >
-                {skill}
-              </li>
-            ))}
-          </ul>
-        </DetailSection>
-
-        <DetailSection title="Portfolio">
-          {profile.portfolio.length === 0 ? (
-            <EmptyState
-              title="No portfolio items yet"
-              description="This builder has not listed sample projects yet."
-            />
-          ) : (
-            <div className="grid gap-4 sm:grid-cols-2">
-              {profile.portfolio.map((item, idx) => (
-                <Card
-                  key={`${item.title}-${idx}`}
-                  as="article"
-                  title={item.title}
-                  footer={
-                    isSafeHttpsUrl(item.url) ? (
-                      <Button asChild variant="ghost" size="sm">
-                        <a href={item.url} target="_blank" rel="noopener noreferrer">
-                          Visit project
-                          <ExternalLink aria-hidden />
-                        </a>
-                      </Button>
-                    ) : undefined
-                  }
-                >
-                  <p className="whitespace-pre-line text-body-sm text-ink-muted">
-                    {item.description}
-                  </p>
-                </Card>
-              ))}
-            </div>
-          )}
-        </DetailSection>
-
-        <DetailSection title="Client reviews">
-          {reviewsQuery.isPending ? (
-            <Spinner label="Loading reviews..." />
-          ) : reviewsQuery.isError ? (
-            <ErrorState
-              title="We could not load reviews"
-              description={
-                isApiError(reviewsQuery.error) ? reviewsQuery.error.message : NETWORK_ERROR_MESSAGE
-              }
-              onRetry={() => void reviewsQuery.refetch()}
-            />
-          ) : reviews.length === 0 ? (
-            <EmptyState
-              icon={<MessageSquareQuote />}
-              title="No reviews yet"
-              description="Reviews from completed client projects will appear here."
-            />
-          ) : (
-            <div className="flex flex-col gap-4">
-              {reviews.map((review) => (
-                <Card
-                  key={review.id}
-                  as="article"
-                  title={review.reviewer.displayName}
-                  meta={formatDate(review.createdAt)}
-                  action={<Rating value={review.rating} />}
-                >
-                  {review.comment ? (
-                    <p className="whitespace-pre-line text-body-sm text-ink">{review.comment}</p>
-                  ) : (
-                    <p className="text-body-sm text-ink-muted">Rated without a written comment.</p>
-                  )}
-                </Card>
-              ))}
-              {reviewsMeta && (
-                <Pagination
-                  page={page}
-                  pageSize={reviewsMeta.pageSize}
-                  total={reviewsMeta.totalItems}
-                  onChange={setPage}
-                />
+                <>A new builder on AgentForge.</>
               )}
-            </div>
+            </Tip>
+          </div>
+          {isOwnProfile && (
+            <Link to="/builder/profile" className="btn btn-sec">
+              Edit profile
+            </Link>
           )}
-        </DetailSection>
-      </Detail>
-    </Page>
+        </div>
+
+        <div className="g2" style={{ alignItems: "start" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <section className="card pad" aria-label="Client reviews">
+              <h2 className="st-t">Client reviews</h2>
+              {reviewsQuery.isPending ? (
+                <Spinner label="Loading reviews..." />
+              ) : reviewsQuery.isError ? (
+                <ErrorState
+                  title="We could not load reviews"
+                  description={
+                    isApiError(reviewsQuery.error)
+                      ? reviewsQuery.error.message
+                      : NETWORK_ERROR_MESSAGE
+                  }
+                  onRetry={() => void reviewsQuery.refetch()}
+                />
+              ) : reviews.length === 0 ? (
+                <EmptyState
+                  icon={<MessageSquareQuote />}
+                  title="No reviews yet"
+                  description="Reviews from completed client projects will appear here."
+                />
+              ) : (
+                <>
+                  {reviews.map((review) => (
+                    <article key={review.id} className="li" style={{ padding: "14px 0" }}>
+                      <Avatar
+                        name={review.reviewer.displayName}
+                        id={review.reviewer.id}
+                        size={36}
+                      />
+                      <div className="t">
+                        <b style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                          {review.reviewer.displayName}
+                          <Rating value={review.rating} />
+                        </b>
+                        <span>
+                          {review.comment ? review.comment : "Rated without a written comment."}
+                        </span>
+                      </div>
+                      <span style={{ color: "var(--muted)", fontSize: 13 }}>
+                        {formatDate(review.createdAt)}
+                      </span>
+                    </article>
+                  ))}
+                  {reviewsMeta && (
+                    <Pagination
+                      page={page}
+                      pageSize={reviewsMeta.pageSize}
+                      total={reviewsMeta.totalItems}
+                      onChange={setPage}
+                    />
+                  )}
+                </>
+              )}
+            </section>
+
+            <section className="card pad" aria-label="Portfolio">
+              <h2 className="st-t">Portfolio</h2>
+              {profile.portfolio.length === 0 ? (
+                <EmptyState
+                  title="No portfolio items yet"
+                  description="This builder has not listed sample projects yet."
+                />
+              ) : (
+                profile.portfolio.map((item, idx) => (
+                  <article
+                    key={`${item.title}-${idx}`}
+                    className="li"
+                    style={{ padding: "14px 0" }}
+                  >
+                    <div className="t">
+                      <b>{item.title}</b>
+                      <span style={{ whiteSpace: "pre-line" }}>{item.description}</span>
+                    </div>
+                    {isSafeHttpsUrl(item.url) && (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-sec"
+                      >
+                        Visit project
+                        <ExternalLink aria-hidden width={14} height={14} />
+                      </a>
+                    )}
+                  </article>
+                ))
+              )}
+            </section>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <section className="card pad" aria-label="Skills">
+              <h2 className="st-t">Skills</h2>
+              <ul
+                aria-label="Builder skills"
+                style={{ display: "flex", flexWrap: "wrap", gap: 8, margin: 0, padding: 0 }}
+              >
+                {profile.skills.map((skill) => (
+                  <li key={skill} className="chip" style={{ listStyle: "none" }}>
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section className="card pad" aria-label="About">
+              <h2 className="st-t">About</h2>
+              {profile.bio ? (
+                <p style={{ margin: 0, whiteSpace: "pre-line" }}>{profile.bio}</p>
+              ) : (
+                <p style={{ margin: 0, color: "var(--muted)" }}>
+                  This builder has not added a bio yet.
+                </p>
+              )}
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
   );
 }

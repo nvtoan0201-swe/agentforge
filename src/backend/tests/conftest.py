@@ -175,11 +175,31 @@ def _create_test_database_if_missing(database_url: str) -> None:
         server_engine.dispose()
 
 
+# Any fixed number; PostgreSQL advisory locks are scoped to one database.
+_TEST_RUN_LOCK_KEY = 300_13002
+
+
 @pytest.fixture(scope="session")
-def migrated_database() -> None:
-    """Create the test database if needed and run every migration (`alembic upgrade head`)."""
+def migrated_database() -> Iterator[None]:
+    """Create the test database if needed and run every migration (`alembic upgrade head`).
+
+    The run holds an advisory lock on the database until it ends: two runs on one database
+    truncate each other's rows between tests, which made tests fail at random.
+    """
     _create_test_database_if_missing(get_settings().database_url)
-    command.upgrade(Config(str(BACKEND_DIR / "alembic.ini")), "head")
+    with get_engine().connect() as lock_connection:
+        locked = lock_connection.execute(
+            text("SELECT pg_try_advisory_lock(:key)"), {"key": _TEST_RUN_LOCK_KEY}
+        ).scalar()
+        lock_connection.commit()  # the session-level lock outlives the transaction
+        if not locked:
+            pytest.exit(
+                "Another test run is using TEST_DATABASE_URL. Wait for it to finish, or point "
+                "this run at another database.",
+                returncode=3,
+            )
+        command.upgrade(Config(str(BACKEND_DIR / "alembic.ini")), "head")
+        yield
 
 
 def _empty_all_tables() -> None:

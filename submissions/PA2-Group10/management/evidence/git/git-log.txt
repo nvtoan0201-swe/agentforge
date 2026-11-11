@@ -1,0 +1,286 @@
+* 5faa679 | 2026-10-26 21:36:49 +0700 | nvtoan0201-swe | docs: fill the Edited by lines in the constitution and M4 training evidence (AF-44)
+* be1dea8 | 2026-10-26 21:36:49 +0700 | nvtoan0201-swe | docs: add Sprint 2 Jira screenshots to the weekly reports (AF-43)
+*   9c9c929 | 2026-10-23 20:14:25 +0700 | nvtoan0201-swe | Merge pull request #56 from nvtoan0201-swe/docs/pa2-hosted-agents-scope
+|\  
+| * c07f27e | 2026-10-23 20:11:19 +0700 | nvtoan0201-swe | docs: run approved agents on the platform in the PA2 Vision and Project Plan
+|/  
+*   4d47fbc | 2026-10-22 20:36:08 +0700 | nvtoan0201-swe | Merge pull request #55 from nvtoan0201-swe/docs/AF-44-pa2-pdf-export
+|\  
+| * 4a107a9 | 2026-10-22 20:21:26 +0700 | Ry12071011 | docs: keep the 5.8 heading with Diagram 1 on one page in the Vision Document PDF (AF-44)
+| * 942ed36 | 2026-10-22 19:53:58 +0700 | Ry12071011 | docs: re-export the PA2 PDFs from the merged sources and fix the blank pages (AF-44)
+| *   8073a92 | 2026-10-22 19:50:18 +0700 | Ry12071011 | Merge remote-tracking branch 'origin/main' into docs/AF-44-pa2-pdf-export
+| |\  
+| |/  
+|/|   
+* |   45b7bb6 | 2026-10-22 19:44:55 +0700 | nvtoan0201-swe | Merge pull request #49 from nvtoan0201-swe/docs/AF-42-ai-usage-report
+|\ \  
+| * | e7691f2 | 2026-10-22 17:09:39 +0700 | Ry12071011 | docs: state the AF-44 session without referring to evidence outside this report (AF-42)
+| * | ec8c8a3 | 2026-10-22 17:01:29 +0700 | Ry12071011 | docs: state where M5 entry 1 prompts come from and why AF-44 is not covered (AF-42)
+| * | 759c0c2 | 2026-10-22 10:30:23 +0700 | Ry12071011 | docs: declare the sessions of 19/10 and 21/10 as one M5 entry with evidence (AF-42)
+| * | 6c0dcfe | 2026-10-22 10:12:31 +0700 | Ry12071011 | docs: replace the M5 session screenshot with the newer capture (AF-42)
+| * | 6d093b1 | 2026-10-22 10:06:17 +0700 | Ry12071011 | docs: add the screenshot of the M5 session that applied M1's review (AF-42)
+| * | 2adb2c7 | 2026-10-22 10:02:25 +0700 | Ry12071011 | docs: commit the declaration forms and the exported chat history as evidence (AF-42)
+| * | a7d5f90 | 2026-10-21 18:58:19 +0700 | Ry12071011 | docs: complete tool versions, platforms and access hours from the follow-up form (AF-42)
+| * | 2daffff | 2026-10-21 13:19:57 +0700 | Ry12071011 | docs: restore M5's own prompt and access time wording (AF-42)
+| * | 16aa13a | 2026-10-21 13:13:45 +0700 | Ry12071011 | docs: record the model used in each M5 session (AF-42)
+| * | 86e1771 | 2026-10-21 13:12:09 +0700 | Ry12071011 | docs: complete tool, access time and prompt fields in the AI usage report (AF-42)
+| * | 0714f9b | 2026-10-21 02:38:44 +0700 | Ry12071011 | docs: set prompts field to screenshot reference in M5 entry 1 (AF-42)
+| * | 09e0a13 | 2026-10-21 02:35:25 +0700 | Ry12071011 | docs: reference the chat screenshot in M5 entry 1 prompts field (AF-42)
+| * | 7152336 | 2026-10-21 02:27:55 +0700 | Ry12071011 | docs: convert Sprint 2 AI usage report to Markdown with evidence screenshots (AF-42)
+| * |   4e7fa16 | 2026-10-21 02:26:20 +0700 | Ry12071011 | Merge remote-tracking branch 'origin/main' into docs/AF-42-ai-usage-report
+| |\ \  
+| * | | a9cd7b5 | 2026-10-19 13:52:29 +0700 | Ry12071011 | docs: fill AI usage report entry 1 with example (AF-42)
+| * | | 4d2fa7b | 2026-10-19 13:48:11 +0700 | Ry12071011 | docs: update AI usage report with Open Code tool (AF-42)
+| * | | e9591f7 | 2026-10-19 13:44:35 +0700 | Ry12071011 | docs: add AI usage report for Sprint 2 (AF-42)
+* | | |   7c9e4dc | 2026-10-22 09:44:30 +0700 | nvtoan0201-swe | Merge pull request #50 from nvtoan0201-swe/docs/AF-43-weekly-report
+|\ \ \ \  
+| |_|/ /  
+|/| | |   
+| * | | 97f812d | 2026-10-21 12:45:10 +0700 | Ry12071011 | docs: reconcile Sprint 2 minutes with the Jira board and the merge history (AF-43)
+| * | | 48032d8 | 2026-10-21 02:58:00 +0700 | Ry12071011 | docs: add Sprint 2 Jira board screenshots and reference them (AF-43)
+| * | | fb60b61 | 2026-10-21 02:46:19 +0700 | Ry12071011 | docs: include AF-46 in the Sprint 2 task list and counts (AF-43)
+| * | | 3f8a091 | 2026-10-21 02:44:42 +0700 | Ry12071011 | docs: align Sprint 2 planning date with the Project Plan schedule (AF-43)
+| * | | a79a8fc | 2026-10-21 02:43:27 +0700 | Ry12071011 | docs: fill Sprint 2 planning, scrum and review minutes (AF-43)
+| * | |   f040997 | 2026-10-21 02:41:19 +0700 | Ry12071011 | Merge remote-tracking branch 'origin/main' into docs/AF-43-weekly-report
+| |\ \ \  
+| |/ / /  
+|/| | |   
+| * | | ba738d6 | 2026-10-19 14:00:26 +0700 | Ry12071011 | docs: add Sprint 2 weekly report minutes and Jira screenshot placeholders (AF-43)
+| |/ /  
+| | * 7bbbd78 | 2026-10-21 18:30:54 +0700 | Ry12071011 | docs: scale evidence screenshots to fit the page area (AF-44)
+| | * 5d7c25a | 2026-10-21 18:27:42 +0700 | Ry12071011 | docs: export PA2 documents to PDF (AF-44)
+| |/  
+|/|   
+* |   ddef5b4 | 2026-10-20 21:31:19 +0700 | nvtoan0201-swe | Merge pull request #52 from nvtoan0201-swe/docs/AF-41-vision-nfr
+|\ \  
+| * | 48ae416 | 2026-10-20 20:38:19 +0700 | tủn | docs: address M1 review on non-functional requirements (AF-41)
+| * | a86fe4b | 2026-10-19 20:12:25 +0700 | tủn | docs: write non-functional requirements in vision document (AF-41)
+| |/  
+* |   ec33fca | 2026-10-20 17:29:28 +0700 | nvtoan0201-swe | Merge pull request #54 from nvtoan0201-swe/docs/AF-30-speckit-training
+|\ \  
+| * | 85cf321 | 2026-10-20 17:12:44 +0700 | duovph | docs: add Spec Kit training evidence (AF-30)
+* | |   d6fd5e3 | 2026-10-20 17:16:32 +0700 | nvtoan0201-swe | Merge pull request #53 from nvtoan0201-swe/docs/AF-38-vision-features
+|\ \ \  
+| |/ /  
+|/| |   
+| * | e77216e | 2026-10-20 16:47:03 +0700 | duovph | docs: write non-AI product features (AF-38)
+|/ /  
+* |   5ced1d5 | 2026-10-19 20:10:56 +0700 | nvtoan0201-swe | Merge pull request #51 from nvtoan0201-swe/docs/AF-40-vision-diagrams
+|\ \  
+| |/  
+|/|   
+| * fc67a25 | 2026-10-19 20:02:45 +0700 | tủn | docs: add workflow diagrams in vision document (AF-40)
+|/  
+*   f51be81 | 2026-10-18 19:37:38 +0700 | nvtoan0201-swe | Merge pull request #44 from nvtoan0201-swe/docs/AF-36-vision-stakeholders
+|\  
+| * f5513a6 | 2026-10-18 18:08:02 +0700 | tủn | docs: use member ID prefix in section 3 attribution lines (AF-36)
+| * 538ad8c | 2026-10-18 14:41:09 +0700 | tủn | docs: write stakeholder and user descriptions in vision document (AF-36)
+* |   247405c | 2026-10-18 19:06:37 +0700 | nvtoan0201-swe | Merge pull request #48 from nvtoan0201-swe/docs/AF-31-speckit-training
+|\ \  
+| * | f1b3346 | 2026-10-18 18:46:32 +0700 | tủn | docs: add Spec Kit training evidence screenshot (AF-31)
+* | |   772675e | 2026-10-18 19:05:55 +0700 | nvtoan0201-swe | Merge pull request #47 from nvtoan0201-swe/docs/AF-32-speckit-training
+|\ \ \  
+| |/ /  
+|/| |   
+| * | 06ab253 | 2026-10-18 17:43:25 +0700 | Nguyễn Minh Quân | docs: add Spec Kit training evidence (AF-32)
+|/ /  
+* |   174a993 | 2026-10-18 15:45:15 +0700 | nvtoan0201-swe | Merge pull request #46 from nvtoan0201-swe/docs/AF-29-spec-kit-training
+|\ \  
+| * | fb070fa | 2026-10-18 15:43:53 +0700 | nvtoan0201-swe | docs: add Spec Kit training evidence screenshot (AF-29)
+|/ /  
+* |   033c2b7 | 2026-10-18 15:02:41 +0700 | nvtoan0201-swe | Merge pull request #45 from nvtoan0201-swe/docs/AF-28-speckit-constitution
+|\ \  
+| |/  
+|/|   
+| * c86a5ac | 2026-10-18 14:51:55 +0700 | Nguyễn Minh Quân | docs: write Spec Kit constitution (AF-28)
+|/  
+*   6e29618 | 2026-10-18 13:23:51 +0700 | nvtoan0201-swe | Merge pull request #41 from nvtoan0201-swe/docs/AF-34-vision-document-intro
+|\  
+| *   5b73035 | 2026-10-18 13:08:47 +0700 | Ry12071011 | Merge remote-tracking branch 'origin/main' into docs/AF-34-vision-document-intro
+| |\  
+| |/  
+|/|   
+* |   3128b64 | 2026-10-18 13:05:02 +0700 | nvtoan0201-swe | Merge pull request #43 from nvtoan0201-swe/docs/AF-33-spec-kit-training
+|\ \  
+| * | e23f40f | 2026-10-18 12:59:29 +0700 | Ry12071011 | docs: replace summary with Microsoft Learn completion screenshot (AF-33)
+| * | de85f7a | 2026-10-18 12:52:48 +0700 | Ry12071011 | docs: add Spec Kit training evidence summary (AF-33)
+* | |   bd5bde4 | 2026-10-18 12:40:43 +0700 | nvtoan0201-swe | Merge pull request #42 from nvtoan0201-swe/docs/speckit-training-link
+|\ \ \  
+| * | | 757883d | 2026-10-18 12:39:32 +0700 | nvtoan0201-swe | docs: point Spec Kit training link to Microsoft Learn module
+|/ / /  
+* | |   6ef0f68 | 2026-10-18 12:39:19 +0700 | nvtoan0201-swe | Merge pull request #40 from nvtoan0201-swe/docs/AF-35-vision-positioning
+|\ \ \  
+| * | | e3828d5 | 2026-10-18 11:07:34 +0700 | duovph | docs: restore three-role product positioning (AF-35)
+| * | | cae4843 | 2026-10-18 10:08:38 +0700 | duovph | docs: write Client-Admin product positioning (AF-35)
+* | | |   87745e9 | 2026-10-18 12:39:16 +0700 | nvtoan0201-swe | Merge pull request #39 from nvtoan0201-swe/docs/AF-24-plan-intro-overview
+|\ \ \ \  
+| |/ / /  
+|/| | |   
+| * | | a123fee | 2026-10-18 11:08:31 +0700 | duovph | docs: restore marketplace project scope (AF-24)
+| * | | 7afa575 | 2026-10-18 10:07:16 +0700 | duovph | docs: write two-role project plan overview (AF-24)
+|/ / /  
+* | |   d614e37 | 2026-10-17 22:03:50 +0700 | nvtoan0201-swe | Merge pull request #37 from nvtoan0201-swe/docs/AF-39-vision-ai-features
+|\ \ \  
+| * | | d267d83 | 2026-10-17 20:26:56 +0700 | Nguyễn Minh Quân | docs: write AI feature descriptions (AF-39)
+* | | |   f0dcdae | 2026-10-17 22:03:47 +0700 | nvtoan0201-swe | Merge pull request #38 from nvtoan0201-swe/docs/AF-37-vision-product-overview
+|\ \ \ \  
+| |/ / /  
+|/| | |   
+| * | | 6d01092 | 2026-10-17 20:56:32 +0700 | Nguyễn Minh Quân | docs: write product overview (AF-37)
+|/ / /  
+* | |   8b7b766 | 2026-10-17 19:38:35 +0700 | nvtoan0201-swe | Merge pull request #35 from nvtoan0201-swe/docs/AF-25-project-organization
+|\ \ \  
+| * \ \   f9fee50 | 2026-10-17 19:37:32 +0700 | nvtoan0201-swe | Merge pull request #36 from nvtoan0201-swe/docs/AF-26-project-schedule
+| |\ \ \  
+| | * | | 43d7d63 | 2026-10-17 19:36:47 +0700 | nvtoan0201-swe | docs: write 5-sprint schedule and build plan for PA2 (AF-26)
+| |/ / /  
+| * / / 7653c40 | 2026-10-17 19:36:32 +0700 | nvtoan0201-swe | docs: write project organization and risks for PA2 (AF-25)
+|/ / /  
+* | |   3c18c26 | 2026-10-17 19:34:37 +0700 | nvtoan0201-swe | Merge pull request #34 from nvtoan0201-swe/docs/AF-48-jira-workflow-wording
+|\ \ \  
+| * | | 1621d83 | 2026-10-17 19:33:01 +0700 | nvtoan0201-swe | docs: match Jira workflow To Do -> In Review -> Done in onboarding guides (AF-48)
+|/ / /  
+* | |   7594f8d | 2026-10-17 19:31:20 +0700 | nvtoan0201-swe | Merge pull request #33 from nvtoan0201-swe/docs/AF-48-onboarding-review-rules
+|\ \ \  
+| * | | 8b7f5f5 | 2026-10-17 19:30:17 +0700 | nvtoan0201-swe | docs: update PA2 onboarding guides and review rules (AF-48)
+|/ / /  
+* | |   1a446e4 | 2026-10-17 19:25:29 +0700 | nvtoan0201-swe | Merge pull request #32 from nvtoan0201-swe/docs/AF-47-pa2-github-setup
+|\ \ \  
+| * | | ee5b8e2 | 2026-10-17 19:23:19 +0700 | nvtoan0201-swe | docs: add PA2-PA5 assignments and RUP templates (AF-47)
+| * | | b6bfd23 | 2026-10-17 19:23:19 +0700 | nvtoan0201-swe | docs: add vision document skeleton for PA2 (AF-47)
+| * | | d9aed7f | 2026-10-17 19:23:19 +0700 | nvtoan0201-swe | docs: add Spec Kit training video link to PA2 guides (AF-47)
+| * | | 0f1b944 | 2026-10-17 19:23:19 +0700 | nvtoan0201-swe | chore: clarify Reviewed by rule in AGENTS.md (AF-47)
+|/ / /  
+* | |   7692f47 | 2026-10-17 19:11:15 +0700 | nvtoan0201-swe | Merge pull request #31 from nvtoan0201-swe/chore/AF-27-speckit-init
+|\ \ \  
+| * | | d94b9b1 | 2026-10-17 19:09:54 +0700 | nvtoan0201-swe | chore: initialize Spec Kit in src (AF-27)
+|/ / /  
+* | |   8abadc2 | 2026-10-17 12:07:24 +0700 | nvtoan0201-swe | Merge pull request #29 from nvtoan0201-swe/docs/AF-42-ai-usage-format
+|\ \ \  
+| * | | 47bfa2d | 2026-10-17 12:06:16 +0700 | nvtoan0201-swe | docs: follow AI usage guideline fields in AF-42 guide and prompt (AF-42)
+* | | |   018fcf6 | 2026-10-17 12:07:21 +0700 | nvtoan0201-swe | Merge pull request #28 from nvtoan0201-swe/docs/AF-43-reference-docs
+|\ \ \ \  
+| * | | | 3697fd7 | 2026-10-17 12:05:31 +0700 | nvtoan0201-swe | docs: add weekly report and AI usage guideline references (AF-43)
+* | | | |   48eb5a0 | 2026-10-17 12:07:18 +0700 | nvtoan0201-swe | Merge pull request #27 from nvtoan0201-swe/docs/AF-46-decide-open-items
+|\ \ \ \ \  
+| |/ / / /  
+|/| | | |   
+| * | | | 1434127 | 2026-10-17 12:00:55 +0700 | nvtoan0201-swe | docs: decide upload and test chat limits in PA2 NFR guide (AF-46)
+| |/ / /  
+* | | | 445e337 | 2026-10-17 11:59:08 +0700 | nvtoan0201-swe | Merge pull request #26 from nvtoan0201-swe/docs/AF-46-prompts
+|\| | | 
+| * | | c12abc2 | 2026-10-17 11:58:07 +0700 | nvtoan0201-swe | docs: add English table headers and AI prompts to PA2 onboarding guides (AF-46)
+* | | | 04fba7d | 2026-10-17 11:52:47 +0700 | nvtoan0201-swe | Merge pull request #25 from nvtoan0201-swe/docs/AF-46-pa2-skeleton
+|\| | | 
+| * | | fd54883 | 2026-10-17 11:50:34 +0700 | nvtoan0201-swe | docs: put drafted PA2 product content in onboarding guides (AF-46)
+* | | | 6fd8092 | 2026-10-17 11:52:09 +0700 | nvtoan0201-swe | Merge pull request #24 from nvtoan0201-swe/docs/AF-46-content-outline
+|\| | | 
+| * | | c5be47e | 2026-10-17 11:43:54 +0700 | nvtoan0201-swe | docs: add drafted content and open questions to PA2 onboarding guides (AF-46)
+| * | | c8d94ca | 2026-10-17 11:41:14 +0700 | nvtoan0201-swe | docs: add Jira due dates to PA2 onboarding guides (AF-46)
+|/ / /  
+* | |   551807d | 2026-10-17 11:36:37 +0700 | nvtoan0201-swe | Merge pull request #22 from nvtoan0201-swe/docs/AF-46-onboarding-update
+|\ \ \  
+| * | | 3f787a3 | 2026-10-17 11:36:10 +0700 | nvtoan0201-swe | docs: move AF-37 to M4 and update PA2 onboarding guides (AF-46)
+|/ / /  
+* | |   b4d7bba | 2026-10-17 11:30:22 +0700 | nvtoan0201-swe | Merge pull request #21 from nvtoan0201-swe/docs/AF-46-onboarding-cleanup
+|\ \ \  
+| * | | 3ad9883 | 2026-10-17 11:29:50 +0700 | nvtoan0201-swe | docs: rewrite onboarding README for sprint-based guides (AF-46)
+| * | | 1c5bb83 | 2026-10-17 11:28:51 +0700 | nvtoan0201-swe | docs: remove PA1 onboarding guides for M2-M5 (AF-46)
+|/ / /  
+* | |   012e79f | 2026-10-17 11:27:34 +0700 | nvtoan0201-swe | Merge pull request #20 from nvtoan0201-swe/docs/AF-46-pa2-onboarding
+|\ \ \  
+| * | | 00d4f26 | 2026-10-17 11:25:14 +0700 | nvtoan0201-swe | docs: add PA2 onboarding guides for M2-M5 (AF-46)
+|/ / /  
+* | |   be0cca4 | 2026-10-17 10:44:36 +0700 | nvtoan0201-swe | Merge pull request #19 from nvtoan0201-swe/docs/AF-23-pa1-submission
+|\ \ \  
+| * | | c8b601b | 2026-10-17 10:43:19 +0700 | nvtoan0201-swe | docs: complete PA1 deliverables and submission package (AF-23)
+|/ / /  
+* | | 176ef94 | 2026-10-16 22:33:48 +0700 | Nguyễn Minh Quân | docs: add Jira evidence screenshots for AF-6, AF-15, AF-19 (M4)
+* | | 099c02a | 2026-10-16 22:20:43 +0700 | Dương Văn Phước | Rename Ảnh màn hình 2026-10-16 lúc 20.32.40.png to Done AF - 7
+* | | e0408dc | 2026-10-16 22:20:01 +0700 | Dương Văn Phước | Rename Ảnh màn hình 2026-10-15 lúc 10.42.30.png to Done AF - 17
+* | | c250e64 | 2026-10-16 22:19:38 +0700 | Dương Văn Phước | Rename Ảnh màn hình 2026-10-15 lúc 08.52.44.png to In Review AF - 17
+* | | 3cb4151 | 2026-10-16 22:19:05 +0700 | Dương Văn Phước | Rename Ảnh màn hình 2026-10-13 lúc 23.49.09.png to Done AF - 13
+* | | 671795b | 2026-10-16 22:18:40 +0700 | Dương Văn Phước | Rename Ảnh màn hình 2026-10-13 lúc 23.48.49.png to In Review AF - 13
+* | | 4f36faa | 2026-10-16 22:16:34 +0700 | Dương Văn Phước | Add files via upload
+* | |   ac09084 | 2026-10-16 22:14:18 +0700 | nvtoan0201-swe | Merge pull request #18 from nvtoan0201-swe/docs/AF-22-export-pdf
+|\ \ \  
+| |/ /  
+|/| |   
+| | * a8b99b3 | 2026-10-18 12:44:49 +0700 | Ry12071011 | fix: move to pa2/vision-document.md and fix attribution (AF-34)
+| | * c8eceed | 2026-10-18 11:04:42 +0700 | Ry12071011 | docs: add vision document introduction (AF-34)
+| |/  
+| * c3189e4 | 2026-10-16 22:03:37 +0700 | Ry12071011 | docs: export PA1 documents to PDF (AF-22)
+|/  
+*   ca3911b | 2026-10-16 21:49:18 +0700 | nvtoan0201-swe | Merge pull request #12 from nvtoan0201-swe/docs/AF-21-sprint1-review-minutes
+|\  
+| * 1a31289 | 2026-10-16 21:48:10 +0700 | Ry12071011 | docs: fix attendees and attribution formatting per M1 approval (AF-21)
+| * 4a196ae | 2026-10-16 21:17:45 +0700 | Ry12071011 | docs: revise review minutes per team feedback and update end board (AF-21)
+| * 3fdf469 | 2026-10-16 11:42:21 +0700 | Ry12071011 | docs: add Sprint 1 review minutes (AF-21)
+* |   f5f204c | 2026-10-16 19:29:53 +0700 | nvtoan0201-swe | Merge pull request #15 from nvtoan0201-swe/docs/AF-6-ai-account-evidence
+|\ \  
+| * | 1e9bf11 | 2026-10-16 16:46:43 +0700 | Nguyễn Minh Quân | docs: add AI account evidence screenshot (AF-6)
+* | |   3a9f52e | 2026-10-16 19:29:40 +0700 | nvtoan0201-swe | Merge pull request #16 from nvtoan0201-swe/docs/AF-8-ai-account-evidence
+|\ \ \  
+| * | | d538ac9 | 2026-10-16 16:53:51 +0700 | tủn | docs: add AI account evidence screenshot (AF-8)
+| |/ /  
+* | |   d2a9a9b | 2026-10-16 19:29:25 +0700 | nvtoan0201-swe | Merge pull request #17 from nvtoan0201-swe/docs/AF-7-ai-account-evidence
+|\ \ \  
+| |/ /  
+|/| |   
+| * | 68be5bf | 2026-10-16 17:18:34 +0700 | duovph | docs: add AI account evidence screenshot (AF-7)
+|/ /  
+* |   ffc9366 | 2026-10-16 16:22:30 +0700 | nvtoan0201-swe | Merge pull request #13 from nvtoan0201-swe/docs/AF-10-ai-account-evidence
+|\ \  
+| * | 1cb73b1 | 2026-10-16 12:02:25 +0700 | nvtoan0201-swe | docs: add AI account evidence screenshot (AF-10)
+| |/  
+* |   1f8df29 | 2026-10-16 16:22:16 +0700 | nvtoan0201-swe | Merge pull request #14 from nvtoan0201-swe/docs/AF-9-ai-coding-account
+|\ \  
+| |/  
+|/|   
+| * 6ccb754 | 2026-10-16 12:11:24 +0700 | Ry12071011 | docs: add AI coding account evidence (AF-9)
+|/  
+*   8118e1e | 2026-10-15 22:53:32 +0700 | nvtoan0201-swe | Merge pull request #11 from nvtoan0201-swe/docs/AF-16-scrum-minutes
+|\  
+| * 665c08d | 2026-10-15 22:48:27 +0700 | Ry12071011 | docs: address M1 review on scrum minutes assignees and caption (AF-16)
+| * 04943c9 | 2026-10-15 21:21:39 +0700 | Ry12071011 | docs: add scrum Jira screenshots and fill Edited by (AF-16)
+| * 794d38a | 2026-10-15 20:03:39 +0700 | Ry12071011 | docs: write Sprint 1 scrum meeting minutes (AF-16)
+* |   1f7c890 | 2026-10-15 20:26:39 +0700 | nvtoan0201-swe | Merge pull request #10 from nvtoan0201-swe/docs/AF-19-proposal-ai-feature
+|\ \  
+| |/  
+|/|   
+| * a053070 | 2026-10-15 20:04:46 +0700 | Nguyễn Minh Quân | docs: address M1 review on AI feature section (AF-19)
+| * f091396 | 2026-10-15 12:52:38 +0700 | Nguyễn Minh Quân | docs: add AI feature section to project proposal (AF-19)
+* |   62c74e4 | 2026-10-15 11:05:58 +0700 | nvtoan0201-swe | Merge pull request #9 from nvtoan0201-swe/docs/AF-17-agent-ai-m4-note
+|\ \  
+| * | 54dd08b | 2026-10-15 11:03:18 +0700 | duovph | docs: incorporate M4 Agent.ai survey note (AF-17)
+|/ /  
+* |   2f4cc96 | 2026-10-15 10:47:14 +0700 | nvtoan0201-swe | Merge pull request #8 from nvtoan0201-swe/docs/AF-18-ui-ux-patterns
+|\ \  
+| * | 004d4ec | 2026-10-15 10:18:16 +0700 | tủn | docs: add UI/UX patterns to adopt in app survey (AF-18)
+| |/  
+* |   1cf860c | 2026-10-15 10:40:39 +0700 | nvtoan0201-swe | Merge pull request #7 from nvtoan0201-swe/docs/AF-17-app-survey-comparison
+|\ \  
+| |/  
+|/|   
+| * f0fbc1b | 2026-10-15 10:33:49 +0700 | duovph | docs: address app survey review feedback (AF-17)
+| * f006ebf | 2026-10-15 08:49:02 +0700 | Dương Văn Phước | docs: add app survey comparison (AF-17)
+|/  
+*   c0c8eeb | 2026-10-13 23:46:23 +0700 | nvtoan0201-swe | Merge pull request #6 from nvtoan0201-swe/docs/AF-13-project-proposal
+|\  
+| * e1cace1 | 2026-10-13 23:28:02 +0700 | Dương Văn Phước | docs: standardize proposal date and English spelling (AF-13)
+| * 30956e1 | 2026-10-13 22:34:14 +0700 | Dương Văn Phước | docs: add project proposal introduction, target users and key features (AF-13)
+|/  
+*   d3ed92a | 2026-10-13 12:54:17 +0700 | BE TRONG CUONG | Merge pull request #5 from nvtoan0201-swe/docs/AF-12-team-contract
+|\  
+| * 9035f6b | 2026-10-13 12:48:09 +0700 | nvtoan0201-swe | docs: fill Edited by in team contract (AF-12)
+| * 19b9aa8 | 2026-10-13 12:46:51 +0700 | nvtoan0201-swe | docs: add team contract (AF-12)
+* | 1b38518 | 2026-10-12 22:09:04 +0700 | Nguyễn Minh Quân | docs: add Agent.ai (BuilderPack) screenshots and captions (AF-15)
+* | 7c14f19 | 2026-10-13 01:13:44 +0700 | tủn | docs: add Project Hunter screenshots and captions (AF-14)
+|/  
+* 28f8c43 | 2026-10-10 19:56:31 +0700 | Ry12071011 | docs: add Sprint 1 planning minutes (AF-11)
+* caabcae | 2026-10-10 15:27:52 +0700 | nvtoan0201-swe | chore: set M1 as code owner (AF-1)
+* cbf9492 | 2026-10-10 15:27:11 +0700 | nvtoan0201-swe | docs: add member onboarding guides and M1 review rules (AF-1)
+* a87f4e4 | 2026-10-10 14:22:08 +0700 | nvtoan0201-swe | docs: add PA1-2026 assignment brief (AF-1)
+* 08de4e5 | 2026-10-10 14:17:43 +0700 | nvtoan0201-swe | chore: add AGENTS.md agent and contributor rules (AF-1)
+* 21bd7d8 | 2026-10-10 14:10:48 +0700 | nvtoan0201-swe | docs: add image folders and screenshot guidelines (AF-1)
+* 8ca236a | 2026-10-10 08:53:32 +0700 | nvtoan0201-swe | chore: set up repository skeleton and documentation templates (AF-1)

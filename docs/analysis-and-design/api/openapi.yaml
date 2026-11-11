@@ -53,7 +53,7 @@ paths:
       tags: [accounts]
       operationId: login
       summary: Sign in with email and password
-      description: "Wrong credentials or an unknown email always return AUTH_INVALID_CREDENTIALS. AUTH_ACCOUNT_LOCKED is returned only when a correct password is supplied for a locked account; USER_BLOCKED likewise requires correct credentials. Errors: VALIDATION_FAILED, AUTH_INVALID_CREDENTIALS, AUTH_ACCOUNT_LOCKED, USER_BLOCKED, RATE_LIMITED."
+      description: "Wrong credentials, an unknown email and any attempt on a locked account (even with the correct password) return AUTH_INVALID_CREDENTIALS. USER_BLOCKED requires correct credentials on an unlocked account. Errors: VALIDATION_FAILED, AUTH_INVALID_CREDENTIALS, USER_BLOCKED, RATE_LIMITED."
       security: []
       requestBody:
         required: true
@@ -66,7 +66,6 @@ paths:
         "400": { $ref: "#/components/responses/BadRequest" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "423": { $ref: "#/components/responses/Locked" }
         "429": { $ref: "#/components/responses/TooManyRequests" }
 
   /api/v1/auth/refresh:
@@ -510,7 +509,7 @@ paths:
       tags: [agents]
       operationId: uploadProjectDocument
       summary: Upload a document (PDF, DOCX, TXT, MD; at most 10 MB; at most 20 per project)
-      description: "Members. Processing continues in the background (status PROCESSING). Errors: FILE_TOO_LARGE, UNSUPPORTED_FILE_TYPE, AGENT_DOCUMENT_LIMIT."
+      description: "Members, until the project is APPROVED or CANCELLED. Processing continues in the background (status PROCESSING). Errors: FILE_TOO_LARGE, UNSUPPORTED_FILE_TYPE, AGENT_DOCUMENT_LIMIT, PROJECT_INVALID_STATE."
       requestBody:
         required: true
         content:
@@ -531,10 +530,11 @@ paths:
       tags: [agents]
       operationId: deleteProjectDocument
       summary: Remove a document from the project and from the draft
-      description: "Builder member, or the client for documents they uploaded. Submitted versions keep the file (soft delete)."
+      description: "Builder member, or the client for documents they uploaded, until the project is APPROVED or CANCELLED. Submitted versions keep the file (soft delete). Errors: PROJECT_INVALID_STATE."
       responses:
         "204": { description: Removed }
         "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
 
   /api/v1/skills:
     get:
@@ -548,7 +548,7 @@ paths:
       tags: [agents]
       operationId: saveSkillToLibrary
       summary: Save a skill from a project draft into the library (documents are copied)
-      description: "Builder member of the project. Errors: SKILL_NAME_TAKEN, NOT_FOUND (skill key not in draft)."
+      description: "Builder member of the project. Errors: SKILL_NAME_TAKEN, NOT_FOUND (skill key not in draft), AGENT_DOCUMENT_NOT_READY (a document of the skill is still processing, failed or removed)."
       requestBody:
         required: true
         content: { application/json: { schema: { $ref: "#/components/schemas/LibrarySkillCreate" } } }
@@ -1063,7 +1063,6 @@ components:
     Forbidden: { description: "FORBIDDEN, USER_BLOCKED or BUILDER_NOT_APPROVED", content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
     NotFound: { description: "NOT_FOUND (also returned for resources the user may not see)", content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
     Conflict: { description: "A 409 business code listed in the operation description", content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
-    Locked: { description: AUTH_ACCOUNT_LOCKED, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
     PayloadTooLarge: { description: FILE_TOO_LARGE, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
     UnsupportedMediaType: { description: UNSUPPORTED_FILE_TYPE, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }
     TooManyRequests: { description: RATE_LIMITED, content: { application/json: { schema: { $ref: "#/components/schemas/ErrorResponse" } } } }

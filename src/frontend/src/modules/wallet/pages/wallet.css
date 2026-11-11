@@ -1,0 +1,609 @@
+/* Wallet screen styles, from the "Wallet" design board. Scoped under .af .pg-wallet (set on the page). */
+@keyframes bd-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes bd-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bd-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@layer components {
+  .af .pg-wallet {
+    --bg: #fafaf9;
+    --card: #fff;
+    --card-2: #fafaf9;
+    --sunken: #f5f5f4;
+    --hover: #fafaf9;
+    --border: #e7e5e4;
+    --border-strong: #d6d3d1;
+    --ink: #0c0a09;
+    --ink-2: #44403c;
+    --muted: #716a64;
+    --forge: #c2410c;
+    --forge-hover: #a3370a;
+    --on-forge: #fff;
+    --forge-tint: #fdeee4;
+    --forge-ink: #a3370a;
+    --teal: #0f766e;
+    --teal-hover: #0b5f58;
+    --on-teal: #fff;
+    --teal-ink: #0b6159;
+    --teal-tint: #e3f3f0;
+    --ok: #166534;
+    --ok-bg: #e7f5ec;
+    --prog: #9a3412;
+    --prog-bg: #fdeee4;
+    --neutral: #4b4540;
+    --neutral-bg: #efebe5;
+    --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --shadow: 0 1px 2px rgba(12, 10, 9, 0.05), 0 1px 0 rgba(12, 10, 9, 0.02);
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    font-size: 14px;
+    line-height: 20px;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "tnum";
+  }
+  .af .pg-wallet .shell {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 1280px;
+  }
+  .af .pg-wallet .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font: 600 12px/1 var(--sans);
+    background: linear-gradient(#2a2520, #1a1714);
+    color: #fff;
+    box-shadow:
+      0 0 0 2px var(--card),
+      0 0 0 3px var(--border);
+  }
+  .af .pg-wallet .body {
+    padding: 32px 28px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 1180px;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .af .pg-wallet .h1 {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+  .af .pg-wallet .label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .af .pg-wallet .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    font: 500 14px/16px var(--sans);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color 0.12s var(--ease),
+      transform 0.12s var(--ease),
+      box-shadow 0.12s var(--ease);
+  }
+  .af .pg-wallet .btn-money {
+    background: var(--teal);
+    color: var(--on-teal);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 1px 2px rgba(15, 118, 110, 0.35),
+      0 4px 12px -2px rgba(15, 118, 110, 0.35);
+  }
+  .af .pg-wallet .btn-money:hover {
+    background: var(--teal-hover);
+    color: var(--on-teal);
+  }
+  .af .pg-wallet .btn-sec:hover {
+    background: var(--hover);
+  }
+  .af .pg-wallet .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 0;
+    overflow: hidden;
+  }
+  .af .pg-wallet .hero-l {
+    padding: 28px 28px 8px;
+  }
+  .af .pg-wallet .hero-r {
+    border-left: 1px solid var(--border);
+    background: var(--card-2);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .af .pg-wallet .big {
+    font-size: 56px;
+    line-height: 60px;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    margin: 6px 0 0;
+  }
+  .af .pg-wallet .big .cents {
+    font-size: 32px;
+    letter-spacing: -0.03em;
+  }
+  .af .pg-wallet .delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: var(--teal-tint);
+    color: var(--teal-ink);
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.15);
+  }
+  .af .pg-wallet .chart {
+    position: relative;
+    margin-top: 18px;
+  }
+  .af .pg-wallet .chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .af .pg-wallet .gl {
+    stroke: var(--border);
+    stroke-dasharray: 3 4;
+  }
+  .af .pg-wallet .yl {
+    font: 500 11px var(--sans);
+    fill: var(--muted);
+  }
+  .af .pg-wallet .xl {
+    font: 500 11px var(--sans);
+    fill: var(--muted);
+  }
+  .af .pg-wallet .line {
+    fill: none;
+    stroke: url(#lineT);
+    stroke-width: 3;
+    filter: drop-shadow(0 6px 10px rgba(15, 118, 110, 0.28));
+    stroke-linecap: round;
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: bd-draw 1.4s var(--ease) 0.2s forwards;
+  }
+  .af .pg-wallet .area {
+    opacity: 0;
+    animation: bd-fade 0.8s var(--ease) 0.9s forwards;
+  }
+  .af .pg-wallet .tip {
+    position: absolute;
+    right: -8px;
+    top: -6px;
+    transform: translate(0, -100%);
+    background: #1a1714;
+    color: #fff;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(26, 23, 20, 0.25);
+    opacity: 0;
+    animation: bd-fade 0.4s var(--ease) 1.5s forwards;
+  }
+  .af .pg-wallet .tip b {
+    font-weight: 600;
+  }
+  .af .pg-wallet .kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .af .pg-wallet .kv span:first-child {
+    color: var(--ink-2);
+  }
+  .af .pg-wallet .bar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--sunken);
+    overflow: hidden;
+    display: flex;
+  }
+  .af .pg-wallet .bar i {
+    display: block;
+    height: 100%;
+    transform-origin: left;
+    animation: bd-grow 0.9s var(--ease) 0.3s both;
+  }
+  .af .pg-wallet .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 3px;
+    margin-right: 8px;
+    vertical-align: 1px;
+  }
+  .af .pg-wallet .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .af .pg-wallet .stat {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .af .pg-wallet .stat .v {
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .af .pg-wallet .spark {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin-top: 4px;
+  }
+  .af .pg-wallet .sec-h {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .af .pg-wallet .sec-h h2 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .af .pg-wallet .seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 9px;
+    background: var(--sunken);
+    box-shadow: inset 0 1px 2px rgba(26, 23, 20, 0.06);
+  }
+  .af .pg-wallet .seg a {
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .af .pg-wallet table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+  }
+  .af .pg-wallet th {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-align: left;
+    padding: 10px 22px;
+    background: var(--card-2);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .af .pg-wallet td {
+    padding: 0 22px;
+    height: 58px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .af .pg-wallet tbody tr {
+    transition: background-color 0.12s var(--ease);
+    animation: bd-rise 0.45s var(--ease) both;
+  }
+  .af .pg-wallet .who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .af .pg-wallet .ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    box-shadow: inset 0 0 0 1px rgba(26, 23, 20, 0.06);
+  }
+  .af .pg-wallet .ico svg {
+    width: 16px;
+    height: 16px;
+  }
+  .af .pg-wallet .t1 {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .af .pg-wallet .t2 {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .af .pg-wallet .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .af .pg-wallet .pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+  .af .pg-wallet .p-ok {
+    background: var(--ok-bg);
+    color: var(--ok);
+    box-shadow: inset 0 0 0 1px rgba(22, 101, 52, 0.12);
+  }
+  .af .pg-wallet .p-prog {
+    background: var(--prog-bg);
+    color: var(--prog);
+    box-shadow: inset 0 0 0 1px rgba(154, 52, 18, 0.12);
+  }
+  .af .pg-wallet .p-neu {
+    background: var(--neutral-bg);
+    color: var(--neutral);
+    box-shadow: inset 0 0 0 1px rgba(75, 69, 64, 0.12);
+  }
+  .af .pg-wallet .amt {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .af .pg-wallet .amt.plus {
+    color: var(--teal-ink);
+  }
+  @media (max-width: 1000px) {
+    .af .pg-wallet .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .af .pg-wallet .hero-r {
+      border-left: 0;
+      border-top: 1px solid var(--border);
+    }
+    .af .pg-wallet .tiles {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .af .pg-wallet .big {
+      font-size: 40px;
+      line-height: 44px;
+    }
+    .af .pg-wallet .big .cents {
+      font-size: 24px;
+    }
+    .af .pg-wallet .body {
+      padding: 20px 16px 32px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .af .pg-wallet .line {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+    .af .pg-wallet .area,
+    .af .pg-wallet .tip {
+      animation: none;
+      opacity: 1;
+    }
+    .af .pg-wallet .bar i,
+    .af .pg-wallet tbody tr {
+      animation: none;
+    }
+  }
+  .af .pg-wallet .delta {
+    background: #ecfdf3 !important;
+    color: #15803d !important;
+    border: 1px solid #bbf7d0;
+    border-radius: 7px !important;
+    height: 24px !important;
+    padding: 0 8px !important;
+    box-shadow: 0 1px 2px rgba(12, 10, 9, 0.06) !important;
+  }
+  .af .pg-wallet .tiles .card {
+    transition:
+      transform 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
+  }
+  .af .pg-wallet .tiles .card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 2px rgba(12, 10, 9, 0.05),
+      0 26px 44px -16px rgba(12, 10, 9, 0.24) !important;
+  }
+  .af .pg-wallet .hero {
+    background: linear-gradient(180deg, #fff, #fff 60%, #fcfcfb) !important;
+  }
+  .af .pg-wallet .hero-r {
+    background: linear-gradient(180deg, #fafaf9, #f6f5f3) !important;
+  }
+  .af .pg-wallet .hv .hv-l {
+    stroke: #0f766e;
+    stroke-dasharray: 3 3;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .af .pg-wallet .hv .hv-c {
+    fill: #fff;
+    stroke: #0f766e;
+    stroke-width: 2.5;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .af .pg-wallet .hv .hv-t {
+    opacity: 0;
+    transition:
+      opacity 0.15s,
+      transform 0.15s;
+    pointer-events: none;
+  }
+  .af .pg-wallet .hv .hv-t rect {
+    fill: #0c0a09;
+    filter: drop-shadow(0 8px 16px rgba(12, 10, 9, 0.25));
+  }
+  .af .pg-wallet .hv .t-a {
+    font:
+      600 13px Geist,
+      system-ui,
+      sans-serif;
+    fill: #fff;
+  }
+  .af .pg-wallet .hv .t-d {
+    font:
+      500 11px Geist,
+      system-ui,
+      sans-serif;
+    fill: #a8a29e;
+  }
+  .af .pg-wallet .hv:hover .hv-l,
+  .af .pg-wallet .hv:hover .hv-c,
+  .af .pg-wallet .hv:hover .hv-t {
+    opacity: 1;
+  }
+  .af .pg-wallet .pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bd-pulse 2s ease-out infinite;
+  }
+  .af .pg-wallet .bar {
+    height: 12px !important;
+    gap: 3px;
+    background: transparent !important;
+  }
+  .af .pg-wallet .bar i {
+    border-radius: 999px;
+  }
+  .af .pg-wallet .bar i:first-child {
+    background: linear-gradient(90deg, #5eead4, #0f766e) !important;
+    box-shadow: 0 2px 6px -1px rgba(15, 118, 110, 0.4);
+  }
+  .af .pg-wallet .bar i:last-child {
+    background: repeating-linear-gradient(135deg, #d6d3d1 0 6px, #e7e5e4 6px 12px) !important;
+  }
+  .af .pg-wallet .v {
+    font-size: 28px !important;
+    line-height: 34px !important;
+    letter-spacing: -0.04em !important;
+  }
+  .af .pg-wallet .big {
+    background: linear-gradient(180deg, #0c0a09 30%, #44403c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .af .pg-wallet .big .cents {
+    -webkit-text-fill-color: #a8a29e;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .af .pg-wallet .pulse {
+      animation: none;
+    }
+  }
+  .af .pg-wallet .top .ftip-b {
+    margin-bottom: 10px;
+  }
+}
+
+@layer components {
+  .af .pg-wallet {
+    flex: 1;
+  }
+  .af .pg-wallet .body {
+    max-width: none;
+  }
+  .af .pg-wallet .hero-l h2,
+  .af .pg-wallet .stat h2 {
+    margin: 0;
+    font: inherit;
+  }
+  .af .pg-wallet .seg a {
+    cursor: pointer;
+  }
+  .af .pg-wallet .tx-empty {
+    padding: 8px 0 20px;
+  }
+  .af .pg-wallet .pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--card-2);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .af .pg-wallet .pager .btn {
+    height: 32px;
+  }
+}
+
+@layer components {
+  /* board.css styles every span in .stat as a 13px label; values here are spans too. */
+  .af .pg-wallet .stat .v span {
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+  }
+  .af .pg-wallet .stat .v .cents {
+    color: var(--muted);
+  }
+}

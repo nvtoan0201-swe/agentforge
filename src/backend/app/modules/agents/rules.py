@@ -15,7 +15,7 @@ from app.modules.agents import errors, repository
 from app.modules.agents.config_schema import AgentConfig, empty_config
 from app.modules.agents.models import Agent, Document, DocumentChunk
 from app.modules.agents.schemas import DocumentOut, DocumentStatus, UserSummaryOut
-from app.modules.proposals.service import ProjectService, ProjectSummary
+from app.modules.proposals.service import CLOSED_PROJECT_STATUSES, ProjectService, ProjectSummary
 from app.shared.auth import CurrentUser
 from app.shared.errors import AppError, ErrorDetail
 from app.shared.storage import get_storage
@@ -51,6 +51,14 @@ def require_editable(project: ProjectSummary) -> None:
         raise errors.project_invalid_state(
             "The agent can be changed only while the project is in progress or a revision "
             "was requested."
+        )
+
+
+def require_open(project: ProjectSummary) -> None:
+    """Documents can change until the project is approved or cancelled."""
+    if project.status in CLOSED_PROJECT_STATUSES:
+        raise errors.project_invalid_state(
+            "Documents cannot be changed after the project is approved or cancelled."
         )
 
 

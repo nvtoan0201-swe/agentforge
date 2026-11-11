@@ -1,8 +1,12 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import { App } from "./app/App";
+// Styles first: they fix the cascade layer order before any page stylesheet loads.
 import "./styles/globals.css";
+import "./styles/board.css";
+import "./styles/board-app.css";
+
+import { App } from "./app/App";
 
 const root = document.getElementById("root");
 if (!root) {

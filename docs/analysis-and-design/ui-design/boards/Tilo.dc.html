@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mascot — states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+.af{--bg:#fafaf9;--card:#fff;--sunken:#f5f5f4;--border:#e7e5e4;--border-strong:#d6d3d1;--ink:#0c0a09;--ink-2:#44403c;--muted:#716a64;--forge:#c2410c;--teal:#0f766e;--ease:cubic-bezier(.2,.7,.2,1);font-family:Geist,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(12,10,9,.02),0 1px 2px rgba(12,10,9,.05),0 4px 8px -2px rgba(12,10,9,.05),0 16px 32px -12px rgba(12,10,9,.12)}
+.stage{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:48px;padding:48px;min-height:400px;background-color:#fff;background-image:radial-gradient(circle at 1px 1px,#e7e5e4 1px,transparent 0);background-size:20px 20px}
+.glow{position:absolute;width:420px;height:420px;border-radius:999px;background:radial-gradient(closest-side,rgba(194,65,12,.10),transparent);left:50%;top:50%;transform:translate(-75%,-50%);pointer-events:none}
+.say{position:relative;max-width:340px;background:#0c0a09;color:#fafaf9;border-radius:16px 16px 16px 4px;padding:16px 18px;font-size:17px;line-height:25px;letter-spacing:-.01em;box-shadow:0 12px 32px -8px rgba(12,10,9,.4);animation:pop .35s var(--ease) both}
+.say small{display:block;font-size:12px;color:#a8a29e;margin-top:6px;letter-spacing:0}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:12px;background:var(--sunken);border:1px solid var(--border)}
+.seg button{height:34px;padding:0 14px;border-radius:9px;border:0;background:transparent;font:500 13px/16px Geist,system-ui,sans-serif;color:var(--muted);cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(12,10,9,.1),0 0 0 1px rgba(12,10,9,.04)}
+.seg button:focus-visible{outline:2px solid var(--forge);outline-offset:2px}
+.mini{padding:20px;display:flex;flex-direction:column;gap:14px;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.mini:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(12,10,9,.05),0 24px 40px -16px rgba(12,10,9,.22)}
+.mini .pad{height:136px;border-radius:12px;background:#fafaf9;border:1px solid var(--border);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.mini b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.mini span{font-size:13px;color:var(--muted);line-height:19px}
+.fox{display:inline-block;position:relative;height:calc(var(--fh) * 1.17);width:var(--fh);vertical-align:bottom;line-height:0}
+.fox .fx{position:absolute;left:50%;bottom:0;width:auto;max-width:none;opacity:0;transform:translateX(-50%) translateY(6%) scale(.96);transform-origin:50% 100%;transition:opacity .2s cubic-bezier(.2,.7,.2,1),transform .32s cubic-bezier(.2,.7,.2,1);pointer-events:none;user-select:none}
+.fox.s-idle .fx-idle,.fox.s-thinking .fx-thinking,.fox.s-building .fx-building,.fox.s-waiting .fx-waiting,.fox.s-happy .fx-happy,.fox.s-oops .fx-oops,.fox.s-sleeping .fx-sleeping{opacity:1;transform:translateX(-50%);animation:fx-bob 3.2s ease-in-out infinite}
+.fox.s-thinking .fx-thinking{animation-name:fx-tilt;animation-duration:3.6s}
+.fox.s-building .fx-building{animation-name:fx-work;animation-duration:.9s}
+.fox.s-waiting .fx-waiting{animation-name:fx-sway;animation-duration:4s}
+.fox.s-happy .fx-happy{animation-name:fx-hop;animation-duration:1.05s;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+.fox.s-oops .fx-oops{animation-name:fx-shiver;animation-duration:2.8s}
+.fox.s-sleeping .fx-sleeping{animation-name:fx-breathe;animation-duration:4s}
+@keyframes fx-bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3%)}}
+@keyframes fx-tilt{0%,100%{transform:translateX(-50%) rotate(-1.5deg)}50%{transform:translateX(-50%) rotate(1.5deg)}}
+@keyframes fx-work{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) translateY(.6%) scale(1.01,.99)}}
+@keyframes fx-sway{0%,100%{transform:translateX(-50%) rotate(-1.2deg)}50%{transform:translateX(-50%) rotate(1.2deg)}}
+@keyframes fx-hop{0%{transform:translateX(-50%) scale(1.04,.96)}18%{transform:translateX(-50%) translateY(-2%) scale(.98,1.03)}45%{transform:translateX(-50%) translateY(-9%) scale(.99,1.01)}75%{transform:translateX(-50%) translateY(-1%)}88%,100%{transform:translateX(-50%) scale(1.04,.96)}}
+@keyframes fx-shiver{0%,72%,100%{transform:translateX(-50%)}78%{transform:translateX(-51.5%)}84%{transform:translateX(-48.5%)}90%{transform:translateX(-51%)}96%{transform:translateX(-49.5%)}}
+@keyframes fx-breathe{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) scale(1.02,.975)}}
+@media (prefers-reduced-motion:reduce){.fox .fx{animation:none !important;transition:opacity .2s linear}}
+
+</style>
+</helmet>
+<div class="af" style="width: 1440px; min-height: 1060px; box-sizing: border-box; padding: 56px 64px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div>
+<div style="font-size: 14px; font-weight: 500; color: var(--forge)">Mascot</div>
+<h1 style="margin: 8px 0 0; font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -.04em">Meet the fox. <span style="color: var(--muted)">It shows how your agent is doing.</span></h1>
+</div>
+<p style="margin: 0; max-width: 380px; font-size: 14px; line-height: 21px; color: var(--muted)">One character, seven moods, one per stage of a project. The fox appears in empty states, while the AI works, and at the moments that matter, never next to error amounts.</p>
+</div>
+
+<section class="card stage" aria-label="Mascot preview">
+<div class="glow"></div>
+<span class="fox s-{{cur.id}}" style="--fh: 276px; position: relative" role="img" aria-label="AgentForge fox"><img class="fx fx-idle" src="./mascot/fox-idle.png" alt="" style="height: 262px"><img class="fx fx-thinking" src="./mascot/fox-thinking.png" alt="" style="height: 276px"><img class="fx fx-building" src="./mascot/fox-building.png" alt="" style="height: 253px"><img class="fx fx-waiting" src="./mascot/fox-waiting.png" alt="" style="height: 283px"><img class="fx fx-happy" src="./mascot/fox-happy.png" alt="" style="height: 322px"><img class="fx fx-oops" src="./mascot/fox-oops.png" alt="" style="height: 268px"><img class="fx fx-sleeping" src="./mascot/fox-sleeping.png" alt="" style="height: 248px"></span>
+<div style="position: relative; display: flex; flex-direction: column; gap: 18px">
+<div class="say">{{cur.say}}<small>{{cur.where}}</small></div>
+<div class="seg" role="group" aria-label="Choose a mood">
+<sc-for list="{{states}}" as="st" hint-placeholder-count="7"><button type="button" class="{{st.cls}}" aria-pressed="{{st.pressed}}" onClick="{{st.pick}}">{{st.name}}</button></sc-for>
+</div>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px">
+<sc-for list="{{states}}" as="st" hint-placeholder-count="7">
+<article class="card mini">
+<div class="pad"><span class="fox s-{{st.id}}" style="--fh: 101px" role="img" aria-label="AgentForge fox"><img class="fx fx-idle" src="./mascot/fox-idle.png" alt="" style="height: 96px"><img class="fx fx-thinking" src="./mascot/fox-thinking.png" alt="" style="height: 101px"><img class="fx fx-building" src="./mascot/fox-building.png" alt="" style="height: 92px"><img class="fx fx-waiting" src="./mascot/fox-waiting.png" alt="" style="height: 104px"><img class="fx fx-happy" src="./mascot/fox-happy.png" alt="" style="height: 118px"><img class="fx fx-oops" src="./mascot/fox-oops.png" alt="" style="height: 98px"><img class="fx fx-sleeping" src="./mascot/fox-sleeping.png" alt="" style="height: 91px"></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><b>{{st.name}}</b><span>{{st.where}}</span></div>
+</article>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cur: 'idle' }; }
+  renderVals() {
+    const list = [
+      { id: 'idle', name: 'Ready', say: 'Hi! Tell me what your customers usually ask.', where: 'Landing, empty states' },
+      { id: 'thinking', name: 'Thinking', say: 'Reading your notes and drafting the brief…', where: 'AI writing the brief, agent typing' },
+      { id: 'building', name: 'Building', say: 'Minh is building me. Version 3 lands tomorrow.', where: 'Project in progress' },
+      { id: 'waiting', name: 'Waiting', say: 'Version 3 is ready. Ask me anything your customers would.', where: 'Ready for your review' },
+      { id: 'happy', name: 'Live', say: 'Paid and live. I’m answering your customers now.', where: 'Payment sent, agent live' },
+      { id: 'oops', name: 'Oops', say: 'That file didn’t work. Try a PDF under 10 MB.', where: 'Upload or connection problems' },
+      { id: 'sleeping', name: 'Paused', say: 'Paused for now. Visitors see a short “back soon” note.', where: 'Agent paused by the owner' }
+    ];
+    const cur = list.find(s => s.id === this.state.cur) || list[0];
+    return {
+      cur,
+      states: list.map(s => ({ ...s, cls: s.id === cur.id ? 'on' : '', pressed: s.id === cur.id ? 'true' : 'false', pick: () => this.setState({ cur: s.id }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

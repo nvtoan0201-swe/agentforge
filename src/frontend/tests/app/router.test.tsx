@@ -15,11 +15,18 @@ import { API, server } from "../msw/server";
 /** Menu entries whose module is implemented and no longer renders PlaceholderPage. */
 const IMPLEMENTED_PAGES: Record<string, string> = {
   "/requests": "My requests",
-  "/requests/new": "Describe your need",
+  "/projects": "Projects",
+  "/proposals": "My proposals",
+  "/requests/new": "New request",
   "/skills": "Skill library",
   "/wallet": "Wallet",
   "/account": "Account settings",
   "/builder/profile": "My builder profile",
+  "/admin/builders": "Builder approvals",
+  "/admin/users": "Users",
+  "/admin/transactions": "Transactions",
+  "/admin/reports": "Reports",
+  "/admin/templates": "Agent templates",
 };
 
 function renderAt(path: string, user: SessionUser) {
@@ -33,6 +40,18 @@ function renderAt(path: string, user: SessionUser) {
         { error: { code: "NOT_FOUND", message: "Not found.", details: [], traceId: "t" } },
         { status: 404 },
       ),
+    ),
+    http.get(`${API}/api/v1/projects`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
+    ),
+    http.get(`${API}/api/v1/proposals/mine`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
     ),
     http.get(`${API}/api/v1/skills`, () => HttpResponse.json({ data: [] })),
     http.get(`${API}/api/v1/wallet`, () =>
@@ -50,6 +69,31 @@ function renderAt(path: string, user: SessionUser) {
         meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
       }),
     ),
+    http.get(`${API}/api/v1/admin/builders`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
+    ),
+    http.get(`${API}/api/v1/admin/users`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
+    ),
+    http.get(`${API}/api/v1/admin/transactions`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
+    ),
+    http.get(`${API}/api/v1/admin/reports`, () =>
+      HttpResponse.json({
+        data: [],
+        meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+      }),
+    ),
+    http.get(`${API}/api/v1/templates`, () => HttpResponse.json({ data: [] })),
   );
   const router = createMemoryRouter(buildRoutes(), { initialEntries: [path] });
   const queryClient = new QueryClient({
@@ -75,33 +119,26 @@ describe("app router", () => {
   it("shows the client menu", async () => {
     renderAt("/projects", makeUser("CLIENT"));
 
-    expect(await menuLabels()).toEqual([
-      "Projects",
-      "My requests",
-      "New request",
-      "Wallet",
-      "Account",
-    ]);
+    expect(await menuLabels()).toEqual(["My requests", "Projects", "Wallet"]);
   });
 
   it("hides approval-only entries from a pending builder", async () => {
     renderAt("/projects", makeUser("BUILDER", { builderApprovalStatus: "PENDING" }));
 
     const labels = await menuLabels();
-    expect(labels).not.toContain("Browse requests");
-    expect(labels).toContain("Builder profile");
+    expect(labels).not.toContain("Find work");
+    expect(labels).toContain("My proposals");
   });
 
   it("shows the admin menu", async () => {
     renderAt("/admin/builders", makeUser("ADMIN"));
 
     expect(await menuLabels()).toEqual([
-      "Builder approvals",
+      "Builders",
       "Users",
       "Reports",
       "Templates",
       "Transactions",
-      "Account",
     ]);
   });
 
@@ -112,8 +149,10 @@ describe("app router", () => {
       renderAt(item.to, makeUser(role));
       const heading =
         item.to === "/requests" && role === "BUILDER"
-          ? "Browse requests"
-          : IMPLEMENTED_PAGES[item.to];
+          ? "Find work"
+          : item.to === "/wallet" && role === "BUILDER"
+            ? "Earnings"
+            : IMPLEMENTED_PAGES[item.to];
       if (heading) {
         expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
       } else {

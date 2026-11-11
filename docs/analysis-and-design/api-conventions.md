@@ -129,7 +129,6 @@ Each module uses its own prefix. A new code is added to this table in the same p
 | Module | HTTP | Code | Meaning |
 |---|---|---|---|
 | accounts | 401 | `AUTH_INVALID_CREDENTIALS` | Wrong email or password |
-| accounts | 423 | `AUTH_ACCOUNT_LOCKED` | Correct credentials were supplied but the account is locked after too many failed sign-ins |
 | accounts | 401 | `AUTH_REFRESH_INVALID` | Refresh token missing, expired, revoked or reused |
 | accounts | 400 | `AUTH_RESET_TOKEN_INVALID` | Password reset token is wrong, used or expired |
 | accounts | 409 | `AUTH_EMAIL_TAKEN` | Email is already registered |
@@ -178,7 +177,7 @@ The shared API client handles errors the same way on every screen:
 | `VALIDATION_FAILED` | Show each `details` item under its form field. |
 | `USER_BLOCKED` | Sign out and show the message. |
 | `NOT_FOUND` | Show the "not found" page. |
-| Any other code | Show `message` in a toast. Modules may handle specific codes themselves (for example, offering a top-up link on `WALLET_INSUFFICIENT_BALANCE`). |
+| Any other code | The screen shows `message` where the work failed: next to the action for a mutation (form error or alert), in `ErrorState` or the `List` error for a query. Only a background query whose screen has no place for the error sets `meta: TOAST_ON_ERROR` and is shown in a toast. Modules may handle specific codes themselves (for example, offering a top-up link on `WALLET_INSUFFICIENT_BALANCE`). |
 
 ## 7. Rate Limits
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn

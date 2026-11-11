@@ -94,6 +94,24 @@ def get_document(db: Session, document_id: UUID) -> Document | None:
     return db.get(Document, document_id)
 
 
+def claim_document(db: Session, document_id: UUID) -> Document | None:
+    """Lock the row for processing; None when it is missing or another session is processing it."""
+    statement = (
+        select(Document)
+        .where(Document.id == document_id)
+        .with_for_update(skip_locked=True)
+        .execution_options(populate_existing=True)
+    )
+    return db.scalar(statement)
+
+
+def processing_document_ids(db: Session) -> list[UUID]:
+    statement = (
+        select(Document.id).where(Document.status == "PROCESSING").order_by(Document.created_at)
+    )
+    return list(db.scalars(statement))
+
+
 def list_project_documents(db: Session, project_id: UUID) -> list[Document]:
     statement = (
         select(Document)

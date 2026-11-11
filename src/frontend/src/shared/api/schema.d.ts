@@ -35,7 +35,7 @@ export interface paths {
         put?: never;
         /**
          * Sign in with email and password
-         * @description Wrong credentials or an unknown email always return AUTH_INVALID_CREDENTIALS. AUTH_ACCOUNT_LOCKED is returned only when a correct password is supplied for a locked account; USER_BLOCKED likewise requires correct credentials. Errors: VALIDATION_FAILED, AUTH_INVALID_CREDENTIALS, AUTH_ACCOUNT_LOCKED, USER_BLOCKED, RATE_LIMITED.
+         * @description Wrong credentials, an unknown email and any attempt on a locked account (even with the correct password) return AUTH_INVALID_CREDENTIALS. USER_BLOCKED requires correct credentials on an unlocked account. Errors: VALIDATION_FAILED, AUTH_INVALID_CREDENTIALS, USER_BLOCKED, RATE_LIMITED.
          */
         post: operations["login"];
         delete?: never;
@@ -612,7 +612,7 @@ export interface paths {
         put?: never;
         /**
          * Upload a document (PDF, DOCX, TXT, MD; at most 10 MB; at most 20 per project)
-         * @description Members. Processing continues in the background (status PROCESSING). Errors: FILE_TOO_LARGE, UNSUPPORTED_FILE_TYPE, AGENT_DOCUMENT_LIMIT.
+         * @description Members, until the project is APPROVED or CANCELLED. Processing continues in the background (status PROCESSING). Errors: FILE_TOO_LARGE, UNSUPPORTED_FILE_TYPE, AGENT_DOCUMENT_LIMIT, PROJECT_INVALID_STATE.
          */
         post: operations["uploadProjectDocument"];
         delete?: never;
@@ -636,7 +636,7 @@ export interface paths {
         post?: never;
         /**
          * Remove a document from the project and from the draft
-         * @description Builder member, or the client for documents they uploaded. Submitted versions keep the file (soft delete).
+         * @description Builder member, or the client for documents they uploaded, until the project is APPROVED or CANCELLED. Submitted versions keep the file (soft delete). Errors: PROJECT_INVALID_STATE.
          */
         delete: operations["deleteProjectDocument"];
         options?: never;
@@ -656,7 +656,7 @@ export interface paths {
         put?: never;
         /**
          * Save a skill from a project draft into the library (documents are copied)
-         * @description Builder member of the project. Errors: SKILL_NAME_TAKEN, NOT_FOUND (skill key not in draft).
+         * @description Builder member of the project. Errors: SKILL_NAME_TAKEN, NOT_FOUND (skill key not in draft), AGENT_DOCUMENT_NOT_READY (a document of the skill is still processing, failed or removed).
          */
         post: operations["saveSkillToLibrary"];
         delete?: never;
@@ -1875,15 +1875,6 @@ export interface components {
                 "application/json": components["schemas"]["ErrorResponse"];
             };
         };
-        /** @description AUTH_ACCOUNT_LOCKED */
-        Locked: {
-            headers: {
-                [name: string]: unknown;
-            };
-            content: {
-                "application/json": components["schemas"]["ErrorResponse"];
-            };
-        };
         /** @description FILE_TOO_LARGE */
         PayloadTooLarge: {
             headers: {
@@ -2008,7 +1999,6 @@ export interface operations {
             400: components["responses"]["BadRequest"];
             401: components["responses"]["Unauthorized"];
             403: components["responses"]["Forbidden"];
-            423: components["responses"]["Locked"];
             429: components["responses"]["TooManyRequests"];
         };
     };
@@ -2967,6 +2957,7 @@ export interface operations {
                 content?: never;
             };
             404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
         };
     };
     listLibrarySkills: {

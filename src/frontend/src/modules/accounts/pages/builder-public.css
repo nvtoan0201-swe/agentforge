@@ -1,0 +1,15 @@
+/* BuilderPublic screen styles, from the "BuilderPublic" design board. Scoped under .af .pg-builderpublic (set on the page). */
+
+@layer components {
+  .af .pg-builderpublic .hero2 {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 26px 28px;
+    border-radius: 22px;
+    background:
+      radial-gradient(500px 220px at 0% 0%, rgba(255, 122, 46, 0.16), transparent 70%),
+      radial-gradient(500px 220px at 100% 100%, rgba(20, 184, 166, 0.12), transparent 70%), #fff;
+    border: 1px solid #ece9e4;
+  }
+}

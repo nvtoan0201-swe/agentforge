@@ -23,7 +23,7 @@ This plan covers proposal rules, project ownership, state transitions, events an
 Each concurrency case allocates its own request and wallets so cases can run independently. Seed aliases are resolved through helpers rather than literal UUIDs.
 
 ## Test Cases
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 | ID | Level | Given | When | Then |
 |---|---|---|---|---|
@@ -62,3 +62,5 @@ Each concurrency case allocates its own request and wallets so cases can run ind
 | TC-005-033 | Concurrency | A builder submits a proposal while the client cancels the same published request | Both operations lock the request row and run concurrently | If submit commits first, cancellation rejects the proposal; if cancellation commits first, proposal creation fails with `REQUEST_NOT_PUBLISHED` |
 | TC-005-034 | Unit | Project is `DISPUTED` with `status_before_dispute = IN_PROGRESS` and no agent version | Admin chooses `RELEASE` | Response is `PROJECT_INVALID_STATE`; project, escrow and wallet remain unchanged |
 | TC-005-035 | Unit/Integration | Project is `DISPUTED` with `status_before_dispute = REVISION_REQUESTED` and a latest `CHANGES_REQUESTED` version | Admin chooses `RELEASE` | Escrow is released; project and latest version become `APPROVED`; approval events create the deployment |
+| TC-005-036 | Unit/Integration | A project has zero or more committed submissions | Submit, request changes, resubmit, approve or resolve a dispute; also retry or fail a submission | `latestVersionNo` starts at zero, increases only on each successful submission and agrees with the agent version number; an invalid or rolled-back submission does not increment it; requesting changes and resolving disputes preserve it |
+| TC-005-037 | API | A published request | A builder submits a proposal, withdraws it, then another proposal is selected | `proposalCount` follows each submission and withdrawal; after selection the request is `ASSIGNED` and the selected builder can still open it |

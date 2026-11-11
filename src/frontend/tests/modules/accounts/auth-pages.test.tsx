@@ -49,13 +49,8 @@ describe("authentication pages and session lifecycle (TC-002-020, TC-002-021)", 
       {
         code: "AUTH_INVALID_CREDENTIALS",
         status: 401,
-        expected: "Invalid email or password.",
-      },
-      {
-        code: "AUTH_ACCOUNT_LOCKED",
-        status: 423,
         expected:
-          "Too many failed sign-in attempts. Please wait 15 minutes or reset your password.",
+          "Invalid email or password. After five failed attempts, sign-in is paused for 15 minutes.",
       },
       {
         code: "USER_BLOCKED",
@@ -85,6 +80,14 @@ describe("authentication pages and session lifecycle (TC-002-020, TC-002-021)", 
       expect(await screen.findByRole("alert")).toHaveTextContent(item.expected);
     }
 
+    server.use(
+      http.get(`${API}/api/v1/projects`, () =>
+        HttpResponse.json({
+          data: [],
+          meta: { page: 1, pageSize: 20, totalItems: 0, totalPages: 0 },
+        }),
+      ),
+    );
     // Now allow sign-in to succeed and confirm localStorage / sessionStorage stay completely empty.
     window.localStorage.clear();
     window.sessionStorage.clear();
@@ -94,9 +97,7 @@ describe("authentication pages and session lifecycle (TC-002-020, TC-002-021)", 
       ),
     );
     await user.click(screen.getByRole("button", { name: "Sign in" }));
-    expect(
-      await screen.findByRole("heading", { level: 1, name: "My projects" }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Projects" })).toBeInTheDocument();
     expect(window.localStorage.length).toBe(0);
     expect(window.sessionStorage.length).toBe(0);
   });
@@ -163,7 +164,7 @@ describe("authentication pages and session lifecycle (TC-002-020, TC-002-021)", 
     );
 
     const { router } = renderAppAt("/forgot-password");
-    await screen.findByRole("heading", { level: 1, name: "Forgot password" });
+    await screen.findByRole("heading", { level: 1, name: "Forgot your password?" });
 
     await user.type(screen.getByLabelText("Email"), "unknown@example.com");
     await user.click(screen.getByRole("button", { name: "Send reset link" }));

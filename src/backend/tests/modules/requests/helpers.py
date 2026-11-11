@@ -12,7 +12,7 @@ from uuid import UUID, uuid4
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.modules.accounts.service import STUB_CLIENT_ID
+from app.modules.accounts.service import STUB_BUILDER_ID, STUB_CLIENT_ID
 from app.modules.requests.models import Request
 from app.shared.db import session_scope
 
@@ -60,6 +60,7 @@ def build_request(
     budget_cents: int | None = None,
     deadline: date | None = None,
     published_at: datetime | None = None,
+    assigned_builder_id: UUID | None = None,
 ) -> Request:
     complete = status in ("PUBLISHED", "ASSIGNED")
     return Request(
@@ -72,6 +73,9 @@ def build_request(
         budget_cents=budget_cents if budget_cents is not None else (150_000 if complete else None),
         deadline=deadline if deadline is not None else (future_deadline() if complete else None),
         status=status,
+        assigned_builder_id=(
+            (assigned_builder_id or STUB_BUILDER_ID) if status == "ASSIGNED" else None
+        ),
         published_at=(
             published_at if published_at is not None else (datetime.now(UTC) if complete else None)
         ),

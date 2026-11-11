@@ -49,7 +49,11 @@ describe("ProjectDocumentsPage", () => {
     expect(await screen.findByText("Document uploaded")).toBeInTheDocument();
     expect(uploads).toBe(1);
     expect(contentType).toMatch(/^multipart\/form-data; boundary=/);
-    const row = (await screen.findByText("hours.txt")).closest("tr");
+    const row = (
+      await within(await screen.findByRole("list", { name: "Project documents" })).findByText(
+        "hours.txt",
+      )
+    ).closest("li");
     if (!row) throw new Error("the file is not in the table");
     await waitFor(() => expect(within(row).getByText("Ready")).toBeInTheDocument(), {
       timeout: 5000,

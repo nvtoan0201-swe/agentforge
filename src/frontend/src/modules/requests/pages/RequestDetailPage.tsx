@@ -1,31 +1,40 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { CalendarDays, FilePlus2, Pencil, Send, Users, Wallet } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useParams } from "react-router";
 
-import { isApiError } from "@/shared/api/errors";
+import { isApiError, traceIdOf } from "@/shared/api/errors";
 import { useAuth } from "@/shared/auth/AuthProvider";
-import { formatDate, formatDateTime } from "@/shared/lib/dates";
+import { formatShortDate } from "@/shared/lib/dates";
 import { applyServerErrors } from "@/shared/lib/forms";
 import {
   Button,
-  Card,
   ConfirmDialog,
-  Detail,
-  DetailSection,
   EmptyState,
   ErrorState,
+  FactPill,
   Form,
   FormError,
   FormSection,
-  MoneyText,
   Page,
-  PageHeader,
+  ScreenHeader,
   Spinner,
+  StatusPill,
+  Tip,
+  dollars,
+  shortNameOf,
   toast,
+  Avatar,
 } from "@/shared/ui";
 
-import { useCancelRequest, usePublishRequest, useRequest, useUpdateRequest } from "../api";
+import {
+  useCancelRequest,
+  usePublishRequest,
+  useRequest,
+  useRequestProposals,
+  useUpdateRequest,
+} from "../api";
 import { RequestBriefFields } from "../components/RequestBriefFields";
 import {
   briefFormSchema,
@@ -35,6 +44,7 @@ import {
   EMPTY_BRIEF,
   type BriefFormValues,
 } from "../schemas";
+import "./request-detail.css";
 
 export function RequestDetailPage() {
   const { id = "" } = useParams<{ id: string }>();
@@ -58,6 +68,11 @@ export function RequestDetailPage() {
   });
 
   const request = query.data;
+  const isOwnerEarly = user?.role === "CLIENT" && request?.client.id === user.id;
+  const proposals = useRequestProposals(
+    id,
+    Boolean(request && isOwnerEarly && request.status !== "DRAFT" && request.proposalCount > 0),
+  );
   if (query.isPending) {
     return (
       <Page>
@@ -77,7 +92,7 @@ export function RequestDetailPage() {
               ? "This request does not exist, or you do not have access to it."
               : "Check your connection and try again."
           }
-          traceId={isApiError(query.error) ? (query.error.traceId ?? undefined) : undefined}
+          traceId={traceIdOf(query.error)}
           onRetry={() => void query.refetch()}
         />
       </Page>
@@ -89,6 +104,7 @@ export function RequestDetailPage() {
   const canEdit = isOwner && request.status === "DRAFT";
   const canPublish = canEdit;
   const canCancel = isOwner && (request.status === "DRAFT" || request.status === "PUBLISHED");
+  const canCompare = (isOwner || user?.role === "ADMIN") && request.status !== "DRAFT";
 
   function startEditing() {
     if (!request) return;
@@ -138,42 +154,104 @@ export function RequestDetailPage() {
 
   const pending = publish.isPending || cancel.isPending || update.isPending;
 
+  const title = request.title ?? "Draft request";
+  const STATUS_WORDS = {
+    DRAFT: "Draft",
+    PUBLISHED: "Published",
+    ASSIGNED: "Builder hired",
+    CANCELLED: "Cancelled",
+  } as const;
+
   return (
     <Page>
-      <PageHeader
-        title={request.title ?? "Draft request"}
-        description={`Posted by ${request.client.displayName}`}
-        status={request.status}
-        breadcrumb={[
-          <Link key="requests" to="/requests">
-            {isBuilder ? "Browse requests" : "My requests"}
-          </Link>,
-          request.title ?? "Draft request",
-        ]}
+      <ScreenHeader
+        above={
+          <nav aria-label="Breadcrumb" className="crumb2">
+            <Link to="/requests">{isBuilder ? "Find work" : "My requests"}</Link>
+            <span aria-hidden>/</span>
+            <b aria-current="page">{title}</b>
+          </nav>
+        }
+        title={title}
+        facts={
+          <>
+            <StatusPill status={request.status}>{STATUS_WORDS[request.status]}</StatusPill>
+            {request.deadline && (
+              <FactPill icon={CalendarDays}>Due {formatShortDate(request.deadline)}</FactPill>
+            )}
+            {request.budgetCents !== null && (
+              <FactPill icon={Wallet}>{dollars(request.budgetCents)} budget</FactPill>
+            )}
+            {!isOwner && <FactPill icon={Users}>{request.client.displayName}</FactPill>}
+          </>
+        }
+        tip={
+          request.status === "PUBLISHED" && isOwner ? (
+            request.proposalCount > 0 ? (
+              <Tip mood="happy">
+                <b>
+                  {request.proposalCount} {request.proposalCount === 1 ? "builder" : "builders"}
+                </b>{" "}
+                sent a proposal. Compare them side by side.
+              </Tip>
+            ) : (
+              <Tip mood="waiting">
+                Builders usually reply <b>within a day</b>.
+              </Tip>
+            )
+          ) : request.status === "DRAFT" && isOwner ? (
+            <Tip mood="idle">
+              Set a <b>budget and a deadline</b>, then publish.
+            </Tip>
+          ) : undefined
+        }
         actions={
           <>
             {canEdit && (
-              <Button
-                variant="secondary"
+              <button
+                type="button"
+                className="btn btn-sec"
                 onClick={editing ? () => setEditing(false) : startEditing}
               >
-                {editing ? "Stop editing" : "Edit draft"}
-              </Button>
-            )}
-            {canPublish && !editing && (
-              <Button disabled={pending} onClick={publishRequest}>
-                Publish request
-              </Button>
+                <Pencil aria-hidden width={15} height={15} />
+                {editing ? "Stop editing" : "Edit brief"}
+              </button>
             )}
             {canCancel && (
-              <Button variant="danger" disabled={pending} onClick={() => setCancelOpen(true)}>
+              <button
+                type="button"
+                className="btn btn-sec"
+                disabled={pending}
+                onClick={() => setCancelOpen(true)}
+              >
                 Cancel request
-              </Button>
+              </button>
+            )}
+            {canPublish && !editing && (
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={pending}
+                onClick={publishRequest}
+              >
+                <Send aria-hidden width={15} height={15} />
+                Publish request
+              </button>
             )}
             {isBuilder && request.status === "PUBLISHED" && (
-              <Button asChild>
-                <Link to={`/requests/${request.id}/propose`}>Send proposal</Link>
-              </Button>
+              <Link className="btn btn-primary" to={`/requests/${request.id}/propose`}>
+                <FilePlus2 aria-hidden width={15} height={15} />
+                Send proposal
+              </Link>
+            )}
+            {canCompare && (
+              <Link
+                className={request.status === "PUBLISHED" ? "btn btn-primary" : "btn btn-sec"}
+                to={`/requests/${request.id}/proposals`}
+              >
+                <Users aria-hidden width={15} height={15} />
+                Compare proposals
+              </Link>
             )}
           </>
         }
@@ -203,91 +281,163 @@ export function RequestDetailPage() {
           </FormSection>
         </Form>
       ) : (
-        <Detail
-          facts={[
-            {
-              label: "Budget",
-              value:
-                request.budgetCents !== null ? (
-                  <MoneyText cents={request.budgetCents} />
-                ) : (
-                  "Not set"
-                ),
-            },
-            {
-              label: "Deadline",
-              value: request.deadline ? formatDate(request.deadline) : "Not set",
-            },
-            { label: "Proposals", value: request.proposalCount },
-            {
-              label: "Published",
-              value: request.publishedAt ? formatDateTime(request.publishedAt) : "Not published",
-            },
-            { label: "Created", value: formatDateTime(request.createdAt) },
-          ]}
-          aside={
-            <Card title="Next step">
-              {request.status === "DRAFT" && isOwner && (
-                <p className="text-body text-ink-muted">
-                  Review the brief, set a budget and a deadline, then publish the request so
-                  builders can send proposals.
-                </p>
-              )}
-              {request.status === "PUBLISHED" && isOwner && (
-                <p className="text-body text-ink-muted">
-                  Builders can now read this brief and send proposals. Compare them when they
-                  arrive.
-                </p>
-              )}
-              {isBuilder && request.status === "PUBLISHED" && (
-                <p className="text-body text-ink-muted">
-                  This request fits your skills? Send a proposal with your price and estimated
-                  delivery time.
-                </p>
-              )}
-              {request.status === "ASSIGNED" && (
-                <p className="text-body text-ink-muted">
-                  A builder has been selected and is working on this request.
-                </p>
-              )}
-              {request.status === "CANCELLED" && (
-                <p className="text-body text-ink-muted">This request is closed.</p>
-              )}
-            </Card>
-          }
-        >
-          <DetailSection title="Your need">
-            <p className="whitespace-pre-wrap text-body text-ink">{request.description}</p>
-          </DetailSection>
-
-          <DetailSection title="Follow-up questions">
-            <ol className="flex flex-col gap-3">
-              {request.followUp.map((item, index) => (
-                <li key={`${item.question}-${index}`} className="flex flex-col gap-1">
-                  <p className="text-body font-medium text-ink">{item.question}</p>
-                  <p className="text-body text-ink-muted">{item.answer ?? "Not answered yet."}</p>
-                </li>
-              ))}
-            </ol>
-          </DetailSection>
-
-          <DetailSection title="Project brief">
+        <div className="g2">
+          <section
+            className="card pad"
+            style={{ display: "flex", flexDirection: "column", gap: 4 }}
+            aria-label="Brief"
+          >
+            <h2 className="st-t" style={{ marginBottom: 8 }}>
+              Brief
+            </h2>
             {request.brief ? (
-              <div className="flex flex-col gap-4">
-                <BriefText title="Goal" text={request.brief.goal} />
-                <BriefText title="Scope" text={request.brief.scope} />
-                <BriefList title="Documents to prepare" items={request.brief.requiredDocuments} />
-                <BriefList title="Sample questions" items={request.brief.sampleQuestions} />
-                <BriefList title="Out of scope" items={request.brief.outOfScope} />
-              </div>
+              <>
+                <div
+                  className="kv"
+                  style={{ flexDirection: "column", alignItems: "flex-start", gap: 6 }}
+                >
+                  <span>Goal</span>
+                  <b style={{ fontWeight: 500, fontSize: 15 }}>{request.brief.goal}</b>
+                </div>
+                <div
+                  className="kv"
+                  style={{ flexDirection: "column", alignItems: "flex-start", gap: 6 }}
+                >
+                  <span>Scope</span>
+                  <b style={{ fontWeight: 500, fontSize: 15, whiteSpace: "pre-wrap" }}>
+                    {request.brief.scope}
+                  </b>
+                </div>
+                {request.brief.requiredDocuments.length > 0 && (
+                  <div
+                    className="kv"
+                    style={{ flexDirection: "column", alignItems: "flex-start", gap: 8 }}
+                  >
+                    <span>Documents to prepare</span>
+                    <div className="rd-chips">
+                      {request.brief.requiredDocuments.map((d) => (
+                        <span key={d} className="opt2">
+                          {d}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {request.brief.sampleQuestions.length > 0 && (
+                  <div
+                    className="kv"
+                    style={{ flexDirection: "column", alignItems: "flex-start", gap: 8 }}
+                  >
+                    <span>Customers ask</span>
+                    <div className="rd-asks">
+                      {request.brief.sampleQuestions.map((q) => (
+                        <span key={q} className="bub a">
+                          {q}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {request.brief.outOfScope.length > 0 && (
+                  <div
+                    className="kv"
+                    style={{ flexDirection: "column", alignItems: "flex-start", gap: 8 }}
+                  >
+                    <span>Not included</span>
+                    <div className="rd-chips">
+                      {request.brief.outOfScope.map((d) => (
+                        <span key={d} className="opt2">
+                          {d}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
             ) : (
               <EmptyState
                 title="No brief yet"
-                description="Answer the follow-up questions in the wizard to generate the brief."
+                description="Answer the follow-up questions to generate the brief."
               />
             )}
-          </DetailSection>
-        </Detail>
+            <div
+              className="kv"
+              style={{ flexDirection: "column", alignItems: "flex-start", gap: 10 }}
+            >
+              <span>What {isOwner ? "you" : "the client"} said</span>
+              <p style={{ margin: 0, fontSize: 15, lineHeight: "22px", whiteSpace: "pre-wrap" }}>
+                {request.description}
+              </p>
+              {request.followUp.map((item, index) => (
+                <div key={`${item.question}-${index}`} className="rd-qa">
+                  <b>{item.question}</b>
+                  <span style={{ color: "#57534e" }}>{item.answer ?? "Not answered yet."}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {isOwner && request.status !== "DRAFT" && (
+              <section className="card" style={{ overflow: "hidden" }} aria-label="Proposals">
+                <div
+                  className="pad"
+                  style={{ paddingBottom: 8, display: "flex", alignItems: "center" }}
+                >
+                  <h2 className="st-t">Proposals</h2>
+                  <span className="rd-count">{request.proposalCount}</span>
+                </div>
+                {(proposals.data?.data ?? []).map((p) => (
+                  <div key={p.id} className="li">
+                    <Avatar name={p.builder.user.displayName} id={p.builder.user.id} />
+                    <div className="t">
+                      <b>{shortNameOf(p.builder.user.displayName)}</b>
+                      <span>
+                        {p.estimatedDays} days · ★ {p.builder.ratingAvg.toFixed(1)}
+                      </span>
+                    </div>
+                    <span className="money">{dollars(p.priceCents)}</span>
+                  </div>
+                ))}
+                {request.proposalCount === 0 && (
+                  <div className="li">
+                    <div className="t">
+                      <span>No proposals yet.</span>
+                    </div>
+                  </div>
+                )}
+              </section>
+            )}
+            <section className="card pad" aria-label="Next step">
+              <h2 className="st-t" style={{ marginBottom: 8 }}>
+                Next step
+              </h2>
+              {request.status === "DRAFT" && isOwner && (
+                <p className="rd-next">
+                  Review the brief, set a budget and a deadline, then publish so builders can send
+                  proposals.
+                </p>
+              )}
+              {request.status === "PUBLISHED" && isOwner && (
+                <p className="rd-next">
+                  Builders can read this brief and send proposals. Compare them when they arrive.
+                </p>
+              )}
+              {isBuilder && request.status === "PUBLISHED" && (
+                <p className="rd-next">
+                  Fits your skills? Send a proposal with your price and delivery time.
+                </p>
+              )}
+              {request.status === "ASSIGNED" && (
+                <p className="rd-next">
+                  A builder is working on this request.{" "}
+                  <Link to="/projects">Open your projects</Link>
+                </p>
+              )}
+              {request.status === "CANCELLED" && <p className="rd-next">This request is closed.</p>}
+            </section>
+          </div>
+        </div>
       )}
 
       <ConfirmDialog
@@ -306,31 +456,5 @@ export function RequestDetailPage() {
         onConfirm={cancelRequest}
       />
     </Page>
-  );
-}
-
-function BriefText({ title, text }: { title: string; text: string }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <h3 className="text-label text-ink">{title}</h3>
-      <p className="whitespace-pre-wrap text-body text-ink-muted">{text}</p>
-    </div>
-  );
-}
-
-function BriefList({ title, items }: { title: string; items: string[] }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <h3 className="text-label text-ink">{title}</h3>
-      {items.length > 0 ? (
-        <ul className="list-disc pl-5 text-body text-ink-muted">
-          {items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      ) : (
-        <p className="text-body text-ink-muted">None</p>
-      )}
-    </div>
   );
 }

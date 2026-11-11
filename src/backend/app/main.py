@@ -4,10 +4,14 @@ Each module is registered with one line in MODULES; a feature only adds endpoint
 `router.py` and handlers to its own `events.py` (conventions.md, Section 6.1).
 """
 
+import asyncio
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from types import ModuleType
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.concurrency import run_in_threadpool
 
 from app.modules.accounts import events as accounts_events
 from app.modules.accounts import router as accounts_router
@@ -15,6 +19,7 @@ from app.modules.admin import events as admin_events
 from app.modules.admin import router as admin_router
 from app.modules.agents import events as agents_events
 from app.modules.agents import router as agents_router
+from app.modules.agents.document_service import documents_left_processing, resume_processing
 from app.modules.delivery import events as delivery_events
 from app.modules.delivery import router as delivery_router
 from app.modules.proposals import events as proposals_events
@@ -43,10 +48,20 @@ MODULES: tuple[tuple[ModuleType, ModuleType], ...] = (
 )
 
 
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    # Only the IDs are read before serving; embedding them runs in the background afterwards.
+    left = await run_in_threadpool(documents_left_processing)
+    resumed = asyncio.create_task(run_in_threadpool(resume_processing, left)) if left else None
+    yield
+    if resumed is not None:
+        await resumed
+
+
 def create_app() -> FastAPI:
     settings = get_settings()
     configure_logging(settings.log_level)
-    app = FastAPI(title="AgentForge API", version="0.1.0")
+    app = FastAPI(title="AgentForge API", version="0.1.0", lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[settings.frontend_url],

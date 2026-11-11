@@ -3,26 +3,25 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router";
 
-import { isApiError, NETWORK_ERROR_MESSAGE } from "@/shared/api/errors";
+import { isApiError, NETWORK_ERROR_MESSAGE, traceIdOf } from "@/shared/api/errors";
 import { useAuth } from "@/shared/auth/AuthProvider";
 import { formatDate } from "@/shared/lib/dates";
 import { applyServerErrors } from "@/shared/lib/forms";
 import { statusLabel } from "@/shared/lib/status";
 import {
-  Button,
+  Avatar,
   ButtonSpinner,
-  Card,
   ErrorState,
-  FactList,
-  Form,
-  FormSection,
-  Page,
-  PageHeader,
+  FactPill,
+  ScreenHeader,
   Spinner,
   StatusBadge,
   TextField,
+  Tip,
   toast,
 } from "@/shared/ui";
+
+import "./account.css";
 
 import { useMe, useUpdateMe } from "../api";
 import {
@@ -115,96 +114,109 @@ export function AccountPage() {
     );
   });
 
+  const isBuilder = account?.role === "BUILDER";
   return (
-    <Page width="narrow">
-      <PageHeader
-        title="Account settings"
-        description="Manage your display name, password, and account details."
-        actions={
-          account?.role === "BUILDER" ? (
-            <Button asChild variant="secondary">
-              <Link to="/builder/profile">My builder profile</Link>
-            </Button>
-          ) : undefined
-        }
-      />
-
-      {meQuery.isPending && !account && <Spinner label="Loading account details..." />}
-
-      {meQuery.isError && !account && (
-        <ErrorState
-          title="We could not load your account"
-          description={errorMessage(meQuery.error)}
-          traceId={isApiError(meQuery.error) ? (meQuery.error.traceId ?? undefined) : undefined}
-          onRetry={() => void meQuery.refetch()}
+    <main className="pc pg-account">
+      <div className="contents">
+        <ScreenHeader
+          title="Account settings"
+          tip={
+            <Tip mood="idle" fh={52}>
+              Keep your <b>password</b> strong and unique.
+            </Tip>
+          }
+          actions={
+            isBuilder ? (
+              <Link to="/builder/profile" className="btn btn-sec">
+                My builder profile
+              </Link>
+            ) : undefined
+          }
         />
-      )}
 
-      {account && (
-        <>
-          <FactList
-            facts={[
-              { label: "Email", value: account.email },
-              { label: "Role", value: statusLabel(account.role) },
-              { label: "Status", value: <StatusBadge status={account.status} /> },
-              {
-                label: account.role === "BUILDER" ? "Builder approval" : "Member since",
-                value:
-                  account.role === "BUILDER" ? (
-                    account.builderApprovalStatus ? (
-                      <StatusBadge status={account.builderApprovalStatus} />
-                    ) : (
-                      <span className="text-ink-muted">Not submitted</span>
-                    )
-                  ) : (
-                    formatDate(account.createdAt)
-                  ),
-              },
-            ]}
+        {meQuery.isPending && !account && <Spinner label="Loading account details..." />}
+
+        {meQuery.isError && !account && (
+          <ErrorState
+            title="We could not load your account"
+            description={errorMessage(meQuery.error)}
+            traceId={traceIdOf(meQuery.error)}
+            onRetry={() => void meQuery.refetch()}
           />
+        )}
 
-          <Card>
-            <Form
-              aria-label="Profile details"
-              onSubmit={submitDisplayName}
-              errors={profileError ? [profileError] : []}
-              actions={
-                <Button type="submit" disabled={updateProfile.isPending}>
-                  {updateProfile.isPending && <ButtonSpinner />}
-                  Save display name
-                </Button>
-              }
+        {account && (
+          <div className="g2">
+            <section
+              className="card pad"
+              style={{ display: "flex", flexDirection: "column", gap: 18 }}
             >
-              <FormSection
-                title="Profile"
-                description="Shown on your requests, proposals, and reviews across AgentForge."
+              <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                <Avatar name={account.displayName} id={account.id} size={64} />
+                <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                  <b style={{ fontSize: 17 }}>{account.displayName}</b>
+                  <span style={{ color: "var(--muted)", fontSize: 14 }}>{account.email}</span>
+                </div>
+              </div>
+              <div className="facts-row">
+                <FactPill>{statusLabel(account.role)}</FactPill>
+                <StatusBadge status={account.status} />
+                {isBuilder ? (
+                  account.builderApprovalStatus ? (
+                    <StatusBadge status={account.builderApprovalStatus} />
+                  ) : (
+                    <FactPill>Not submitted</FactPill>
+                  )
+                ) : (
+                  <FactPill>Member since {formatDate(account.createdAt)}</FactPill>
+                )}
+              </div>
+              <form
+                noValidate
+                aria-label="Profile details"
+                onSubmit={submitDisplayName}
+                className="acc-form"
               >
+                <h2 className="st-t">Profile</h2>
+                {profileError && (
+                  <div role="alert" className="acc-err">
+                    {profileError}
+                  </div>
+                )}
                 <TextField
                   label="Display name"
                   autoComplete="name"
+                  help="Shown on your requests, proposals, and reviews across AgentForge."
                   error={profileForm.formState.errors.displayName?.message}
                   {...profileForm.register("displayName")}
                 />
-              </FormSection>
-            </Form>
-          </Card>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={updateProfile.isPending}
+                >
+                  {updateProfile.isPending && <ButtonSpinner />}
+                  Save display name
+                </button>
+              </form>
+            </section>
 
-          <Card>
-            <Form
-              aria-label="Change password"
-              onSubmit={submitPassword}
-              errors={passwordError ? [passwordError] : []}
-              actions={
-                <Button type="submit" variant="secondary" disabled={updatePassword.isPending}>
-                  {updatePassword.isPending && <ButtonSpinner />}
-                  Change password
-                </Button>
-              }
-            >
-              <FormSection
-                title="Password"
-                description="Changing your password signs out refresh sessions on other browsers."
+            <section className="card pad">
+              <form
+                noValidate
+                aria-label="Change password"
+                onSubmit={submitPassword}
+                className="acc-form"
               >
+                <h2 className="st-t">Password</h2>
+                <p style={{ margin: 0, color: "var(--muted)", fontSize: 14 }}>
+                  Changing your password signs out refresh sessions on other browsers.
+                </p>
+                {passwordError && (
+                  <div role="alert" className="acc-err">
+                    {passwordError}
+                  </div>
+                )}
                 <TextField
                   label="Current password"
                   type="password"
@@ -220,11 +232,15 @@ export function AccountPage() {
                   error={passwordForm.formState.errors.newPassword?.message}
                   {...passwordForm.register("newPassword")}
                 />
-              </FormSection>
-            </Form>
-          </Card>
-        </>
-      )}
-    </Page>
+                <button type="submit" className="btn btn-sec" disabled={updatePassword.isPending}>
+                  {updatePassword.isPending && <ButtonSpinner />}
+                  Change password
+                </button>
+              </form>
+            </section>
+          </div>
+        )}
+      </div>
+    </main>
   );
 }

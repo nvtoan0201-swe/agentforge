@@ -115,6 +115,7 @@ class UserSummary:          # returned to other modules
 class UserService:
     def get_user(user_id: UUID) -> UserSummary                     # NOT_FOUND
     def get_users(user_ids: list[UUID]) -> dict[UUID, UserSummary]
+    def get_me(user_id: UUID) -> MeOut                             # called by admin after block and unblock
     def list_users(role: str | None, status: str | None, q: str | None,
                    page: int, page_size: int) -> Page[UserAccount]  # called by admin; fields of the Me schema
     def block_user(user_id: UUID) -> None                          # called by admin
@@ -125,7 +126,11 @@ class BuilderService:
     def get_builder_card(user_id: UUID) -> BuilderCard             # name, headline, skills, rating
     def get_builder_cards(user_ids: list[UUID]) -> dict[UUID, BuilderCard]
     def list_builders(approval_status: str, page: int, page_size: int) -> Page[BuilderCard]
-    def set_approval(user_id: UUID, approved: bool) -> None        # called by admin
+    def list_builder_profiles(approval_status: str | None, page: int,
+                              page_size: int) -> Page[BuilderProfileOut]  # called by admin
+    def get_profile_for_viewer(viewer: CurrentUser, user_id: UUID) -> BuilderProfileOut
+        # NOT_FOUND unless approved, own profile or an admin viewer; admin calls it after approve and reject
+    def set_approval(user_id: UUID, approved: bool) -> None        # called by admin; CONFLICT when rejecting a non-PENDING profile
     def record_rating(builder_id: UUID, rating: int) -> None       # called by delivery
 ```
 
@@ -153,11 +158,15 @@ class PublishedRequestSummary:
 class RequestService:
     def get_request(request_id: UUID) -> RequestSummary            # NOT_FOUND
     def require_published(request_id: UUID) -> PublishedRequestSummary  # locks the row; REQUEST_NOT_PUBLISHED
-    def mark_assigned(request_id: UUID) -> None                    # caller already holds the request lock; PUBLISHED -> ASSIGNED
+    def mark_assigned(request_id: UUID, builder_id: UUID) -> None  # caller already holds the request lock; PUBLISHED -> ASSIGNED
+    def add_proposal(request_id: UUID) -> None                     # locks the row; proposal_count + 1; REQUEST_NOT_PUBLISHED
+    def remove_proposal(request_id: UUID) -> None                  # locks the row; proposal_count - 1 on withdrawal; REQUEST_NOT_PUBLISHED
 ```
 
+`requests` cannot ask `proposals` how many proposals a request has or who was selected, so `proposals` reports both through these methods. `withdraw` locks the request before the proposal, in the same order as `select`.
+
 ### 5.3 proposals
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
 
 ```python
 class ProjectSummary:
@@ -170,10 +179,14 @@ class ProjectSummary:
                     "APPROVED", "CANCELLED", "DISPUTED"]
     revision_count: int
 
+CLOSED_PROJECT_STATUSES = ("APPROVED", "CANCELLED")              # a project in these states never changes again
+
 class ProjectService:
     def get_project(project_id: UUID) -> ProjectSummary            # NOT_FOUND
     def require_member(project_id: UUID, user_id: UUID) -> ProjectSummary
         # NOT_FOUND for client or builder non-members; admin-authorized routes use get_project
+    def get_project_titles(project_ids: list[UUID]) -> dict[UUID, str]
+        # called by admin; request title or "Untitled request", unknown ids left out
     def mark_submitted(project_id: UUID) -> None                   # called by agents
     def request_changes(project_id: UUID) -> None                  # called by testchat; REVISION_LIMIT_REACHED
     def approve(project_id: UUID) -> None                          # called by testchat; releases escrow
@@ -181,6 +194,8 @@ class ProjectService:
     def resolve_dispute(project_id: UUID, outcome: Literal["RELEASE", "REFUND", "DISMISS"]) -> None
         # called by admin; RELEASE requires a submitted version before the dispute
 ```
+
+`mark_submitted` locks the project row, validates its source state and increments `projects.latest_version_no` exactly once when changing the status to `SUBMITTED`. The calling agents service inserts the corresponding immutable version in the same transaction and rolls everything back on failure. Repeating the call while the project is already `SUBMITTED` is invalid and cannot increment the counter. This preserves the existing method signature and avoids a dependency from proposals to agents.
 
 All status methods raise `PROJECT_INVALID_STATE` when the transition is not allowed by [state-machines.md](state-machines.md).
 

@@ -30,7 +30,7 @@ A user has exactly one role. A person who wants to act as both client and builde
 | Sign-in identifier | Email, case-insensitive |
 | Password length | 8–128 characters, at least one letter and one digit |
 | Password storage | Argon2id hash; the plain password is never stored or logged |
-| Failed sign-ins | The backend records the start of a 15-minute failure window. The fifth failure in that window locks the account for 15 minutes (`AUTH_ACCOUNT_LOCKED`). |
+| Failed sign-ins | The backend records the start of a 15-minute failure window. The fifth failure in that window locks the account for 15 minutes. While locked, every sign-in attempt returns `AUTH_INVALID_CREDENTIALS`. |
 | Failure-window reset | A successful sign-in, the end of the 15-minute window or the end of an active lock clears the failed-attempt count, window start and lock time. |
 | Wrong email or password | Same error for both (`AUTH_INVALID_CREDENTIALS`), so emails cannot be discovered |
 | Blocked users | Cannot sign in or refresh (`USER_BLOCKED`) |
@@ -60,7 +60,7 @@ The token contains no email, name or other personal data. The backend reloads th
 
 **Failed sign-ins.** The backend verifies the submitted password first. An unknown email is checked against a fixed dummy Argon2 hash so the response path performs comparable password work. An unknown email or wrong password always returns `AUTH_INVALID_CREDENTIALS`, including when a known account is locked. For a wrong password on a known account, the backend locks the user row. If a lock is already active, it returns the generic error without changing or extending the lock. Otherwise, the failure starts a window when none exists or the current window is at least 15 minutes old; later failures increment `failed_login_count`. Reaching five failures sets `locked_until` to 15 minutes after the current attempt but still returns the generic invalid-credentials error. The row lock serializes concurrent failures so the threshold cannot be bypassed.
 
-For a correct password, the backend then locks the user row. A blocked account returns `USER_BLOCKED`; an active lock returns `AUTH_ACCOUNT_LOCKED`; an expired lock clears all failed-login fields before a successful sign-in. The different codes are reachable only after proving knowledge of the password.
+For a correct password, the backend then locks the user row. An active lock still returns `AUTH_INVALID_CREDENTIALS`, so during a lock the response does not reveal whether a guess was right. Otherwise a blocked account returns `USER_BLOCKED`, and an expired lock clears all failed-login fields before a successful sign-in. `USER_BLOCKED` is reachable only after proving knowledge of the password.
 
 Authentication writes use one lock order: `users` first, then refresh or reset-token rows. Refresh resolves the token's user without locks, locks the user, then locks and rechecks the token. Password reset resolves the token's user, locks the user, then locks and rechecks the token. Block, forgot-password and reset operations follow the same order, preventing deadlocks when they touch the same account concurrently.
 

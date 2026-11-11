@@ -5,7 +5,6 @@ import logging
 import secrets
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING, Any, Literal, cast
 from uuid import NAMESPACE_URL, UUID, uuid5
 
@@ -16,7 +15,6 @@ from sqlalchemy.orm import Session
 
 from app.modules.accounts import repository
 from app.modules.accounts.errors import (
-    account_locked_error,
     builder_not_approved_error,
     email_taken_error,
     invalid_credentials_error,
@@ -305,10 +303,12 @@ class AuthService:
         if user is None:
             raise invalid_credentials_error()
 
-        if not password_ok:
-            if user.locked_until is not None and user.locked_until > current_time:
-                raise invalid_credentials_error()
+        # While the lock is active every attempt gets the generic error, even the correct password,
+        # so the response cannot tell an attacker whether a guess was right.
+        if user.locked_until is not None and user.locked_until > current_time:
+            raise invalid_credentials_error()
 
+        if not password_ok:
             lock_expired = user.locked_until is not None and user.locked_until <= current_time
             window_expired = (
                 user.failed_login_window_started_at is None
@@ -329,9 +329,6 @@ class AuthService:
 
         if user.status == "BLOCKED":
             raise user_blocked_error()
-
-        if user.locked_until is not None and user.locked_until > current_time:
-            raise account_locked_error()
 
         _clear_login_failures(user)
         profile = repository.get_builder_profile(db, user.id) if user.role == "BUILDER" else None
@@ -678,6 +675,24 @@ class BuilderService:
         items = [_to_builder_card(profile, user) for profile, user in rows]
         return Page[BuilderCard].build(items, total, params)
 
+    def list_builder_profiles(
+        self,
+        db: Session,
+        approval_status: str | None,
+        page: int,
+        page_size: int,
+    ) -> Page[BuilderProfileOut]:
+        """Full profiles in the order of `list_builders`. Called by `admin`."""
+        params = PageParams(page=page, page_size=page_size)
+        rows, total = repository.list_builders_page(
+            db,
+            approval_status=approval_status,
+            offset=params.offset,
+            limit=params.page_size,
+        )
+        items = [_to_builder_profile_out(profile, user) for profile, user in rows]
+        return Page[BuilderProfileOut].build(items, total, params)
+
     def set_approval(self, db: Session, user_id: UUID, approved: bool) -> None:
         current_time = _utc_now()
         user = repository.get_user_by_id(db, user_id)
@@ -713,16 +728,9 @@ class BuilderService:
         if profile is None:
             raise AppError("NOT_FOUND")
 
-        # Recompute from the locked row's committed rating_avg/rating_count so concurrent
-        # reviews serialize on the builder_profiles row lock without lost updates.
-        prior_total = (Decimal(profile.rating_avg) * Decimal(profile.rating_count)).quantize(
-            Decimal("1"), rounding=ROUND_HALF_UP
-        )
-        new_count = profile.rating_count + 1
-        new_avg = ((prior_total + Decimal(rating)) / Decimal(new_count)).quantize(
-            Decimal("0.01"), rounding=ROUND_HALF_UP
-        )
-        profile.rating_count = new_count
-        profile.rating_avg = new_avg
+        # The row lock serializes concurrent reviews, so no update is lost. PostgreSQL derives
+        # `rating_avg` from the exact sum, so rounding does not accumulate.
+        profile.rating_sum += rating
+        profile.rating_count += 1
         profile.updated_at = _utc_now()
         db.flush()

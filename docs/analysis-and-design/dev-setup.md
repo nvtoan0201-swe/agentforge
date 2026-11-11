@@ -73,7 +73,7 @@ Real values live only in the gitignored `.env` files. The `.env.example` files c
 |---|---|---|---|
 | `APP_ENV` | yes | `development` | `development`, `test` or `production` |
 | `DATABASE_URL` | yes | `postgresql+psycopg://agentforge:agentforge@localhost:5432/agentforge` | Main database |
-| `TEST_DATABASE_URL` | for tests | `postgresql+psycopg://agentforge:agentforge@localhost:5432/agentforge_test` | Database used by pytest; emptied on every run |
+| `TEST_DATABASE_URL` | for tests | `postgresql+psycopg://agentforge:agentforge@localhost:5432/agentforge_test` | Database used by pytest; emptied on every run. Only one run can use it at a time; a second run stops with a message. |
 | `JWT_SECRET` | yes | (generate: `python -c "import secrets; print(secrets.token_urlsafe(48))"`) | Signs access tokens |
 | `JWT_ACCESS_TTL_MINUTES` | no | `15` | Access token lifetime |
 | `JWT_REFRESH_TTL_DAYS` | no | `7` | Refresh token lifetime |

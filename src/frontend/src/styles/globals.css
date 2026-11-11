@@ -1,92 +1,131 @@
 /* AgentForge design tokens. Source of truth: the AgentForge design system (tokens.json).
-   Change a value there first, then here. Colours are switched by data-theme on <html>. */
+   Change a value there first, then here. Colours are switched by data-theme on <html>.
+   v2 "crisp neutral": stone neutrals, forge orange for the next step, teal for money. */
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
 @layer base {
   :root,
   [data-theme="light"] {
-    --surface: #f7f4ee;
-    --surface-raised: #fffdf9;
-    --surface-sunken: #efeae1;
-    --line: #e2dbcf;
-    --line-control: #8a8172;
-    --ink: #1f1b16;
-    --ink-muted: #5f574c;
-    --forge: #b4410e;
-    --forge-hover: #9a3709;
+    --surface: #fafaf9;
+    --surface-raised: #ffffff;
+    --surface-sunken: #f5f5f4;
+    --line: #e7e5e4;
+    --line-strong: #d6d3d1;
+    --line-control: #a8a29e;
+    --ink: #0c0a09;
+    --ink-2: #44403c;
+    --ink-muted: #716a64;
+    --forge: #c2410c;
+    --forge-hover: #a3370a;
     --on-forge: #ffffff;
-    --forge-tint: #fbe6d8;
-    --forge-ink: #9a3709;
-    --teal: #0f6e66;
+    --forge-tint: #fdeee4;
+    --forge-ink: #a3370a;
+    --teal: #0f766e;
     --on-teal: #ffffff;
-    --teal-ink: #0d5f58;
+    --teal-ink: #0b6159;
+    --teal-tint: #e3f3f0;
     --danger: #b42318;
     --on-danger: #ffffff;
-    --focus-ring: #b4410e;
-    --scrim: rgba(31, 27, 22, 0.45);
-    --status-neutral-bg: #ebe6dd;
-    --status-neutral-fg: #4f483f;
-    --status-info-bg: #dde8f6;
-    --status-info-fg: #1d4f8c;
-    --status-progress-bg: #fbe6d8;
-    --status-progress-fg: #93360b;
-    --status-warning-bg: #f6ebc0;
-    --status-warning-fg: #6b4f00;
-    --status-success-bg: #dcefe3;
-    --status-success-fg: #1d6b3c;
-    --status-danger-bg: #f7dedb;
-    --status-danger-fg: #a12a1f;
-    --shadow-raised: 0 1px 2px rgba(31, 27, 22, 0.06);
-    --shadow-overlay: 0 8px 24px rgba(31, 27, 22, 0.14), 0 2px 6px rgba(31, 27, 22, 0.08);
+    --focus-ring: #c2410c;
+    --scrim: rgba(12, 10, 9, 0.45);
+    --night: #0c0a09;
+    --on-night: #fafaf9;
+    --status-neutral-bg: #fafaf9;
+    --status-neutral-fg: #57534e;
+    --status-neutral-line: #e7e5e4;
+    --status-info-bg: #eff6ff;
+    --status-info-fg: #1d4ed8;
+    --status-info-line: #bfdbfe;
+    --status-progress-bg: #fff7ed;
+    --status-progress-fg: #c2410c;
+    --status-progress-line: #fed7aa;
+    --status-warning-bg: #fefce8;
+    --status-warning-fg: #a16207;
+    --status-warning-line: #fde68a;
+    --status-success-bg: #ecfdf3;
+    --status-success-fg: #15803d;
+    --status-success-line: #bbf7d0;
+    --status-danger-bg: #fef2f2;
+    --status-danger-fg: #b91c1c;
+    --status-danger-line: #fecaca;
+    --shadow-raised:
+      inset 0 1px 0 #fff, 0 0 0 1px rgba(12, 10, 9, 0.015), 0 1px 2px rgba(12, 10, 9, 0.05),
+      0 4px 8px -2px rgba(12, 10, 9, 0.05), 0 18px 36px -14px rgba(12, 10, 9, 0.14);
+    --shadow-control: 0 1px 2px rgba(12, 10, 9, 0.06);
+    --shadow-forge:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(194, 65, 12, 0.35),
+      0 4px 12px -2px rgba(194, 65, 12, 0.3);
+    --shadow-overlay: 0 12px 32px rgba(12, 10, 9, 0.16), 0 2px 6px rgba(12, 10, 9, 0.08);
+    --glow-page:
+      radial-gradient(55% 28% at 100% 0%, rgba(255, 138, 61, 0.1), transparent 70%),
+      radial-gradient(45% 30% at 0% 100%, rgba(20, 184, 166, 0.07), transparent 70%);
     color-scheme: light;
   }
 
   [data-theme="dark"] {
-    --surface: #171513;
-    --surface-raised: #211e1b;
-    --surface-sunken: #100f0d;
-    --line: #34302b;
-    --line-control: #7d7469;
-    --ink: #f2ede5;
-    --ink-muted: #b0a698;
+    --surface: #0f0d0c;
+    --surface-raised: #1c1917;
+    --surface-sunken: #0a0908;
+    --line: #2e2a27;
+    --line-strong: #3d3834;
+    --line-control: #78716c;
+    --ink: #fafaf9;
+    --ink-2: #d6d3d1;
+    --ink-muted: #a8a29e;
     --forge: #f0803f;
     --forge-hover: #f59a64;
-    --on-forge: #1f1b16;
+    --on-forge: #1c1917;
     --forge-tint: #3a2216;
     --forge-ink: #f5a273;
     --teal: #4cc2b4;
     --on-teal: #10201e;
     --teal-ink: #6fd3c6;
+    --teal-tint: #11302c;
     --danger: #f2786b;
-    --on-danger: #1f1b16;
+    --on-danger: #1c1917;
     --focus-ring: #f0803f;
     --scrim: rgba(0, 0, 0, 0.6);
-    --status-neutral-bg: #2a2622;
-    --status-neutral-fg: #c8bfb1;
-    --status-info-bg: #16253a;
+    --night: #000000;
+    --on-night: #fafaf9;
+    --status-neutral-bg: #262220;
+    --status-neutral-fg: #d6d3d1;
+    --status-neutral-line: #3d3834;
+    --status-info-bg: #132238;
     --status-info-fg: #93bbee;
+    --status-info-line: #1e3a5f;
     --status-progress-bg: #3a2216;
     --status-progress-fg: #f5a273;
+    --status-progress-line: #5c3420;
     --status-warning-bg: #332a0c;
     --status-warning-fg: #e6c25a;
-    --status-success-bg: #14301f;
+    --status-warning-line: #54451a;
+    --status-success-bg: #12301f;
     --status-success-fg: #7fd09c;
+    --status-success-line: #1f4d33;
     --status-danger-bg: #3a1a17;
     --status-danger-fg: #f19a8f;
-    --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
+    --status-danger-line: #5c2a25;
+    --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 36px -14px rgba(0, 0, 0, 0.6);
+    --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-forge: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px -2px rgba(240, 128, 63, 0.25);
+    --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4);
+    --glow-page:
+      radial-gradient(55% 28% at 100% 0%, rgba(255, 138, 61, 0.08), transparent 70%),
+      radial-gradient(45% 30% at 0% 100%, rgba(20, 184, 166, 0.05), transparent 70%);
     color-scheme: dark;
   }
 
   :root {
-    --font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
-    --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --font-display: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   html {
     @apply bg-surface text-ink font-sans text-body antialiased;
+    font-feature-settings: "ss01", "cv11";
   }
 
   body {
@@ -102,7 +141,245 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /** Numbers that line up in tables and money. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /** Page titles: ink fading to stone. */
+  .text-gradient-ink {
+    background: linear-gradient(180deg, var(--ink) 35%, var(--ink-muted));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-page-glow {
+    background-image: var(--glow-page);
+  }
+
+  /** Dark sidebar with the forge and teal glows. */
+  .bg-night-glow {
+    background:
+      radial-gradient(120% 35% at 0% 0%, rgba(255, 106, 26, 0.22), transparent 60%),
+      radial-gradient(100% 30% at 100% 100%, rgba(20, 184, 166, 0.12), transparent 60%),
+      linear-gradient(180deg, #1c1917, #0c0a09);
+  }
+}
+
+/* Motion. Entrance for cards and list rows; scroll reveal is opt-in with .reveal. */
+@keyframes af-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes af-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes af-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes af-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes af-blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* Mascot moods. The image is centred with translateX(-50%), so every frame keeps it. */
+@keyframes fx-bob {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-3%);
+  }
+}
+
+@keyframes fx-tilt {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(1.5deg);
+  }
+}
+
+@keyframes fx-work {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1, 1);
+  }
+  50% {
+    transform: translateX(-50%) translateY(0.6%) scale(1.01, 0.99);
+  }
+}
+
+@keyframes fx-sway {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(1.2deg);
+  }
+}
+
+@keyframes fx-hop {
+  0% {
+    transform: translateX(-50%) scale(1.04, 0.96);
+  }
+  18% {
+    transform: translateX(-50%) translateY(-2%) scale(0.98, 1.03);
+  }
+  45% {
+    transform: translateX(-50%) translateY(-9%) scale(0.99, 1.01);
+  }
+  75% {
+    transform: translateX(-50%) translateY(-1%);
+  }
+  88%,
+  100% {
+    transform: translateX(-50%) scale(1.04, 0.96);
+  }
+}
+
+@keyframes fx-shiver {
+  0%,
+  72%,
+  100% {
+    transform: translateX(-50%);
+  }
+  78% {
+    transform: translateX(-51.5%);
+  }
+  84% {
+    transform: translateX(-48.5%);
+  }
+  90% {
+    transform: translateX(-51%);
+  }
+  96% {
+    transform: translateX(-49.5%);
+  }
+}
+
+@keyframes fx-breathe {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1, 1);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.02, 0.975);
+  }
+}
+
+@layer components {
+  .af-mascot {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    line-height: 0;
+    vertical-align: bottom;
+  }
+
+  .af-mascot > img {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    max-width: none;
+    transform: translateX(-50%);
+    transform-origin: 50% 100%;
+    pointer-events: none;
+    user-select: none;
+    animation: fx-bob 3.2s ease-in-out infinite;
+  }
+
+  .af-mascot[data-mood="thinking"] > img {
+    animation: fx-tilt 3.6s ease-in-out infinite;
+  }
+  .af-mascot[data-mood="building"] > img {
+    animation: fx-work 0.9s ease-in-out infinite;
+  }
+  .af-mascot[data-mood="waiting"] > img {
+    animation: fx-sway 4s ease-in-out infinite;
+  }
+  .af-mascot[data-mood="happy"] > img {
+    animation: fx-hop 1.05s cubic-bezier(0.33, 0, 0.67, 1) infinite;
+  }
+  .af-mascot[data-mood="oops"] > img {
+    animation: fx-shiver 2.8s ease-in-out infinite;
+  }
+  .af-mascot[data-mood="sleeping"] > img {
+    animation: fx-breathe 4s ease-in-out infinite;
+  }
+  .af-mascot[data-still] > img {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .af-mascot > img {
+      animation: none !important;
+    }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.6s var(--ease-out),
+      transform 0.6s var(--ease-out);
+  }
+  .reveal[data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
     }
   }
 }

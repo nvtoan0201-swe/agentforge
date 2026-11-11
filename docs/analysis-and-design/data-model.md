@@ -110,6 +110,7 @@ erDiagram
         text approval_status "PENDING | APPROVED | REJECTED"
         numeric rating_avg
         int rating_count
+        int rating_sum
     }
     requests {
         uuid id PK
@@ -121,6 +122,8 @@ erDiagram
         bigint budget_cents
         date deadline
         text status "DRAFT | PUBLISHED | ASSIGNED | CANCELLED"
+        int proposal_count
+        uuid assigned_builder_id
     }
     proposals {
         uuid id PK
@@ -362,8 +365,9 @@ erDiagram
 | `portfolio` | jsonb | yes | List of `{title, description, url}`, up to 10 items. Default `[]`. |
 | `approval_status` | text | yes | `PENDING`, `APPROVED`, `REJECTED`. Default `PENDING`. |
 | `reviewed_at` | timestamptz | no | When an admin approved or rejected the profile |
-| `rating_avg` | numeric(3,2) | yes | Default 0 |
+| `rating_avg` | numeric(3,2) | yes | Generated: 0 without ratings, otherwise `rating_sum / rating_count` rounded to 2 decimals. Never written by the application. |
 | `rating_count` | int | yes | Default 0 |
+| `rating_sum` | int | yes | Default 0. Exact total of all ratings, between `rating_count` and `5 * rating_count`, so rounding never accumulates. |
 
 Index on `approval_status`.
 
@@ -384,11 +388,15 @@ Index on `approval_status`.
 | `deadline` | date | no | At least tomorrow in UTC. Required before publishing. |
 | `status` | text | yes | `DRAFT`, `PUBLISHED`, `ASSIGNED`, `CANCELLED` |
 | `published_at` | timestamptz | no | |
+| `proposal_count` | int | yes | Default 0, never negative. Proposals received and not withdrawn; shown as `proposalCount`. |
+| `assigned_builder_id` | uuid | no | The selected builder. Set exactly when `status` is `ASSIGNED`, so that builder can still open the request. |
+
+`requests` may not call `proposals` ([modules.md](modules.md), Section 4), so `proposals` keeps `proposal_count` and `assigned_builder_id` up to date through `RequestService` in its own transactions.
 
 Indexes: `(status, published_at desc)` for browsing, `client_id`, and a GIN full-text index on `title || brief.goal` for keyword filtering.
 
 ### 3.3 proposals
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M2 - Dương Văn Phước
 
 **`proposals`**
 
@@ -417,9 +425,12 @@ Unique `(request_id, builder_id)`: a builder sends at most one proposal per requ
 | `status` | text | yes | `IN_PROGRESS`, `SUBMITTED`, `REVISION_REQUESTED`, `APPROVED`, `CANCELLED`, `DISPUTED` |
 | `status_before_dispute` | text | no | Restored when a report is dismissed |
 | `revision_count` | int | yes | Default 0, maximum 2 |
+| `latest_version_no` | int | yes | Default 0, nonnegative. Number of committed submissions; incremented only by `ProjectService.mark_submitted` |
 | `approved_at`, `cancelled_at` | timestamptz | no | |
 
 Indexes: `client_id`, `builder_id`, `status`.
+
+`projects.latest_version_no` supplies the existing API field `Project.latestVersionNo` without reading agent-owned tables. It starts at 0 and increases by one for each successful submission, in the same transaction as the agent version insert. A failed submission rolls back both changes. Requests for changes, approvals, cancellations and dispute resolutions do not change this counter. Feature 006 must keep it consistent with its own version number; the approved seed project must have a counter of 1 matching its seeded version, while the in-progress seed project has a counter of 0. The counter is never derived from `revision_count`, because requesting a revision does not submit a new version.
 
 ### 3.4 agents
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn

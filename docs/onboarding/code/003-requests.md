@@ -26,7 +26,7 @@ Quy trình chung xem [README.md](README.md).
 | Bảng | `requests` |
 | Endpoint (7) | `POST /requests`, `GET /requests`, `GET /requests/{id}`, `PATCH /requests/{id}`, `POST /requests/{id}/answers`, `POST /requests/{id}/publish`, `POST /requests/{id}/cancel` |
 | Trang | `/requests`, `/requests/new`, `/requests/:id` |
-| Cung cấp cho module khác | `RequestService` (`get_request`, `require_published`, `mark_assigned`) |
+| Cung cấp cho module khác | `RequestService` (`get_request`, `require_published`, `mark_assigned`, `add_proposal`, `remove_proposal`) |
 | Dùng của module khác | `shared/ai.ChatModel`; `accounts.BuilderService.require_approved_builder` (builder xem danh sách) |
 | Event phát ra | `RequestCancelled(request_id)` |
 
@@ -92,7 +92,7 @@ Constraints:
 - `POST /cancel`: từ `DRAFT` hoặc `PUBLISHED` sang `CANCELLED`, phát `RequestCancelled`.
 - `GET /requests`: client thấy request của mình; builder đã duyệt thấy request `PUBLISHED`; admin thấy tất cả. Lọc theo `status`, `minBudgetCents`, `maxBudgetCents`, `q`; nếu có cả hai budget bound thì `minBudgetCents <= maxBudgetCents`, sai trả `VALIDATION_FAILED`; phân trang; sort theo `openapi.yaml` (trang "My requests" của client dùng `-createdAt` để draft mới nằm đầu). `q` tìm full-text bằng đúng biểu thức của index `ix_requests_search`, không dùng `ILIKE`.
 - `GET /requests/{id}`: builder chỉ xem được request `PUBLISHED` hoặc request đã giao cho mình; không có quyền thì `NOT_FOUND`.
-- `RequestService` thật: `get_request` trả `RequestSummary` với các field bắt buộc-có-thể-null; `require_published` khóa row và trả `PublishedRequestSummary` đã non-null sau khi kiểm tra (`REQUEST_NOT_PUBLISHED`); `mark_assigned` chuyển `PUBLISHED` sang `ASSIGNED`, gọi trong transaction của 005.
+- `RequestService` thật: `get_request` trả `RequestSummary` với các field bắt buộc-có-thể-null; `require_published` khóa row và trả `PublishedRequestSummary` đã non-null sau khi kiểm tra (`REQUEST_NOT_PUBLISHED`); `mark_assigned` chuyển `PUBLISHED` sang `ASSIGNED` và lưu builder được chọn, gọi trong transaction của 005; `add_proposal`/`remove_proposal` cập nhật `proposal_count` khi builder gửi hoặc rút proposal.
 
 ### 3.4 Frontend wizard 🟡
 - 3 bước, có thanh tiến trình, quay lại được. Trong lúc AI xử lý thì hiện `Spinner` và khóa nút.

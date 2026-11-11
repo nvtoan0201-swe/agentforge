@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgentForge — Wallet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+.af{--bg:#fafaf9;--card:#fff;--card-2:#fafaf9;--sunken:#f5f5f4;--hover:#fafaf9;--border:#e7e5e4;--border-strong:#d6d3d1;--ink:#0c0a09;--ink-2:#44403c;--muted:#716a64;--forge:#c2410c;--forge-hover:#a3370a;--on-forge:#fff;--forge-tint:#fdeee4;--forge-ink:#a3370a;--teal:#0f766e;--teal-hover:#0b5f58;--on-teal:#fff;--teal-ink:#0b6159;--teal-tint:#e3f3f0;--ok:#166534;--ok-bg:#e7f5ec;--prog:#9a3412;--prog-bg:#fdeee4;--neutral:#4b4540;--neutral-bg:#efebe5;--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--ease:cubic-bezier(.2,.7,.2,1);--shadow:0 1px 2px rgba(12,10,9,.05),0 1px 0 rgba(12,10,9,.02);font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum"}
+a{color:var(--forge-ink)}a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--forge);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cents{color:var(--muted)}
+.shell{display:flex;flex-wrap:wrap;min-height:1280px}
+.side{flex:1 1 220px;max-width:236px;box-sizing:border-box;background:#1a1714;color:#a8a095;padding:18px 12px;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em;padding:4px 10px 22px;color:#fff;text-decoration:none}
+.nav-i{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;font-size:14px;font-weight:500;color:#a8a095;text-decoration:none;transition:background-color .12s var(--ease),color .12s var(--ease)}
+.nav-i:hover{background:rgba(255,255,255,.05);color:#f2ede5}
+.nav-i.on{background:rgba(255,255,255,.09);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.nav-i.on svg{color:#f0803f}
+.nav-i svg{width:16px;height:16px;flex:none}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;height:60px;padding:0 28px;background:var(--card);border-bottom:1px solid var(--border)}
+.avatar{width:32px;height:32px;border-radius:999px;display:grid;place-items:center;font:600 12px/1 var(--sans);background:linear-gradient(#2a2520,#1a1714);color:#fff;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--border)}
+.body{padding:32px 28px 48px;display:flex;flex-direction:column;gap:20px;max-width:1180px;box-sizing:border-box;width:100%}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
+.h1{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.025em;margin:0}
+.label{font-size:13px;font-weight:500;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:9px;border:1px solid transparent;font:500 14px/16px var(--sans);cursor:pointer;text-decoration:none;transition:background-color .12s var(--ease),transform .12s var(--ease),box-shadow .12s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-money{background:var(--teal);color:var(--on-teal);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(15,118,110,.35),0 4px 12px -2px rgba(15,118,110,.35)}.btn-money:hover{background:var(--teal-hover);color:var(--on-teal)}
+.btn-sec{background:var(--card);color:var(--ink);border-color:var(--border-strong);box-shadow:0 1px 2px rgba(26,23,20,.06)}.btn-sec:hover{background:var(--hover)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;overflow:hidden}
+.hero-l{padding:28px 28px 8px}
+.hero-r{border-left:1px solid var(--border);background:var(--card-2);padding:28px;display:flex;flex-direction:column;gap:16px}
+.big{font-size:56px;line-height:60px;font-weight:600;letter-spacing:-.045em;margin:6px 0 0}
+.big .cents{font-size:32px;letter-spacing:-.03em}
+.delta{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:999px;background:var(--teal-tint);color:var(--teal-ink);font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(15,118,110,.15)}
+.chart{position:relative;margin-top:18px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.gl{stroke:var(--border);stroke-dasharray:3 4}
+.yl{font:500 11px var(--sans);fill:var(--muted)}
+.xl{font:500 11px var(--sans);fill:var(--muted)}
+.line{fill:none;stroke:url(#lineT);stroke-width:3;filter:drop-shadow(0 6px 10px rgba(15,118,110,.28));stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.4s var(--ease) .2s forwards}
+.area{opacity:0;animation:fade .8s var(--ease) .9s forwards}
+.tip{position:absolute;right:-8px;top:-6px;transform:translate(0,-100%);background:#1a1714;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;line-height:16px;white-space:nowrap;box-shadow:0 8px 20px rgba(26,23,20,.25);opacity:0;animation:fade .4s var(--ease) 1.5s forwards}
+.tip b{font-weight:600}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.kv span:first-child{color:var(--ink-2)}
+.bar{height:8px;border-radius:999px;background:var(--sunken);overflow:hidden;display:flex}
+.bar i{display:block;height:100%;transform-origin:left;animation:grow .9s var(--ease) .3s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.dot{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:8px;vertical-align:1px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.stat{padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.stat .v{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.03em}
+.spark{display:block;width:100%;height:36px;margin-top:4px}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--border)}
+.sec-h h2{margin:0;font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.01em}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:var(--sunken);box-shadow:inset 0 1px 2px rgba(26,23,20,.06)}
+.seg a{height:28px;display:inline-flex;align-items:center;padding:0 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none}
+.seg a.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(26,23,20,.1),0 0 0 1px rgba(26,23,20,.04)}
+.tablebox{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th{font-size:12px;font-weight:500;color:var(--muted);text-align:left;padding:10px 22px;background:var(--card-2);border-bottom:1px solid var(--border);white-space:nowrap}
+th.r,td.r{text-align:right}
+td{padding:0 22px;height:58px;border-bottom:1px solid var(--border);vertical-align:middle;font-size:14px;color:var(--ink-2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{transition:background-color .12s var(--ease);animation:rise .45s var(--ease) both}
+tbody tr:hover{background:var(--hover)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.who{display:flex;align-items:center;gap:12px}
+.ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;box-shadow:inset 0 0 0 1px rgba(26,23,20,.06)}
+.ico svg{width:16px;height:16px}
+.t1{color:var(--ink);font-weight:500}
+.t2{font-size:13px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:999px;background:currentColor}
+.p-ok{background:var(--ok-bg);color:var(--ok);box-shadow:inset 0 0 0 1px rgba(22,101,52,.12)}
+.p-prog{background:var(--prog-bg);color:var(--prog);box-shadow:inset 0 0 0 1px rgba(154,52,18,.12)}
+.p-neu{background:var(--neutral-bg);color:var(--neutral);box-shadow:inset 0 0 0 1px rgba(75,69,64,.12)}
+.amt{font-weight:600;color:var(--ink);font-size:15px;letter-spacing:-.01em}
+.amt.plus{color:var(--teal-ink)}
+@media (max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.hero-r{border-left:0;border-top:1px solid var(--border)}.tiles{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.big{font-size:40px;line-height:44px}.big .cents{font-size:24px}.body{padding:20px 16px 32px}}
+@media (prefers-reduced-motion:reduce){.line{animation:none;stroke-dashoffset:0}.area,.tip{animation:none;opacity:1}.bar i,tbody tr{animation:none}}
+
+/* v4: crisp neutral */
+.card{border-radius:12px !important}
+.ico{background:#fff !important;color:#44403c !important;border:1px solid #e7e5e4;box-shadow:0 1px 2px rgba(12,10,9,.05) !important;border-radius:9px !important}
+.logo{background:#fff !important;color:#292524 !important;border:1px solid #e7e5e4;box-shadow:0 1px 2px rgba(12,10,9,.05) !important;border-radius:9px !important;font-weight:600 !important}
+.pill{background:none !important;box-shadow:none !important;padding:0 !important;height:auto !important;font-size:13px !important;color:var(--ink-2) !important}
+.p-ok::before{background:#16a34a !important}.p-prog::before{background:#c2410c !important}.p-neu::before{background:#a8a29e !important}.p-info::before{background:#2563eb !important}
+td{white-space:nowrap}
+.tag{background:#fff !important;border-color:#e7e5e4 !important;border-radius:6px !important;color:#44403c !important}
+.match{display:inline-block;width:44px;height:4px;border-radius:2px;background:#e7e5e4;vertical-align:middle;margin-right:8px;overflow:hidden}
+.match i{display:block;height:100%;background:#0c0a09;border-radius:2px}
+.chip{border-radius:8px !important;box-shadow:none !important;border-color:#e7e5e4 !important}
+.chip.on{background:#0c0a09 !important;border-color:#0c0a09 !important}
+tbody tr.sel{background:#fafaf9 !important;box-shadow:inset 2px 0 0 #0c0a09 !important}
+.seg{background:#f5f5f4 !important;box-shadow:none !important;border:1px solid #e7e5e4}
+.delta{background:#ecfdf3 !important;color:#15803d !important;border:1px solid #bbf7d0;border-radius:7px !important;height:24px !important;padding:0 8px !important;box-shadow:0 1px 2px rgba(12,10,9,.06) !important}
+.q-head{background:#fff !important}
+.facts{border-radius:10px !important}
+
+/* soul pass */
+.card{border-color:#e2e0dd !important;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(12,10,9,.015),0 1px 2px rgba(12,10,9,.05),0 4px 8px -2px rgba(12,10,9,.05),0 18px 36px -14px rgba(12,10,9,.14) !important}
+.tiles .card{transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.tiles .card:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(12,10,9,.05),0 26px 44px -16px rgba(12,10,9,.24) !important}
+.hero{background:linear-gradient(180deg,#fff,#fff 60%,#fcfcfb) !important}
+.hero-r{background:linear-gradient(180deg,#fafaf9,#f6f5f3) !important}
+.hv .hv-l{stroke:#0f766e;stroke-dasharray:3 3;opacity:0;transition:opacity .15s}
+.hv .hv-c{fill:#fff;stroke:#0f766e;stroke-width:2.5;opacity:0;transition:opacity .15s}
+.hv .hv-t{opacity:0;transition:opacity .15s,transform .15s;pointer-events:none}
+.hv .hv-t rect{fill:#0c0a09;filter:drop-shadow(0 8px 16px rgba(12,10,9,.25))}
+.hv .t-a{font:600 13px Geist,system-ui,sans-serif;fill:#fff}
+.hv .t-d{font:500 11px Geist,system-ui,sans-serif;fill:#a8a29e}
+.hv:hover .hv-l,.hv:hover .hv-c,.hv:hover .hv-t{opacity:1}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.2);opacity:0}}
+.bar{height:12px !important;gap:3px;background:transparent !important}
+.bar i{border-radius:999px}
+.bar i:first-child{background:linear-gradient(90deg,#5eead4,#0f766e) !important;box-shadow:0 2px 6px -1px rgba(15,118,110,.4)}
+.bar i:last-child{background:repeating-linear-gradient(135deg,#d6d3d1 0 6px,#e7e5e4 6px 12px) !important}
+.v{font-size:28px !important;line-height:34px !important;letter-spacing:-.04em !important}
+.big{background:linear-gradient(180deg,#0c0a09 30%,#44403c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big .cents{-webkit-text-fill-color:#a8a29e}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+
+/* badges and fact chips (replace dot-text and helper sentences) */
+.bdg{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 7px;border-radius:7px;font:600 12px/1 Geist,system-ui,sans-serif;letter-spacing:-.005em;white-space:nowrap;border:1px solid;box-shadow:0 1px 2px rgba(12,10,9,.06);vertical-align:middle}
+.bdg svg{width:12px;height:12px;flex:none}
+.b-ok{background:#ecfdf3;color:#15803d;border-color:#bbf7d0}
+.b-wait{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.b-hold{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.b-neu{background:#fafaf9;color:#57534e;border-color:#e7e5e4}
+.facts-row{display:flex;flex-wrap:wrap;gap:8px}
+.fact{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px 0 9px;border-radius:9px;background:#fff;border:1px solid #e7e5e4;box-shadow:0 1px 2px rgba(12,10,9,.05);font:500 13px/1 Geist,system-ui,sans-serif;color:#0c0a09;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fact svg{width:14px;height:14px;color:#716a64;flex:none}
+.fact .fav{width:20px;height:20px;border-radius:999px;display:grid;place-items:center;color:#fff;font-size:8px;font-weight:700;margin-left:-4px}
+
+/* v5 color + type polish */
+.side{background:radial-gradient(120% 35% at 0% 0%,rgba(255,106,26,.22),transparent 60%),radial-gradient(100% 30% at 100% 100%,rgba(20,184,166,.12),transparent 60%),linear-gradient(180deg,#1c1917,#0c0a09) !important}
+.nav-i.on{background:linear-gradient(90deg,rgba(255,138,61,.22),rgba(255,138,61,.06)) !important;box-shadow:inset 0 0 0 1px rgba(255,138,61,.25) !important}
+.main{background:radial-gradient(55% 28% at 100% 0%,rgba(255,138,61,.10),transparent 70%),radial-gradient(45% 30% at 0% 100%,rgba(20,184,166,.07),transparent 70%)}
+.top{background:rgba(255,255,255,.75) !important;backdrop-filter:blur(10px)}
+.h1,.h-hero{background:linear-gradient(180deg,#0c0a09 35%,#57534e);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes rise2{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.card{animation:rise2 .6s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+.fox{display:inline-block;position:relative;height:calc(var(--fh) * 1.17);width:var(--fh);vertical-align:bottom;line-height:0}
+.fox .fx{position:absolute;left:50%;bottom:0;width:auto;max-width:none;opacity:0;transform:translateX(-50%) translateY(6%) scale(.96);transform-origin:50% 100%;transition:opacity .2s cubic-bezier(.2,.7,.2,1),transform .32s cubic-bezier(.2,.7,.2,1);pointer-events:none;user-select:none}
+.fox.s-idle .fx-idle,.fox.s-thinking .fx-thinking,.fox.s-building .fx-building,.fox.s-waiting .fx-waiting,.fox.s-happy .fx-happy,.fox.s-oops .fx-oops,.fox.s-sleeping .fx-sleeping{opacity:1;transform:translateX(-50%);animation:fx-bob 3.2s ease-in-out infinite}
+.fox.s-thinking .fx-thinking{animation-name:fx-tilt;animation-duration:3.6s}
+.fox.s-building .fx-building{animation-name:fx-work;animation-duration:.9s}
+.fox.s-waiting .fx-waiting{animation-name:fx-sway;animation-duration:4s}
+.fox.s-happy .fx-happy{animation-name:fx-hop;animation-duration:1.05s;animation-timing-function:cubic-bezier(.33,0,.67,1)}
+.fox.s-oops .fx-oops{animation-name:fx-shiver;animation-duration:2.8s}
+.fox.s-sleeping .fx-sleeping{animation-name:fx-breathe;animation-duration:4s}
+@keyframes fx-bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3%)}}
+@keyframes fx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes fx-tilt{0%,100%{transform:translateX(-50%) rotate(-1.5deg)}50%{transform:translateX(-50%) rotate(1.5deg)}}
+@keyframes fx-work{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) translateY(.6%) scale(1.01,.99)}}
+@keyframes fx-sway{0%,100%{transform:translateX(-50%) rotate(-1.2deg)}50%{transform:translateX(-50%) rotate(1.2deg)}}
+@keyframes fx-hop{0%{transform:translateX(-50%) scale(1.04,.96)}18%{transform:translateX(-50%) translateY(-2%) scale(.98,1.03)}45%{transform:translateX(-50%) translateY(-9%) scale(.99,1.01)}75%{transform:translateX(-50%) translateY(-1%)}88%,100%{transform:translateX(-50%) scale(1.04,.96)}}
+@keyframes fx-shiver{0%,72%,100%{transform:translateX(-50%)}78%{transform:translateX(-51.5%)}84%{transform:translateX(-48.5%)}90%{transform:translateX(-51%)}96%{transform:translateX(-49.5%)}}
+@keyframes fx-breathe{0%,100%{transform:translateX(-50%) scale(1,1)}50%{transform:translateX(-50%) scale(1.02,.975)}}
+@media (prefers-reduced-motion:reduce){.fox .fx{animation:none !important;transition:opacity .2s linear}}
+.ftip{display:inline-flex;align-items:flex-end;gap:6px;animation:ftipin .6s cubic-bezier(.2,.7,.2,1) .3s both}
+.ftip .fox{filter:drop-shadow(0 8px 10px rgba(12,10,9,.18))}
+.ftip-b{position:relative;margin-bottom:22px;padding:10px 14px;border-radius:14px;border-bottom-left-radius:4px;background:#0c0a09;color:#fafaf9;font-size:14px;line-height:19px;font-weight:550;letter-spacing:-.01em;max-width:260px;box-shadow:0 12px 26px -12px rgba(12,10,9,.5)}
+.ftip-b b{color:#ff8a3d;font-weight:650}
+@keyframes ftipin{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ftip{animation:none}}
+.top .ftip-b{margin-bottom:10px}</style>
+</helmet>
+<div class="af">
+<div class="shell">
+
+<nav class="side" aria-label="Main">
+<a class="brand" href="#home"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="0" width="9" height="9" rx="2" fill="#f0803f"></rect><rect x="11" y="0" width="9" height="9" rx="2" fill="#f0803f"></rect><rect x="0" y="11" width="9" height="9" rx="2" fill="#ffffff"></rect><rect x="11" y="11" width="9" height="9" rx="2" fill="#f0803f"></rect></svg>AgentForge</a>
+<a class="nav-i" href="#requests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>My requests</a>
+<a class="nav-i" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path></svg>Projects</a>
+<a class="nav-i" href="#agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Live agents</a>
+<a class="nav-i on" href="#wallet" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>Wallet</a>
+</nav>
+
+<div class="main">
+<div class="top"><h1 class="h1" style="font-size: 20px; line-height: 28px">Wallet</h1><div style="margin-left: 24px"><div class="ftip" role="note"><span class="fox s-happy" style="--fh: 40px" aria-hidden="true"><img class="fx fx-idle" src="./mascot/fox-idle.png" alt="" style="height: 38px"><img class="fx fx-thinking" src="./mascot/fox-thinking.png" alt="" style="height: 40px"><img class="fx fx-building" src="./mascot/fox-building.png" alt="" style="height: 37px"><img class="fx fx-waiting" src="./mascot/fox-waiting.png" alt="" style="height: 41px"><img class="fx fx-happy" src="./mascot/fox-happy.png" alt="" style="height: 47px"><img class="fx fx-oops" src="./mascot/fox-oops.png" alt="" style="height: 39px"><img class="fx fx-sleeping" src="./mascot/fox-sleeping.png" alt="" style="height: 36px"></span><div class="ftip-b">Nice week: <b>+$1,350</b> came in.</div></div></div><div style="margin-left: auto; display: flex; gap: 10px; align-items: center"><button class="btn btn-sec" type="button">Download statement</button><button class="btn btn-money" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>Top up</button><span class="avatar" role="img" aria-label="Lan N.">LN</span></div></div>
+
+<div class="body">
+
+<section class="card hero" aria-label="Balance">
+<div class="hero-l">
+<div style="display: flex; align-items: center; gap: 10px"><span class="label">Available balance</span><span class="delta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>13.1% this month</span></div>
+<div class="big num" aria-label="$4,825.00">{{whole}}<span class="cents">{{cents}}</span></div>
+<div class="chart" aria-label="Balance over the last 12 weeks rose from $1,200 to $4,825" role="img">
+<svg viewBox="-44 -4 812 252" aria-hidden="true">
+<defs><linearGradient id="fillT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14b8a6" stop-opacity=".28"></stop><stop offset=".6" stop-color="#14b8a6" stop-opacity=".06"></stop><stop offset="1" stop-color="#14b8a6" stop-opacity="0"></stop></linearGradient><linearGradient id="lineT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#99e2d8"></stop><stop offset=".55" stop-color="#14b8a6"></stop><stop offset="1" stop-color="#0f766e"></stop></linearGradient></defs>
+<line class="gl" x1="0" y1="10" x2="760" y2="10"></line><line class="gl" x1="0" y1="76.7" x2="760" y2="76.7"></line><line class="gl" x1="0" y1="143.3" x2="760" y2="143.3"></line><line x1="0" y1="210" x2="760" y2="210" style="stroke: var(--border-strong)"></line>
+<text class="yl" x="-12" y="14" text-anchor="end">$6k</text><text class="yl" x="-12" y="81" text-anchor="end">$4k</text><text class="yl" x="-12" y="147" text-anchor="end">$2k</text><text class="yl" x="-12" y="214" text-anchor="end">$0</text>
+<path class="area" fill="url(#fillT)" d="M0.0,170.0 C11.4,170.0 40.5,170.0 63.3,170.0 C86.1,170.0 103.9,173.0 126.7,170.0 C149.5,167.0 167.2,155.6 190.0,153.3 C212.8,151.1 230.5,156.6 253.3,157.3 C276.1,158.1 293.9,153.7 316.7,157.3 C339.5,160.9 357.2,185.7 380.0,177.3 C402.8,168.9 420.5,127.5 443.3,110.7 C466.1,93.9 483.9,79.8 506.7,84.0 C529.5,88.2 547.2,136.9 570.0,134.0 C592.8,131.1 610.5,79.6 633.3,67.7 C656.1,55.9 673.9,71.5 696.7,68.2 C719.5,64.8 748.6,52.6 760.0,49.2 L760,210 L0,210 Z"></path>
+<path class="line" d="M0.0,170.0 C11.4,170.0 40.5,170.0 63.3,170.0 C86.1,170.0 103.9,173.0 126.7,170.0 C149.5,167.0 167.2,155.6 190.0,153.3 C212.8,151.1 230.5,156.6 253.3,157.3 C276.1,158.1 293.9,153.7 316.7,157.3 C339.5,160.9 357.2,185.7 380.0,177.3 C402.8,168.9 420.5,127.5 443.3,110.7 C466.1,93.9 483.9,79.8 506.7,84.0 C529.5,88.2 547.2,136.9 570.0,134.0 C592.8,131.1 610.5,79.6 633.3,67.7 C656.1,55.9 673.9,71.5 696.7,68.2 C719.5,64.8 748.6,52.6 760.0,49.2"></path>
+<g class="area"><line x1="760" y1="49" x2="760" y2="210" style="stroke: var(--teal); stroke-dasharray: 2 3; opacity: .5"></line><circle class="pulse" cx="760" cy="49.2" r="9" fill="#14b8a6" opacity=".25"></circle><circle cx="760" cy="49.2" r="4.5" fill="#fff" stroke="#0f766e" stroke-width="2.5"></circle></g>
+<g class="hv"><rect class="hit" x="-31.7" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="0.0" y1="170.0" x2="0.0" y2="210"></line><circle class="hv-c" cx="0.0" cy="170.0" r="5.5"></circle><g class="hv-t"><rect x="-40.0" y="112.0" width="112" height="44" rx="8"></rect><text x="-28.0" y="130.0" class="t-a">$1,200.00</text><text x="-28.0" y="146.0" class="t-d">Week of Aug 17</text></g></g>
+<g class="hv"><rect class="hit" x="31.6" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="63.3" y1="170.0" x2="63.3" y2="210"></line><circle class="hv-c" cx="63.3" cy="170.0" r="5.5"></circle><g class="hv-t"><rect x="7.3" y="112.0" width="112" height="44" rx="8"></rect><text x="19.3" y="130.0" class="t-a">$1,200.00</text><text x="19.3" y="146.0" class="t-d">Week of Aug 24</text></g></g>
+<g class="hv"><rect class="hit" x="95.0" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="126.7" y1="170.0" x2="126.7" y2="210"></line><circle class="hv-c" cx="126.7" cy="170.0" r="5.5"></circle><g class="hv-t"><rect x="70.7" y="112.0" width="112" height="44" rx="8"></rect><text x="82.7" y="130.0" class="t-a">$1,200.00</text><text x="82.7" y="146.0" class="t-d">Week of Aug 31</text></g></g>
+<g class="hv"><rect class="hit" x="158.3" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="190.0" y1="153.3" x2="190.0" y2="210"></line><circle class="hv-c" cx="190.0" cy="153.3" r="5.5"></circle><g class="hv-t"><rect x="134.0" y="95.3" width="112" height="44" rx="8"></rect><text x="146.0" y="113.3" class="t-a">$1,700.00</text><text x="146.0" y="129.3" class="t-d">Week of Sep 7</text></g></g>
+<g class="hv"><rect class="hit" x="221.6" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="253.3" y1="157.3" x2="253.3" y2="210"></line><circle class="hv-c" cx="253.3" cy="157.3" r="5.5"></circle><g class="hv-t"><rect x="197.3" y="99.3" width="112" height="44" rx="8"></rect><text x="209.3" y="117.3" class="t-a">$1,580.00</text><text x="209.3" y="133.3" class="t-d">Week of Sep 14</text></g></g>
+<g class="hv"><rect class="hit" x="285.0" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="316.7" y1="157.3" x2="316.7" y2="210"></line><circle class="hv-c" cx="316.7" cy="157.3" r="5.5"></circle><g class="hv-t"><rect x="260.7" y="99.3" width="112" height="44" rx="8"></rect><text x="272.7" y="117.3" class="t-a">$1,580.00</text><text x="272.7" y="133.3" class="t-d">Week of Sep 21</text></g></g>
+<g class="hv"><rect class="hit" x="348.3" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="380.0" y1="177.3" x2="380.0" y2="210"></line><circle class="hv-c" cx="380.0" cy="177.3" r="5.5"></circle><g class="hv-t"><rect x="324.0" y="119.3" width="112" height="44" rx="8"></rect><text x="336.0" y="137.3" class="t-a">$980.00</text><text x="336.0" y="153.3" class="t-d">Week of Sep 28</text></g></g>
+<g class="hv"><rect class="hit" x="411.6" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="443.3" y1="110.7" x2="443.3" y2="210"></line><circle class="hv-c" cx="443.3" cy="110.7" r="5.5"></circle><g class="hv-t"><rect x="387.3" y="52.7" width="112" height="44" rx="8"></rect><text x="399.3" y="70.7" class="t-a">$2,980.00</text><text x="399.3" y="86.7" class="t-d">Week of Oct 5</text></g></g>
+<g class="hv"><rect class="hit" x="475.0" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="506.7" y1="84.0" x2="506.7" y2="210"></line><circle class="hv-c" cx="506.7" cy="84.0" r="5.5"></circle><g class="hv-t"><rect x="450.7" y="26.0" width="112" height="44" rx="8"></rect><text x="462.7" y="44.0" class="t-a">$3,780.00</text><text x="462.7" y="60.0" class="t-d">Week of Oct 12</text></g></g>
+<g class="hv"><rect class="hit" x="538.3" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="570.0" y1="134.0" x2="570.0" y2="210"></line><circle class="hv-c" cx="570.0" cy="134.0" r="5.5"></circle><g class="hv-t"><rect x="514.0" y="76.0" width="112" height="44" rx="8"></rect><text x="526.0" y="94.0" class="t-a">$2,280.00</text><text x="526.0" y="110.0" class="t-d">Week of Oct 19</text></g></g>
+<g class="hv"><rect class="hit" x="601.6" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="633.3" y1="67.7" x2="633.3" y2="210"></line><circle class="hv-c" cx="633.3" cy="67.7" r="5.5"></circle><g class="hv-t"><rect x="577.3" y="9.7" width="112" height="44" rx="8"></rect><text x="589.3" y="27.7" class="t-a">$4,268.00</text><text x="589.3" y="43.7" class="t-d">Week of Oct 26</text></g></g>
+<g class="hv"><rect class="hit" x="665.0" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="696.7" y1="68.2" x2="696.7" y2="210"></line><circle class="hv-c" cx="696.7" cy="68.2" r="5.5"></circle><g class="hv-t"><rect x="640.7" y="10.2" width="112" height="44" rx="8"></rect><text x="652.7" y="28.2" class="t-a">$4,255.00</text><text x="652.7" y="44.2" class="t-d">Week of Nov 2</text></g></g>
+<g class="hv"><rect class="hit" x="728.3" y="0" width="63.3" height="210" fill="transparent"></rect><line class="hv-l" x1="760.0" y1="49.2" x2="760.0" y2="210"></line><circle class="hv-c" cx="760.0" cy="49.2" r="5.5"></circle><g class="hv-t"><rect x="648.0" y="-8.8" width="112" height="44" rx="8"></rect><text x="660.0" y="9.2" class="t-a">$4,825.00</text><text x="660.0" y="25.2" class="t-d">Week of Nov 9</text></g></g>
+<text class="xl" x="0" y="238">Aug 17</text><text class="xl" x="190" y="238" text-anchor="middle">Sep 7</text><text class="xl" x="380" y="238" text-anchor="middle">Sep 28</text><text class="xl" x="570" y="238" text-anchor="middle">Oct 19</text><text class="xl" x="760" y="238" text-anchor="end">Nov 9</text>
+</svg>
+<div class="tip"><b>$4,825.00</b> · Nov 9</div>
+</div>
+</div>
+<div class="hero-r">
+<span class="label">Last 30 days</span>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="kv"><span><i class="dot" style="background: var(--teal)"></i>Money in</span><span class="amt plus num">+$2,800<span class="cents">.00</span></span></div>
+<div class="kv"><span><i class="dot" style="background: #c8bfb0"></i>Money out</span><span class="amt num">−$1,518<span class="cents">.60</span></span></div>
+</div>
+<div class="bar" aria-hidden="true"><i style="width: 65%; background: var(--teal)"></i><i style="width: 35%; background: #c8bfb0; animation-delay: .5s"></i></div>
+<div style="height: 1px; background: var(--border); margin: 4px 0"></div>
+<span class="label">Where it went</span>
+<div class="kv"><span>Escrow for projects</span><span class="num t1">$1,500.00</span></div>
+<div class="kv"><span>Answers from live agents</span><span class="num t1">$18.60</span></div>
+<div class="kv"><span>Top-ups</span><span class="num t1" style="color: var(--teal-ink)">$2,000.00</span></div>
+<div class="kv"><span>Refunds</span><span class="num t1" style="color: var(--teal-ink)">$800.00</span></div>
+</div>
+</section>
+
+<div class="tiles">
+<section class="card stat" aria-label="Held in escrow">
+<span class="label">Held in escrow</span>
+<div class="v num">$1,500<span class="cents">.00</span></div>
+<div class="facts-row"><span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Lan’s Bakery bot</span></div>
+</section>
+<section class="card stat" aria-label="Answers this week">
+<div style="display: flex; justify-content: space-between"><span class="label">Answers this week</span><span class="t2 num">$31.20</span></div>
+<div class="v num">312</div>
+<svg class="spark" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fillS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2410c" stop-opacity=".2"></stop><stop offset="1" stop-color="#c2410c" stop-opacity="0"></stop></linearGradient></defs><path fill="url(#fillS)" d="M0.0,32.0 C4.2,31.3 14.8,28.4 23.1,28.1 C31.4,27.8 37.8,31.4 46.2,30.4 C54.5,29.5 60.9,24.6 69.2,22.7 C77.5,20.7 84.0,19.3 92.3,19.6 C100.6,19.8 107.1,22.8 115.4,24.2 C123.7,25.6 130.2,28.6 138.5,27.3 C146.8,26.1 153.2,19.5 161.5,17.2 C169.8,15.0 176.3,14.6 184.6,14.9 C192.9,15.2 199.4,19.1 207.7,18.8 C216.0,18.5 222.5,14.9 230.8,13.3 C239.1,11.8 245.5,10.1 253.8,10.2 C262.2,10.4 268.6,13.9 276.9,14.1 C285.2,14.3 295.8,11.9 300.0,11.5 L300,64 L0,64 Z"></path><path fill="none" stroke="#c2410c" stroke-width="2" vector-effect="non-scaling-stroke" d="M0.0,32.0 C4.2,31.3 14.8,28.4 23.1,28.1 C31.4,27.8 37.8,31.4 46.2,30.4 C54.5,29.5 60.9,24.6 69.2,22.7 C77.5,20.7 84.0,19.3 92.3,19.6 C100.6,19.8 107.1,22.8 115.4,24.2 C123.7,25.6 130.2,28.6 138.5,27.3 C146.8,26.1 153.2,19.5 161.5,17.2 C169.8,15.0 176.3,14.6 184.6,14.9 C192.9,15.2 199.4,19.1 207.7,18.8 C216.0,18.5 222.5,14.9 230.8,13.3 C239.1,11.8 245.5,10.1 253.8,10.2 C262.2,10.4 268.6,13.9 276.9,14.1 C285.2,14.3 295.8,11.9 300.0,11.5"></path></svg>
+</section>
+<section class="card stat" aria-label="Next payment">
+<span class="label">Spent on projects this year</span>
+<div class="v num">$2,900<span class="cents">.00</span></div>
+<div style="display: flex; gap: 4px; margin-top: 6px" aria-hidden="true"><i style="flex: 6; height: 10px; border-radius: 999px; background: linear-gradient(90deg,#f0803f,#c2410c); box-shadow: 0 2px 6px -1px rgba(194,65,12,.45)"></i><i style="flex: 15; height: 10px; border-radius: 999px; background: linear-gradient(90deg,#fbbf8f,#f0803f)"></i><i style="flex: 8; height: 10px; border-radius: 999px; background: #f0eeeb; box-shadow: inset 0 1px 2px rgba(12,10,9,.08)"></i></div>
+<div class="facts-row"><span class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h18"></path></svg>3 projects</span><span class="fact"><i style="width: 7px; height: 7px; border-radius: 999px; background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.15)"></i>2 live</span></div>
+</section>
+</div>
+
+<section class="card" aria-label="Transactions" style="overflow: hidden">
+<div class="sec-h"><h2>Transactions</h2><div class="seg" role="group" aria-label="Filter"><a class="on" href="#all">All</a><a href="#in">Money in</a><a href="#out">Money out</a><a href="#escrow">Escrow</a></div></div>
+<div class="tablebox">
+<table>
+<caption style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Transactions</caption>
+<thead><tr><th scope="col">Transaction</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col" class="r">Amount</th></tr></thead>
+<tbody>
+<tr style="animation-delay: 0s"><td><div class="who"><span class="ico" style="background: var(--forge-tint); color: var(--forge)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span><div><div class="t1">Answers · 31 conversations</div></div></div></td><td class="num">Nov 6</td><td><span class="bdg b-neu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Paid</span></td><td class="r"><span class="amt num">−$3<span class="cents">.10</span></span></td></tr>
+<tr style="animation-delay: .04s"><td><div class="who"><span class="ico" style="background: var(--teal-tint); color: var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span><div><div class="t1">Top-up</div></div></div></td><td class="num">Oct 29</td><td><span class="bdg b-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Completed</span></td><td class="r"><span class="amt plus num">+$2,000<span class="cents">.00</span></span></td></tr>
+<tr style="animation-delay: .08s"><td><div class="who"><span class="ico" style="background: var(--prog-bg); color: var(--prog)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg></span><div><div class="t1">Escrow · Minh Q.</div></div></div></td><td class="num">Oct 21</td><td><span class="bdg b-hold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>On hold</span></td><td class="r"><span class="amt num">−$1,500<span class="cents">.00</span></span></td></tr>
+<tr style="animation-delay: .12s"><td><div class="who"><span class="ico" style="background: var(--teal-tint); color: var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg></span><div><div class="t1">Refund · project cancelled</div></div></div></td><td class="num">Oct 12</td><td><span class="bdg b-neu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>Refunded</span></td><td class="r"><span class="amt plus num">+$800<span class="cents">.00</span></span></td></tr>
+<tr style="animation-delay: .16s"><td><div class="who"><span class="ico" style="background: var(--teal-tint); color: var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span><div><div class="t1">Top-up</div></div></div></td><td class="num">Oct 5</td><td><span class="bdg b-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Completed</span></td><td class="r"><span class="amt plus num">+$2,000<span class="cents">.00</span></span></td></tr>
+<tr style="animation-delay: .2s"><td><div class="who"><span class="ico" style="background: var(--ok-bg); color: var(--ok)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><div><div class="t1">Released to Thu H.</div></div></div></td><td class="num">Sep 28</td><td><span class="bdg b-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>Released</span></td><td class="r"><span class="amt num">−$600<span class="cents">.00</span></span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1280}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { shown: 0 };
+    this.timer = null;
+  }
+  componentDidMount() {
+    const target = 482500;
+    const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { this.setState({ shown: target }); return; }
+    const start = Date.now(), dur = 1100;
+    this.timer = setInterval(() => {
+      const t = Math.min(1, (Date.now() - start) / dur);
+      const e = 1 - Math.pow(1 - t, 3);
+      this.setState({ shown: Math.round(target * e) });
+      if (t >= 1) { clearInterval(this.timer); this.timer = null; }
+    }, 30);
+  }
+  componentWillUnmount() { if (this.timer) clearInterval(this.timer); }
+  renderVals() {
+    const s = this.state.shown;
+    return {
+      whole: '$' + Math.floor(s / 100).toLocaleString('en-US'),
+      cents: '.' + String(s % 100).padStart(2, '0')
+    };
+  }
+}
+</script>
+</body>
+</html>

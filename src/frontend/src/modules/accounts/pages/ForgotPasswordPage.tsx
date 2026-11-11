@@ -6,16 +6,9 @@ import { Link } from "react-router";
 
 import { isApiError, NETWORK_ERROR_MESSAGE } from "@/shared/api/errors";
 import { applyServerErrors } from "@/shared/lib/forms";
-import {
-  Button,
-  ButtonSpinner,
-  Card,
-  EmptyState,
-  Form,
-  Page,
-  PageHeader,
-  TextField,
-} from "@/shared/ui";
+import { Button, ButtonSpinner, Mascot, TextField } from "@/shared/ui";
+
+import { CenterShell } from "../components/AuthShell";
 
 import { useForgotPassword } from "../api";
 import { forgotPasswordFormSchema, type ForgotPasswordFormValues } from "../schemas";
@@ -55,39 +48,40 @@ export function ForgotPasswordPage() {
   });
 
   return (
-    <Page width="narrow">
-      <PageHeader
-        title="Forgot password"
-        description="Enter your account email and we will generate a 30-minute password reset link."
-      />
+    <CenterShell>
+      <Mascot mood="thinking" size={110} />
+      <h1 className="h1" style={{ textAlign: "center" }}>
+        Forgot your password?
+      </h1>
       {submittedEmail ? (
-        <EmptyState
-          icon={<MailCheck />}
-          title="Check for your reset link"
-          description="If an account exists for that email address, a password reset link has been generated. In development mode, look for the link in the backend server log."
-          action={
-            <Button asChild variant="secondary">
-              <Link to="/sign-in">Back to sign in</Link>
-            </Button>
-          }
-        />
+        <>
+          <div className="sentx" role="status">
+            <MailCheck aria-hidden width={16} height={16} />
+            <span>
+              <b>Check for your reset link</b>
+              <br />
+              If an account exists for <b>{submittedEmail}</b>, a reset link was generated. It works
+              for <b>30 minutes</b>. In development mode, look for the link in the backend server
+              log.
+            </span>
+          </div>
+          <Link to="/sign-in" style={{ fontSize: 14, fontWeight: 600, color: "#c2410c" }}>
+            Back to sign in
+          </Link>
+        </>
       ) : (
-        <Card>
-          <Form
+        <>
+          <form
+            noValidate
             onSubmit={onSubmit}
-            errors={submitError ? [submitError] : []}
-            actions={
-              <>
-                <Button asChild variant="ghost">
-                  <Link to="/sign-in">Back to sign in</Link>
-                </Button>
-                <Button type="submit" disabled={forgotPassword.isPending}>
-                  {forgotPassword.isPending && <ButtonSpinner />}
-                  Send reset link
-                </Button>
-              </>
-            }
+            aria-label="Forgot password"
+            style={{ width: "100%" }}
           >
+            {submitError && (
+              <div role="alert" className="auth-err">
+                {submitError}
+              </div>
+            )}
             <TextField
               label="Email"
               type="email"
@@ -96,9 +90,16 @@ export function ForgotPasswordPage() {
               error={form.formState.errors.email?.message}
               {...form.register("email")}
             />
-          </Form>
-        </Card>
+            <Button type="submit" disabled={forgotPassword.isPending} className="h-[46px] w-full">
+              {forgotPassword.isPending ? <ButtonSpinner /> : null}
+              Send reset link
+            </Button>
+          </form>
+          <Link to="/sign-in" style={{ fontSize: 14, fontWeight: 600, color: "#c2410c" }}>
+            Back to sign in
+          </Link>
+        </>
       )}
-    </Page>
+    </CenterShell>
   );
 }
