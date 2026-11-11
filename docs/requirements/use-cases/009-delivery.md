@@ -60,9 +60,28 @@ Three rules apply to every signed-in use case below and are not repeated in each
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design boards. States the boards do not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles. The usage figures show today's and total counters, as in the `Deployment` schema.
+
+![Step 2 - Delivery page](prototypes/009/uc-009-01-02-delivery-page.png)
+*Figure 009-01-1: The hosted agent with its status, usage, widget code and public link (basic flow, step 2).*
+
+![Step 4 - Widget code copied](prototypes/009/uc-009-01-04-widget-code-copied.png)
+*Figure 009-01-2: The widget code is copied to the clipboard (basic flow, steps 3 and 4).*
+
+![Step 5 - Widget on the website](prototypes/009/uc-009-06-02-widget-chat.png)
+*Figure 009-01-3: The chat button and window on the client's website after pasting the code (basic flow, step 5).*
+
+![A1 - Share the link](prototypes/009/uc-009-01-a1-link-copied.png)
+*Figure 009-01-4: The public link is copied (alternative flow A1).*
+
+![A2 - Out of credit](prototypes/009/uc-009-01-a2-out-of-credit.png)
+*Figure 009-01-5: The client sees why the agent stopped answering and what to do (alternative flow A2).*
+
+![A2 - Daily limit](prototypes/009/uc-009-01-a2-daily-limit.png)
+*Figure 009-01-6: The agent reached its daily limit of 200 answers (alternative flow A2).*
+
+![A4 - Builder view](prototypes/009/uc-009-01-a4-builder-view.png)
+*Figure 009-01-7: The builder sees only the review part of the page (alternative flow A4).*
 
 ## UC-009-02 Pause or resume hosted agent
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -113,9 +132,16 @@ Three rules apply to every signed-in use case below and are not repeated in each
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design boards. States the boards do not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles. The usage figures show today's and total counters, as in the `Deployment` schema.
+
+![Step 1 - Pause agent](prototypes/009/uc-009-01-02-delivery-page.png)
+*Figure 009-02-1: An active agent with the Pause agent button (basic flow, step 1).*
+
+![Step 2 - Agent paused](prototypes/009/uc-009-02-02-agent-paused.png)
+*Figure 009-02-2: The agent is Paused and the button becomes Resume agent (basic flow, steps 2 and 4).*
+
+![Step 3 - What customers see](prototypes/009/uc-009-06-a8-paused-during-chat.png)
+*Figure 009-02-3: Customers see This assistant is temporarily unavailable (basic flow, step 3).*
 
 ## UC-009-03 Change hosted agent settings
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -165,9 +191,16 @@ Three rules apply to every signed-in use case below and are not repeated in each
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design boards. States the boards do not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles. The usage figures show today's and total counters, as in the `Deployment` schema.
+
+![Step 2 - Settings](prototypes/009/uc-009-03-02-settings.png)
+*Figure 009-03-1: Welcome message, allowed websites and daily message limit (basic flow, steps 2 to 6).*
+
+![Step 7 - Settings saved](prototypes/009/uc-009-03-07-settings-saved.png)
+*Figure 009-03-2: The new settings are saved and the daily limit is now 400 (basic flow, step 7).*
+
+![A1 - Invalid value](prototypes/009/uc-009-03-a1-invalid-settings.png)
+*Figure 009-03-3: A website with http:// and a path, and a limit above 1,000, are refused (alternative flow A1).*
 
 ## UC-009-04 Rotate public key
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -214,9 +247,13 @@ Three rules apply to every signed-in use case below and are not repeated in each
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design boards. States the boards do not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles. The usage figures show today's and total counters, as in the `Deployment` schema.
+
+![Step 2 - New public key](prototypes/009/uc-009-04-02-new-public-key.png)
+*Figure 009-04-1: The widget code and link use the new key; the old ones stopped working (basic flow, steps 1 to 3).*
+
+![Step 3 - Old link](prototypes/009/uc-009-06-a1-agent-not-found.png)
+*Figure 009-04-2: A customer using the old link sees that the assistant was not found (basic flow, step 3).*
 
 ## UC-009-05 View visitor conversations and usage
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -271,9 +308,19 @@ Three rules apply to every signed-in use case below and are not repeated in each
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design boards. States the boards do not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles. The usage figures show today's and total counters, as in the `Deployment` schema.
+
+![Steps 2 and 3 - Usage and conversations](prototypes/009/uc-009-05-02-usage-and-conversations.png)
+*Figure 009-05-1: Answers today, total answers and total charged, and the latest conversations with channel, website, message count and handoff (basic flow, steps 2 and 3).*
+
+![Step 5 - Conversation messages](prototypes/009/uc-009-05-05-conversation-messages.png)
+*Figure 009-05-2: One conversation with its messages, source and handoff (basic flow, steps 4 and 5).*
+
+![A1 - Handed-off conversations](prototypes/009/uc-009-05-a1-handed-off-filter.png)
+*Figure 009-05-3: The handed-off filter lists only conversations that need a follow-up (alternative flow A1).*
+
+![A3 - No conversations yet](prototypes/009/uc-009-05-a3-no-conversations.png)
+*Figure 009-05-4: A new agent without conversations (alternative flow A3).*
 
 ## UC-009-06 Chat with hosted agent
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -379,9 +426,40 @@ Three rules apply to every signed-in use case below and are not repeated in each
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design boards. States the boards do not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles. The usage figures show today's and total counters, as in the `Deployment` schema.
+
+![Steps 1 to 3 - Widget chat](prototypes/009/uc-009-06-02-widget-chat.png)
+*Figure 009-06-1: The widget on the client's website with the agent's name and welcome message (basic flow, steps 1 to 3).*
+
+![Step 9 - Answer with source](prototypes/009/uc-009-06-09-answer-with-source.png)
+*Figure 009-06-2: The answer with a Source note for the passage used (basic flow, step 9).*
+
+![A1 - Unknown or replaced key](prototypes/009/uc-009-06-a1-agent-not-found.png)
+*Figure 009-06-3: This assistant was not found (alternative flow A1).*
+
+![A2 - Agent unavailable](prototypes/009/uc-009-06-a2-temporarily-unavailable.png)
+*Figure 009-06-4: The neutral message This assistant is temporarily unavailable; the reason is shown only to the client (alternative flow A2; also A9 to A11 and A17).*
+
+![A3 - Website not allowed](prototypes/009/uc-009-06-a3-website-not-allowed.png)
+*Figure 009-06-5: On a website that is not allowed, the chat does not open (alternative flow A3).*
+
+![A6 - Too many requests](prototypes/009/uc-009-06-a6-rate-limited.png)
+*Figure 009-06-6: Too many requests. Please try again later (alternative flow A6).*
+
+![A7 - 50-message limit](prototypes/009/uc-009-06-a7-conversation-limit.png)
+*Figure 009-06-7: The conversation reached 50 messages and the customer can start a new one (alternative flow A7).*
+
+![A8 - Paused during the conversation](prototypes/009/uc-009-06-a8-paused-during-chat.png)
+*Figure 009-06-8: The client paused the agent; the next question gets the neutral message (alternative flow A8).*
+
+![A13 - Action call fails](prototypes/009/uc-009-06-a13-action-unavailable.png)
+*Figure 009-06-9: The order-status action is unavailable, so the agent answers without it (alternative flow A13).*
+
+![A15 - Handoff](prototypes/009/uc-009-06-a15-handoff.png)
+*Figure 009-06-10: The handoff message replaces the answer (alternative flow A15).*
+
+![A16 - AI provider error](prototypes/009/uc-009-06-a16-ai-error.png)
+*Figure 009-06-11: The AI service is not available; nothing is charged (alternative flow A16).*
 
 ## UC-009-07 Download agent package
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -429,9 +507,10 @@ Three rules apply to every signed-in use case below and are not repeated in each
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design boards. States the boards do not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles. The usage figures show today's and total counters, as in the `Deployment` schema.
+
+![Step 1 - Download package](prototypes/009/uc-009-01-02-delivery-page.png)
+*Figure 009-07-1: The Download package button on the Delivery page (basic flow, step 1). The download itself and running the package happen outside the platform.*
 
 ## UC-009-08 Write review
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -483,9 +562,16 @@ Three rules apply to every signed-in use case below and are not repeated in each
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design boards. States the boards do not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles. The usage figures show today's and total counters, as in the `Deployment` schema.
+
+![Step 2 - Write a review](prototypes/009/uc-009-08-02-write-review.png)
+*Figure 009-08-1: The client chooses the stars and writes a comment about the builder (basic flow, steps 1 to 3).*
+
+![Step 4 - Review saved](prototypes/009/uc-009-08-04-review-saved.png)
+*Figure 009-08-2: The review is saved and appears on the builder's profile (basic flow, steps 4 and 5).*
+
+![A2 - Already reviewed](prototypes/009/uc-009-08-a2-already-reviewed.png)
+*Figure 009-08-3: You already reviewed this project (alternative flow A2).*
 
 ## UC-009-09 View reviews
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -533,9 +619,13 @@ Three rules apply to every signed-in use case below and are not repeated in each
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design boards. States the boards do not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles. The usage figures show today's and total counters, as in the `Deployment` schema.
+
+![Step 2 - Builder reviews](prototypes/009/uc-009-09-02-builder-reviews.png)
+*Figure 009-09-1: The builder's profile with the average rating and the reviews received, newest first (basic flow, step 2).*
+
+![A2 - No reviews yet](prototypes/009/uc-009-09-a2-no-reviews.png)
+*Figure 009-09-2: A builder without reviews (alternative flow A2).*
 
 ## Traceability
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân

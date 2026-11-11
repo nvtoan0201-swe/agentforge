@@ -123,9 +123,49 @@ Three rules apply to every use case below and are not repeated in each one. A us
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `TestChat` design board. States the board does not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
+
+![Step 2 - Test chat page](prototypes/008/uc-008-01-02-test-chat.png)
+*Figure 008-01-1: The test chat of version 3 with messages left, sources, a handoff note, the notes card and the approval buttons (basic flow, step 2; also alternative flow A10, handoff).*
+
+![Step 4 - New session](prototypes/008/uc-008-01-04-new-session.png)
+*Figure 008-01-2: A new session on version 3 with 50 messages left (basic flow, step 4).*
+
+![Step 6 - Answering](prototypes/008/uc-008-01-06-answering.png)
+*Figure 008-01-3: The question is shown and the agent is answering (basic flow, step 6).*
+
+![Step 13 - Answer with sources](prototypes/008/uc-008-01-13-answer-with-sources.png)
+*Figure 008-01-4: The answer with the skill used and its source passage opened (basic flow, step 13).*
+
+![A2 - No version submitted](prototypes/008/uc-008-01-a2-no-version.png)
+*Figure 008-01-5: No version has been submitted yet (alternative flow A2).*
+
+![A7 - Answer not in the documents](prototypes/008/uc-008-01-a7-not-in-documents.png)
+*Figure 008-01-6: The agent says it does not have the information instead of guessing (alternative flow A7).*
+
+![A8 - API action with mock response](prototypes/008/uc-008-01-a8-action-mock.png)
+*Figure 008-01-7: The answer shows the action used and its mock result; no real request was sent (alternative flow A8).*
+
+![A11 - Question tries to change the rules](prototypes/008/uc-008-01-a11-prompt-injection.png)
+*Figure 008-01-8: The agent keeps following its configuration (alternative flow A11).*
+
+![A12 - AI provider error](prototypes/008/uc-008-01-a12-ai-error.png)
+*Figure 008-01-9: The AI service is not available; the message is not counted (alternative flow A12).*
+
+![A13 - AI provider timeout](prototypes/008/uc-008-01-a13-ai-timeout.png)
+*Figure 008-01-10: The AI service took too long; the message is not counted (alternative flow A13).*
+
+![A14 - Too many questions](prototypes/008/uc-008-01-a14-rate-limited.png)
+*Figure 008-01-11: Too many requests. Please try again later (alternative flow A14).*
+
+![A15 - 50-message limit](prototypes/008/uc-008-01-a15-message-limit.png)
+*Figure 008-01-12: 0 of 50 messages left; the client starts a new session (alternative flow A15).*
+
+![A16 - Session closed](prototypes/008/uc-008-01-a16-session-closed.png)
+*Figure 008-01-13: A newer version was submitted, so this session is read-only (alternative flow A16).*
+
+![A18 - Builder view](prototypes/008/uc-008-01-a18-builder-view.png)
+*Figure 008-01-14: The builder sees the conversation and the notes, without the chat input or approval buttons (alternative flow A18).*
 
 ## UC-008-02 Approve agent
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -183,9 +223,22 @@ Three rules apply to every use case below and are not repeated in each one. A us
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `TestChat` design board. States the board does not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
+
+![Step 1 - Approve and pay](prototypes/008/uc-008-01-02-test-chat.png)
+*Figure 008-02-1: The client clicks Approve and pay $1,500 (basic flow, step 1).*
+
+![Step 2 - Confirm approval](prototypes/008/uc-008-02-02-confirm-approval.png)
+*Figure 008-02-2: The confirmation names the amount, the builder's 90% and the 10% platform fee (basic flow, steps 2 and 3).*
+
+![Step 6 - Delivery page](prototypes/009/uc-009-01-02-delivery-page.png)
+*Figure 008-02-3: After approval the client lands on the Delivery page of the hosted agent (basic flow, step 6).*
+
+![A2 - Project not submitted](prototypes/008/uc-008-02-a2-wrong-status.png)
+*Figure 008-02-4: The action is not allowed in the project's current status (alternative flow A2).*
+
+![A3 - Payment no longer on hold](prototypes/008/uc-008-02-a3-escrow-not-held.png)
+*Figure 008-02-5: The escrow was already released or refunded (alternative flow A3).*
 
 ## UC-008-03 Request changes
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -246,9 +299,22 @@ Three rules apply to every use case below and are not repeated in each one. A us
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `TestChat` design board. States the board does not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
+
+![Step 1 - Write feedback](prototypes/008/uc-008-03-01-write-feedback.png)
+*Figure 008-03-1: The client writes what should change; 1 of 2 change requests left (basic flow, step 1).*
+
+![Step 2 - Confirm](prototypes/008/uc-008-03-02-confirm-request-changes.png)
+*Figure 008-03-2: The confirmation shows the feedback and the change requests left (basic flow, steps 2 and 3).*
+
+![Step 5 - Changes requested](prototypes/008/uc-008-03-05-changes-requested.png)
+*Figure 008-03-3: The project waits for the next version; 0 of 2 change requests left (basic flow, step 5).*
+
+![A2 - Feedback empty](prototypes/008/uc-008-03-a2-empty-feedback.png)
+*Figure 008-03-4: The feedback must be 1 to 2,000 characters (alternative flow A2).*
+
+![A3 - Both change requests used](prototypes/008/uc-008-03-a3-revision-limit.png)
+*Figure 008-03-5: Two revision requests were already used (alternative flow A3).*
 
 ## UC-008-04 Write project note
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -297,9 +363,16 @@ Three rules apply to every use case below and are not repeated in each one. A us
 
 **Prototype:**
 
-<!-- Prototype owner: add one image per screen in the basic and alternative flows, with a caption.
-     ![Step 1 - Register form](prototypes/NNN/uc-nnn-01-01-register-form.png)
-     *Figure NNN-01-1: What the screen shows and which flow step it belongs to.* -->
+Screens from the approved `TestChat` design board. States the board does not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
+
+![Steps 2 to 4 - Project notes](prototypes/008/uc-008-04-02-project-notes.png)
+*Figure 008-04-1: Notes oldest first with author and time, and the input to add a note (basic flow, steps 2 to 4).*
+
+![A1 - Empty note](prototypes/008/uc-008-04-a1-invalid-note.png)
+*Figure 008-04-2: A note must be 1 to 2,000 characters (alternative flow A1).*
+
+![A3 - Administrator reads the notes](prototypes/008/uc-008-04-a3-admin-read-only.png)
+*Figure 008-04-3: Administrators read the notes without an input (alternative flow A3).*
 
 ## Traceability
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
