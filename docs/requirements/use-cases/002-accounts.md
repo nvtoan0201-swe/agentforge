@@ -16,7 +16,7 @@ The [permission matrix](../../analysis-and-design/auth-and-permissions.md), [sta
 The server enforces role and ownership checks. Expired access credentials trigger one renewal attempt; failed renewal leads to Sign in, and a blocked account is signed out. Network failure is distinct from validation failure: an operation whose response was lost may already have committed. The API does not reveal email existence through sign-in or reset-link responses; registration may return AUTH_EMAIL_TAKEN.
 
 ## UC-002-01 Register
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-002-01
 
@@ -75,13 +75,28 @@ The server enforces role and ownership checks. Expired access credentials trigge
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the Auth board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/002/uc-002-01-01-screen.png)
-     *Figure 002-01-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 2 - Registration form](prototypes/002/uc-002-01-02-register-form.png)
+*Figure 002-01-1: The Create account form with role selection, display name, `.test` email, and masked password (basic flow, steps 2–3).*
+
+![Step 5 - Client home after registration](prototypes/002/uc-002-01-05-client-home.png)
+*Figure 002-01-2: After registering as a Client, the session starts on Projects with a zero-balance simulated wallet created by UC-004-01 (basic flow, step 5).*
+
+![Step 5 - Builder profile setup after registration](prototypes/002/uc-002-01-05-builder-profile-setup.png)
+*Figure 002-01-3: After registering as a Builder, the session opens My builder profile so the builder can submit their profile for approval (basic flow, step 5).*
+
+![A1 - Invalid registration fields](prototypes/002/uc-002-01-a1-validation-errors.png)
+*Figure 002-01-4: Invalid display name, email, and password show field-level validation messages without creating an account (alternative flow A1).*
+
+![A2 - Email already registered](prototypes/002/uc-002-01-a2-email-taken.png)
+*Figure 002-01-5: Submitting an email that is already in use shows the `AUTH_EMAIL_TAKEN` error on the email field (alternative flow A2).*
+
+![A3 - Registration rate limit reached](prototypes/002/uc-002-01-a3-rate-limited.png)
+*Figure 002-01-6: Exceeding the registration rate limit displays the `RATE_LIMITED` banner without automatic retries (alternative flow A3).*
 
 ## UC-002-02 Sign in
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-002-02
 
@@ -144,13 +159,28 @@ The server enforces role and ownership checks. Expired access credentials trigge
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the Auth board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/002/uc-002-02-01-screen.png)
-     *Figure 002-02-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 2 - Sign-in form](prototypes/002/uc-002-02-02-sign-in-form.png)
+*Figure 002-02-1: The Sign in form with `.test` email, masked password, and Forgot password? link (basic flow, steps 2–3).*
+
+![Step 5 - Authenticated workspace](prototypes/002/uc-002-02-05-signed-in-workspace.png)
+*Figure 002-02-2: Valid credentials establish a session and open the permitted workspace for the user's role (basic flow, step 5).*
+
+![A1 - Sign-in validation errors](prototypes/002/uc-002-02-a1-validation-errors.png)
+*Figure 002-02-3: Malformed email or empty password prevents submission and shows inline validation errors (alternative flow A1).*
+
+![A2 - Invalid credentials or locked account](prototypes/002/uc-002-02-a2-invalid-credentials.png)
+*Figure 002-02-4: Unknown email, wrong password, or active lock returns the same generic `AUTH_INVALID_CREDENTIALS` message (alternative flows A2 and A3).*
+
+![A4 - Blocked account refused](prototypes/002/uc-002-02-a4-user-blocked.png)
+*Figure 002-02-5: Signing in with a blocked account displays the `USER_BLOCKED` notice and establishes no session (alternative flow A4).*
+
+![A5 - Sign-in rate limit reached](prototypes/002/uc-002-02-a5-rate-limited.png)
+*Figure 002-02-6: Exceeding the sign-in rate limit displays the `RATE_LIMITED` error banner (alternative flow A5).*
 
 ## UC-002-03 Reload session
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-002-03
 
@@ -201,13 +231,19 @@ The server enforces role and ownership checks. Expired access credentials trigge
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the Auth board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/002/uc-002-03-01-screen.png)
-     *Figure 002-03-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 2 - Restoring session loading state](prototypes/002/uc-002-03-02-loading-session.png)
+*Figure 002-03-1: Reloading the application shows a loading state while `POST /auth/refresh` attempts session renewal (basic flow, step 2).*
+
+![Step 4 - Protected screen restored](prototypes/002/uc-002-03-04-session-restored.png)
+*Figure 002-03-2: Once the refresh cookie is rotated, the user's session and requested My requests screen are restored (basic flow, step 4).*
+
+![A1 - Missing or invalid refresh session](prototypes/002/uc-002-03-a1-refresh-invalid.png)
+*Figure 002-03-3: When no valid refresh session exists (`AUTH_REFRESH_INVALID`), protected content is withheld and Sign in opens (alternative flow A1).*
 
 ## UC-002-04 Rotate session
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-002-04
 
@@ -264,13 +300,8 @@ The server enforces role and ownership checks. Expired access credentials trigge
 
 No screen of its own; it runs inside UC-002-03 (see the prototype there).
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the the parent use case board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/002/uc-002-04-01-screen.png)
-     *Figure 002-04-1: Describe the screen and its flow step.* -->
-
 ## UC-002-05 Sign out
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-002-05
 
@@ -311,13 +342,16 @@ No screen of its own; it runs inside UC-002-03 (see the prototype there).
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the Account board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/002/uc-002-05-01-screen.png)
-     *Figure 002-05-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 1 - Avatar menu with Sign out](prototypes/002/uc-002-05-01-avatar-menu-sign-out.png)
+*Figure 002-05-1: Opening the avatar menu exposes Account, Wallet, and Sign out (basic flow, step 1).*
+
+![Step 3 - Signed-out Sign in screen](prototypes/002/uc-002-05-03-signed-out-sign-in.png)
+*Figure 002-05-2: Choosing Sign out clears local authenticated state and returns the browser to Sign in (basic flow, step 3).*
 
 ## UC-002-06 Request password reset
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-002-06
 
@@ -376,13 +410,22 @@ No screen of its own; it runs inside UC-002-03 (see the prototype there).
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the Forgot board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/002/uc-002-06-01-screen.png)
-     *Figure 002-06-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 2 - Forgot password form](prototypes/002/uc-002-06-02-forgot-password-form.png)
+*Figure 002-06-1: The Forgot your password? screen showing the email input and Send reset link button (basic flow, steps 2–3).*
+
+![Step 4 - Generic reset-link confirmation](prototypes/002/uc-002-06-04-reset-link-confirmation.png)
+*Figure 002-06-2: Submitting an email shows the same generic Check for your reset link confirmation whether or not the account exists (basic flow, step 4; alternative flow A2).*
+
+![A1 - Malformed email rejected](prototypes/002/uc-002-06-a1-invalid-email.png)
+*Figure 002-06-3: A malformed email address shows an inline validation error without submitting the reset request (alternative flow A1).*
+
+![A4 - Reset request rate limit reached](prototypes/002/uc-002-06-a4-rate-limited.png)
+*Figure 002-06-4: Exceeding the forgot-password rate limit shows the `RATE_LIMITED` error alert (alternative flow A4).*
 
 ## UC-002-07 Reset password
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-002-07
 
@@ -446,13 +489,25 @@ No screen of its own; it runs inside UC-002-03 (see the prototype there).
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the Forgot board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/002/uc-002-07-01-screen.png)
-     *Figure 002-07-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 2 - Reset password form](prototypes/002/uc-002-07-02-reset-password-form.png)
+*Figure 002-07-1: Opening a reset link displays the masked New password and Confirm new password fields (basic flow, steps 2–3).*
+
+![Step 5 - Password reset complete](prototypes/002/uc-002-07-05-password-reset-complete.png)
+*Figure 002-07-2: After updating the password, the confirmation state directs the user to Sign in without signing them in automatically (basic flow, step 5).*
+
+![A1 - Missing reset token](prototypes/002/uc-002-07-a1-missing-reset-token.png)
+*Figure 002-07-3: Opening `/reset-password` without a token shows Missing reset token and offers Request a new reset link (alternative flow A1).*
+
+![A2 - Password confirmation mismatch](prototypes/002/uc-002-07-a2-password-mismatch.png)
+*Figure 002-07-4: Mismatched confirmation input highlights Confirm new password locally without sending a reset call (alternative flow A2).*
+
+![A4 - Invalid or expired reset link](prototypes/002/uc-002-07-a4-invalid-reset-token.png)
+*Figure 002-07-5: A consumed, expired, or invalid reset link shows the `AUTH_RESET_TOKEN_INVALID` state with a link to request a fresh reset link (alternative flow A4).*
 
 ## UC-002-08 Maintain account
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-002-08
 
@@ -516,13 +571,22 @@ No screen of its own; it runs inside UC-002-03 (see the prototype there).
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the Account board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/002/uc-002-08-01-screen.png)
-     *Figure 002-08-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 2 - Account settings overview](prototypes/002/uc-002-08-02-account-settings.png)
+*Figure 002-08-1: Account settings showing the read-only account summary, display-name form, and password-change form (basic flow, step 2).*
+
+![Step 4 - Display name saved](prototypes/002/uc-002-08-04-display-name-saved.png)
+*Figure 002-08-2: Saving an updated display name refreshes the account header and shows the Display name updated toast (basic flow, step 4).*
+
+![A1 - Password changed](prototypes/002/uc-002-08-a1-password-changed.png)
+*Figure 002-08-3: Changing the password through the password form resets the fields and displays the confirmation toast (alternative flow A1).*
+
+![A3 - Wrong current password](prototypes/002/uc-002-08-a3-wrong-current-password.png)
+*Figure 002-08-4: Supplying an incorrect current password displays `AUTH_INVALID_CREDENTIALS` under Current password without changing the account (alternative flow A3).*
 
 ## UC-002-09 Create or edit builder profile
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-002-09
 
@@ -589,13 +653,19 @@ No screen of its own; it runs inside UC-002-03 (see the prototype there).
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the BuilderProfileEdit board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/002/uc-002-09-01-screen.png)
-     *Figure 002-09-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 2 - Builder profile editor](prototypes/002/uc-002-09-02-builder-profile-form.png)
+*Figure 002-09-1: The My builder profile form filled with headline, bio, skill tags, and an HTTPS portfolio item before first submission (basic flow, steps 2–3).*
+
+![Step 4 - Builder profile saved as pending](prototypes/002/uc-002-09-04-profile-saved-pending.png)
+*Figure 002-09-2: Saving a new builder profile sets its status to `Pending` for administrator review and shows the confirmation toast (basic flow, step 4).*
+
+![A1 - Builder profile validation errors](prototypes/002/uc-002-09-a1-validation-errors.png)
+*Figure 002-09-3: Missing required headline/skills or a non-HTTPS portfolio URL shows inline validation errors without saving (alternative flow A1).*
 
 ## UC-002-10 View builder profile
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-002-10
 
@@ -651,13 +721,19 @@ No screen of its own; it runs inside UC-002-03 (see the prototype there).
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the BuilderPublic board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/002/uc-002-10-01-screen.png)
-     *Figure 002-10-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 3 - Approved builder public profile](prototypes/002/uc-002-10-03-approved-builder-profile.png)
+*Figure 002-10-1: Viewing an approved builder profile shows their headline, bio, skills, portfolio items, rating summary, and client reviews (basic flow, step 3).*
+
+![A1 - Unapproved builder profile hidden from other users](prototypes/002/uc-002-10-a1-profile-not-found.png)
+*Figure 002-10-2: A client opening an unapproved or nonexistent builder profile sees `Builder profile not found` (`NOT_FOUND`) without leaking hidden data (alternative flow A1).*
+
+![A2 - Owning builder viewing pending profile](prototypes/002/uc-002-10-a2-pending-profile-owner-view.png)
+*Figure 002-10-3: The owning builder views their own `Pending` profile with its actual status pill and Edit profile action (alternative flow A2).*
 
 ## UC-002-11 Change account status
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-002-11
 
@@ -708,13 +784,8 @@ No screen of its own; it runs inside UC-002-03 (see the prototype there).
 
 No screen of its own; it runs inside UC-007-02 (see the prototype there).
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the the parent use case board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/002/uc-002-11-01-screen.png)
-     *Figure 002-11-1: Describe the screen and its flow step.* -->
-
 ## UC-002-12 Change builder approval
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-002-12
 
@@ -773,11 +844,6 @@ No screen of its own; it runs inside UC-007-02 (see the prototype there).
 **Prototype:**
 
 No screen of its own; it runs inside UC-007-01 (see the prototype there).
-
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the the parent use case board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/002/uc-002-12-01-screen.png)
-     *Figure 002-12-1: Describe the screen and its flow step.* -->
 
 ## Source Notes and Pending Decisions
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước

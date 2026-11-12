@@ -16,7 +16,7 @@ Sources are the [API contract](../../analysis-and-design/api/openapi.yaml), [per
 AI output is untrusted. Questions must be two or three nonempty strings; the suggested title and structured brief must pass schema validation before persistence. Initial question-generation failure saves no new request, while failed brief generation preserves the existing saved draft. Unsaved local answers and fields are not assumed to survive a page reload. All protected operations also enforce authentication; failed session restoration requires Sign in and blocked accounts are refused.
 
 ## UC-003-01 Create request
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-003-01
 
@@ -93,13 +93,22 @@ AI output is untrusted. Questions must be two or three nonempty strings; the sug
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the NewRequest board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/003/uc-003-01-01-screen.png)
-     *Figure 003-01-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 2 - Empty New request screen](prototypes/003/uc-003-01-02-new-request-empty.png)
+*Figure 003-01-1: The New request wizard showing the chat prompt on the left and the waiting Brief summary panel on the right (basic flow, step 2).*
+
+![Step 5 - Follow-up questions generated](prototypes/003/uc-003-01-05-follow-up-questions.png)
+*Figure 003-01-2: After submitting the business need, the system saves a `DRAFT` request and displays the AI follow-up questions in Step 2 of 3 (basic flow, step 5).*
+
+![A1 - Description shorter than 20 characters](prototypes/003/uc-003-01-a1-short-description.png)
+*Figure 003-01-3: A description shorter than 20 characters shows inline validation below the message box without creating a request (alternative flow A1).*
+
+![A2 - AI provider failure while generating questions](prototypes/003/uc-003-01-a2-ai-provider-error.png)
+*Figure 003-01-4: When the AI provider fails during question generation (`AI_PROVIDER_ERROR`), no request is saved and Try again invokes UC-003-10 (alternative flow A2).*
 
 ## UC-003-02 Answer AI questions
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-003-02
 
@@ -184,13 +193,19 @@ AI output is untrusted. Questions must be two or three nonempty strings; the sug
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the NewRequest board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/003/uc-003-02-01-screen.png)
-     *Figure 003-02-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 3 - Answering follow-up questions](prototypes/003/uc-003-02-03-answering-questions.png)
+*Figure 003-02-1: Answering the first follow-up question records it in the chat log and Brief panel before prompting the second question (basic flow, step 3).*
+
+![Step 6 - Generated brief ready for review](prototypes/003/uc-003-02-06-generated-brief-ready.png)
+*Figure 003-02-2: After all follow-up answers are submitted, the validated structured brief, suggested title, budget, and deadline open for editing and publication (basic flow, step 6).*
+
+![A1 - Empty answer rejected](prototypes/003/uc-003-02-a1-empty-answer.png)
+*Figure 003-02-3: Attempting to send a blank follow-up answer shows `Answer this question.` without calling brief generation (alternative flow A1).*
 
 ## UC-003-03 Edit draft
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-003-03
 
@@ -261,13 +276,19 @@ AI output is untrusted. Questions must be two or three nonempty strings; the sug
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the NewRequest, RequestDetail board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/003/uc-003-03-01-screen.png)
-     *Figure 003-03-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 2 - Edit draft form](prototypes/003/uc-003-03-02-edit-draft-form.png)
+*Figure 003-03-1: Choosing Edit brief on a `DRAFT` request opens the editable title, budget, deadline, goal, scope, documents, sample questions, and exclusions (basic flow, step 2).*
+
+![Step 4 - Draft changes saved](prototypes/003/uc-003-03-04-draft-saved.png)
+*Figure 003-03-2: Saving valid draft edits keeps the request in `DRAFT` status and displays the Draft saved confirmation toast (basic flow, step 4).*
+
+![A1 - Invalid draft fields and past deadline](prototypes/003/uc-003-03-a1-validation-errors.png)
+*Figure 003-03-3: Clearing a required brief field or selecting a past deadline highlights the invalid inputs without saving (alternative flows A1 and A3).*
 
 ## UC-003-04 Publish request
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-003-04
 
@@ -335,13 +356,19 @@ AI output is untrusted. Questions must be two or three nonempty strings; the sug
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the NewRequest, RequestDetail board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/003/uc-003-04-01-screen.png)
-     *Figure 003-04-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 4 - Request published on detail page](prototypes/003/uc-003-04-04-request-published.png)
+*Figure 003-04-1: Publishing a complete draft transitions the request to `Published`, freezes the brief, and displays the Request published toast (basic flow, step 4).*
+
+![A1 - Incomplete draft refused on publish](prototypes/003/uc-003-04-a1-incomplete-draft.png)
+*Figure 003-04-2: Attempting to publish a draft that is missing its budget returns `REQUEST_INCOMPLETE` and leaves the request in `Draft` status (alternative flow A1).*
+
+![A3 - Request no longer editable](prototypes/003/uc-003-04-a3-not-editable.png)
+*Figure 003-04-3: Repeating publication after the request was already published or closed in another tab displays `REQUEST_NOT_EDITABLE` (alternative flow A3).*
 
 ## UC-003-05 Browse requests
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-003-05
 
@@ -409,13 +436,22 @@ AI output is untrusted. Questions must be two or three nonempty strings; the sug
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the Feed board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/003/uc-003-05-01-screen.png)
-     *Figure 003-05-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 2 - Approved builder request feed](prototypes/003/uc-003-05-02-builder-feed.png)
+*Figure 003-05-1: The Find work feed showing published requests with budgets, deadlines, proposal counts, and quick brief preview (basic flow, step 2).*
+
+![Step 4 - Filtered request feed](prototypes/003/uc-003-05-04-filtered-feed.png)
+*Figure 003-05-2: Applying keyword and minimum-budget filters updates the open-request count and matching results (basic flow, step 4).*
+
+![A1 - Unapproved builder blocked from feed](prototypes/003/uc-003-05-a1-builder-not-approved.png)
+*Figure 003-05-3: A pending builder opening Find work sees `Your builder profile is not approved yet` instead of the feed (alternative flow A1).*
+
+![A2 - Empty filtered feed](prototypes/003/uc-003-05-a2-no-results.png)
+*Figure 003-05-4: When no published request matches the query, the feed shows the empty state while keeping filter controls available (alternative flow A2).*
 
 ## UC-003-06 View own requests
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-003-06
 
@@ -479,13 +515,19 @@ AI output is untrusted. Questions must be two or three nonempty strings; the sug
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the MyRequests board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/003/uc-003-06-01-screen.png)
-     *Figure 003-06-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 2 - Client My requests list](prototypes/003/uc-003-06-02-my-requests-list.png)
+*Figure 003-06-1: My requests listing only the signed-in Client's own requests across `Published`, `Draft`, `Assigned`, and `Cancelled` states (basic flow, step 2).*
+
+![Step 4 - Filtered Drafts tab](prototypes/003/uc-003-06-04-filtered-drafts.png)
+*Figure 003-06-2: Selecting the Drafts tab filters the list to unpublished drafts owned by the Client (basic flow, step 4).*
+
+![A1 - Empty My requests state](prototypes/003/uc-003-06-a1-empty-requests.png)
+*Figure 003-06-3: When the Client has no matching requests, the empty state offers creating a new request (alternative flow A1).*
 
 ## UC-003-07 Open request detail
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-003-07
 
@@ -549,13 +591,19 @@ AI output is untrusted. Questions must be two or three nonempty strings; the sug
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the RequestDetail board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/003/uc-003-07-01-screen.png)
-     *Figure 003-07-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 3 - Published request detail for an approved builder](prototypes/003/uc-003-07-03-builder-request-detail.png)
+*Figure 003-07-1: An approved builder viewing a `Published` request sees its structured brief, budget, deadline, and Send proposal action (basic flow, step 3).*
+
+![A1 - Missing or inaccessible request](prototypes/003/uc-003-07-a1-request-not-found.png)
+*Figure 003-07-2: Opening a missing or hidden request displays `Request not found` (`NOT_FOUND`) without exposing any content (alternative flow A1).*
+
+![A3 - Assigned builder viewing an assigned request](prototypes/003/uc-003-07-a3-assigned-request-detail.png)
+*Figure 003-07-3: The assigned builder following an existing link can still read the `Builder hired` request without a new Send proposal action (alternative flow A3).*
 
 ## UC-003-08 Cancel request
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-003-08
 
@@ -623,13 +671,19 @@ AI output is untrusted. Questions must be two or three nonempty strings; the sug
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the RequestDetail board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/003/uc-003-08-01-screen.png)
-     *Figure 003-08-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 2 - Cancel request confirmation dialog](prototypes/003/uc-003-08-02-cancel-confirm-dialog.png)
+*Figure 003-08-1: Clicking Cancel request opens the confirmation dialog warning that open proposals will be rejected (basic flow, step 2; alternative flow A1).*
+
+![Step 5 - Cancelled request detail](prototypes/003/uc-003-08-05-request-cancelled.png)
+*Figure 003-08-2: Confirming cancellation updates the status to `Cancelled`, removes open-request actions, and displays the Request cancelled toast (basic flow, step 5).*
+
+![A2 - Request already assigned and no longer cancellable](prototypes/003/uc-003-08-a2-cancel-not-editable.png)
+*Figure 003-08-3: When the request was already assigned or closed concurrently, cancellation fails with `REQUEST_NOT_EDITABLE` (alternative flow A2).*
 
 ## UC-003-09 Assign request
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-003-09
 
@@ -681,13 +735,8 @@ AI output is untrusted. Questions must be two or three nonempty strings; the sug
 
 No screen of its own; it runs inside UC-005-05 (see the prototype there).
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the the parent use case board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/003/uc-003-09-01-screen.png)
-     *Figure 003-09-1: Describe the screen and its flow step.* -->
-
 ## UC-003-10 Recover from AI failure
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
 
 **ID:** UC-003-10
 
@@ -764,10 +813,13 @@ No screen of its own; it runs inside UC-005-05 (see the prototype there).
 
 **Prototype:**
 
-<!-- Prototype owner: M3 (AF-66). Add basic-flow and alternative-flow screen images
-     using the NewRequest board as applicable. Keep each PNG under 1 MB.
-     ![Screen](prototypes/003/uc-003-10-01-screen.png)
-     *Figure 003-10-1: Describe the screen and its flow step.* -->
+Screens captured from the running application.
+
+![Step 1 - AI brief generation failure with Try again](prototypes/003/uc-003-10-01-brief-ai-error-retry.png)
+*Figure 003-10-1: When brief generation times out (`AI_PROVIDER_TIMEOUT`), the retained follow-up answers stay in the chat and Try again offers explicit recovery (basic flow, steps 1–2).*
+
+![Step 4 - Recovered structured brief after retry](prototypes/003/uc-003-10-04-recovered-brief.png)
+*Figure 003-10-2: Clicking Try again repeats brief generation with the retained answers and opens the validated draft brief without auto-publishing (basic flow, steps 4–5).*
 
 ## Source Notes and Pending Decisions
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
