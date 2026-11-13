@@ -12,6 +12,7 @@ from app.modules.agents.models import (
     Agent,
     AgentTemplate,
     AgentVersion,
+    BuilderAiKey,
     Document,
     DocumentChunk,
     LibrarySkill,
@@ -41,6 +42,18 @@ def list_templates(db: Session, *, include_inactive: bool) -> list[AgentTemplate
     if not include_inactive:
         statement = statement.where(AgentTemplate.is_active.is_(True))
     return list(db.scalars(statement))
+
+
+# ------------------------------------------------------------------ builder AI keys
+
+
+def get_ai_key(db: Session, builder_id: UUID) -> BuilderAiKey | None:
+    return db.scalar(select(BuilderAiKey).where(BuilderAiKey.builder_id == builder_id))
+
+
+def delete_ai_key(db: Session, row: BuilderAiKey) -> None:
+    db.delete(row)
+    db.flush()
 
 
 # ------------------------------------------------------------------ agents and versions

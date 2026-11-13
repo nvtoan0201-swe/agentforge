@@ -598,6 +598,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{projectId}/agent/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: components["parameters"]["ProjectId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask the current draft a question, answered with the builder's own AI provider key
+         * @description Builder member; project IN_PROGRESS or REVISION_REQUESTED. Nothing is stored: the browser sends the previous turns in history. API actions return their mock responses. Errors: AI_KEY_MISSING, AI_KEY_REJECTED, PROJECT_INVALID_STATE, VALIDATION_FAILED, AI_PROVIDER_ERROR, AI_PROVIDER_TIMEOUT, RATE_LIMITED (ADR-011).
+         */
+        post: operations["previewAgentDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/projects/{projectId}/documents": {
         parameters: {
             query?: never;
@@ -680,6 +702,31 @@ export interface paths {
         post?: never;
         /** Delete a library skill (projects that imported it keep their copy) */
         delete: operations["deleteLibrarySkill"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/builders/me/ai-key": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the builder's own AI provider settings (the key itself is never returned)
+         * @description Approved builder. data is null when no key is saved.
+         */
+        get: operations["getBuilderAiKey"];
+        /**
+         * Save the builder's own OpenAI-compatible provider for the agent preview
+         * @description Approved builder. The key is stored encrypted. apiKey may be left out to change only baseUrl or model of a saved key. baseUrl must use https and resolve to public addresses only. Errors: VALIDATION_FAILED (details on baseUrl or apiKey).
+         */
+        put: operations["saveBuilderAiKey"];
+        post?: never;
+        /** Delete the builder's saved AI provider key (no error when none is saved) */
+        delete: operations["deleteBuilderAiKey"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1617,6 +1664,39 @@ export interface components {
             documents: components["schemas"]["Document"][];
             /** Format: date-time */
             createdAt: string;
+        };
+        AiKeyInput: {
+            /** @description OpenAI-compatible base URL, e.g. https://api.openai.com/v1 */
+            baseUrl: string;
+            model: string;
+            /** @description Required the first time; never returned */
+            apiKey?: string;
+        };
+        AiKey: {
+            baseUrl: string;
+            model: string;
+            /**
+             * @description … followed by the last four characters of the key
+             * @example …a1b2
+             */
+            keyHint: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        PreviewInput: {
+            question: string;
+            /** @default [] */
+            history: {
+                question: string;
+                answer: string;
+            }[];
+        };
+        PreviewAnswer: {
+            content: string;
+            skillKey: string | null;
+            citations: components["schemas"]["Citation"][];
+            actions: components["schemas"]["ActionUse"][];
+            handoff: boolean;
         };
         ChatSession: {
             /** Format: uuid */
@@ -2877,6 +2957,41 @@ export interface operations {
             404: components["responses"]["NotFound"];
         };
     };
+    previewAgentDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                projectId: components["parameters"]["ProjectId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewInput"];
+            };
+        };
+        responses: {
+            /** @description Agent answer */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PreviewAnswer"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+            404: components["responses"]["NotFound"];
+            409: components["responses"]["Conflict"];
+            429: components["responses"]["TooManyRequests"];
+            502: components["responses"]["BadGateway"];
+            504: components["responses"]["GatewayTimeout"];
+        };
+    };
     listProjectDocuments: {
         parameters: {
             query?: never;
@@ -3056,6 +3171,76 @@ export interface operations {
                 content?: never;
             };
             404: components["responses"]["NotFound"];
+        };
+    };
+    getBuilderAiKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Key settings or null */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AiKey"] | null;
+                    };
+                };
+            };
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    saveBuilderAiKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiKeyInput"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AiKey"];
+                    };
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            403: components["responses"]["Forbidden"];
+        };
+    };
+    deleteBuilderAiKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: components["responses"]["Forbidden"];
         };
     };
     listChatSessions: {

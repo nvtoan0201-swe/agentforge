@@ -84,3 +84,25 @@ Until features 002 and 005 replace their stubs, every project ID resolves to an 
 | TC-006-053 | Frontend | The documents page | A file is uploaded, an `.exe` is chosen, or the server refuses a file | The upload is sent as multipart and the status is polled until `Ready`; the `.exe` is refused locally; the server message is shown |
 | TC-006-054 | Frontend | The skill library | Skills load, one is deleted, or loading fails | The list, the empty state and the error state with the trace ID are shown |
 | TC-006-055 | API | A project is `APPROVED` or `CANCELLED` | A member uploads or deletes a document | Both return `PROJECT_INVALID_STATE`; the existing document is not deleted |
+
+## Builder AI Key and Preview
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+These cases cover the builder's own AI provider key and the draft preview (ADR-011 in [architecture.md](../analysis-and-design/architecture.md)). The preview tests replace `get_builder_chat_model` with the fake model and record the credentials it receives, so no request reaches a real provider. Base URLs in the tests are IP literals, so no DNS lookup is needed.
+
+| ID | Level | Given | When | Then |
+|---|---|---|---|---|
+| TC-006-056 | API | `builder_approved` has no saved key | They read the key, save one and read it again | The first read is `null`; afterwards only `baseUrl`, `model` and `keyHint` `…9876` are returned; the key appears in no response and the stored value is encrypted |
+| TC-006-057 | API | A saved key | The builder saves a new model without `apiKey` | The model changes and the old key is kept |
+| TC-006-058 | API | No saved key | The builder saves without `apiKey` | `VALIDATION_FAILED` with a detail on `apiKey` |
+| TC-006-059 | API | Any builder | They save `http://`, loopback or link-local base URLs | `VALIDATION_FAILED` with a detail on `baseUrl` |
+| TC-006-060 | API | A saved key | The builder deletes it twice | Both return 204 and the key reads as `null` |
+| TC-006-061 | API | `client_owner` or `builder_pending` | They read, save or delete a key | 403 `FORBIDDEN` or `BUILDER_NOT_APPROVED` |
+| TC-006-062 | API | A draft with a `READY` document and a saved key | The builder previews a question with one history turn | The answer is grounded in the document, cites it, and the gateway received the builder's base URL, key and model |
+| TC-006-063 | API | A draft with an action without parameters and a handoff rule | The builder previews a question that triggers both | The mock response is returned and `handoff` is `true` |
+| TC-006-064 | API | No saved key, or the project is `SUBMITTED` | The builder previews | `AI_KEY_MISSING`, or `PROJECT_INVALID_STATE` without calling the gateway |
+| TC-006-065 | API | `client_owner` or a builder who is not a member | They preview | 403 and 404 |
+| TC-006-066 | API | A history of 11 turns | The builder previews | `VALIDATION_FAILED` on `history` |
+| TC-006-067 | Unit | The live model with builder credentials | The provider refuses the call with 401, 403, 404 or 429 | `AI_KEY_REJECTED` without a retry; the builder model name is sent; redirects are not followed; the credentials' `repr` hides the key |
+| TC-006-068 | Unit | `shared/net.py` | Non-https, user-info, private, loopback, link-local and unresolvable URLs are checked | Each is rejected with its reason; a public address passes; `NET_ALLOW_PRIVATE_HOSTS` skips only the address check |
+| TC-006-069 | Unit | `shared/crypto.py` and settings | A secret is encrypted and read back, read with another key, or stored without a valid key; production starts without the key | Round trip works and hides the plain text; the other cases raise `INTERNAL_ERROR`; production refuses to start |

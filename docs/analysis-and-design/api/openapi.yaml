@@ -496,6 +496,26 @@ paths:
         "200": { description: Version, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AgentVersion" } } } } } }
         "404": { $ref: "#/components/responses/NotFound" }
 
+  /api/v1/projects/{projectId}/agent/preview:
+    parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
+    post:
+      tags: [agents]
+      operationId: previewAgentDraft
+      summary: Ask the current draft a question, answered with the builder's own AI provider key
+      description: "Builder member; project IN_PROGRESS or REVISION_REQUESTED. Nothing is stored: the browser sends the previous turns in history. API actions return their mock responses. Errors: AI_KEY_MISSING, AI_KEY_REJECTED, PROJECT_INVALID_STATE, VALIDATION_FAILED, AI_PROVIDER_ERROR, AI_PROVIDER_TIMEOUT, RATE_LIMITED (ADR-011)."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/PreviewInput" } } }
+      responses:
+        "200": { description: Agent answer, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/PreviewAnswer" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "502": { $ref: "#/components/responses/BadGateway" }
+        "504": { $ref: "#/components/responses/GatewayTimeout" }
+
   /api/v1/projects/{projectId}/documents:
     parameters: [ { $ref: "#/components/parameters/ProjectId" } ]
     get:
@@ -574,6 +594,35 @@ paths:
       responses:
         "204": { description: Deleted }
         "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/v1/builders/me/ai-key:
+    get:
+      tags: [agents]
+      operationId: getBuilderAiKey
+      summary: Get the builder's own AI provider settings (the key itself is never returned)
+      description: "Approved builder. data is null when no key is saved."
+      responses:
+        "200": { description: Key settings or null, content: { application/json: { schema: { type: object, required: [data], properties: { data: { oneOf: [ { $ref: "#/components/schemas/AiKey" }, { type: "null" } ] } } } } } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    put:
+      tags: [agents]
+      operationId: saveBuilderAiKey
+      summary: Save the builder's own OpenAI-compatible provider for the agent preview
+      description: "Approved builder. The key is stored encrypted. apiKey may be left out to change only baseUrl or model of a saved key. baseUrl must use https and resolve to public addresses only. Errors: VALIDATION_FAILED (details on baseUrl or apiKey)."
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/AiKeyInput" } } }
+      responses:
+        "200": { description: Saved, content: { application/json: { schema: { type: object, required: [data], properties: { data: { $ref: "#/components/schemas/AiKey" } } } } } }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    delete:
+      tags: [agents]
+      operationId: deleteBuilderAiKey
+      summary: Delete the builder's saved AI provider key (no error when none is saved)
+      responses:
+        "204": { description: Deleted }
+        "403": { $ref: "#/components/responses/Forbidden" }
 
   # ---------------------------------------------------------------- testchat
   /api/v1/projects/{projectId}/chat/sessions:
@@ -1449,6 +1498,48 @@ components:
         skill: { $ref: "#/components/schemas/Skill" }
         documents: { type: array, items: { $ref: "#/components/schemas/Document" } }
         createdAt: { type: string, format: date-time }
+
+    AiKeyInput:
+      type: object
+      additionalProperties: false
+      required: [baseUrl, model]
+      properties:
+        baseUrl: { type: string, minLength: 9, maxLength: 300, description: "OpenAI-compatible base URL, e.g. https://api.openai.com/v1" }
+        model: { type: string, minLength: 1, maxLength: 100, pattern: "^\\S+$" }
+        apiKey: { type: string, minLength: 8, maxLength: 500, writeOnly: true, description: Required the first time; never returned }
+    AiKey:
+      type: object
+      required: [baseUrl, model, keyHint, updatedAt]
+      properties:
+        baseUrl: { type: string }
+        model: { type: string }
+        keyHint: { type: string, description: "… followed by the last four characters of the key", examples: ["…a1b2"] }
+        updatedAt: { type: string, format: date-time }
+    PreviewInput:
+      type: object
+      additionalProperties: false
+      required: [question]
+      properties:
+        question: { type: string, minLength: 1, maxLength: 2000 }
+        history:
+          type: array
+          maxItems: 10
+          default: []
+          items:
+            type: object
+            required: [question, answer]
+            properties:
+              question: { type: string, minLength: 1, maxLength: 2000 }
+              answer: { type: string, maxLength: 4000 }
+    PreviewAnswer:
+      type: object
+      required: [content, skillKey, citations, actions, handoff]
+      properties:
+        content: { type: string }
+        skillKey: { type: [string, "null"] }
+        citations: { type: array, items: { $ref: "#/components/schemas/Citation" } }
+        actions: { type: array, items: { $ref: "#/components/schemas/ActionUse" } }
+        handoff: { type: boolean }
 
     # ------------------------------------------------------------ testchat
     ChatSession:

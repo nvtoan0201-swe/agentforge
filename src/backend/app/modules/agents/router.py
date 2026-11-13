@@ -9,11 +9,16 @@ from sqlalchemy.orm import Session
 from app.modules.accounts.service import BuilderService
 from app.modules.agents.document_service import DocumentService, process_document
 from app.modules.agents.library_service import SkillLibraryService
+from app.modules.agents.preview_service import AiKeyService, PreviewService
 from app.modules.agents.schemas import (
+    AiKeyInput,
+    AiKeyOut,
     DocumentOut,
     DraftInput,
     LibrarySkillCreate,
     LibrarySkillOut,
+    PreviewAnswerOut,
+    PreviewInput,
     SkillImportInput,
     TemplateInput,
     TemplateOut,
@@ -22,9 +27,16 @@ from app.modules.agents.schemas import (
     WorkspaceOut,
 )
 from app.modules.agents.workspace_service import TemplateService, WorkspaceService
-from app.shared.auth import CurrentUser, CurrentUserDep, require_approved_builder, require_roles
+from app.shared.auth import (
+    CurrentUser,
+    CurrentUserDep,
+    limit_per_user,
+    require_approved_builder,
+    require_roles,
+)
 from app.shared.db import get_db
 from app.shared.errors import AppError
+from app.shared.rate_limit import AI_PER_USER
 from app.shared.schemas import DataResponse
 
 router = APIRouter(tags=["agents"])
@@ -140,6 +152,43 @@ def get_agent_version(
     db: SessionDep,
 ) -> DataResponse[VersionOut]:
     return DataResponse(data=WorkspaceService().get_version(db, user, projectId, versionNo))
+
+
+@router.post(
+    "/projects/{projectId}/agent/preview",
+    response_model=DataResponse[PreviewAnswerOut],
+    dependencies=[Depends(limit_per_user(AI_PER_USER))],
+)
+def preview_agent_draft(
+    projectId: UUID,  # noqa: N803  # path name from the contract
+    body: PreviewInput,
+    builder: BuilderDep,
+    db: SessionDep,
+) -> DataResponse[PreviewAnswerOut]:
+    return DataResponse(data=PreviewService().preview(db, builder, projectId, body))
+
+
+# ------------------------------------------------------------------ builder AI key
+
+
+@router.get("/builders/me/ai-key", response_model=DataResponse[AiKeyOut | None])
+def get_builder_ai_key(
+    builder: ApprovedBuilderDep, db: SessionDep
+) -> DataResponse[AiKeyOut | None]:
+    return DataResponse(data=AiKeyService().get_key(db, builder))
+
+
+@router.put("/builders/me/ai-key", response_model=DataResponse[AiKeyOut])
+def save_builder_ai_key(
+    body: AiKeyInput, builder: ApprovedBuilderDep, db: SessionDep
+) -> DataResponse[AiKeyOut]:
+    return DataResponse(data=AiKeyService().save_key(db, builder, body))
+
+
+@router.delete("/builders/me/ai-key", status_code=204)
+def delete_builder_ai_key(builder: ApprovedBuilderDep, db: SessionDep) -> Response:
+    AiKeyService().delete_key(db, builder)
+    return Response(status_code=204)
 
 
 # ------------------------------------------------------------------ documents

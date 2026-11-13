@@ -1,14 +1,28 @@
-"""Live chat model: the OpenCode Go OpenAI-compatible API through the `openai` SDK.
+"""Live chat model: the OpenCode Go OpenAI-compatible API through the `openai` SDK, or the
+OpenAI-compatible provider of a builder for the agent preview (ADR-011).
 
 Rules (architecture.md, Section 5): 30 s timeout, one retry on timeout or HTTP 5xx,
 `AI_MAX_OUTPUT_TOKENS`, temperature 0.2. The provider's JSON mode is not used: the JSON-only
 instruction is added to the prompt, the first JSON object of the reply is parsed, and the model is
-asked once to repair an invalid reply. Prompts and replies are never logged.
+asked once to repair an invalid reply. Prompts, replies and keys are never logged.
+
+With a builder's credentials, redirects are not followed and a refusal by the provider (bad key,
+unknown model, no credit) raises AI_KEY_REJECTED, so the builder knows to fix their settings.
 """
 
 import logging
 
-from openai import APITimeoutError, InternalServerError, OpenAI, OpenAIError
+from openai import (
+    APITimeoutError,
+    AuthenticationError,
+    DefaultHttpx2Client,
+    InternalServerError,
+    NotFoundError,
+    OpenAI,
+    OpenAIError,
+    PermissionDeniedError,
+    RateLimitError,
+)
 from openai.types.chat import ChatCompletionMessageParam
 
 from app.shared.ai.json_output import (
@@ -16,7 +30,7 @@ from app.shared.ai.json_output import (
     JSON_REPAIR_INSTRUCTION,
     extract_first_json_object,
 )
-from app.shared.ai.protocol import ChatMessage, ChatResult, ResponseFormat
+from app.shared.ai.protocol import ChatMessage, ChatResult, ProviderCredentials, ResponseFormat
 from app.shared.config import Settings
 from app.shared.errors import AppError
 
@@ -24,14 +38,32 @@ logger = logging.getLogger(__name__)
 
 TEMPERATURE = 0.2
 MAX_ATTEMPTS = 2  # the first call and one retry
+KEY_REFUSALS = (AuthenticationError, PermissionDeniedError, NotFoundError, RateLimitError)
 
 
 class LiveChatModel:
-    def __init__(self, settings: Settings, client: OpenAI | None = None) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        client: OpenAI | None = None,
+        credentials: ProviderCredentials | None = None,
+    ) -> None:
+        """Uses the platform's provider, or the builder's provider when `credentials` is given."""
+        self._max_tokens = settings.ai_max_output_tokens
+        self._builder_key = credentials is not None
+        if credentials is not None:
+            self._model = credentials.model
+            self._client = client or OpenAI(
+                base_url=credentials.base_url,
+                api_key=credentials.api_key,
+                timeout=settings.ai_timeout_seconds,
+                max_retries=0,
+                http_client=DefaultHttpx2Client(follow_redirects=False),
+            )
+            return
         if not (settings.ai_base_url and settings.ai_api_key and settings.ai_model):
             raise ValueError("AI_MODE=live requires AI_BASE_URL, AI_API_KEY and AI_MODEL")
         self._model = settings.ai_model
-        self._max_tokens = settings.ai_max_output_tokens
         self._client = client or OpenAI(
             base_url=settings.ai_base_url,
             api_key=settings.ai_api_key.get_secret_value(),
@@ -76,6 +108,10 @@ class LiveChatModel:
                         else ("AI_PROVIDER_ERROR")
                     )
                     raise AppError(code) from exc
+            except KEY_REFUSALS as exc:
+                logger.warning("AI provider refused the call: %s", type(exc).__name__)
+                code = "AI_KEY_REJECTED" if self._builder_key else "AI_PROVIDER_ERROR"
+                raise AppError(code) from exc
             except OpenAIError as exc:
                 logger.error("AI provider call failed: %s", type(exc).__name__)
                 raise AppError("AI_PROVIDER_ERROR") from exc

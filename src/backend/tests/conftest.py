@@ -13,6 +13,7 @@ from uuid import UUID
 import pytest
 from alembic import command
 from alembic.config import Config
+from cryptography.fernet import Fernet
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
@@ -46,6 +47,7 @@ def _configure_test_environment() -> None:
     os.environ.setdefault("JWT_SECRET", "test-only-secret-with-at-least-32-bytes!")
     os.environ.setdefault("FRONTEND_URL", "http://localhost:5173")
     os.environ.setdefault("PUBLIC_APP_URL", "http://localhost:5173")
+    os.environ.setdefault("AI_KEY_ENCRYPTION_KEY", Fernet.generate_key().decode())
     get_settings.cache_clear()
 
 

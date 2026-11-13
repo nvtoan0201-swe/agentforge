@@ -13,6 +13,7 @@ AGENT_DOCUMENT_LIMIT = "AGENT_DOCUMENT_LIMIT"
 AGENT_DOCUMENT_NOT_READY = "AGENT_DOCUMENT_NOT_READY"
 AGENT_DOCUMENT_IN_USE = "AGENT_DOCUMENT_IN_USE"
 AGENT_NO_VERSION = "AGENT_NO_VERSION"
+AI_KEY_MISSING = "AI_KEY_MISSING"
 SKILL_NAME_TAKEN = "SKILL_NAME_TAKEN"
 TEMPLATE_NAME_TAKEN = "TEMPLATE_NAME_TAKEN"
 # Owned by `proposals`; the agent endpoints return it when the project's status forbids the action.
@@ -54,6 +55,14 @@ def document_not_ready() -> AppError:
 def no_version() -> AppError:
     return AppError(
         AGENT_NO_VERSION, status=404, message="No version of this agent has been submitted yet."
+    )
+
+
+def ai_key_missing() -> AppError:
+    return AppError(
+        AI_KEY_MISSING,
+        status=409,
+        message="Add your AI provider key in your settings before using the preview.",
     )
 
 

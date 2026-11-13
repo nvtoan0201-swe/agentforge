@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     ai_max_output_tokens: int = Field(default=800, gt=0)
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
     fastembed_cache_dir: str = "./.cache/fastembed"
+    ai_key_encryption_key: SecretStr | None = None
 
     storage_dir: str
     max_upload_mb: int = Field(default=10, gt=0)
@@ -56,6 +57,12 @@ class Settings(BaseSettings):
             if missing:
                 names = ", ".join(name.upper() for name in missing)
                 raise ValueError(f"AI_MODE=live requires {names}")
+        return self
+
+    @model_validator(mode="after")
+    def check_ai_key_encryption_key(self) -> Self:
+        if self.app_env == "production" and not self.ai_key_encryption_key:
+            raise ValueError("APP_ENV=production requires AI_KEY_ENCRYPTION_KEY")
         return self
 
     @property

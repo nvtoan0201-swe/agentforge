@@ -5,12 +5,20 @@ from typing import Any, cast
 
 import httpx2  # the HTTP client used by the openai SDK
 import pytest
-from openai import APITimeoutError, AuthenticationError, InternalServerError, OpenAI
+from openai import (
+    APITimeoutError,
+    AuthenticationError,
+    InternalServerError,
+    NotFoundError,
+    OpenAI,
+    PermissionDeniedError,
+    RateLimitError,
+)
 from pydantic import SecretStr
 
 from app.shared.ai.json_output import JSON_ONLY_INSTRUCTION, JSON_REPAIR_INSTRUCTION
 from app.shared.ai.live import LiveChatModel
-from app.shared.ai.protocol import ChatMessage
+from app.shared.ai.protocol import ChatMessage, ProviderCredentials
 from app.shared.config import Settings, get_settings
 from app.shared.errors import AppError
 
@@ -124,3 +132,52 @@ def test_client_error_is_not_retried() -> None:
         model.complete(MESSAGES)
     assert error.value.code == "AI_PROVIDER_ERROR"
     assert len(completions.calls) == 1
+
+
+def _builder_model(*replies: str | Exception) -> tuple[LiveChatModel, StubCompletions]:
+    completions = StubCompletions(list(replies))
+    client = SimpleNamespace(chat=SimpleNamespace(completions=completions))
+    credentials = ProviderCredentials("https://builder.example.test/v1", "sk-builder", "own-model")
+    model = LiveChatModel(get_settings(), client=cast(OpenAI, client), credentials=credentials)
+    return model, completions
+
+
+def test_builder_credentials_choose_the_builder_model() -> None:
+    model, completions = _builder_model("Hello")
+
+    model.complete(MESSAGES)
+
+    assert completions.calls[0]["model"] == "own-model"
+
+
+@pytest.mark.parametrize(
+    ("error_class", "status"),
+    [
+        (AuthenticationError, 401),
+        (PermissionDeniedError, 403),
+        (NotFoundError, 404),
+        (RateLimitError, 429),
+    ],
+)
+def test_refusal_of_a_builder_key_raises_ai_key_rejected(
+    error_class: type[Exception], status: int
+) -> None:
+    model, completions = _builder_model(_status_error(error_class, status), "unused")
+
+    with pytest.raises(AppError) as error:
+        model.complete(MESSAGES)
+    assert error.value.code == "AI_KEY_REJECTED"
+    assert len(completions.calls) == 1
+
+
+def test_builder_client_does_not_follow_redirects() -> None:
+    credentials = ProviderCredentials("https://builder.example.test/v1", "sk-builder", "own-model")
+    model = LiveChatModel(get_settings(), credentials=credentials)
+
+    assert model._client._client.follow_redirects is False
+
+
+def test_credentials_repr_hides_the_key() -> None:
+    credentials = ProviderCredentials("https://builder.example.test/v1", "sk-secret", "own-model")
+
+    assert "sk-secret" not in repr(credentials)

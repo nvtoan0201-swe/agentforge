@@ -31,6 +31,10 @@ COMMON_ERRORS: dict[str, tuple[int, str]] = {
     "INTERNAL_ERROR": (500, "Something went wrong. Please try again."),
     "AI_PROVIDER_ERROR": (502, "The AI service is not available. Please try again."),
     "AI_PROVIDER_TIMEOUT": (504, "The AI service took too long. Please try again."),
+    "AI_KEY_REJECTED": (
+        400,
+        "Your AI provider rejected the request. Check your key, base URL, model and credit.",
+    ),
 }
 
 _STATUS_TO_CODE = {
