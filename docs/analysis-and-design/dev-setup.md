@@ -86,6 +86,7 @@ Real values live only in the gitignored `.env` files. The `.env.example` files c
 | `AI_MAX_OUTPUT_TOKENS` | no | `800` | Output limit per model call |
 | `EMBEDDING_MODEL` | no | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Local embedding model (see ADR-004 in [architecture.md](architecture.md) before changing it) |
 | `FASTEMBED_CACHE_DIR` | no | `./.cache/fastembed` | Where the model is downloaded |
+| `AI_KEY_ENCRYPTION_KEY` | in production | (generate, see below) | Fernet key that encrypts the AI provider keys builders save for the preview (ADR-011). Generate one with `uv run python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`. Never committed. Changing it makes saved builder keys unreadable. |
 | `STORAGE_DIR` | yes | `./storage` | Uploaded files in development |
 | `MAX_UPLOAD_MB` | no | `10` | Upload size limit |
 | `PUBLIC_APP_URL` | yes | `http://localhost:5173` | Base of the public chat link and of `widget.js` shown to clients |
@@ -144,6 +145,7 @@ Variables starting with `VITE_` are visible in the browser, so they must never c
 
 - Keep `AI_MODE=fake` for normal work. The fake model returns three fixed follow-up questions, a fixed brief, and a test chat answer built from the retrieved chunks, so every flow can be tested without a key or cost.
 - Switch to `AI_MODE=live` only to try prompts. Each member uses their own key in their own `.env`.
+- The builder preview runs on the key that the builder saves in their settings, not on `AI_API_KEY`. In fake mode it answers with the fake model and sends no request. To save a key locally, set `AI_KEY_ENCRYPTION_KEY` first; `NET_ALLOW_PRIVATE_HOSTS=true` allows a local `https` base URL.
 - To try a hosted agent locally, sign in as the client of the seeded approved project, open its delivery page and use the link. To try the widget, open `src/frontend/public/widget-demo.html`, which contains the widget code of the seeded agent.
 - Automated tests always force `AI_MODE=fake`; a test that needs the live provider is not allowed.
 

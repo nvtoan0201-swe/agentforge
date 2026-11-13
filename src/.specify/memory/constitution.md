@@ -22,6 +22,9 @@ Rationale: consistent, readable code is easier for every team member to review a
 - Real values MUST live in the gitignored `.env` file; `.env.example` MUST contain variable names only.
 - All user input MUST be validated on the server side.
 - Outbound HTTP calls MUST use `https` only.
+- Secrets that users give the platform, such as a builder's AI provider key, MUST be stored
+  encrypted through `shared/crypto.py`, MUST NEVER be returned by the API, logged or exported, and
+  MAY be shown only as their last four characters (ADR-011).
 
 Rationale: a leaked key or unchecked input puts the platform and its clients at risk.
 
@@ -73,8 +76,10 @@ wrote, reviewed and edited each section.
   MUST be reviewed by the owner of that code.
 - All AI provider calls MUST go through the AI gateway in `shared/ai`, and all live API-action
   calls MUST go through `shared/net.py`. `agents.AgentRuntime`, built on `shared/ai/agent_core.py`,
-  is the only platform code that answers agent questions, for both the test chat and hosted
-  agents; the exported runner reuses the same `agent_core.py`.
+  is the only platform code that answers agent questions, for the builder preview, the test chat
+  and hosted agents; the exported runner reuses the same `agent_core.py`. The builder preview MUST
+  use the builder's own key (`get_builder_chat_model`); the test chat and hosted agents MUST use
+  the platform's key (`get_chat_model`).
 
 Rationale: clear module boundaries let five members build, test and merge their modules in
 parallel without breaking each other's code.
@@ -163,4 +168,4 @@ frontend is a convenience, not a protection.
 - Every pull request review MUST check that the change follows these principles, and the reviewer
   MUST request changes when a principle is not met.
 
-**Version**: 1.1.0 | **Ratified**: 2026-10-18 | **Last Amended**: 2026-10-28
+**Version**: 1.2.0 | **Ratified**: 2026-10-18 | **Last Amended**: 2026-11-13

@@ -118,6 +118,7 @@ The backend raises `AppError(code, message, status, details)` from `shared/error
 | 500 | `INTERNAL_ERROR` | Unexpected server error | Something went wrong. Please try again. |
 | 502 | `AI_PROVIDER_ERROR` | The AI provider failed or returned an invalid answer | The AI service is not available. Please try again. |
 | 504 | `AI_PROVIDER_TIMEOUT` | The AI provider did not answer within 30 seconds | The AI service took too long. Please try again. |
+| 400 | `AI_KEY_REJECTED` | The builder's own AI provider refused the call (wrong key, unknown model, no credit or rate limit), or the saved base URL is no longer allowed | Your AI provider rejected the request. Check your key, base URL, model and credit. |
 
 A resource that exists but belongs to another user returns `404 NOT_FOUND`, not `403`, so that IDs cannot be probed.
 
@@ -148,6 +149,7 @@ Each module uses its own prefix. A new code is added to this table in the same p
 | agents | 409 | `AGENT_DOCUMENT_NOT_READY` | A referenced document is still processing or failed |
 | agents | 409 | `AGENT_DOCUMENT_IN_USE` | The document is used by a submitted version and cannot be removed from it |
 | agents | 404 | `AGENT_NO_VERSION` | No version has been submitted yet |
+| agents | 409 | `AI_KEY_MISSING` | The builder has not saved an AI provider key, so the preview cannot run |
 | agents | 409 | `SKILL_NAME_TAKEN` | The builder's library already has a skill with this name |
 | agents | 409 | `TEMPLATE_NAME_TAKEN` | A template with this name already exists |
 | testchat | 409 | `CHAT_MESSAGE_LIMIT` | The session reached 50 messages; start a new session |
@@ -187,7 +189,7 @@ Limits are counted in memory per process in the MVP, which is enough for a singl
 | Endpoint group | Limit |
 |---|---|
 | `POST /auth/login`, `/auth/register`, `/auth/forgot-password` | 10 requests per minute per IP address |
-| AI endpoints (`/requests` generation, chat messages) | 20 requests per minute per user |
+| AI endpoints (`/requests` generation, chat messages, agent preview) | 20 requests per minute per user |
 | Public hosted chat (`POST /public/agents/*`) | 10 messages per minute per conversation and 30 per minute per IP address; the daily limits of the deployment and of the platform also apply |
 | All other endpoints | 300 requests per minute per user |
 

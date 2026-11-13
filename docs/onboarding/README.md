@@ -45,7 +45,7 @@ AgentForge là sàn web kết nối người thuê cần AI agent với builder 
 1. **Accounts & Profiles:** đăng ký, đăng nhập, chọn vai trò; hồ sơ builder (kỹ năng, dự án, điểm đánh giá); builder chờ admin duyệt.
 2. **AI-assisted Request Posting:** client mô tả nhu cầu, AI hỏi lại 2–3 câu và sinh brief có cấu trúc; client chỉnh, đặt ngân sách, hạn chót, đăng.
 3. **Proposals & Builder Selection:** builder lọc yêu cầu, gửi báo giá; client so sánh và chọn.
-4. **Agent Configuration (no-code):** builder chọn template rồi cấu hình bằng form: instructions, sample answers, uploaded documents, human handoff rules, API actions (có chế độ mock response). Builder có thể chia agent thành nhiều skill, mỗi skill là một gói năng lực cho một loại việc (tên, "dùng khi nào", hướng dẫn riêng, tài liệu và action riêng), agent chỉ nạp skill khi câu hỏi liên quan. Builder lưu skill vào thư viện cá nhân để dùng lại ở dự án sau. Toàn bộ cấu hình lưu thành JSON, mỗi lần nộp là một phiên bản.
+4. **Agent Configuration (no-code):** builder chọn template rồi cấu hình bằng form: instructions, sample answers, uploaded documents, human handoff rules, API actions (có chế độ mock response). Builder có thể chia agent thành nhiều skill, mỗi skill là một gói năng lực cho một loại việc (tên, "dùng khi nào", hướng dẫn riêng, tài liệu và action riêng), agent chỉ nạp skill khi câu hỏi liên quan. Builder lưu skill vào thư viện cá nhân để dùng lại ở dự án sau. Toàn bộ cấu hình lưu thành JSON, mỗi lần nộp là một phiên bản. Template do admin soạn, không do AI sinh. Trước khi nộp, builder có thể chat preview với bản draft bằng **API key riêng của builder** (provider tương thích OpenAI như OpenAI, Gemini, Claude, OpenRouter), key được mã hóa và không bao giờ trả về (ADR-011).
 5. **Test Chat & Approval:** client chat thử phiên bản mới nhất (giới hạn số tin nhắn), duyệt hoặc yêu cầu sửa (tối đa 2 lần); khung ghi chú trao đổi trong dự án thay cho chat realtime.
 6. **Wallet & Escrow (simulated):** ví ảo, nạp tiền demo, giữ tiền khi chọn builder, duyệt thì chuyển 90% cho builder và 10% phí sàn, hủy trước khi nộp thì hoàn tiền, lịch sử giao dịch.
 7. **Delivery & Reviews:** agent đã duyệt được host trên nền tảng; người thuê chia sẻ bằng link chat công khai hoặc dán 1 dòng `<script>` widget vào website, không cần code; mỗi câu trả lời trừ tiền ảo trong ví người thuê; người thuê tạm dừng, đặt giới hạn tin nhắn/ngày, xem lượt dùng và hội thoại của khách. Tùy chọn tải zip (`agent.json`, `knowledge/`, `run_agent.py`, `requirements.txt`, `.env.example`, `README.md`) để tự chạy bằng API key của chính họ; hai bên chấm sao và nhận xét.
@@ -55,6 +55,12 @@ AgentForge là sàn web kết nối người thuê cần AI agent với builder 
 
 - **AI brief generation:** biến mô tả lộn xộn của client thành brief rõ ràng (mục tiêu, tài liệu cần có, câu hỏi mẫu, phạm vi).
 - **Knowledge-grounded test chat (RAG):** agent chọn skill phù hợp với câu hỏi, tìm trong tài liệu client upload rồi mới trả lời, có thể gọi handoff và API actions.
+
+### AI và chi phí
+
+- Hệ thống không tự chạy model. Mọi lời gọi đi qua AI gateway `shared/ai` theo chuẩn OpenAI-compatible: key của sàn dùng DeepSeek V4.1 Flash qua OpenCode Go; embedding chạy local bằng fastembed.
+- Ai trả tiền AI: sàn trả cho tạo brief và test chat của client (bù bằng phí 10%); builder trả cho preview (key riêng); client trả cho agent được host (trừ ví theo từng câu trả lời) và cho gói tự chạy (key riêng).
+- Giới hạn trên key của sàn: tối đa 800 token output mỗi lần gọi, 8 đoạn tài liệu mỗi câu trả lời, 20 lần gọi AI/phút/user, 50 tin/phiên test chat, giới hạn theo ngày của từng agent và của cả sàn. Chi tiết: `architecture.md` mục 5.3.
 
 ### Ngoài phạm vi
 

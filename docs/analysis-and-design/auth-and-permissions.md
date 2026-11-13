@@ -132,6 +132,8 @@ Legend: ✅ allowed, **own** = only on the user's own resource, **member** = onl
 | Upload and list project documents | `POST`/`GET /projects/{id}/documents` | member | member | |
 | Delete a project document | `DELETE /projects/{id}/documents/{docId}` | member (own uploads) | member | |
 | Manage skill library | `/skills` | | own | |
+| View, save or delete own AI provider key | `GET`/`PUT`/`DELETE /builders/me/ai-key` | | own (approved) | |
+| Preview the draft with own AI key | `POST /projects/{id}/agent/preview` | | member | |
 | Open chat session, send messages | `/projects/{id}/chat/*` | member | | |
 | Approve, request changes | `POST /projects/{id}/approve`, `/request-changes` | member | | |
 | Read and write project notes | `/projects/{id}/notes` | member | member | ✅ (read) |
@@ -142,6 +144,8 @@ Legend: ✅ allowed, **own** = only on the user's own resource, **member** = onl
 | View hosted agent, link, widget code and usage | `GET /projects/{id}/deployment` | member (after approval) | | |
 | Pause, resume, change settings, rotate key | `PATCH /projects/{id}/deployment`, `POST /projects/{id}/deployment/rotate-key` | member | | |
 | Read visitor conversations | `GET /projects/{id}/deployment/conversations/**` | member | | |
+
+A builder's AI provider key is never returned by any endpoint, including to the builder; only its last four characters are shown. Administrators cannot read it either.
 
 Builders cannot read visitor conversations, because they contain the client's customers' questions. Administrators do not need them for any listed task.
 
