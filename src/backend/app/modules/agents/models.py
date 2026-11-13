@@ -89,6 +89,27 @@ class LibrarySkill(UuidPrimaryKeyMixin, TimestampsMixin, Base):
     )
 
 
+class BuilderAiKey(UuidPrimaryKeyMixin, TimestampsMixin, Base):
+    """A builder's own OpenAI-compatible provider for the agent preview (ADR-011). The key is
+    stored encrypted with `shared/crypto.py`; only its last four characters are shown."""
+
+    __tablename__ = "builder_ai_keys"
+
+    builder_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), nullable=False, unique=True)
+    base_url: Mapped[str] = mapped_column(Text, nullable=False)
+    model: Mapped[str] = mapped_column(Text, nullable=False)
+    api_key_encrypted: Mapped[str] = mapped_column(Text, nullable=False)
+    api_key_last4: Mapped[str] = mapped_column(Text, nullable=False)
+
+    __table_args__ = (
+        CheckConstraint(
+            "base_url LIKE 'https://%' AND char_length(base_url) <= 300", name="base_url_https"
+        ),
+        CheckConstraint("char_length(model) BETWEEN 1 AND 100", name="model_length"),
+        CheckConstraint("char_length(api_key_last4) = 4", name="api_key_last4_length"),
+    )
+
+
 class Document(UuidPrimaryKeyMixin, TimestampsMixin, Base):
     __tablename__ = "documents"
 

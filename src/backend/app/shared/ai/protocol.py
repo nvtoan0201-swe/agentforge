@@ -38,6 +38,18 @@ class ChatResult:
     data: dict[str, Any] | None = None  # the parsed JSON object when response_format is "json"
 
 
+@dataclass(frozen=True)
+class ProviderCredentials:
+    """An OpenAI-compatible provider chosen by a builder for the agent preview (ADR-011)."""
+
+    base_url: str
+    api_key: str
+    model: str
+
+    def __repr__(self) -> str:
+        return f"ProviderCredentials(base_url={self.base_url!r}, model={self.model!r})"
+
+
 class ChatModel(Protocol):
     def complete(
         self, messages: list[ChatMessage], response_format: ResponseFormat = "text"

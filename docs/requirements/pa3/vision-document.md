@@ -98,14 +98,14 @@ In addition, **visitors**, the clients' own customers, use hosted agents through
 | **Visitor** (indirect) | Customers of a client who open the client's hosted agent; no account and no technical knowledge. | Ask questions in a simple chat window on the client's website or chat page and receive answers grounded in the client's documents, or a handoff message when a person must help. |
 
 ### 3.3 User Environment
-> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát; M2 - Dương Văn Phước
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát; M2 - Dương Văn Phước; M1 - Nguyễn Văn Toàn
 
 AgentForge is accessed through desktop and mobile web browsers. The approved [UI boards](../../analysis-and-design/ui-design/README.md) are drawn at 1440 px; the application adds a phone layout. This is a design reference, not a minimum screen-width restriction. The course demo runs on the local Docker Compose environment described in [Development Setup](../../analysis-and-design/dev-setup.md), with a React frontend, FastAPI backend and PostgreSQL/pgvector database defined in [Architecture](../../analysis-and-design/architecture.md). The compatibility matrix in Section 6.4 is an acceptance target; compatibility has to be demonstrated by testing rather than inferred from the use of web technology.
 
 | User and environment | Work performed | Required resources and constraints |
 |---|---|---|
 | Client, primarily desktop; mobile for checking progress | Describe the need, edit and publish a brief, compare proposals, upload documents, test a submitted version, approve or request changes, and manage sharing and usage. | An account, internet access and relevant business documents. The platform supplies its AI provider key for brief generation, test chat and hosted use. Marketplace payment and usage charges use simulated credit. |
-| Approved Builder, primarily desktop | Browse requests, send proposals, configure templates, skills, documents and actions, and submit versions. | An approved builder profile and access to the assigned project. The forms accept declarative configuration; no local development environment or custom code plugin is required. |
+| Approved Builder, primarily desktop | Browse requests, send proposals, configure templates, skills, documents and actions, and submit versions. | An approved builder profile and access to the assigned project. The forms accept declarative configuration; no local development environment or custom code plugin is required. Previewing a draft requires the builder's own API key from an OpenAI-compatible AI provider. |
 | Admin, desktop | Review builder profiles, manage templates and accounts, resolve violation reports and inspect transactions. | An administrator account provisioned by the platform. Registration cannot grant this role. Administrative access follows the permission matrix. |
 | Visitor, desktop or mobile | Ask questions through one hosted agent's public chat page or embedded widget. | No marketplace account or personal AI key. The agent must be active and within its credit, usage and rate limits. A conversation token permits access only to that visitor's conversation. |
 | Client choosing self-hosting | Download the approved package and run its standard runner outside AgentForge. | A compatible Python runtime (TODO: confirm the minimum supported export-runner version), the package's dependencies, the client's own AI provider key and internet access to the provider and any configured external APIs. No ongoing connection to AgentForge is required after download. |
@@ -146,27 +146,38 @@ AgentForge's intended distinction is the combination of guided briefs, hiring, n
 <!-- AF-37. Product perspective, assumptions and dependencies. -->
 
 ### 4.1 Product Perspective
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân; M1 - Nguyễn Văn Toàn
 
 AgentForge is an independent web marketplace and is not part of a larger system. It connects clients who need a custom AI agent with builders who configure that agent through no-code forms, and it gives administrators the tools to supervise the marketplace. The platform calls an external AI provider for brief generation, for the test chat and for hosted agents, and it handles payments through its own simulated wallet. After approval, AgentForge runs the client's agent: visitors chat with it through a public link or a widget embedded in the client's website, and each answer is charged to the client's simulated wallet. Clients may also download the agent and run it in their own environment.
 
+AgentForge does not run its own language model. All model calls go through one AI gateway that speaks the OpenAI-compatible chat completions protocol. The platform's calls use DeepSeek V4.1 Flash through OpenCode Go, and the gateway can be pointed at another compatible provider by configuration. Only the embedding model used to search documents runs locally on the server. Builders who want to try their draft before submitting it use the same gateway with their own provider key.
+
 ### 4.2 Assumptions and Dependencies
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân; M2 - Dương Văn Phước
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân; M2 - Dương Văn Phước; M1 - Nguyễn Văn Toàn
 
 The vision in this document holds under the following assumptions:
 
 1. Payments and the wallet are simulated. Users top up with demo balances, and no real payment gateway is connected. Usage charges for hosted agents are also simulated.
-2. Hosted agents use the platform's AI provider key. Clients who choose to self-host the downloaded agent have their own API key from an AI provider.
+2. Brief generation, the test chat and hosted agents use the platform's AI provider key. Builders who preview their draft have their own API key from an OpenAI-compatible AI provider. Clients who choose to self-host the downloaded agent have their own API key from an AI provider.
 3. The MVP supports only text-based agents, each configured for an individual client.
 
 AgentForge depends on the following external components:
 
-1. An external AI provider, which powers AI brief generation, the knowledge-grounded test chat and hosted agents.
+1. An external AI provider, which powers AI brief generation, the knowledge-grounded test chat and hosted agents, and the builder's own OpenAI-compatible provider for the draft preview.
 2. A modern web browser, which clients, builders and administrators use to access the platform.
 3. A Python runtime on the client's machine, only when the client self-hosts the downloaded agent package.
 4. The HTTPS business APIs that builders configure as API actions, which hosted agents call when answering visitors.
 
 The MVP does not connect a real payment gateway, accept builder-written code plugins, provide real-time project messaging, export application source code, sell ready-made agents or fine-tune models. The optional delivery package includes a standard runner, not the AgentForge application's source code. AI and external API availability are dependencies, and a human remains responsible for accepting a brief and approving a delivery.
+
+### 4.3 Cost and Pricing
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: _
+
+AgentForge earns revenue in two ways, both in simulated credit. First, when a client approves a delivery, the platform keeps 10% of the held project price as its fee and releases 90% to the builder. Second, after approval, every answer that the hosted agent gives to the client's visitors is charged to the client's wallet at a fixed price per answer.
+
+AI calls cost real money, so the product defines who pays for each one. The platform pays for AI brief generation and for the client's test chat, and these costs are covered by the platform fee. The builder pays for previewing their own draft, because the preview runs on the builder's own provider key; this lets builders try their agent as often as they need without the platform carrying the cost of unfinished or abandoned drafts. The client pays for hosted answers through the per-answer price, and pays their own provider directly when they run the downloaded package. Templates are written by administrators, not generated by AI, so they add no AI cost.
+
+Calls on the platform's key are bounded by an output limit per model call, a fixed amount of document text per answer, per-user rate limits, a message limit per test session and per visitor conversation, a daily limit per hosted agent chosen by the client, and a daily limit for the whole platform. TODO: M1 to confirm the per-answer price against the measured token cost of one hosted answer.
 
 ## 5. Product Features
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
@@ -190,9 +201,9 @@ Clients and builders register and sign in to access the marketplace, while admin
 **Proposals and builder selection:** Builders browse and filter published requests, then submit proposals describing their offer and quoted price. Clients compare the proposals and builder profiles before selecting a builder. This step establishes the intended work before the agreed payment is held in escrow. Builders benefit from finding requests suited to their skills, while clients can make an informed hiring choice.
 
 ### 5.3 Agent Configuration (No-code)
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước; M1 - Nguyễn Văn Toàn
 
-Builders start from a template and use forms to configure instructions, sample answers, uploaded documents, human handoff rules and API actions with mock responses. They can divide the agent into named skills, each with a when-to-use description and its own instructions, documents and actions. Builders save skills to a personal library for reuse in later projects. The agent configuration is stored as JSON, and each submission creates a new version. This consistent configuration process helps builders reuse work while giving clients a traceable record of submitted changes.
+Builders start from a template and use forms to configure instructions, sample answers, uploaded documents, human handoff rules and API actions with mock responses. They can divide the agent into named skills, each with a when-to-use description and its own instructions, documents and actions. Builders save skills to a personal library for reuse in later projects. The agent configuration is stored as JSON, and each submission creates a new version. Templates are starter configurations written and maintained by administrators. Before submitting, builders can preview the draft by asking it questions; the preview answers with the same skill routing and document search as the test chat, returns mock responses for API actions, and runs on an OpenAI-compatible provider key that the builder saves once in their settings. This consistent configuration process helps builders reuse work and check their agent before the client sees it, while giving clients a traceable record of submitted changes.
 
 ### 5.4 Test Chat & Approval
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
@@ -258,7 +269,7 @@ flowchart TD
 
 *Figure 5.2: Knowledge-grounded test chat flow showing how the agent selects the matching skill, searches the client's uploaded documents, applies human handoff rules or simulated API actions when needed, and returns a grounded reply.*
 
-The diagrams summarize the success paths. Cancellation, insufficient funds, duplicate operations, failed documents, revisions and dispute resolution follow FR-01–FR-34 and the [state machines](../../analysis-and-design/state-machines.md); the figures do not authorize additional state transitions.
+The diagrams summarize the success paths. Cancellation, insufficient funds, duplicate operations, failed documents, revisions and dispute resolution follow FR-01–FR-36 and the [state machines](../../analysis-and-design/state-machines.md); the figures do not authorize additional state transitions.
 
 ### 5.9 AI Brief Generation
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân; M2 - Dương Văn Phước
@@ -315,6 +326,8 @@ The requirements below detail the existing feature descriptions. IDs are stable 
 | FR-32 | 5.1 | Maintain account | The system shall let an authenticated user view and update their own account details and change their password under the account validation and session-revocation rules. |
 | FR-33 | 5.2 | Track requests | The system shall let clients list their own requests and open their details; approved builders and administrators shall view request details only under the permission matrix. |
 | FR-34 | 5.2 | Track projects | The system shall let clients and builders list and view projects in which they participate, including status and the latest submission number; administrators shall inspect projects for oversight. |
+| FR-35 | 5.3 | Manage own AI key | An approved builder shall save, replace and delete their own OpenAI-compatible provider settings (base URL, model and API key). The base URL shall use https and resolve only to public addresses. The key shall be stored encrypted and shall never be returned; only its last four characters shall be shown. |
+| FR-36 | 5.3 | Preview draft | The assigned builder shall ask questions to the current draft while the project is in progress or a revision was requested. The preview shall use the builder's saved key, never the platform's key, and shall return mock responses for API actions. Without a saved key, or when the provider rejects the key, the system shall tell the builder to fix their settings. Preview questions and answers shall not be stored. |
 
 ## 6. Non-Functional Requirements
 > Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát; M2 - Dương Văn Phước
@@ -345,12 +358,13 @@ This section defines the measurable non-functional requirements for AgentForge a
 **Verification (NFR-02 — Performance and limits):** After the pending targets are confirmed, measure marketplace load time and exercise the agreed concurrent workload using the recorded network profile. Time skill selection, retrieval and prompt assembly separately from provider and external API latency. Exercise the allowed upload/message boundaries and the first request beyond each limit; verify no partial save or charge.
 
 ### 6.3 Security Requirements
-> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát; M2 - Dương Văn Phước
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát; M2 - Dương Văn Phước; M1 - Nguyễn Văn Toàn
 
 All security rules follow [AGENTS.md, Section 4](../../../AGENTS.md#4-security) and [Section 7](../../../AGENTS.md#7-coding-rules):
 
 - **Secret management:** **0** API keys, passwords, tokens, or credentials may be committed to Git history or printed in logs, documentation, screenshots, or test fixtures. All runtime secrets MUST be loaded from a gitignored `.env` file, while `.env.example` contains variable names only.
 - **Exported package key isolation:** **0** platform AI provider keys may be included in exported `.zip` agent packages; 100% of exported agents MUST read the AI provider API key from the client's own local `.env` file.
+- **User-supplied AI keys:** 100% of AI provider keys saved by builders MUST be stored encrypted; **0** API responses, logs, exported packages or screenshots may contain a saved key, which MAY be shown only as its last four characters. The provider base URL MUST use `https` and MUST NOT resolve to a private or local address, checked when it is saved and before every use, and redirects from the provider MUST NOT be followed.
 - **No builder code execution:** 100% of builder agent submissions MUST be declarative JSON files validated on the server side against the configuration schema; the platform MUST execute **0** lines of builder-provided code.
 - **Server-side input validation:** 100% of user-supplied inputs (form fields, query parameters, JSON payloads, and uploaded document files) MUST be validated on the server side before processing or database persistence.
 - **Outbound HTTP call safety:** 100% of outbound HTTP requests triggered by agent API actions MUST allow `https` URLs only; resolve DNS and block `localhost`, IPv4 private/loopback/link-local ranges (`127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`), and IPv6 loopback/link-local/ULA ranges (`::1/128`, `fe80::/10`, `fc00::/7`) on both the initial request and every redirect target to prevent SSRF and DNS rebinding; and enforce a **connect timeout of at most 5 seconds (`<= 5 s`)**, a **read timeout of at most 10 seconds (`<= 10 s`)**, a **maximum response body size of 5 MB (`<= 5 MB`)**, and **at most 2 redirects**. In the test chat, API actions MUST return their mock responses; live calls are made only by hosted agents and exported packages.

@@ -137,6 +137,7 @@ Exact versions are pinned in `pyproject.toml` / `uv.lock` and `package.json` / `
 | AI provider client | `openai` Python SDK pointed at OpenCode Go | OpenCode Go exposes an OpenAI-compatible chat completions endpoint. |
 | Agent runtime | Own code on the `openai` SDK; no agent or LLM framework | The runtime has two fixed steps and must run unchanged in the exported runner (Section 5.1, ADR-008). |
 | Password hashing | Argon2 (`argon2-cffi`) | Current recommended password hashing algorithm. |
+| Secret encryption | Fernet from `cryptography` | Encrypts the AI provider keys that builders save for the agent preview (ADR-011). Authenticated encryption from a widely used library; no key management service is needed for one backend instance. |
 | Tokens | PyJWT | Signs and verifies JWT access tokens. |
 | Document parsing | `pypdf`, `python-docx` | Extracts text from uploaded PDF and DOCX files for indexing. |
 | Outbound HTTP | httpx | Supports timeouts, response size limits and manual redirects, so `shared/net.py` can check every redirect target. |
@@ -165,6 +166,7 @@ These are all the packages the skeleton installs. A package that is not listed h
 | Backend runtime | `sqlalchemy`, `alembic`, `psycopg[binary]` (version 3), `pgvector` | ORM, migrations, PostgreSQL driver, `Vector` column type |
 | Backend runtime | `openai`, `fastembed`, `numpy` | AI gateway, local embeddings, vector maths in the exported runner |
 | Backend runtime | `argon2-cffi`, `pyjwt`, `pypdf`, `python-docx` | Passwords, tokens, document text extraction |
+| Backend runtime | `cryptography` | Encryption of builders' AI provider keys in `shared/crypto.py` (ADR-011) |
 | Backend development | `pytest`, `ruff`, `mypy` | Tests, lint and format, type checks |
 | Frontend runtime | `react`, `react-dom`, `react-router`, `@tanstack/react-query`, `react-hook-form`, `zod`, `@hookform/resolvers`, `openapi-fetch` | Application, routing, server state, forms, API client |
 | Frontend runtime | `tailwindcss`, shadcn/ui dependencies (`radix-ui`, `class-variance-authority`, `clsx`, `tailwind-merge`), `lucide-react`, `sonner` | Styling and design system components |
@@ -176,7 +178,9 @@ Versions are not written here. The skeleton installs the latest stable version o
 ## 5. AI Integration
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
-All calls to the AI provider go through the **AI gateway** in `shared/ai`. No business module calls the provider directly. This keeps the provider, model name, timeouts and retries in one place, and lets the whole team work with a fake provider during development.
+All calls to an AI provider go through the **AI gateway** in `shared/ai`. No business module calls a provider directly. This keeps the provider, model name, timeouts and retries in one place, and lets the whole team work with a fake provider during development.
+
+The platform does not run a language model itself. The gateway is a thin wrapper around the OpenAI-compatible chat completions protocol, so it can call the platform's provider (OpenCode Go, below) or, for the builder's preview, the provider that the builder chose (Section 5.3). Only the embedding model runs locally.
 
 | Setting | Value |
 |---|---|
@@ -193,6 +197,8 @@ All calls to the AI provider go through the **AI gateway** in `shared/ai`. No bu
 The gateway exposes two operations to the modules:
 
 ```text
+shared.ai.get_chat_model() -> ChatModel                       # platform key
+shared.ai.get_builder_chat_model(credentials) -> ChatModel    # a builder's own key (Section 5.3)
 shared.ai.ChatModel
   complete(messages: list[ChatMessage], response_format: "text" | "json") -> ChatResult
 shared.ai.Embedder
@@ -201,16 +207,17 @@ shared.ai.Embedder
 
 **Brief generation** (`requests` module) sends the client's description with instructions that define the brief structure, receives two or three follow-up questions as `{"questions": [...]}`, and then receives the final result as `{"suggestedTitle": string, "brief": Brief}`. The internal `suggestedTitle` is not part of the public `Brief` schema; the requests module validates it separately and stores it in `requests.title` only when the client has not set a title.
 
-**Agent runtime** (`agents.AgentRuntime`) answers one question for one agent version: it selects a skill, retrieves the most relevant document chunks, and asks the model to answer using only those chunks, the instructions, the sample answers, the handoff rules and the API actions. The same runtime serves two callers in two modes:
+**Agent runtime** (`agents.AgentRuntime`) answers one question for one agent version: it selects a skill, retrieves the most relevant document chunks, and asks the model to answer using only those chunks, the instructions, the sample answers, the handoff rules and the API actions. The same runtime serves three callers:
 
 | Caller | Mode | API actions | Who pays for the model call |
 |---|---|---|---|
+| Builder preview (`agents`), on the draft | `TEST` | Return the configured mock response; **no** HTTP call is sent | The builder: the call uses the builder's own provider key (Section 5.3) |
 | Test chat (`testchat`), before approval | `TEST` | Return the configured mock response; **no** HTTP call is sent (Vision Document, Section 6.5) | The platform, as part of the service |
 | Hosted agent (`delivery`), after approval | `LIVE` | Call the configured HTTPS URL through `shared/net.py`, which enforces every outbound rule of Vision Document Section 6.3 (HTTPS only, private and local addresses blocked on every redirect, 5 s connect and 10 s read timeouts, 5 MB response limit, at most 2 redirects) | The client: each answer is charged to the client's simulated wallet |
 
 **Hosted agents** use the platform's AI key. To keep the team's real AI spending under control, every hosted agent has a daily message limit, and the platform has a global daily limit (`HOSTED_GLOBAL_DAILY_LIMIT`). When a limit is reached, visitors see a polite "temporarily unavailable" message and the client sees the reason on the project's delivery page.
 
-The exported package runs the same agent core outside the platform (Section 5.2) and never contains the platform's AI key.
+The exported package runs the same agent core outside the platform (Section 5.2) and never contains the platform's AI key or a builder's key.
 
 ### 5.1 Agent Runtime Rules
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
@@ -264,6 +271,43 @@ The package lets a client run the approved agent without any connection to Agent
 | `README.md` | Setup and usage in plain English |
 
 `python run_agent.py` starts a chat in the terminal; `python run_agent.py --question "..."` answers one question and exits. The runner embeds questions locally with the model named in `index.json` and searches the vectors with numpy. API actions call the configured HTTPS URLs with the same outbound rules as the platform. A test in `delivery` builds a package from the seed data and runs `run_agent.py --question` with the fake model.
+
+### 5.3 Builder's Own AI Key, AI Cost and Token Limits
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: _
+
+Builders configure agents through forms and do not need an AI model to fill them in. To check the draft before submitting it, a builder uses the **preview**, which answers questions on the current draft with the same runtime as the test chat. The preview runs on the **builder's own provider key** (ADR-011), so building agents costs the platform nothing, however many questions a builder asks.
+
+The builder saves an OpenAI-compatible provider once in their settings: a base URL, a model name and an API key. Any provider with an OpenAI-compatible chat completions endpoint works, for example OpenAI (`https://api.openai.com/v1`), Google Gemini (`https://generativelanguage.googleapis.com/v1beta/openai/`), Anthropic Claude (`https://api.anthropic.com/v1/`), OpenRouter or OpenCode Go. The rules for the saved key are:
+
+- The key is encrypted with Fernet (`shared/crypto.py`, `AI_KEY_ENCRYPTION_KEY`) before it is stored in `builder_ai_keys`, and is decrypted only in memory just before a preview call.
+- The API never returns the key; it shows only `…` and the last four characters. The key is never logged, never sent to the client and never put in an exported package.
+- The base URL must use `https` and must resolve only to public addresses (`shared/net.py`). It is checked when it is saved and again before every preview call. The client for the builder's provider does not follow redirects.
+- If the provider refuses the call (wrong key, unknown model, no credit or rate limit), the preview returns `AI_KEY_REJECTED` so that the builder knows to fix their own settings, instead of the platform error `AI_PROVIDER_ERROR`.
+
+**Who pays for each AI call:**
+
+| AI use | Key | Who pays | How the platform earns |
+|---|---|---|---|
+| Brief generation (client) | Platform | The platform | Covered by the 10% platform fee on every approved project |
+| Builder preview (builder, on the draft) | Builder's own | The builder, directly to their provider | Nothing to cover |
+| Test chat (client, on a submitted version) | Platform | The platform | Covered by the 10% platform fee |
+| Hosted agent (the client's visitors) | Platform | The client, per answer from the simulated wallet (`HOSTED_ANSWER_PRICE_CENTS`) | The answer price is meant to be above the model cost of one answer (see the TODO below) |
+| Exported package | Client's own | The client, directly to their provider | Nothing to cover |
+
+**Token and usage limits on the platform key:**
+
+| Limit | Value | Where |
+|---|---|---|
+| Output tokens per model call | `AI_MAX_OUTPUT_TOKENS` (default 800) | AI gateway |
+| Input size per answer | At most 8 knowledge chunks of about 400 characters, the last 10 conversation turns and action results of at most 4,000 characters | `agent_core.py` (Section 5.1) |
+| Model calls per answer | At most 1 routing call, 3 answer steps (2 actions) and 1 JSON repair per step | `agent_core.py`, AI gateway |
+| AI requests per user | 20 per minute | [api-conventions.md](api-conventions.md), Section 7 |
+| Test chat | 50 client messages per session | `testchat` |
+| Hosted agent | 50 messages per conversation, 10 per minute per conversation, 30 per minute per IP address, the client's daily limit and `HOSTED_GLOBAL_DAILY_LIMIT` for the whole platform | `delivery` |
+
+The builder preview uses the same per-call and per-answer limits and the 20 requests per minute per user, so one builder cannot overload the backend, but it has no message quota because the builder pays the provider.
+
+TODO: Record the token usage of each platform call (prompt and completion tokens) so that `HOSTED_ANSWER_PRICE_CENTS` can be checked against the real model cost.
 
 ## 6. Cross-Cutting Decisions
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
@@ -376,3 +420,12 @@ Each record states the context, the decision, the alternatives that were rejecte
 - **Decision:** Generate these components with shadcn/ui into `frontend/src/shared/ui`, using Radix UI primitives, lucide-react icons and sonner for toasts.
 - **Alternatives:** MUI, Chakra UI or Mantine (complete libraries, but with their own styling systems next to Tailwind). Writing every component from scratch (slower, and keyboard and screen-reader support is easy to get wrong).
 - **Consequences:** The component code lives in the repository and is changed like our own code, owned by M3. Adding a new shadcn/ui component is a normal pull request; it does not count as a new library.
+
+### ADR-011: Builders Preview Agents With Their Own AI Key
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: _
+
+- **Status:** Accepted, 2026-11-13
+- **Context:** Builders had no way to try their draft before submitting it; they learned how the agent answers only from the client's test chat, with at most two revision requests. A preview on the platform's key would let every builder spend the team's real AI budget without limit, and the platform earns nothing until a project is approved.
+- **Decision:** Add a preview of the draft for the assigned builder (`POST /projects/{id}/agent/preview`) that runs `AgentRuntime` in `TEST` mode on the **builder's own** OpenAI-compatible provider. The builder saves a base URL, a model and an API key once (`/builders/me/ai-key`); the key is stored encrypted with Fernet and never returned. The client's test chat and hosted agents keep using the platform's key (Section 5.3).
+- **Alternatives:** Preview on the platform's key with a message quota per project (simple for builders, but the platform pays for unlimited drafts and abandoned projects). The builder's key for the client's test chat too (the platform pays nothing before approval, but the client's evaluation would fail whenever the builder's key expires or runs out of credit). Keeping the key only in the browser and sending it with each request (no stored secret, but the builder must paste it in every session and it still passes through the backend).
+- **Consequences:** New table `builder_ai_keys` and three key endpoints plus the preview endpoint in `agents`. New setting `AI_KEY_ENCRYPTION_KEY`, required in production; changing it makes the saved keys unreadable, so builders must save them again. New library `cryptography`. New error codes `AI_KEY_MISSING` and `AI_KEY_REJECTED`. The AI gateway gains `get_builder_chat_model()`. `shared/net.py` is created with the URL check that feature 009 reuses for live actions. The frontend needs a key settings form and a preview panel, which require design boards first.

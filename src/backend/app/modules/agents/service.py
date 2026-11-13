@@ -113,7 +113,12 @@ class KnowledgeService:
     ) -> list[Chunk]:
         """The `top_k` chunks closest to `query` among the documents of the agent and of the
         selected skill, closest first."""
-        config = _version_config(db, version_id)
+        return self.search_config(db, _version_config(db, version_id), query, skill_key, top_k)
+
+    def search_config(
+        self, db: Session, config: AgentConfig, query: str, skill_key: str | None, top_k: int = 8
+    ) -> list[Chunk]:
+        """`search` on a configuration that is not a submitted version (the builder's draft)."""
         document_ids = list(config.document_ids)
         skill = next((s for s in config.skills if s.key == skill_key), None)
         if skill is not None:
@@ -142,11 +147,33 @@ class AgentRuntime:
         if mode == "LIVE":
             raise NotImplementedError("LIVE mode is implemented by feature 009 (shared/net.py)")
         config = _version_config(db, version_id)
+        return self._answer(db, config, history, question, self._chat_model or get_chat_model())
+
+    def preview(
+        self,
+        db: Session,
+        config: AgentConfig,
+        history: list[Turn],
+        question: str,
+        chat_model: ChatModel,
+    ) -> AgentAnswer:
+        """The builder's preview of the draft on the builder's own model (ADR-011). Actions return
+        their mock responses, as in TEST mode."""
+        return self._answer(db, config, history, question, chat_model)
+
+    def _answer(
+        self,
+        db: Session,
+        config: AgentConfig,
+        history: list[Turn],
+        question: str,
+        chat_model: ChatModel,
+    ) -> AgentAnswer:
         found: dict[str, Chunk] = {}
 
         def search(query: str, skill_key: str | None) -> list[agent_core.KnowledgeChunk]:
-            chunks = self._knowledge.search(
-                db, version_id, query, skill_key, agent_core.TOP_K_CHUNKS
+            chunks = self._knowledge.search_config(
+                db, config, query, skill_key, agent_core.TOP_K_CHUNKS
             )
             found.clear()
             found.update({f"K{i}": chunk for i, chunk in enumerate(chunks, start=1)})
@@ -154,7 +181,7 @@ class AgentRuntime:
 
         try:
             reply = agent_core.answer_question(
-                self._chat_model or get_chat_model(),
+                chat_model,
                 config.to_json(),
                 [agent_core.ConversationTurn(t.question, t.answer) for t in history],
                 question,
@@ -162,7 +189,7 @@ class AgentRuntime:
                 _mock_action,
             )
         except agent_core.AgentProtocolError as exc:
-            logger.warning("Agent version %s: the model broke the protocol: %s", version_id, exc)
+            logger.warning("The model broke the agent protocol: %s", exc)
             raise AppError("AI_PROVIDER_ERROR") from exc
         return _agent_answer(reply, found)
 

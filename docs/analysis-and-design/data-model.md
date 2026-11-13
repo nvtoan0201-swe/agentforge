@@ -47,6 +47,7 @@ erDiagram
     library_skills ||--o{ documents : "stores"
     documents ||--o{ document_chunks : "split into"
     users ||--o{ library_skills : "saves (builder)"
+    users ||--o| builder_ai_keys : "saves (builder)"
     projects ||--o{ chat_sessions : "tested in"
     agent_versions ||--o{ chat_sessions : "tested as"
     chat_sessions ||--o{ chat_messages : contains
@@ -208,6 +209,14 @@ erDiagram
         text name
         text when_to_use
         jsonb config
+    }
+    builder_ai_keys {
+        uuid id PK
+        uuid builder_id FK "unique"
+        text base_url
+        text model
+        text api_key_encrypted
+        text api_key_last4
     }
     chat_sessions {
         uuid id PK
@@ -479,6 +488,17 @@ Check: exactly one of `project_id` and `library_skill_id` is set. At most 20 non
 **`document_chunks`**: `id`, `document_id` (FK), `chunk_index`, `content` (about 400 characters with 80 characters of overlap, see ADR-004 in [architecture.md](architecture.md)), `embedding vector(384)`. HNSW index on `embedding` with cosine distance. Searches filter by the version's documents, so they run with `hnsw.iterative_scan = strict_order` (pgvector 0.8 or later); otherwise the filter could leave fewer than `top_k` rows.
 
 **`library_skills`**: `id`, `builder_id` (FK), `name` (unique per builder), `when_to_use`, `config` (one `Skill` object, Section 5). Documents of the skill are stored in `documents` with `library_skill_id`.
+
+**`builder_ai_keys`**: the builder's own OpenAI-compatible provider for the agent preview (ADR-011 in [architecture.md](architecture.md)). At most one row per builder.
+
+| Column | Type | Req. | Notes |
+|---|---|---|---|
+| `id` | uuid | yes | PK |
+| `builder_id` | uuid | yes | FK to `users`, unique |
+| `base_url` | text | yes | Starts with `https://`, at most 300 characters; must resolve to public addresses only |
+| `model` | text | yes | 1 to 100 characters, no spaces |
+| `api_key_encrypted` | text | yes | The key encrypted with Fernet (`AI_KEY_ENCRYPTION_KEY`). **Never returned by the API.** |
+| `api_key_last4` | text | yes | Last four characters of the key, shown as `…abcd` |
 
 ### 3.5 testchat
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
