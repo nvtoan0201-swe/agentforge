@@ -9,7 +9,7 @@
 **Platform:** Google Meet  
 **Basis:** Attendance was supplied by the team. Progress and follow-up work are reconstructed from Sprint Planning, Git history and the supplied screenshots.
 
-=========== 10/11/2026, Sprint 3 ===========
+=========== 09/11/2026, Sprint 3 ===========
 
 ### Team Members Present
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
@@ -41,7 +41,7 @@ The next planned work was to complete administration implementation and the use-
 ### Actions
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-The Sprint Planning actions called for M4 to merge the Spec Kit artifacts by 09/11 and for the team to merge administration code, use-case specifications and Changes.md by 10/11. Members were to open pull requests as work became ready.
+The Sprint Planning actions called for M4 to merge the Spec Kit artifacts first and for the team to merge administration code, use-case specifications and Changes.md before prototypes, the demo, proofreading and packaging start. Members were to open pull requests as work became ready.
 
 ### Summary of the Meeting
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
@@ -87,7 +87,7 @@ The remaining work included prototypes, the narrated demo, the AI Usage Report, 
 ### Actions
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-The Sprint Planning task list scheduled M3 and M4 to prepare prototypes, M1 to record the demo, and M5 to complete the reports and proofreading by 11/11. These follow-ups are taken from the plan.
+The Sprint Planning task list scheduled M3 and M4 to prepare prototypes, M1 to record the demo, and M5 to complete the reports and proofreading. These follow-ups are taken from the plan.
 
 ### Summary of the Meeting
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường

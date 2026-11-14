@@ -4,7 +4,7 @@
 **Project Assignment:** PA3-2026
 **Project:** AgentForge
 **Group:** 10
-**Date:** 08/11/2026
+**Date:** 05/11/2026
 **Sprint:** Sprint 3 (PA3)
 **Meeting type:** Sprint Planning
 **Location / Platform:** Google Meet
