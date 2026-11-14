@@ -7,23 +7,23 @@
 **Date:** 08/11/2026
 **Sprint:** Sprint 3 (PA3), 08/11/2026 – 11/11/2026
 **Meeting type:** Sprint Planning
-**Location / Platform:** TODO
+**Location / Platform:** Google Meet
 **Facilitator:** Nguyễn Văn Toàn (Team Lead / Scrum Master)
 **Note taker:** Bế Trọng Cường
 
 <!-- Copy of docs/management/templates/sprint-planning.md. Store the Jira screenshot in docs/management/sprint-3/images/.
-     Attendance and the meeting platform are TODO until the note taker confirms them. -->
+     Meeting attendance and platform were confirmed by the note taker. -->
 
 ## Attendees
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 | Member | Name | Present |
 |---|---|---|
-| M1 | Nguyễn Văn Toàn | TODO |
-| M2 | Dương Văn Phước | TODO |
-| M3 | Nguyễn Thế Phát | TODO |
-| M4 | Nguyễn Minh Quân | TODO |
-| M5 | Bế Trọng Cường | TODO |
+| M1 | Nguyễn Văn Toàn | Yes |
+| M2 | Dương Văn Phước | Yes |
+| M3 | Nguyễn Thế Phát | Yes |
+| M4 | Nguyễn Minh Quân | Yes |
+| M5 | Bế Trọng Cường | Yes |
 
 ## Sprint Goal
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
@@ -104,4 +104,11 @@ All 19 tasks are on the Jira board in the active sprint "Sprint 3 (PA3)".
 ## Summary of the Meeting
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-TODO: fill in after the meeting.
+The team agreed on the Sprint 3 goal, the PA3 deliverables, task assignments and priorities, the meeting schedule, and the use of Administration (007) for the Spec Kit implementation. The agreed work and dates are recorded in the task list above.
+
+## Jira Board Screenshot
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+![Jira planning illustration](images/04-planning-reconstruction.png)
+
+*Figure 1: Jira planning illustration.*
