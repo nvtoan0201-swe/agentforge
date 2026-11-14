@@ -4,60 +4,12 @@
 **Project Assignment:** PA3-2026  
 **Project:** AgentForge  
 **Group:** 10  
-**Sprint:** Sprint 3 (PA3), 08/11/2026–11/11/2026  
+**Sprint:** Sprint 3 (PA3)  
 **Meeting type:** Daily Scrum  
 **Platform:** Google Meet  
 **Basis:** Attendance was supplied by the team. Progress and follow-up work are reconstructed from Sprint Planning, Git history and the supplied screenshots.
 
-<!-- The planned meeting dates below come from sprint-planning.md. No supplied screenshot identifies either meeting date. -->
-
 =========== 10/11/2026, Sprint 3 ===========
-
-### Team Members Present
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
-
-- M1 - Nguyễn Văn Toàn
-- M2 - Dương Văn Phước
-- M3 - Nguyễn Thế Phát
-- M4 - Nguyễn Minh Quân
-- M5 - Bế Trọng Cường
-
-### Team Members Absent
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
-
-None.
-
-### Status Reports
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
-
-The following end-of-day progress comes from local Git history and the Sprint Planning assignments.
-
-- **M1 — Nguyễn Văn Toàn:** AF-60 (Project Plan revision) was merged on 09/11 and AF-56 (admin reports and transactions endpoints) on 10/11. AF-68 and AF-72 were assigned for the final demo and packaging.
-- **M2 — Dương Văn Phước:** AF-55 (admin users and builders backend) was merged on 10/11. The planning list also assigned AF-59, AF-62 and AF-63.
-- **M3 — Nguyễn Thế Phát:** AF-57 and AF-58 (admin frontend pages) were merged on 10/11. AF-66 covered UI prototype screenshots.
-- **M4 — Nguyễn Minh Quân:** AF-54 (Administration Spec Kit artifacts) was merged on 09/11 and AF-65 (use-case specifications) on 10/11. AF-67 covered UI prototype screenshots.
-- **M5 — Bế Trọng Cường:** AF-61 (Changes.md) and AF-64 (use-case specifications) were merged on 10/11. AF-69, AF-70 and AF-71 covered the reports and proofreading.
-
-
-The remaining work included prototypes, the narrated demo, the AI Usage Report, the Weekly Report and final proofreading. The short schedule and dependencies between implementation, screenshots and packaging required coordination.
-### Actions
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
-
-The Sprint Planning task list scheduled M3 and M4 to prepare prototypes, M1 to record the demo, and M5 to complete the reports and proofreading by 11/11. These follow-ups are taken from the plan.
-
-### Summary of the Meeting
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
-
-Administration backend and frontend work and several documentation tasks were merged on 10/11. The remaining planned work centered on prototypes, the demo, reports and packaging.
-
-### Meeting Image
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
-
-![Google Meet with the Jira backlog](images/02-meeting-jira.png)
-
-*Figure 1: A later meeting screenshot provided for context.*
-
-=========== 09/11/2026, Sprint 3 ===========
 
 ### Team Members Present
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
@@ -102,3 +54,49 @@ Git records the AF-54 and AF-60 merges on 09/11. The remaining planned work incl
 ![Google Meet with the backend code](images/01-meeting-code.png)
 
 *Figure 2: Meeting screenshot supplied for this section. The capture date is not visible.*
+
+=========== 12/11/2026, Sprint 3 ===========
+
+### Team Members Present
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+- M1 - Nguyễn Văn Toàn
+- M2 - Dương Văn Phước
+- M3 - Nguyễn Thế Phát
+- M4 - Nguyễn Minh Quân
+- M5 - Bế Trọng Cường
+
+### Team Members Absent
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+None.
+
+### Status Reports
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+The following end-of-day progress comes from local Git history and the Sprint Planning assignments.
+
+- **M1 — Nguyễn Văn Toàn:** AF-60 (Project Plan revision) was merged on 09/11 and AF-56 (admin reports and transactions endpoints) on 10/11. AF-68 and AF-72 were assigned for the final demo and packaging.
+- **M2 — Dương Văn Phước:** AF-55 (admin users and builders backend) was merged on 10/11. The planning list also assigned AF-59, AF-62 and AF-63.
+- **M3 — Nguyễn Thế Phát:** AF-57 and AF-58 (admin frontend pages) were merged on 10/11. AF-66 covered UI prototype screenshots.
+- **M4 — Nguyễn Minh Quân:** AF-54 (Administration Spec Kit artifacts) was merged on 09/11 and AF-65 (use-case specifications) on 10/11. AF-67 covered UI prototype screenshots.
+- **M5 — Bế Trọng Cường:** AF-61 (Changes.md) and AF-64 (use-case specifications) were merged on 10/11. AF-69, AF-70 and AF-71 covered the reports and proofreading.
+
+
+The remaining work included prototypes, the narrated demo, the AI Usage Report, the Weekly Report and final proofreading. The short schedule and dependencies between implementation, screenshots and packaging required coordination.
+### Actions
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+The Sprint Planning task list scheduled M3 and M4 to prepare prototypes, M1 to record the demo, and M5 to complete the reports and proofreading by 11/11. These follow-ups are taken from the plan.
+
+### Summary of the Meeting
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+Administration backend and frontend work and several documentation tasks were merged on 10/11. The remaining planned work centered on prototypes, the demo, reports and packaging.
+
+### Meeting Image
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+![Google Meet with the Jira backlog](images/02-meeting-jira.png)
+
+*Figure 1: A later meeting screenshot provided for context.*

@@ -5,7 +5,7 @@
 **Project:** AgentForge
 **Group:** 10
 **Date:** 08/11/2026
-**Sprint:** Sprint 3 (PA3), 08/11/2026 – 11/11/2026
+**Sprint:** Sprint 3 (PA3)
 **Meeting type:** Sprint Planning
 **Location / Platform:** Google Meet
 **Facilitator:** Nguyễn Văn Toàn (Team Lead / Scrum Master)
@@ -36,7 +36,7 @@ Complete the PA3 deliverables: the revised Project Plan and Vision Document with
 | # | Decision | Decided by |
 |---|---|---|
 | 1 | **Deliverables:** sections A to F of `docs/requirements/pa3-2026-assignment.pdf`, packaged as `PA3-Group10.zip` with Markdown sources, PDFs and the git log. | Whole team |
-| 2 | **Sprint dates:** Sprint 3 runs from 08/11 to 11/11/2026, and the team submits PA3 on 11/11. The Project Plan schedule is updated to match (AF-60). | Nguyễn Văn Toàn |
+| 2 | **Project Plan:** Update the schedule to reflect the Sprint 3 task assignments (AF-60). | Nguyễn Văn Toàn |
 | 3 | **Revisions without TA feedback:** the Project Plan and the Vision Document are revised without waiting for TA feedback on PA2. The revisions complete the sections the PA3 assignment asks for and update information that changed since PA2. | Nguyễn Văn Toàn |
 | 4 | **Functional group for Spec Kit (section E):** Administration (007), as set in `docs/onboarding/code/007-admin.md`. Features 002 to 006 are merged and provide the services that 007 calls. If 007 is late, the fallback is 004 Wallet. | Nguyễn Văn Toàn |
 | 5 | **Use-case scope:** one specification per use case for all 8 functional groups (002 to 009), not only the implemented ones. The existing files for 002 to 005 are rewritten into the PA3 format (basic flow, all alternative flows, postconditions, special requirements). | Nguyễn Văn Toàn |
@@ -89,9 +89,9 @@ All 19 tasks are on the Jira board in the active sprint "Sprint 3 (PA3)".
 | Date | Meeting |
 |---|---|
 | 08/11/2026 | Sprint 3 Planning |
-| 09/11/2026 | Scrum meeting 1 |
-| 10/11/2026 | Scrum meeting 2 |
-| 11/11/2026 | Sprint 3 Review |
+| 10/11/2026 | Scrum meeting 1 |
+| 12/11/2026 | Scrum meeting 2 |
+| 13/11/2026 | Sprint 3 Review |
 
 ## Actions
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _

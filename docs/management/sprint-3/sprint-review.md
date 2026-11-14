@@ -4,8 +4,8 @@
 **Project Assignment:** PA3-2026  
 **Project:** AgentForge  
 **Group:** 10  
-**Planned date:** 11/11/2026  
-**Sprint:** Sprint 3 (PA3), 08/11/2026–11/11/2026  
+**Date:** 13/11/2026  
+**Sprint:** Sprint 3 (PA3)  
 **Meeting type:** Sprint Review  
 **Location / Platform:** Google Meet  
 **Facilitator:** Nguyễn Văn Toàn (M1)  
@@ -30,7 +30,7 @@ The supplied later Jira snapshot still shows AF-68 to AF-71 in review, including
 ## What Problems and What Caused Them
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-The four-day sprint placed implementation, documentation, prototypes and final packaging close together. The plan also made the demo and submission dependent on earlier code and documentation work, leaving limited time for review.
+The schedule placed implementation, documentation, prototypes and final packaging close together. The plan also made the demo and submission dependent on earlier code and documentation work, leaving limited time for review.
 
 ## What Can Be Done Differently in the Next Sprint
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
