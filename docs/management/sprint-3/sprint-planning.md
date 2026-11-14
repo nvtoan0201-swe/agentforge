@@ -26,12 +26,12 @@
 | M5 | Bế Trọng Cường | Yes |
 
 ## Sprint Goal
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 Complete the PA3 deliverables: the revised Project Plan and Vision Document with `Changes.md`, the Mermaid use-case diagrams, a use-case specification with UI prototype screenshots for every use case, the Spec Kit implementation of Administration (007) with a narrated video demo, the AI Usage Report and the Weekly Report.
 
 ## Decisions
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 | # | Decision | Decided by |
 |---|---|---|
@@ -45,7 +45,7 @@ Complete the PA3 deliverables: the revised Project Plan and Vision Document with
 | 8 | **Workflow:** one branch and one pull request per task; M1 merges every PR (M2 reviews M1's tasks); M5 proofreads and exports the PDF set. | Whole team |
 
 ## Prioritized Task List
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 Tasks are listed in priority order. Section letters refer to the PA3 assignment.
 
@@ -84,7 +84,7 @@ Tasks are listed in priority order. Section letters refer to the PA3 assignment.
 All 19 tasks are on the Jira board in the active sprint "Sprint 3 (PA3)".
 
 ## Meeting Schedule
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 | Date | Meeting |
 |---|---|
@@ -94,7 +94,7 @@ All 19 tasks are on the Jira board in the active sprint "Sprint 3 (PA3)".
 | 13/11/2026 | Sprint 3 Review |
 
 ## Actions
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 - M4 merges the 007 Spec Kit artifacts (AF-54) on 09/11 so that the backend and frontend tasks follow the generated tasks file.
 - All 007 code, use-case specifications and the `Changes.md` file are merged by 10/11, so that prototypes, the video, proofreading and packaging fit on 11/11.
@@ -102,12 +102,12 @@ All 19 tasks are on the Jira board in the active sprint "Sprint 3 (PA3)".
 - Every member opens a pull request as soon as the task is ready, and no later than the evening before its due date.
 
 ## Summary of the Meeting
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 The team agreed on the Sprint 3 goal, the PA3 deliverables, task assignments and priorities, the meeting schedule, and the use of Administration (007) for the Spec Kit implementation. The agreed work and dates are recorded in the task list above.
 
 ## Jira Board Screenshot
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 ![Jira planning illustration](images/04-planning-reconstruction.png)
 
