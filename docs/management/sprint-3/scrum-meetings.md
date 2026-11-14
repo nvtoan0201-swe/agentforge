@@ -12,7 +12,7 @@
 =========== 10/11/2026, Sprint 3 ===========
 
 ### Team Members Present
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: BẾ Trọng Cường| Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 - M1 - Nguyễn Văn Toàn
 - M2 - Dương Văn Phước
@@ -21,12 +21,12 @@
 - M5 - Bế Trọng Cường
 
 ### Team Members Absent
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 None.
 
 ### Status Reports
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 The following work is reconstructed from Sprint Planning assignments and local Git history through 09/11.
 
@@ -39,17 +39,17 @@ The following work is reconstructed from Sprint Planning assignments and local G
 
 The next planned work was to complete administration implementation and the use-case specifications. Completing the Spec Kit artifacts early was a dependency for the implementation, and the sprint had a short deadline.
 ### Actions
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by:Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 The Sprint Planning actions called for M4 to merge the Spec Kit artifacts by 09/11 and for the team to merge administration code, use-case specifications and Changes.md by 10/11. Members were to open pull requests as work became ready.
 
 ### Summary of the Meeting
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 Git records the AF-54 and AF-60 merges on 09/11. The remaining planned work included the administration implementation, requirements documentation and preparation of PA3 evidence.
 
 ### Meeting Image
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by:Bế Trọng Cường| Reviewed by: Nguyễn Văn Toàn | Edited by:Bế Trọng Cường
 
 ![Google Meet with the backend code](images/01-meeting-code.png)
 
@@ -58,7 +58,7 @@ Git records the AF-54 and AF-60 merges on 09/11. The remaining planned work incl
 =========== 12/11/2026, Sprint 3 ===========
 
 ### Team Members Present
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 - M1 - Nguyễn Văn Toàn
 - M2 - Dương Văn Phước
@@ -67,12 +67,12 @@ Git records the AF-54 and AF-60 merges on 09/11. The remaining planned work incl
 - M5 - Bế Trọng Cường
 
 ### Team Members Absent
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 None.
 
 ### Status Reports
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 The following end-of-day progress comes from local Git history and the Sprint Planning assignments.
 
@@ -85,17 +85,17 @@ The following end-of-day progress comes from local Git history and the Sprint Pl
 
 The remaining work included prototypes, the narrated demo, the AI Usage Report, the Weekly Report and final proofreading. The short schedule and dependencies between implementation, screenshots and packaging required coordination.
 ### Actions
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 The Sprint Planning task list scheduled M3 and M4 to prepare prototypes, M1 to record the demo, and M5 to complete the reports and proofreading by 11/11. These follow-ups are taken from the plan.
 
 ### Summary of the Meeting
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 Administration backend and frontend work and several documentation tasks were merged on 10/11. The remaining planned work centered on prototypes, the demo, reports and packaging.
 
 ### Meeting Image
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 ![Google Meet with the Jira backlog](images/02-meeting-jira.png)
 
