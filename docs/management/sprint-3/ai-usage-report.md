@@ -9,7 +9,7 @@
 ## AI Usage Notes
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-All five team members recorded AI use. The entries below preserve the members’ wording from the [completed Sprint 3 form](https://docs.google.com/document/d/1kXNrEebyhfmNtPa2hc03LF6i0is6RJSzM3IFxCXR1uQ/edit). Some entries are missing the tool version or platform, independent verification details, or screenshots.
+All five team members recorded AI use. The entries below preserve the members’ wording from the [completed Sprint 3 form](https://docs.google.com/document/d/1kXNrEebyhfmNtPa2hc03LF6i0is6RJSzM3IFxCXR1uQ/edit). Some entries are missing the tool version or platform, or independent verification details.
 
 ### M1  Nguyễn Văn Toàn
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
@@ -257,6 +257,10 @@ Then run from src/frontend: npx tsc -b, npx eslint ., npx prettier --check ., np
 > - Phối hợp với M1 sửa cách đếm tổng số dòng (total count across pages) và cách lọc PLATFORM\_FEE cho phí dịch vụ (1dce481).
 > - Chạy kiểm tra npx tsc -b, npx eslint ., npx prettier --check ., npx vitest run, npx vite build trong src/frontend/ đều pass 100%.
 
+![M3 entry 1 evidence](../evidence/ai-usage/ai-usage-pa3-m3-01.png)
+
+*Figure 1: AI usage evidence for AF-57, Administration builders, users and transactions.*
+
 **Entry 2**
 
 **Jira task and work item**
@@ -305,6 +309,10 @@ Then run from src/frontend: npx tsc -b, npx eslint ., npx prettier --check ., np
 > - Phối hợp với M1 giữ nguyên documentIds của agent và skills khi lưu chỉnh sửa template (1dce481).
 > - Chạy toàn bộ bộ kiểm thử tsc, eslint, prettier, vitest run và vite build đều pass.
 
+![M3 entry 2 evidence](../evidence/ai-usage/ai-usage-pa3-m3-02.png)
+
+*Figure 2: AI usage evidence for AF-58, Administration reports and templates.*
+
 **Entry 3**
 
 **Jira task and work item**
@@ -351,6 +359,10 @@ Rules:
 > Tự đối chiếu từng ảnh chụp với nội dung từng bước trong Basic Flow và từng nhánh A1, A2, ... trong Alternative Flows của 5 file 002-accounts.md, 003-requests.md, 004-wallet.md, 005-proposals.md, 007-administration.md.
 > - Kiểm tra toàn bộ 115 file ảnh PNG đảm bảo kích thước mỗi file \< 1 MB, tên file đúng quy ước chữ thường nối gạch ngang (uc-\<nnn\>-\<xx\>-\<step\>-\<mo-ta\>.png), không chứa thông tin nhạy cảm hay API key thật.
 > - Kiểm tra git diff để chắc chắn chỉ sửa mục #### Prototype, không làm thay đổi nội dung đặc tả của M2 và M5.
+
+![M3 entry 3 evidence](../evidence/ai-usage/ai-usage-pa3-m3-03.png)
+
+*Figure 3: AI usage evidence for AF-66, Use-case prototype screenshots.*
 
 ### M4  Nguyễn Minh Quân
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
