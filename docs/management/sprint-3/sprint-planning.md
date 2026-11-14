@@ -85,10 +85,10 @@ All 19 tasks are on the Jira board in the active sprint "Sprint 3 (PA3)".
 
 | Date | Meeting |
 |---|---|
-| 08/11/2026 | Sprint 3 Planning |
-| 10/11/2026 | Scrum meeting 1 |
+| 05/11/2026 | Sprint 3 Planning |
+| 09/11/2026 | Scrum meeting 1 |
 | 12/11/2026 | Scrum meeting 2 |
-| 13/11/2026 | Sprint 3 Review |
+| 14/11/2026 | Sprint 3 Review |
 
 ## Actions
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
