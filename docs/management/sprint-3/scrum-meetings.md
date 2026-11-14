@@ -12,7 +12,7 @@
 =========== 10/11/2026, Sprint 3 ===========
 
 ### Team Members Present
-> Performed by: BẾ Trọng Cường| Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 - M1 - Nguyễn Văn Toàn
 - M2 - Dương Văn Phước
@@ -36,10 +36,10 @@ The following work is reconstructed from Sprint Planning assignments and local G
 - **M4 — Nguyễn Minh Quân:** AF-54 (Administration Spec Kit artifacts) was merged on 09/11. AF-65 and AF-67 covered use-case specifications and UI prototypes.
 - **M5 — Bế Trọng Cường:** AF-61, AF-64 and AF-69 through AF-71 were assigned for change records, use cases, reports and proofreading.
 
-
 The next planned work was to complete administration implementation and the use-case specifications. Completing the Spec Kit artifacts early was a dependency for the implementation, and the sprint had a short deadline.
+
 ### Actions
-> Performed by:Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 The Sprint Planning actions called for M4 to merge the Spec Kit artifacts by 09/11 and for the team to merge administration code, use-case specifications and Changes.md by 10/11. Members were to open pull requests as work became ready.
 
@@ -49,11 +49,11 @@ The Sprint Planning actions called for M4 to merge the Spec Kit artifacts by 09/
 Git records the AF-54 and AF-60 merges on 09/11. The remaining planned work included the administration implementation, requirements documentation and preparation of PA3 evidence.
 
 ### Meeting Image
-> Performed by:Bế Trọng Cường| Reviewed by: Nguyễn Văn Toàn | Edited by:Bế Trọng Cường
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 ![Google Meet with the backend code](images/01-meeting-code.png)
 
-*Figure 2: Meeting screenshot supplied for this section. The capture date is not visible.*
+*Figure 1: Meeting screenshot supplied for this section. The capture date is not visible.*
 
 =========== 12/11/2026, Sprint 3 ===========
 
@@ -82,8 +82,8 @@ The following end-of-day progress comes from local Git history and the Sprint Pl
 - **M4 — Nguyễn Minh Quân:** AF-54 (Administration Spec Kit artifacts) was merged on 09/11 and AF-65 (use-case specifications) on 10/11. AF-67 covered UI prototype screenshots.
 - **M5 — Bế Trọng Cường:** AF-61 (Changes.md) and AF-64 (use-case specifications) were merged on 10/11. AF-69, AF-70 and AF-71 covered the reports and proofreading.
 
-
 The remaining work included prototypes, the narrated demo, the AI Usage Report, the Weekly Report and final proofreading. The short schedule and dependencies between implementation, screenshots and packaging required coordination.
+
 ### Actions
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
@@ -99,4 +99,4 @@ Administration backend and frontend work and several documentation tasks were me
 
 ![Google Meet with the Jira backlog](images/02-meeting-jira.png)
 
-*Figure 1: A later meeting screenshot provided for context.*
+*Figure 2: A later meeting screenshot provided for context.*
