@@ -28,7 +28,7 @@ The PA2 Project Plan (`docs/requirements/pa2/project-plan.md`) was revised into 
 
 - **Risk Management (3.2).** The introductory sentence changed from "The team has identified four risks." to a statement that the team keeps a list of risks, that the **first four were identified in PA2**, and that the **last four were met or found during Sprint 3** and are added in this revision.
 - **Four new risks added:**
-  1. A sprint is much shorter than planned (Sprint 3 lasted four days, 08/11–11/11/2026, instead of the two weeks planned in PA2, for 19 tasks).
+  1. A sprint is much shorter than planned (the Jira schedule allocated four days, 08/11–11/11/2026, for 19 tasks).
   2. A functional group depends on services of other groups (Administration 007 depends on 002–006).
   3. Several members work on one module at the same time and their pull requests conflict (three members build 007 in parallel through four Jira tasks).
   4. The PA5 demo requires every feature to be built with Spec Kit, but 002–006 were built before PA3 without it (marked `TODO: M1 to confirm`).
@@ -40,7 +40,7 @@ The PA2 Project Plan (`docs/requirements/pa2/project-plan.md`) was revised into 
 - **Sprint Tasks (4.2).** The PA2 section "Sprint 2 Tasks" is renamed **"Sprint Tasks"** and now lists two tables: the unchanged Sprint 2 (PA2) table and a **new Sprint 3 (PA3) table** (AF-54 to AF-72) with owner, start date and due date, ordered by priority and keyed to the PA3 assignment sections.
 - **Schedule (4.3).**
   - Sprint 2 is now **Closed** (was "Active").
-  - Sprint 3 is corrected from the planned 24/10–07/11/2026 to the real **08/11–11/11/2026** (four days), status Active, submission on 11/11/2026.
+  - Sprint 3 is corrected from the planned 24/10–07/11/2026 to the Jira schedule **08/11–11/11/2026**, with a recorded submission deadline of 11/11/2026. The Project Plan lists the meeting dates separately, including Planning on 05/11 and Review on 14/11.
   - Sprints 4 and 5 no longer show planned end dates; they show **`TODO: set when PA4/PA5 is released`** because the assignments give a duration but no deadline.
   - A new paragraph records that **between Sprint 2 and Sprint 3 (25/10–07/11/2026) the team built the platform foundation and features 002–006 without Spec Kit**, so that 007 could depend on them.
   - The per-sprint deliverable table is rewritten and gains a **"Before Sprint 3 (done)"** row listing the built features. The Sprint 3/4/5 descriptions are updated: Sprint 3 = revise the plan and vision, use-case diagrams and specs with UI prototypes, Spec Kit for 007 and its video, Build 2; Sprint 4 = C4 and deployment diagrams, Spec Kit for 008/009, Build 3; Sprint 5 = test plan/cases and bug report, release build, reflective report.

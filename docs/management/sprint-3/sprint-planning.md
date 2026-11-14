@@ -4,7 +4,7 @@
 **Project Assignment:** PA3-2026
 **Project:** AgentForge
 **Group:** 10
-**Date:** 08/11/2026
+**Date:** 05/11/2026
 **Sprint:** Sprint 3 (PA3)
 **Meeting type:** Sprint Planning
 **Location / Platform:** Google Meet
@@ -103,9 +103,9 @@ All 19 tasks are on the Jira board in the active sprint "Sprint 3 (PA3)".
 
 The team agreed on the Sprint 3 goal, the PA3 deliverables, task assignments and priorities, the meeting schedule, and the use of Administration (007) for the Spec Kit implementation. The agreed work and dates are recorded in the task list above.
 
-## Jira Board Screenshot
+## Jira Planning Illustration
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 ![Jira planning illustration](images/04-planning-reconstruction.png)
 
-*Figure 1: Jira planning illustration.*
+*Figure 1: Reconstructed Jira planning view used to illustrate the task assignments.*

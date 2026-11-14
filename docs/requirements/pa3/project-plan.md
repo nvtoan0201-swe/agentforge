@@ -92,7 +92,7 @@ The team keeps a list of risks. Each risk has a mitigation, and the owner of the
 | A pull request is not reviewed before the course deadline. | Each member opens the pull request at least one day before the due date. M5 proofreads and M1 merges before the deadline. |
 | The scope grows beyond the agreed features. | The scope is the eight functional groups and two AI features in the product scope. Ideas outside this scope are recorded as proposals and enter the documents only after M1 agrees. |
 | A tool is unfamiliar to part of the team, such as Spec Kit, Mermaid or PDF export. | Each member completes the Spec Kit training task and submits evidence. The PDF export follows the process used for PA1. |
-| A sprint is much shorter than planned. Sprint 3 lasted four days (08/11 to 11/11/2026) instead of the two weeks planned in PA2, for 19 tasks. | Sprint Planning orders the tasks by priority and sets a merge deadline for each day (Spec Kit artifacts first, then code and specifications, then prototypes, video and packaging). Every pull request is opened as soon as its task is ready. |
+| A sprint is much shorter than planned. The Jira schedule allocated four days (08/11 to 11/11/2026) for 19 Sprint 3 tasks. | Sprint Planning orders the tasks by priority and sets a merge deadline for each day (Spec Kit artifacts first, then code and specifications, then prototypes, video and packaging). Every pull request is opened as soon as its task is ready. |
 | A functional group depends on services of other groups. Administration (007) calls the services of Accounts, Proposals, Wallet and Agent Configuration (002 to 006). | Features 002 to 006 were merged before Sprint 3 started, so 007 only calls their existing interfaces. If 007 cannot be finished, the fallback for the PA3 demo is Wallet & Escrow (004). |
 | Several members work on one module at the same time and their pull requests conflict. Three members build 007 in parallel through four Jira tasks. | The Spec Kit task list gives each Jira task its own files. Shared changes (router registration, interface additions) go first in one small setup pull request, and the frontend works against the API mock until the backend is merged. |
 | The PA5 demo requires every feature to be built with the Spec Kit workflow, but features 002 to 006 were implemented before PA3 without Spec Kit. | TODO: M1 to confirm. Proposed: in Sprint 5, generate Spec Kit specification, plan and task artifacts for 002 to 006 from the design documents and the merged code, and use them for the test review. |
@@ -170,17 +170,17 @@ The tasks come from the Sprint 3 Planning meeting (`docs/management/sprint-3/spr
 ### 4.3 Schedule
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
-The schedule below follows the sprint dates on the Jira board. The PA2 version planned two weeks for each of Sprints 3 to 5. Sprint 3 actually ran for four days, from 08/11 to 11/11/2026, so its dates are corrected here. The dates of Sprints 4 and 5 are not known yet, because the PA4 and PA5 assignments give a duration of two to three weeks but no deadline; they are set when each PA is released.
+The schedule below follows the sprint dates on the Jira board. The PA2 version planned two weeks for each of Sprints 3 to 5. The Jira schedule recorded a Sprint 3 window of 08/11 to 11/11/2026. The meeting dates below come from the Sprint 3 minutes. The dates of Sprints 4 and 5 are not known yet, because the PA4 and PA5 assignments give a duration of two to three weeks but no deadline; they are set when each PA is released.
 
 | Sprint | PA | Start | End | Status |
 |---|---|---|---|---|
 | Sprint 1 | PA1 | 10/10/2026 | 17/10/2026 | Closed |
 | Sprint 2 | PA2 | 17/10/2026 | 24/10/2026 | Closed. All tasks were due by 20/10/2026. |
-| Sprint 3 | PA3 | 08/11/2026 | 11/11/2026 | Active. Submission on 11/11/2026. |
+| Sprint 3 | PA3 | 08/11/2026 | 11/11/2026 | Jira schedule. Recorded submission deadline: 11/11/2026. |
 | Sprint 4 | PA4 | TODO: set when PA4 is released | TODO | Planned |
 | Sprint 5 | PA5 | TODO: set when PA5 is released | TODO | Planned |
 
-Between Sprint 2 and Sprint 3 (25/10 to 07/11/2026), the team built the platform foundation and features 002 to 006 without Spec Kit, so that PA3 could implement Administration (007), which depends on them. The Sprint 3 Planning meeting took place on 08/11/2026. The table below lists what each sprint delivers. Owners and due dates are assigned in Jira at each Sprint Planning meeting.
+Between Sprint 2 and Sprint 3 (25/10 to 07/11/2026), the team built the platform foundation and features 002 to 006 without Spec Kit, so that PA3 could implement Administration (007), which depends on them. The team held Sprint 3 Planning on 05/11/2026, Scrum meetings on 09/11 and 12/11, and Sprint Review on 14/11. The table below lists what each sprint delivers. Owners and due dates are assigned in Jira at each Sprint Planning meeting.
 
 | Sprint | Tasks |
 |---|---|
