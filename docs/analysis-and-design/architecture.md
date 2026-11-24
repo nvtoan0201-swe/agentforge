@@ -273,7 +273,7 @@ The package lets a client run the approved agent without any connection to Agent
 `python run_agent.py` starts a chat in the terminal; `python run_agent.py --question "..."` answers one question and exits. The runner embeds questions locally with the model named in `index.json` and searches the vectors with numpy. API actions call the configured HTTPS URLs with the same outbound rules as the platform. A test in `delivery` builds a package from the seed data and runs `run_agent.py --question` with the fake model.
 
 ### 5.3 Builder's Own AI Key, AI Cost and Token Limits
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 Builders configure agents through forms and do not need an AI model to fill them in. To check the draft before submitting it, a builder uses the **preview**, which answers questions on the current draft with the same runtime as the test chat. The preview runs on the **builder's own provider key** (ADR-011), so building agents costs the platform nothing, however many questions a builder asks.
 
@@ -291,7 +291,7 @@ The builder saves an OpenAI-compatible provider once in their settings: a base U
 | Brief generation (client) | Platform | The platform | Covered by the 10% platform fee on every approved project |
 | Builder preview (builder, on the draft) | Builder's own | The builder, directly to their provider | Nothing to cover |
 | Test chat (client, on a submitted version) | Platform | The platform | Covered by the 10% platform fee |
-| Hosted agent (the client's visitors) | Platform | The client, per answer from the simulated wallet (`HOSTED_ANSWER_PRICE_CENTS`) | The answer price is meant to be above the model cost of one answer (see the TODO below) |
+| Hosted agent (the client's visitors) | Platform | The client, per answer from the simulated wallet (`HOSTED_ANSWER_PRICE_CENTS`) | The answer price is above the model cost of one answer (see the cost estimate below) |
 | Exported package | Client's own | The client, directly to their provider | Nothing to cover |
 
 **Token and usage limits on the platform key:**
@@ -307,7 +307,23 @@ The builder saves an OpenAI-compatible provider once in their settings: a base U
 
 The builder preview uses the same per-call and per-answer limits and the 20 requests per minute per user, so one builder cannot overload the backend, but it has no message quota because the builder pays the provider.
 
-TODO: Record the token usage of each platform call (prompt and completion tokens) so that `HOSTED_ANSWER_PRICE_CENTS` can be checked against the real model cost.
+**Cost of one hosted answer (estimate before measurement):**
+
+The price of one hosted answer, `HOSTED_ANSWER_PRICE_CENTS`, is 5 cents by default. The estimate below checks that this price is above the model cost of one answer, assuming that one cent of simulated credit stands for one real US cent.
+
+The model prices are the peak list prices of DeepSeek V4.1 Flash, which OpenCode Go bills at the same rates: **USD 0.30 per million input tokens** (cache miss) and **USD 1.20 per million output tokens**. Off-peak prices are half of these, so the estimate is an upper bound (sources: [DeepSeek API pricing](https://api-docs.deepseek.com/quick_start/pricing) and the [OpenCode model catalog](https://opencode.ai/data/deepseek/deepseek-v4-1-flash), checked on 24/11/2026).
+
+The input sizes were measured by running `agent_core.answer_question` with the Customer Support Agent template from the seed data and a model stub that records every prompt. Characters are converted to tokens at 3 characters per token, which is more than English text usually needs and leaves room for Vietnamese text. Output tokens are taken at about 300 for a normal answer and at the full `AI_MAX_OUTPUT_TOKENS` (800) for every call in the worst cases.
+
+| Case | Model calls | Input | Output | Cost per answer | Price ÷ cost |
+|---|---|---|---|---|---|
+| Typical: no skills, 3 earlier turns, 8 chunks, no action | 1 | 6,019 characters ≈ 2,000 tokens | ≈ 300 tokens | USD 0.00096 ≈ 0.10 cent | ≈ 50 |
+| Worst: 2 skills, 10 earlier turns, 8 chunks, 2 actions returning 4,000 characters each | 4 | 76,637 characters ≈ 25,600 tokens | 3,200 tokens | USD 0.0115 ≈ 1.2 cents | ≈ 4.3 |
+| Worst, and every call needs one JSON repair | 8 | ≈ 51,200 tokens | 6,400 tokens | USD 0.0230 ≈ 2.3 cents | ≈ 2.2 |
+
+Even in the worst case the price of 5 cents covers the model cost, so `HOSTED_ANSWER_PRICE_CENTS` stays at 5. With `HOSTED_GLOBAL_DAILY_LIMIT` at 1,000 answers, the platform's hosted-agent spending is at most about USD 23 per day in the worst case and about USD 1 per day for typical answers, and every answer is paid by a client wallet.
+
+TODO (AF-79): record the prompt and completion tokens of every call on the platform key, measure 20 to 30 real hosted answers with `AI_MODE=live`, and add the measured average and maximum to the table above.
 
 ## 6. Cross-Cutting Decisions
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn

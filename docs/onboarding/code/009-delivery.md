@@ -94,7 +94,7 @@ Constraints:
 - `GET/POST .../messages`: theo prompt Plan. Rate limit theo hội thoại và theo IP.
 - `AgentRuntime` chế độ `LIVE` (`agents/service.py`) và HTTP client trong `shared/net.py`: chỉ `https`, chặn IP nội bộ, không theo redirect, timeout, giới hạn 5 MB, kết quả cắt 4.000 ký tự, lỗi thì trả `{"error": "unavailable"}` cho model.
 - **Token:** `ChatResult` có thêm số token (`LiveChatModel` đọc `usage` từ phản hồi OpenAI-compatible; fake model trả số cố định), `agent_core` cộng dồn cho một câu trả lời, `AgentAnswer` mang số token ra ngoài. Gateway ghi log một dòng cho **mỗi** lần gọi bằng key nền tảng (tác vụ, số token, không có nội dung).
-- **So giá:** chạy 20–30 câu hỏi thật (`AI_MODE=live`) qua agent seed, tính token trung bình mỗi câu × giá của model, so với `HOSTED_ANSWER_PRICE_CENTS`. Ghi bảng kết quả vào `architecture.md` mục 5.3 thay cho dòng `TODO` (PR tài liệu nhỏ, M1 review).
+- **So giá:** `architecture.md` mục 5.3 đã có bảng **ước tính** (giá DeepSeek V4.1 Flash, kích thước prompt đo bằng `agent_core`): khoảng 0,1 cent một câu thường, tối đa khoảng 2,3 cent, đều dưới 5 cent. Việc còn lại: chạy 20–30 câu hỏi thật (`AI_MODE=live`) qua agent seed, lấy số token đã ghi, thêm số đo trung bình và lớn nhất vào bảng, bỏ dòng `TODO (AF-79)` (M1 review).
 
 ### 9.4 Backend review 🟢 (AF-78)
 - `POST /projects/{id}/reviews`: project `APPROVED`, thành viên, mỗi người một lần; client chấm builder, builder chấm client; khi client chấm builder thì gọi `UserService.record_rating` để cập nhật điểm trung bình của builder.
@@ -139,5 +139,5 @@ Constraints:
 ## Checklist trước PR
 - [ ] Endpoint của phần mình đúng `openapi.yaml`
 - [ ] Không đọc hay ghi bảng `wallets`, `transactions`, `projects` trực tiếp
-- [ ] Bảng so giá và token đã cập nhật vào `architecture.md` mục 5.3 (AF-79)
+- [ ] Số đo token thật đã thêm vào bảng ước tính ở `architecture.md` mục 5.3 (AF-79)
 - [ ] Video demo PA4 có phần link, widget, trừ tiền, hết hạn mức, tải gói, review
