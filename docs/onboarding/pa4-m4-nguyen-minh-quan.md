@@ -12,7 +12,7 @@ Chào Quân, đây là hướng dẫn riêng cho bạn trong Sprint 4 (PA4), 24/
 | Jira | Việc | Kết quả | Reviewer | Start | Due |
 |---|---|---|---|---|---|
 | AF-75 | Spec Kit 009 | `src/specs/009-delivery-reviews/` | M1 | 24/11 | **24/11 tối** |
-| AF-79 | 009 chat công khai, action thật, trừ tiền, hạn mức, token | Code `delivery` (phần public), `agents/service.py` (LIVE), `shared/net.py`, `shared/ai/` + test; bảng so giá trong `architecture.md` 5.3 | M1 | 25/11 | 25/11 |
+| AF-79 | 009 chat công khai, action thật, trừ tiền, hạn mức, token | Code `delivery` (phần public), `agents/service.py` (LIVE), `shared/net.py`, `shared/ai/` + test; số đo token trong bảng ở `architecture.md` 5.3 | M1 | 25/11 | 25/11 |
 | AF-85 | Cập nhật use case 008, 009 cho khớp code | `docs/requirements/use-cases/008-testchat.md`, `009-delivery.md`, ảnh app thật | M1 | 26/11 | 26/11 |
 
 ## 3. AF-75: Spec Kit 009
@@ -58,14 +58,14 @@ Chào Quân, đây là hướng dẫn riêng cho bạn trong Sprint 4 (PA4), 24/
    3. Token: `ChatResult` thêm số token, `LiveChatModel` đọc `usage`, fake model trả số cố định, `agent_core` cộng dồn, `AgentAnswer` mang ra; log một dòng cho mỗi lần gọi bằng key nền tảng.
    4. Ba endpoint `/public/agents/...` với thứ tự kiểm tra và transaction như Prompt Plan.
 3. Phần sửa `shared/` và `agents/service.py` nhỏ, tách commit riêng để M1 review dễ.
-4. **So giá:** `AI_MODE=live`, hỏi 20–30 câu qua agent seed, ghi lại token trung bình mỗi câu, nhân giá model (lấy trên trang giá chính thức của provider, ghi link và ngày xem), so với `HOSTED_ANSWER_PRICE_CENTS`. Viết bảng vào `architecture.md` mục 5.3 thay dòng `TODO (planned for Sprint 4...)`. Không có key live thì báo M1 trước tối 25/11.
+4. **So giá:** M1 đã viết sẵn bảng **ước tính** trong `architecture.md` mục 5.3: giá DeepSeek V4.1 Flash giờ cao điểm (USD 0,30 / 1,20 cho 1 triệu token input / output), kích thước prompt đo bằng `agent_core` với template seed, ra khoảng 0,1 cent một câu thường và tối đa khoảng 2,3 cent, đều dưới giá 5 cent. Bạn chỉ cần đo thật: `AI_MODE=live`, hỏi 20–30 câu qua agent seed (có câu cần action, câu handoff, câu tiếng Việt), lấy số token đã ghi, tính trung bình và lớn nhất, thêm vào bảng đó và bỏ dòng `TODO (AF-79)`. Số đo lệch nhiều so với ước tính thì ghi lý do. Không có key live thì báo M1 trước tối 25/11; khi đó bảng ước tính giữ nguyên.
 5. Merge **trong 25/11**.
 
 ### Đạt yêu cầu khi
 
 - Mọi mục trong "Test bắt buộc" của `code/009-delivery.md` liên quan chat công khai và `shared/net.py` có test và pass.
 - Khách chỉ thấy câu trung tính; client thấy `lastIssue` đúng.
-- Có bảng token và so giá trong `architecture.md` 5.3.
+- Số đo token thật đã thêm vào bảng ước tính ở `architecture.md` 5.3.
 
 ## 5. AF-85: Use case 008, 009 khớp code
 
@@ -131,6 +131,6 @@ Output: the updated file, then a change list as a table: section, old text (shor
 - [ ] AF-75 merge tối 24/11, đã báo nhóm chat.
 - [ ] `tasks.md` chia đúng bốn phase AF-78 đến AF-81, migration đứng đầu phase AF-78.
 - [ ] AF-79: test thứ tự 6 điều kiện, trừ tiền một lần, `shared/net.py` chặn IP nội bộ đều pass.
-- [ ] Bảng so giá ở `architecture.md` 5.3.
+- [ ] Số đo token thật đã thêm vào bảng ở `architecture.md` 5.3.
 - [ ] Danh sách thay đổi use case đã gửi M5 trước 15:00 26/11.
 - [ ] Checklist chung ở [pa4-common.md](pa4-common.md) mục 9.
