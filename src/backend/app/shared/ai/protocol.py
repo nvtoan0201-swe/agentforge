@@ -36,6 +36,9 @@ class ChatMessage:
 class ChatResult:
     content: str
     data: dict[str, Any] | None = None  # the parsed JSON object when response_format is "json"
+    # Tokens used by the call (with its JSON repair, if any); None when the provider reports none.
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
 
 
 @dataclass(frozen=True)

@@ -11,6 +11,8 @@ unknown model, no credit) raises AI_KEY_REJECTED, so the builder knows to fix th
 """
 
 import logging
+import re
+from typing import Any
 
 from openai import (
     APITimeoutError,
@@ -35,6 +37,11 @@ from app.shared.config import Settings
 from app.shared.errors import AppError
 
 logger = logging.getLogger(__name__)
+
+# (prompt tokens, completion tokens) of one or more calls; None when the provider reports no usage.
+Usage = tuple[int, int] | None
+
+_TASK_PATTERN = re.compile(r"\[agentforge-task:([a-z-]+)\]")
 
 TEMPERATURE = 0.2
 MAX_ATTEMPTS = 2  # the first call and one retry
@@ -75,9 +82,10 @@ class LiveChatModel:
         self, messages: list[ChatMessage], response_format: ResponseFormat = "text"
     ) -> ChatResult:
         if response_format == "text":
-            return ChatResult(content=self._call(messages))
+            reply, usage = self._call(messages)
+            return _result(reply, None, usage)
         prompt = _with_json_instruction(messages)
-        reply = self._call(prompt)
+        reply, usage = self._call(prompt)
         data = extract_first_json_object(reply)
         if data is None:
             logger.warning("AI reply was not valid JSON; asking the model to repair it")
@@ -86,14 +94,15 @@ class LiveChatModel:
                 ChatMessage("assistant", reply),
                 ChatMessage("user", JSON_REPAIR_INSTRUCTION),
             ]
-            reply = self._call(repair_prompt)
+            reply, repair_usage = self._call(repair_prompt)
+            usage = add_usage(usage, repair_usage)
             data = extract_first_json_object(reply)
         if data is None:
             logger.error("AI reply was not valid JSON after one repair attempt")
             raise AppError("AI_PROVIDER_ERROR")
-        return ChatResult(content=reply, data=data)
+        return _result(reply, data, usage)
 
-    def _call(self, messages: list[ChatMessage]) -> str:
+    def _call(self, messages: list[ChatMessage]) -> tuple[str, Usage]:
         for attempt in range(1, MAX_ATTEMPTS + 1):
             try:
                 return self._create_completion(messages)
@@ -117,7 +126,7 @@ class LiveChatModel:
                 raise AppError("AI_PROVIDER_ERROR") from exc
         raise AssertionError("unreachable")
 
-    def _create_completion(self, messages: list[ChatMessage]) -> str:
+    def _create_completion(self, messages: list[ChatMessage]) -> tuple[str, Usage]:
         params: list[ChatCompletionMessageParam] = [
             {"role": m.role, "content": m.content}  # type: ignore[misc]  # role is a valid literal
             for m in messages
@@ -132,7 +141,51 @@ class LiveChatModel:
         if not content:
             logger.error("AI provider returned an empty reply")
             raise AppError("AI_PROVIDER_ERROR")
-        return content
+        usage = _usage_of(response)
+        if not self._builder_key:
+            _log_platform_call(messages, usage)
+        return content, usage
+
+
+def add_usage(first: Usage, second: Usage) -> Usage:
+    """The sum of two counts; unknown when either is unknown."""
+    if first is None or second is None:
+        return None
+    return first[0] + second[0], first[1] + second[1]
+
+
+def _result(reply: str, data: dict[str, Any] | None, usage: Usage) -> ChatResult:
+    prompt_tokens, completion_tokens = usage if usage is not None else (None, None)
+    return ChatResult(
+        content=reply,
+        data=data,
+        prompt_tokens=prompt_tokens,
+        completion_tokens=completion_tokens,
+    )
+
+
+def _usage_of(response: Any) -> Usage:
+    """(prompt tokens, completion tokens) of an OpenAI-compatible reply, None when absent."""
+    usage = getattr(response, "usage", None)
+    prompt = getattr(usage, "prompt_tokens", None)
+    completion = getattr(usage, "completion_tokens", None)
+    if isinstance(prompt, int) and isinstance(completion, int):
+        return prompt, completion
+    return None
+
+
+def _log_platform_call(messages: list[ChatMessage], usage: Usage) -> None:
+    """One line per call on the platform key (architecture.md, Section 5.3): task and token
+    counts only, never prompt or reply text."""
+    system_text = "\n".join(m.content for m in messages if m.role == "system")
+    match = _TASK_PATTERN.search(system_text)
+    prompt_tokens, completion_tokens = usage if usage is not None else (None, None)
+    logger.info(
+        "AI call: task=%s prompt_tokens=%s completion_tokens=%s",
+        match.group(1) if match else "unknown",
+        prompt_tokens,
+        completion_tokens,
+    )
 
 
 def _with_json_instruction(messages: list[ChatMessage]) -> list[ChatMessage]:
