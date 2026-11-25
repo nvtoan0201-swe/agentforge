@@ -35,14 +35,14 @@ Expected: all pass, including `backend/tests/modules/delivery/` (every rule of "
 
 | # | Steps | Expected result | Spec |
 |---|---|---|---|
-| 1 | Sign in as `client1`, open the approved project, tab Delivery | Active agent, link `…/a/agt_…`, widget code, three usage cards, conversation list | US1 |
+| 1 | Sign in as `client1`, open the approved project, tab Delivery | Active agent, link `…/a/agt_…`, widget code, the usage values in the place agreed for research R11, conversation list; no weekly figures | US1 |
 | 2 | Copy the link, open it in a private window, ask a question covered by the seed document | Answer with a "Source: file name" note; reload keeps the conversation | US4 |
-| 3 | Back as `client1`, reload Delivery | Answers today and total answers +1, total charged +5 cents; the wallet shows one usage charge | US3, US5 |
+| 3 | Back as `client1`, reload Delivery | Answers today and total answers +1, total charged +5 cents; the client's wallet shows one usage charge of 5 cents, the platform one usage revenue of 5 cents, the builder nothing | US3, US5 |
 | 4 | Ask a question that triggers the seed handoff rule | The handoff message; the conversation appears under the handoff filter | US3, US4 |
 | 5 | Pause the agent; ask again in the private window; resume and ask again | First: "This assistant is temporarily unavailable."; second: an answer | US2, US5 |
 | 6 | Set the daily limit to today's answers; ask again | Visitor sees the neutral message; client sees "daily limit" with its time | US3, US5 |
 | 7 | Rotate the key; reload the old link | "Agent not found"; the new link works | US2 |
-| 8 | Click Download package; unzip; `pip install -r requirements.txt`; fill `.env`; `python run_agent.py --question "…"` | Six items in the ZIP, no platform key; the runner answers | US6 |
+| 8 | Click Download package; unzip; in a Python 3.10 environment `pip install -r requirements.txt`; fill `.env`; `python run_agent.py --question "…"` | Six items in the ZIP, no platform key; the install succeeds on Python 3.10 and the runner answers | US6 |
 | 9 | Write a 5-star review as `client1`; open `builder2`'s public profile | Review listed, rating and count updated; a second review is refused | US7 |
 | 10 | With `AI_MODE=live` and a platform key, ask 20 to 30 varied questions; read `prompt_tokens` and `completion_tokens` of the AGENT messages | Average and maximum cost per answer computed and added to `architecture.md` Section 5.3 (AF-79) | US8 |
 | 11 | Open a static HTML file outside the repository containing the widget `<script>` line | Round button bottom right; the chat opens in the frame without the page header | US1, US4 |

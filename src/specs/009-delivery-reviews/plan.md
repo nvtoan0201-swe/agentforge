@@ -18,11 +18,11 @@ Three small changes outside `delivery` are part of the feature, each reviewed by
 
 **Language/Version**: Python 3.12 (backend and exported runner, which must also run on Python 3.10+); TypeScript with React 19 (frontend and widget)
 
-**Primary Dependencies**: FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, httpx (live actions), openai (AI gateway), fastembed and numpy (runner); React Router, TanStack Query, React Hook Form with Zod, openapi-fetch, Tailwind CSS and the board styles. No new package (constitution VII); the runner's `requirements.txt` lists `openai`, `fastembed`, `numpy`, `httpx`, `python-dotenv` with the versions in `uv.lock`.
+**Primary Dependencies**: FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, httpx (live actions), openai (AI gateway), fastembed and numpy (runner); React Router, TanStack Query, React Hook Form with Zod, openapi-fetch, Tailwind CSS and the board styles. No new package (constitution VII); the runner's `requirements.txt` lists `openai`, `fastembed`, `numpy`, `httpx`, `python-dotenv` with versions that install on Python 3.10, chosen separately from `uv.lock` (research R14).
 
 **Storage**: PostgreSQL 16; new tables `deployments`, `visitor_conversations`, `visitor_messages`, `reviews` ([data-model.md](data-model.md)); package files built in memory from stored documents, never written to disk
 
-**Testing**: pytest with the test database and the fake model, including two-session concurrency tests; a package test that unzips into a temporary folder and runs `run_agent.py --question` in a subprocess; Vitest, React Testing Library and MSW for the pages and the widget
+**Testing**: pytest with the test database and the fake model, including two-session concurrency tests; a package test that creates a Python 3.10 environment with `uv venv --python 3.10`, installs the package's `requirements.txt` and runs `run_agent.py --question` with the fake model; tests that change the deployment, its key or its origins while a stubbed model is answering; Vitest, React Testing Library and MSW for the pages and the widget
 
 **Target Platform**: Web application (modular monolith backend, single-page frontend with a second build entry for `widget.js`), local Docker database
 
@@ -32,7 +32,7 @@ Three small changes outside `delivery` are part of the feature, each reviewed by
 
 **Constraints**: contract-first (`openapi.yaml`, tags `delivery` and `public`); `delivery` reads and writes only its four tables; every charge in one transaction with row locks; public endpoints without cookies or `Authorization`; live actions https-only, public addresses only, no redirects, 5 s connect, 10 s read, 5 MB; the platform AI key never reaches the browser, a log or the package; pages match the Delivery and PublicChat boards at 1440 px and work from 360 px
 
-**Scale/Scope**: 13 endpoints, 4 tables, 2 pages, 1 widget script, 8 user stories, 34 functional requirements, 4 implementation phases (AF-78 to AF-81)
+**Scale/Scope**: 13 endpoints, 4 tables, 2 pages, 1 widget script, 8 user stories, 35 functional requirements, 4 implementation phases (AF-78 to AF-81)
 
 ## Constitution Check
 
@@ -49,7 +49,7 @@ Three small changes outside `delivery` are part of the feature, each reviewed by
 | V. Documentation | English Markdown, Mermaid, attribution line under every heading | Pass | Pass |
 | VI. Architecture | `delivery` calls only `proposals`, `agents`, `wallet`, `accounts` services; never reads their tables; AI calls through `shared/ai`, live actions through `shared/net.py`; hosted answers through `AgentRuntime` with the platform key | Pass | **Pass with prerequisite**: one new method `AgentService.get_knowledge_chunks` (R6), reviewed by M3; `modules.md` 5.4 already lists it (updated in this pull request) |
 | VII. Technology Stack | No new library; runner packages from `architecture.md` 4.4 | Pass | Pass |
-| VIII. API Contract | Exactly the 13 endpoints and schemas of `openapi.yaml`; errors through `AppError`; the public page uses the generated types through its own client instance | Pass | Pass ([contracts/delivery-api.md](contracts/delivery-api.md), R9) |
+| VIII. API Contract | Exactly the 13 endpoints and schemas of `openapi.yaml`; errors through `AppError`; the public page uses the credential-free `publicApi` exported by `shared/api/publicClient.ts` with the generated types | Pass | Pass ([contracts/delivery-api.md](contracts/delivery-api.md), R9) |
 | IX. Data | Migration `delivery: create deployments, conversations and reviews`; statuses from `state-machines.md` 7; integer cents; charge in one transaction with `FOR UPDATE` | Pass | Pass ([data-model.md](data-model.md); two token columns added to `data-model.md` 3.7 in this pull request) |
 | X. Auth | Auth dependency on every non-public route; public routes protected by key, conversation token, rate limits and daily limits; forbidden test per endpoint | Pass | Pass (R7) |
 
@@ -101,7 +101,7 @@ backend/
 │       └── templates/         # AF-81: README.md, .env.example, requirements.txt
 ├── app/modules/agents/service.py     # AF-79: AgentRuntime LIVE + tokens; AF-81: get_knowledge_chunks (R6)
 ├── app/modules/agents/repository.py  # AF-81: chunk query for a version
-├── app/shared/net.py                 # AF-79: call_action (R1, R4)
+├── app/shared/net.py                 # AF-79: require_public_action_url, call_action (R1, R4)
 ├── app/shared/ai/{protocol,live,fake,agent_core}.py  # AF-79: token counts and log line (R5)
 ├── migrations/versions/<date>-<rev>_delivery_create_deployments_conversations_and_reviews.py  # AF-78
 └── tests/
@@ -126,9 +126,10 @@ frontend/
 │   ├── schemas.ts             # AF-78: Zod for settings and review forms
 │   ├── components/            # AF-78: ShareCard, UsageCards, SettingsForm, ConversationList, ReviewForm
 │   ├── pages/DeliveryPage.tsx + delivery.css        # AF-78 (board Delivery)
-│   ├── publicApi.ts           # AF-80: own openapi-fetch client (R9)
+│   ├── publicApi.ts           # AF-80: hooks of the public page, using shared/api/publicClient.ts (R9)
 │   ├── publicStorage.ts       # AF-80: conversation id and token per public key
 │   └── pages/PublicChatPage.tsx + public-chat.css   # AF-80 (board PublicChat)
+├── src/shared/api/publicClient.ts  # AF-80: credential-free openapi-fetch client (R9), reviewed by M3
 ├── src/widget/widget.ts       # AF-80
 └── tests/
     ├── modules/delivery/DeliveryPage.test.tsx     # AF-78 (R10)
@@ -136,16 +137,16 @@ frontend/
     └── widget/widget.test.ts                      # AF-80
 ```
 
-**Structure Decision**: web application with the existing modular layout. Each phase owns its own files; the shared ones are `delivery/router.py` and `delivery/schemas.py` (AF-78 creates them, AF-79 and AF-81 append one include line or their schemas, as prompt 6.2 allows) and `agents/service.py` (AF-79 and AF-81 edit different classes, research R6). Documentation edits outside `specs/`: `data-model.md` 3.7 (token columns) and `modules.md` 5.4 (`get_knowledge_chunks`, token fields of `AgentAnswer`) in this pull request; `architecture.md` 5.3 (measured costs) in AF-79.
+**Structure Decision**: web application with the existing modular layout. Each phase owns its own files; the shared ones are `delivery/router.py` and `delivery/schemas.py` (AF-78 creates them, AF-79 and AF-81 append one include line or their schemas, as prompt 6.2 allows) and `agents/service.py` (AF-79 and AF-81 edit different classes, research R6). Documentation edits outside `specs/`: `data-model.md` 3.7 (token columns) and `modules.md` 5.4 (`get_knowledge_chunks`, token fields of `AgentAnswer`) in this pull request; `architecture.md` 5.3 (measured costs) in AF-79. Reviews besides M1: M3 for the `agents` interface (`get_knowledge_chunks`, `AgentRuntime` LIVE mode and the token fields of `AgentAnswer`) and for `shared/api/publicClient.ts`; M5, owner of `delivery` in `modules.md` Section 3, for the delivery data contract ([data-model.md](data-model.md), [contracts/delivery-api.md](contracts/delivery-api.md)) and for proofreading these documents.
 
 ## Implementation Approach
 
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
-1. **AF-78 first (merge before noon 25/11):** migration and models, `ProjectApproved` handler, router registration and seed. AF-79 and AF-81 build on these tables. Then the management endpoints, reviews and the delivery page. The page is built with `src/frontend/scripts/ui-port` from the Delivery board and shows only API data (research R11).
-2. **AF-79 hosted chat:** `shared/net.py` `call_action`; `AgentRuntime.answer(mode="LIVE")` uses it as the action executor and reports a failure to the model as `{"error": "unavailable"}`; token counts through the gateway; then the public endpoints with the three units of research R2 and the platform lock of R3. Rate limits use the existing `limit_per_ip(PUBLIC_CHAT_PER_IP)` and `limit_per_conversation(PUBLIC_CHAT_PER_CONVERSATION)`.
-3. **AF-80 public page and widget:** the page from the PublicChat board with its own client (R9); `?embed=1` hides the header; `widget.ts` adds the button and the iframe and has no imports.
-4. **AF-81 package:** `get_knowledge_chunks` in `agents`, then the builder that writes `agent.json`, `knowledge/` (files and `index.json`), `run_agent.py` (concatenated from `protocol.py`, `agent_core.py`, the URL rules of `net.py` and `runner_cli.py`), `requirements.txt`, `.env.example` and `README.md`.
+1. **AF-78 first (merge before noon 25/11):** migration and models, `ProjectApproved` handler, router registration and seed. AF-79 and AF-81 build on these tables. Then the management endpoints, reviews and the delivery page. The page is built with `src/frontend/scripts/ui-port` from the Delivery board. Board content without API data is left out, and API data the board does not place waits for the layout agreement of M1 and M3 (research R11).
+2. **AF-79 hosted chat:** `shared/net.py` `require_public_action_url` (no development override) and `call_action` with a pinned, verified connection (R4); `AgentRuntime.answer(mode="LIVE")` uses it as the action executor and reports a failure to the model as `{"error": "unavailable"}`; token counts through the gateway; then the public endpoints with the steps of research R2 (no transaction open during inference; deployment and conversation locked and every changeable condition re-checked before the charge) and the platform lock of R3. Rate limits use the existing `limit_per_ip(PUBLIC_CHAT_PER_IP)` and `limit_per_conversation(PUBLIC_CHAT_PER_CONVERSATION)`.
+3. **AF-80 public page and widget:** `publicApi` in `shared/api/publicClient.ts` and the delivery hooks that use it (R9), then the page from the PublicChat board; `?embed=1` hides the header; `widget.ts` adds the button and the iframe and has no imports.
+4. **AF-81 package (after T027 of AF-79 is merged, research R14):** `get_knowledge_chunks` in `agents`, then the builder that writes `agent.json`, `knowledge/` (files and `index.json`), `run_agent.py` (concatenated from `protocol.py`, `agent_core.py`, the URL rules of `net.py` and `runner_cli.py`), `requirements.txt` with Python 3.10 versions, `.env.example` and `README.md`.
 
 Testing follows "Test bắt buộc" of `docs/onboarding/code/009-delivery.md`: one deployment per approval; each of the six checks with its code and `last_issue`; a successful answer moves exactly the price and stores two messages with tokens; model failure and late charge failure store nothing; two concurrent messages with one answer left give one answer; wrong token and rotated key; `shared/net.py` blocks `http://`, `localhost`, `10.x`, `169.254.169.254`, redirects and bodies over 5 MB; package refused before approval, six items, no key, runner answers with the fake model; second review refused and builder average updated; builder and strangers cannot see the hosted agent or conversations.
 

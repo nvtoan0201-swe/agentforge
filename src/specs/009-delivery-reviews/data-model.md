@@ -77,7 +77,7 @@ Every table also has `created_at` and, where rows change, `updated_at` (data-mod
 | `status` | `CHECK (status IN ('ACTIVE','PAUSED'))`; starts `ACTIVE` |
 | `welcome_message` | 1 to 300 characters; default "Hi! How can I help you?" |
 | `allowed_origins` | Up to 10 values matching `^https://[a-z0-9.-]+(:[0-9]+)?$`; empty means any website |
-| `daily_message_limit` | 1 to `HOSTED_MAX_DAILY_LIMIT`; 200 at creation |
+| `daily_message_limit` | 1 to `min(HOSTED_MAX_DAILY_LIMIT, 1000)`; `min(200, HOSTED_MAX_DAILY_LIMIT)` at creation (research R15) |
 | `answers_today`, `usage_date` | Answers counted on `usage_date` (UTC); read as 0 when `usage_date` is not today |
 | `total_answers`, `total_charged_cents` | Since creation; integer cents |
 | `last_issue` | `CHECK (last_issue IN ('OUT_OF_CREDIT','DAILY_LIMIT','GLOBAL_LIMIT'))` or null; cleared by the next successful answer |
@@ -102,7 +102,7 @@ Running out of credit or reaching a limit never changes `status`; it only sets `
 | `token_hash` | SHA-256 (hex) of a 256-bit random token; unique; the token itself is never stored |
 | `channel` | `CHECK (channel IN ('LINK','WIDGET'))` |
 | `parent_origin` | Origin reported by the widget; null for the link |
-| `message_count` | Visitor messages; at most 50 |
+| `message_count` | Visitor messages; at most 50, re-checked under a row lock on this conversation before an answer is stored (research R2) |
 | `handoff_requested` | Set when a handoff rule fires in any answer |
 | `last_message_at` | Updated with every stored answer |
 
@@ -117,7 +117,7 @@ Index `(deployment_id, last_message_at DESC)` serves the client's list, newest f
 | `role` | `CHECK (role IN ('USER','AGENT'))` |
 | `content` | Visitor messages: 1 to 2,000 characters |
 | `citations` | `[{documentId, fileName, chunkIndex, excerpt}]` |
-| `actions` | `[{actionKey, ok}]`; the response body of a live action is **not** stored |
+| `actions` | `[{actionKey, ok}]`; the response body of a live action is **not** stored; not returned by any endpoint, because `VisitorMessage` in `openapi.yaml` has no `actions` field (research R16) |
 | `charged_cents` | On `AGENT` rows: the price charged for this answer |
 | `prompt_tokens`, `completion_tokens` | **New.** On `AGENT` rows: sums over all model calls of the answer; null when the provider reports no usage, and on `USER` rows |
 

@@ -115,8 +115,8 @@ Every answer the hosted agent gives is charged to the client's simulated wallet 
 
 1. **Given** a successful answer, **When** it is shown to the visitor, **Then** the client's wallet was charged exactly the price of one answer, the platform received the same amount, and both movements are in the transaction history.
 2. **Given** the AI provider fails or times out, **When** the visitor asks, **Then** nothing is charged, no message is stored and the counters do not change.
-3. **Given** the client's balance or a daily limit changes between the checks and the charge, **When** the charge fails, **Then** the answer is discarded, nothing is stored, the visitor sees the neutral message and the client sees the reason.
-4. **Given** two questions sent at the same moment when only one answer is left in the daily limit, **When** both are processed, **Then** exactly one is answered and charged.
+3. **Given** the client's balance, a daily limit, the agent's status, its key or its allowed origins change, or another answer fills the conversation, while the model is answering, **When** the answer is about to be stored, **Then** it is discarded, the ledger, the messages and the counters are unchanged, the visitor gets the same answer as for that check before the model call, and the client sees the reason when it is a limit or the balance.
+4. **Given** two questions sent at the same moment when only one answer is left in the daily limit, or when the conversation already has 49 visitor messages, **When** both are processed, **Then** exactly one is answered and charged.
 5. **Given** the agent is paused, the conversation is from a website that is not allowed, the conversation is full, the agent's daily limit is reached, the platform's daily limit is reached, or the wallet cannot pay, **When** a visitor asks, **Then** the checks run in this order, the first failing one decides the answer, and only the last three record a reason for the client.
 6. **Given** a visitor double-clicks send, **When** the same question arrives twice, **Then** each stored answer is charged once and no answer is charged twice.
 
@@ -137,7 +137,7 @@ As an option to the hosted agent, the client downloads the approved agent as a Z
 1. **Given** an approved project, **When** its client downloads the package, **Then** the ZIP is named after the agent and version and contains exactly `agent.json`, `knowledge/`, `run_agent.py`, `requirements.txt`, `.env.example` and `README.md`.
 2. **Given** a project that is not approved, **When** its client asks for the package, **Then** the download is refused with "the project is not approved yet".
 3. **Given** the package, **When** its files are inspected, **Then** no platform key or other secret is present and `.env.example` lists variable names only.
-4. **Given** the unzipped package and a key in `.env`, **When** the runner is asked one question, **Then** it answers with the same agent logic as the platform, and its live actions follow the same outbound rules.
+4. **Given** the unzipped package on Python 3.10 and a key in `.env`, **When** its requirements are installed and the runner is asked one question, **Then** it answers with the same agent logic as the platform, and its live actions follow the same outbound rules.
 5. **Given** the builder of the project or any other user, **When** they ask for the package, **Then** they get the not-found answer.
 
 ---
@@ -215,7 +215,7 @@ For every hosted answer, the platform records how many prompt and completion tok
 **Client controls**
 
 - **FR-004**: The client MUST be able to pause and resume the hosted agent; pausing MUST stop answers for new and open conversations.
-- **FR-005**: The client MUST be able to set the welcome message (1 to 300 characters, default "Hi! How can I help you?"), up to 10 allowed origins written as `https://host` with an optional port (they restrict only where the widget may run; the public link is never restricted, and an empty list allows every website), and a daily message limit from 1 to the platform maximum (1,000 by default; 200 when the agent is created).
+- **FR-005**: The client MUST be able to set the welcome message (1 to 300 characters, default "Hi! How can I help you?"), up to 10 allowed origins written as `https://host` with an optional port (they restrict only where the widget may run; the public link is never restricted, and an empty list allows every website), and a daily message limit from 1 to the platform maximum, a platform setting that is at most 1,000 and may be lower (a new agent starts at 200, or at the platform maximum when that is lower).
 - **FR-006**: The client MUST be able to replace the public key; the old key MUST stop working for every request from that moment.
 
 **Usage and conversations**
@@ -232,16 +232,17 @@ For every hosted answer, the platform records how many prompt and completion tok
 - **FR-013**: Before answering, the system MUST check, in this order: the agent is active; the origin is allowed; the conversation has fewer than 50 visitor messages; today's answers are below the agent's daily limit; the platform's answers today are below the global daily limit; the client's wallet can pay one answer. The first failing check decides the result. The last three checks MUST also record the reason for the client.
 - **FR-014**: When the agent is paused, the origin is not allowed (at message time), a daily limit is reached or the wallet cannot pay, the visitor MUST see only "This assistant is temporarily unavailable."; a full conversation MUST be reported as such so that the page can offer a new one.
 - **FR-015**: Answers MUST be produced by the platform's agent runtime with the approved version: skill routing, document search, grounded answer with sources, handoff rules, and live API actions (at most 2 per question).
-- **FR-016**: Live API actions MUST call only the configured `https` address, after checking that it resolves to public addresses only; they MUST NOT follow redirects, MUST use connect and read timeouts, MUST stop reading after 5 MB, and MUST report a failure to the model as "unavailable" instead of raising an error to the visitor.
+- **FR-016**: Live API actions MUST call only the configured `https` address, after checking that every address it resolves to is public, and MUST connect only to an address that passed this check; no development setting may relax these rules for hosted or exported actions. They MUST NOT follow redirects, MUST use connect and read timeouts, MUST stop reading after 5 MB, and MUST report a failure to the model as "unavailable" instead of raising an error to the visitor.
 - **FR-017**: When a handoff rule fires, the visitor MUST see the rule's message and the conversation MUST be marked as needing a follow-up.
 - **FR-018**: The system MUST limit public chat to 10 messages per minute per conversation and 30 requests per minute per network address.
 
-**Charging**
+**Charging** (fee policy of `architecture.md` Section 5.3 and `data-model.md` Section 3.6)
 
-- **FR-019**: The model MUST be called before any money moves or any row is locked. After the model has answered, the system MUST, in one all-or-nothing step: re-check the daily limits, charge the client the price of one answer and credit the platform the same amount, store the visitor message and the agent message (with the amount charged and the token counts), increase the counters and clear the last issue.
-- **FR-020**: If that step fails (balance too low, limit reached meanwhile), the answer MUST be discarded, nothing MUST be stored or charged, the reason MUST be recorded for the client and the visitor MUST see the neutral unavailable message.
-- **FR-021**: An answer MUST be charged exactly once. Concurrent questions on the same agent MUST NOT exceed the daily limit or charge twice.
+- **FR-019**: The model and the live actions MUST run while no database transaction is open, before any money moves or any row is locked. After the model has answered, the system MUST, in one all-or-nothing step: check again that the public key is still current, that the agent is active, that the conversation's origin is still allowed, that the conversation has fewer than 50 visitor messages, that both daily limits are not reached and that the wallet can pay; then charge the client the price of one answer and credit the platform the same amount, store the visitor message and the agent message (with the amount charged and the token counts), increase the counters and clear the last issue.
+- **FR-020**: If any check of that step fails (the key was rotated, the agent was paused, the origin was removed, the conversation became full, a limit was reached or the balance became too low while the model was answering), the answer MUST be discarded and the ledger, the messages and every counter MUST stay exactly as before. A daily limit, the platform limit or the balance MUST be recorded as the reason for the client; the visitor MUST see the same answer as when that check fails before the model call.
+- **FR-021**: An answer MUST be charged exactly once. Concurrent questions MUST NOT exceed the agent's daily limit, the platform's daily limit or the 50-message limit of a conversation, and MUST NOT charge twice.
 - **FR-022**: If the AI provider fails or times out, nothing MUST be charged or stored, and the visitor MUST see the provider error message of the platform.
+- **FR-035**: Each successful hosted answer MUST charge the client's simulated wallet exactly the configured answer price (5 cents by default) and credit the platform the same amount. The builder MUST receive no share of it; the 90/10 split applies only to the escrow release when a project is approved.
 
 **Token usage**
 
@@ -252,7 +253,7 @@ For every hosted answer, the platform records how many prompt and completion tok
 
 - **FR-025**: The client of an approved project MUST be able to download a ZIP package of the approved version containing `agent.json`, `knowledge/` (the version's documents and a search index with the embedding model name), `run_agent.py`, `requirements.txt`, `.env.example` and `README.md`; for any other project status the download MUST be refused as "package not available".
 - **FR-026**: The package MUST NOT contain the platform's AI key or any other secret; `.env.example` MUST list only `AI_BASE_URL`, `AI_API_KEY` and `AI_MODEL`.
-- **FR-027**: `run_agent.py` MUST run on its own with the listed packages, answer with the same agent logic as the platform, and apply the same outbound rules to live actions.
+- **FR-027**: `run_agent.py` MUST install and run on Python 3.10 or newer with the versions listed in the package's `requirements.txt` (which therefore cannot be the platform's own versions when those need a newer Python), answer with the same agent logic as the platform, and apply the same outbound rules to live actions.
 
 **Reviews**
 
@@ -263,7 +264,7 @@ For every hosted answer, the platform records how many prompt and completion tok
 
 **Interface and secrets**
 
-- **FR-032**: The delivery page MUST follow the approved Delivery board and the public chat page the approved PublicChat board; the widget MUST open the public chat page in an embedded frame with its header hidden.
+- **FR-032**: The delivery page MUST follow the approved Delivery board and the public chat page the approved PublicChat board. Board content the API does not return (the weekly figures and the first-question preview of the Delivery board) MUST NOT be shown or replaced by other values, and any place given to API data the board does not draw MUST be agreed with M1 and M3 before it is built (`ui-design/README.md` Section 7); the widget MUST open the public chat page in an embedded frame with its header hidden.
 - **FR-033**: The public chat page MUST NOT send the signed-in user's credentials or cookies, so it can never act as the client even when the client opens their own link.
 - **FR-034**: The platform's AI key MUST never be sent to the browser, written to a log or put in a package.
 
@@ -298,8 +299,9 @@ For every hosted answer, the platform records how many prompt and completion tok
 
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
+- The fee policy is unchanged by this feature: the client pays the answer price per successful answer, the platform receives it, and the builder's 90% comes only from the escrow release on approval.
 - One cent of simulated credit stands for one real US cent when the answer price is compared with the model cost (architecture.md, Section 5.3); the default price is 5 cents per answer.
-- The platform maximum for the daily limit and the global daily limit are platform settings with the default 1,000; the starting daily limit of a new hosted agent is 200.
+- The platform maximum for the daily limit and the global daily limit are platform settings with the default 1,000; the maximum for the daily limit can only lower the contract ceiling of 1,000. The starting daily limit of a new hosted agent is 200, or the platform maximum when that is lower.
 - The allowed-origins check is best effort, because the origin is reported by the browser script; the daily limits, the conversation limit and the rate limits are the real protection against overspending.
 - Hosted answers use the platform's AI key; the builder's own key from the agent preview is never used for visitors.
 - The hosted agent always serves the version approved with the project; a later version is not possible because an approved project cannot change.
