@@ -241,7 +241,7 @@ erDiagram
 *Figure 2.3: Tables of the `agents` and `testchat` modules.*
 
 ### 2.4 Wallet, Delivery and Administration
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn, M4 - Nguyễn Minh Quân
 
 ```mermaid
 erDiagram
@@ -322,6 +322,8 @@ erDiagram
         jsonb citations
         jsonb actions
         int charged_cents
+        int prompt_tokens
+        int completion_tokens
     }
     violation_reports {
         uuid id PK
@@ -560,7 +562,7 @@ Money movements:
 Escrow and transaction amounts are never zero: enforce `escrows.amount_cents > 0` and `transactions.amount_cents <> 0`. Do not insert a zero-amount transaction when the rounded fee is zero. For a 1-cent escrow, the builder receives 1 cent, the platform receives 0, and `builder + fee = 1`.
 
 ### 3.7 delivery and admin
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn, M4 - Nguyễn Minh Quân
 
 **`deployments`**: one hosted agent per approved project, created automatically when the project is approved.
 
@@ -597,7 +599,7 @@ Escrow and transaction amounts are never zero: enforce `escrows.amount_cents > 0
 
 Index on `(deployment_id, last_message_at desc)`. Visitors are anonymous: no name, email or IP address is stored.
 
-**`visitor_messages`**: `id`, `conversation_id`, `role` (`USER`, `AGENT`), `content` (visitor messages 1–2,000 characters), `skill_key`, `citations` (jsonb), `actions` (jsonb: `[{actionKey, ok}]`; the response body of a live action is **not** stored), `handoff` (boolean), `charged_cents` (on `AGENT` rows).
+**`visitor_messages`**: `id`, `conversation_id`, `role` (`USER`, `AGENT`), `content` (visitor messages 1–2,000 characters), `skill_key`, `citations` (jsonb), `actions` (jsonb: `[{actionKey, ok}]`; the response body of a live action is **not** stored), `handoff` (boolean), `charged_cents` (on `AGENT` rows), `prompt_tokens` and `completion_tokens` (integer, nullable; on `AGENT` rows, the sums over all model calls of the answer, null when the provider reports no usage; they let the team compare the answer price with the real model cost, [architecture.md](architecture.md) Section 5.3).
 
 **`reviews`**: `id`, `project_id`, `reviewer_id`, `reviewee_id`, `rating` (1–5), `comment` (up to 1,000 characters). Unique `(project_id, reviewer_id)`. Allowed only for `APPROVED` projects, by the client (about the builder) or the builder (about the client).
 

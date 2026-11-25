@@ -200,7 +200,7 @@ class ProjectService:
 All status methods raise `PROJECT_INVALID_STATE` when the transition is not allowed by [state-machines.md](state-machines.md).
 
 ### 5.4 agents
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn, M4 - Nguyễn Minh Quân
 
 ```python
 class AgentVersion:
@@ -214,6 +214,8 @@ class AgentService:
     def get_latest_version(project_id: UUID) -> AgentVersion       # AGENT_NO_VERSION
     def get_version(project_id: UUID, version_no: int) -> AgentVersion
     def get_document_files(version_id: UUID) -> list[DocumentFile] # name + bytes, for the package
+    def get_knowledge_chunks(version_id: UUID) -> list[IndexedChunk]
+        # documentId, fileName, chunkIndex, content, embedding; for knowledge/index.json of the package
 
 class KnowledgeService:
     def search(version_id: UUID, query: str, skill_key: str | None, top_k: int = 8) -> list[Chunk]
@@ -224,6 +226,8 @@ class AgentAnswer:
     citations: list[Citation]          # documentId, fileName, chunkIndex, excerpt
     actions: list[ActionUse]           # actionKey, response (mock in TEST, real in LIVE), ok
     handoff_key: str | None
+    prompt_tokens: int | None          # summed over all model calls of the answer; None when the
+    completion_tokens: int | None      # provider reports no usage (architecture.md section 5.3)
 
 class AgentRuntime:
     def answer(version_id: UUID, history: list[Turn], question: str,
