@@ -38,22 +38,22 @@
 - [ ] T020 Run migration upgrade and downgrade on a test database, `uv run alembic check`, and the backend lint, type check and pytest suite. Record results and address failures before review.
 
 ## Phase 2 — AF-77 Frontend: /projects/:id/chat
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: M3 - Nguyễn Thế Phát
 
 **Goal**: Put the Test Chat and Approval flow on the existing route. Develop against the fixed API contract and verify again against the AF-76 backend.
 
 ### Tests
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: M3 - Nguyễn Thế Phát
 
-- [ ] T021 [P] [US1] [US2] [US3] Cover no version, empty history, pending, closed, limit-reached, AI-error and rate-limited states, plus source and answer metadata, in `frontend/tests/modules/testchat/TestChatPage.test.tsx`.
-- [ ] T022 [P] [US4] [US5] [US6] Cover confirmation, revision input and note history, notes-role restrictions and Delivery navigation after approval in `frontend/tests/modules/testchat/ProjectDecisions.test.tsx`.
+- [X] T021 [P] [US1] [US2] [US3] Cover no version, empty history, pending, closed, limit-reached, AI-error and rate-limited states, plus source and answer metadata, in `frontend/tests/modules/testchat/TestChatPage.test.tsx`.
+- [X] T022 [P] [US4] [US5] [US6] Cover confirmation, revision input and note history, notes-role restrictions and Delivery navigation after approval in `frontend/tests/modules/testchat/ProjectDecisions.test.tsx`.
 
 ### Implementation
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: M3 - Nguyễn Thế Phát
 
-- [ ] T023 [P] Define OpenAPI-aligned chat, decision and notes hooks and schemas using the shared client in `frontend/src/modules/testchat/api.ts` and `frontend/src/modules/testchat/schemas.ts`.
-- [ ] T024 [US1] [US2] [US3] Replace the placeholder in `frontend/src/modules/testchat/pages/TestChatPage.tsx` and apply the scoped board stylesheet in `frontend/src/modules/testchat/pages/testchat.css`. Resolve R3 before placing session controls or the Notes interaction.
-- [ ] T025 [US2] Render the conversation, sources, skill, action and handoff indicators and composer states in `frontend/src/modules/testchat/components/TestConversation.tsx`.
-- [ ] T026 [US4] [US5] Use shared confirmation UI for approval and revision feedback, show revisions left and redirect on approval in `frontend/src/modules/testchat/components/ProjectDecisions.tsx`.
-- [ ] T027 [US6] Build oldest-first note history, pagination and member input in `frontend/src/modules/testchat/components/ProjectNotes.tsx`.
+- [X] T023 [P] Define OpenAPI-aligned chat, decision and notes hooks and schemas using the shared client in `frontend/src/modules/testchat/api.ts` and `frontend/src/modules/testchat/schemas.ts`.
+- [X] T024 [US1] [US2] [US3] Replace the placeholder in `frontend/src/modules/testchat/pages/TestChatPage.tsx` and apply the scoped board stylesheet in `frontend/src/modules/testchat/pages/testchat.css`. Resolve R3 before placing session controls or the Notes interaction.
+- [X] T025 [US2] Render the conversation, sources, skill, action and handoff indicators and composer states in `frontend/src/modules/testchat/components/TestConversation.tsx`.
+- [X] T026 [US4] [US5] Use shared confirmation UI for approval and revision feedback, show revisions left and redirect on approval in `frontend/src/modules/testchat/components/ProjectDecisions.tsx`.
+- [X] T027 [US6] Build oldest-first note history, pagination and member input in `frontend/src/modules/testchat/components/ProjectNotes.tsx`.
 - [ ] T028 Run frontend lint, Vitest and build, compare the 1440 px route screenshot with the board, and walk through the feature against the AF-76 API.
