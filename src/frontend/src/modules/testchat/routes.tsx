@@ -8,7 +8,7 @@ export const testchatRoutes: ModuleRoutes = {
     {
       path: "/projects/:id/chat",
       element: (
-        <RequireRole roles={["CLIENT", "BUILDER"]}>
+        <RequireRole roles={["CLIENT", "BUILDER", "ADMIN"]}>
           <TestChatPage />
         </RequireRole>
       ),
