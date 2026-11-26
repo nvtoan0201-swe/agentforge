@@ -205,3 +205,41 @@ def test_one_call_without_usage_makes_the_answer_total_unknown() -> None:
     reply = _answer(CountingModel(missing_calls={2}))
 
     assert (reply.prompt_tokens, reply.completion_tokens) == (None, None)
+
+
+class ScriptedModel:
+    """Returns the given JSON objects in order, each with its own token counts."""
+
+    def __init__(self, steps: list[tuple[dict[str, Any], int, int]]) -> None:
+        self.steps = steps
+
+    def complete(
+        self, messages: list[ChatMessage], response_format: ResponseFormat = "text"
+    ) -> ChatResult:
+        data, prompt_tokens, completion_tokens = self.steps.pop(0)
+        return ChatResult(
+            content="{}",
+            data=data,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+        )
+
+
+def test_routing_two_actions_and_the_final_step_are_all_counted() -> None:
+    action_step = {"type": "action", "actionKey": "check-order", "parameters": {}}
+    model = ScriptedModel(
+        [
+            ({"skillKey": "orders"}, 10, 1),
+            (action_step, 20, 2),
+            (action_step, 30, 3),
+            ({"type": "answer", "answer": "Ready.", "usedChunks": [], "handoffKey": None}, 40, 4),
+        ]
+    )
+
+    reply = agent_core.answer_question(
+        model, CONFIG, [], "Where is my order?", lambda question, skill_key: [], _execute
+    )
+
+    assert model.steps == []
+    assert len(reply.actions) == 2
+    assert (reply.prompt_tokens, reply.completion_tokens) == (100, 10)

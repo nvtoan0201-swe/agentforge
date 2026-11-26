@@ -88,13 +88,17 @@ class FakeNetwork(httpcore.NetworkBackend):
         response: list[bytes],
         peer: str | None = None,
         fail: Exception | None = None,
+        read_fail: Exception | None = None,
     ) -> None:
         self.response = response
         self.peer = peer
         self.fail = fail
+        self.read_fail = read_fail
         self.connected: list[tuple[str, int]] = []
         self.sni: list[str | None] = []
         self.written = b""
+        self.connect_timeouts: list[float | None] = []
+        self.read_timeouts: list[float | None] = []
 
     def connect_tcp(
         self,
@@ -105,6 +109,7 @@ class FakeNetwork(httpcore.NetworkBackend):
         socket_options: Iterable[Any] | None = None,
     ) -> httpcore.NetworkStream:
         self.connected.append((host, port))
+        self.connect_timeouts.append(timeout)
         if self.fail is not None:
             raise self.fail
         return FakeStream(self, (self.peer or host, port))
@@ -115,6 +120,12 @@ class FakeStream(httpcore.MockStream):
         super().__init__(list(network.response))
         self.network = network
         self.peer = peer
+
+    def read(self, max_bytes: int, timeout: float | None = None) -> bytes:
+        self.network.read_timeouts.append(timeout)
+        if self.network.read_fail is not None:
+            raise self.network.read_fail
+        return super().read(max_bytes, timeout)
 
     def write(self, buffer: bytes, timeout: float | None = None) -> None:
         self.network.written += buffer
@@ -291,3 +302,23 @@ def test_an_error_status_is_an_action_failure(monkeypatch: pytest.MonkeyPatch) -
 
     with pytest.raises(ActionCallError):
         call_action("GET", "https://api.example.test/slots", {})
+
+
+@pytest.mark.usefixtures("resolve_public")
+def test_a_read_timeout_becomes_an_action_failure(monkeypatch: pytest.MonkeyPatch) -> None:
+    network = _use(monkeypatch, FakeNetwork([], read_fail=httpcore.ReadTimeout("slow answer")))
+
+    with pytest.raises(ActionCallError):
+        call_action("GET", "https://api.example.test/slots", {})
+
+    assert network.written.startswith(b"GET /slots HTTP/1.1\r\n")
+
+
+@pytest.mark.usefixtures("resolve_public")
+def test_calls_use_5_s_to_connect_and_10_s_to_read(monkeypatch: pytest.MonkeyPatch) -> None:
+    network = _use(monkeypatch, FakeNetwork(_http("200 OK", b"{}")))
+
+    call_action("GET", "https://api.example.test/slots", {})
+
+    assert network.connect_timeouts == [5.0]
+    assert network.read_timeouts and set(network.read_timeouts) == {10.0}
