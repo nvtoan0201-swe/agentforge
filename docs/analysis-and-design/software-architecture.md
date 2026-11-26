@@ -106,25 +106,160 @@ AgentForge is shown as one software system. Its React application, backend, data
 The distinction between current and planned relationships is based on `agents/preview_service.py`, `agents/service.py`, `shared/ai`, `shared/net.py`, the placeholder `testchat` and `delivery` modules, and `frontend/src/widget/widget.ts`. The planned public chat, ZIP and action relationships follow [ADR-007](architecture.md#adr-007-host-approved-agents-on-the-platform) and the [runtime/export design](architecture.md#5-ai-integration). Before final submission, reconcile the diagram with merged feature 008/009 code and remove planned labels only for verified implementations.
 
 ## 3. Container (C4 Level 2)
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-TODO: AF-83.
+Sections 3–5 describe the merged implementation at `feaeec0` (26 November 2026). In Figure 2, the public chat URL opens a page in the marketplace SPA. The widget has its own build entry. Its intended visitor interaction is described below.
 
-<!-- Add a Mermaid container diagram and caption, followed by a table describing each container's responsibility, services, technology and communication protocols. Use the merged implementation at code freeze. -->
+```mermaid
+flowchart TB
+    users["Client · Builder · Admin<br/>People"]
+    visitor["Visitor<br/>Person"]
+    subgraph platform["AgentForge"]
+        spa["Marketplace SPA<br/>Container · React / TypeScript"]
+        widget["widget.js<br/>Browser script · Vite entry stub"]
+        api["API application<br/>Container · FastAPI / Python"]
+        db[("Business data and vectors<br/>PostgreSQL 16 / pgvector")]
+        files[("Uploaded documents<br/>Local filesystem")]
+    end
+    platformAI["Platform AI provider<br/>OpenCode Go / DeepSeek"]
+    builderAI["Builder's AI provider<br/>OpenAI-compatible endpoint"]
+    users -->|Use marketplace screens · browser UI| spa
+    visitor -->|Open public route · browser navigation| spa
+    spa -->|Read and update resources · HTTPS / JSON| api
+    api -->|Query and transact · SQL / TCP 5432| db
+    api -->|Save and read uploads · filesystem I/O| files
+    api -->|Generate questions and briefs · HTTPS| platformAI
+    api -->|Preview a draft · HTTPS| builderAI
+```
+
+*Figure 2: AgentForge containers and external AI providers. Each arrow represents an available interaction at the section baseline.*
+
+| Container or browser entry | Responsibility and communication |
+|---|---|
+| Marketplace SPA | React Router selects screens and TanStack Query manages server data. The SPA calls FastAPI under `/api/v1` over HTTPS (443 in production). Protected calls carry a bearer access token. Authentication requests can send the HttpOnly refresh cookie. Vite serves the app on port 5173 in development. |
+| Public chat page (same SPA) | The bare route `/a/:publicKey` renders a placeholder without a role guard. The design calls for an anonymous client of the public chat API. The current page makes no such request. |
+| Widget script | Vite builds `widget.js` separately from the React app. The intended host is the client's website, where the script will open the public page in an iframe. The merged entry exports an empty module. |
+| API application | A single Python 3.12 process exposes FastAPI routers and owns authorization, business transactions, document processing and outbound AI calls. Live chat-completion requests use HTTPS and a server-side provider key. Brief generation uses the platform key and draft preview uses the builder's key. TEST actions return configured mock responses. Calling an external business API in LIVE mode is pending. |
+| Database | PostgreSQL stores accounts, projects, financial records, versioned agent configurations, deployment records and document chunks. SQLAlchemy connects through psycopg using database credentials. The pgvector extension supports similarity queries on the same connection. |
+| File storage | `LocalDiskStorage` reads and writes uploaded bytes under `STORAGE_DIR` with the API process's filesystem permissions. The database holds metadata and searchable chunks. This store has no network port. |
+
+Sources for the browser and API boundaries are the [Vite entries](../../src/frontend/vite.config.ts), [delivery routes](../../src/frontend/src/modules/delivery/routes.tsx), [HTTP client](../../src/frontend/src/shared/api/client.ts), [database configuration](../../src/docker-compose.yml) and [storage adapter](../../src/backend/app/shared/storage.py). Figure 4 traces both provider calls.
 
 ## 4. Component - Backend (C4 Level 3)
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-TODO: AF-83.
+All eight modules run in the same API process. Figure 3 follows representative dependencies across module boundaries. For example, approval releases escrow and publishes an event. Delivery handles that event in the same database session and pins the latest submitted version to the deployment.
 
-<!-- Add a Mermaid diagram of the main backend components for representative features. Describe each component's responsibility and relationships, using actual module and service names. -->
+```mermaid
+flowchart TB
+    entry["main.py<br/>FastAPI composition root"]
+    accounts["accounts · identity"]
+    requests["requests · project briefs"]
+    proposals["proposals · project lifecycle"]
+    wallet["wallet · ledger and escrow"]
+    agents["agents · versions and knowledge"]
+    admin["admin · moderation"]
+    testchat["testchat · router stub"]
+    delivery["delivery · deployment creation"]
+    events["shared/events.py · event dispatcher"]
+    entry -->|Mounts routers and registers handlers · Python| accounts & requests & proposals & wallet & agents & admin & testchat & delivery
+    proposals -->|Checks published request · Python| requests
+    proposals -->|Holds or releases escrow · Python| wallet
+    proposals -->|Publishes ProjectApproved · Python| events
+    events -->|Dispatches to create_deployment · Python| delivery
+    delivery -->|Gets latest submitted version · Python| agents
+    admin -->|Manages users and builders · Python| accounts
+```
+
+*Figure 3: FastAPI module composition and the cross-module calls involved in project selection, approval and administration.*
+
+```mermaid
+flowchart TB
+    requests["requests/service.py<br/>Brief generation"]
+    preview["agents/preview_service.py<br/>Builder preview and credentials"]
+    net["shared/net.py<br/>Public HTTPS URL validation"]
+    runtime["AgentRuntime<br/>Binds model and callbacks"]
+    core["agent_core.answer_question<br/>Skill, answer, action or handoff"]
+    model["ChatModel<br/>LiveChatModel or FakeChatModel"]
+    provider["Configured provider<br/>Platform or builder"]
+    knowledge["KnowledgeService<br/>Scope search to agent and selected skill"]
+    embed["FastEmbedEmbedder<br/>Local query embedding"]
+    repo["agents/repository.py<br/>Retrieve nearest chunks"]
+    db[("PostgreSQL / pgvector")]
+    preview -->|Validates provider URL · Python| net
+    preview -->|Runs draft with builder model · Python| runtime
+    runtime -->|Calls answer_question · Python| core
+    core -->|Invokes supplied search callback · Python| knowledge
+    knowledge -->|Embeds query · Python| embed
+    knowledge -->|Calls search_chunks · Python| repo
+    repo -->|Orders chunks by cosine distance · SQL| db
+    core -->|Requests model completion · Python| model
+    requests -->|Requests questions or brief · Python| model
+    model -->|Live adapter sends completion · HTTPS| provider
+```
+
+*Figure 4: Two AI entry points. Brief generation calls the platform model directly. Builder preview supplies its own model and knowledge-search callback to the runtime.*
+
+| Component | Responsibility and relationships |
+|---|---|
+| [main.py](../../src/backend/app/main.py) | Mounts each module router under `/api/v1`, registers event handlers and resumes interrupted document processing at startup. |
+| accounts | Owns identity, roles and builder profiles. Shared authentication resolves the current user for protected endpoints. |
+| [requests](../../src/backend/app/modules/requests/service.py) | Turns client input into follow-up questions and a structured brief through the shared chat gateway. Exposes request state to proposals. |
+| [proposals](../../src/backend/app/modules/proposals/service.py) | Checks request eligibility, manages proposals and projects, calls escrow operations and publishes lifecycle events. |
+| [wallet](../../src/backend/app/modules/wallet/service.py) | Owns balances and ledger transactions. `EscrowService` holds, releases or refunds project funds. `UsageService` can check funds and charge for an answer. The merged delivery module has no hosted-answer caller yet. |
+| agents | Owns templates, drafts, versions, skills, documents and previews. [Document processing](../../src/backend/app/modules/agents/document_service.py) reads uploads, embeds chunks and persists them. |
+| [testchat router](../../src/backend/app/modules/testchat/router.py) | Registered with FastAPI, with no test-chat endpoints at this revision. The runtime supports TEST answers for a submitted version, but there is no HTTP path from this router to that method. |
+| [delivery event handler](../../src/backend/app/modules/delivery/events.py) | Subscribes to `ProjectApproved`, looks up the version through `AgentService` and inserts a deployment if missing. Its router has no public chat endpoints. |
+| [admin](../../src/backend/app/modules/admin/service.py) | Coordinates user and builder administration through accounts services. Other admin routers cover reports and transaction inspection. |
+| Shared infrastructure | `auth.py` and `rate_limit.py` support protected and rate-limited operations. `events.py` dispatches in-process notifications, `db.py` supplies database sessions, and `storage.py` accesses files. Builder key management uses `crypto.py` for encryption and `net.py` for URL validation. |
+| [Preview service](../../src/backend/app/modules/agents/preview_service.py) and [AgentRuntime](../../src/backend/app/modules/agents/service.py) | Preview constructs a model with the builder's credentials. The runtime passes the configuration, history, search callback and mock action executor to the core. Its LIVE entry raises `NotImplementedError`. |
+| [agent_core](../../src/backend/app/shared/ai/agent_core.py) and [gateway](../../src/backend/app/shared/ai/__init__.py) | The core uses the supplied model and callbacks to select a skill, retrieve context and answer or request an action or handoff. The live adapter calls an OpenAI-compatible endpoint. The fake adapter runs locally. |
+| KnowledgeService, embedder and [repository](../../src/backend/app/modules/agents/repository.py) | Search combines agent-level and selected-skill document IDs, embeds the question locally, then ranks eligible chunks in pgvector. Returned chunks supply the context and citation references for the answer. |
 
 ## 5. Component - Frontend (C4 Level 3)
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-TODO: AF-83.
+The SPA composes route lists from the eight feature folders. The test-chat screen illustrates the usual path from a rendered page to typed HTTP requests. The public chat route and the widget illustrate two distinct browser entry points.
 
-<!-- Add a Mermaid diagram of the main frontend components for representative features. Explain responsibilities, route/page composition, API access and relationships. -->
+```mermaid
+flowchart TB
+    subgraph spa["Marketplace SPA · React / TypeScript"]
+        app["app/App.tsx<br/>Providers and router"]
+        router["app/router.tsx<br/>Layouts and module routes"]
+        auth["shared/auth<br/>AuthProvider, RequireRole and session"]
+        pages["modules/*/pages<br/>Feature screens"]
+        publicPage["delivery/pages/PublicChatPage<br/>Bare route"]
+        hooks["testchat/api.ts<br/>TanStack Query hooks"]
+        ui["shared/ui<br/>Screen components"]
+        client["shared/api/client.ts<br/>Typed HTTP client"]
+    end
+    backend["FastAPI · /api/v1"]
+    widget["widget/widget.ts<br/>Separate Vite entry · stub"]
+    app -->|Builds route tree · React Router| router
+    app -->|Mounts AuthProvider · React| auth
+    router -->|Renders module screens via route lists · React| pages
+    router -->|Registers bare delivery route · React Router| publicPage
+    publicPage -->|Renders PlaceholderPage · React| ui
+    pages -->|Test chat calls hooks · TypeScript| hooks
+    pages -->|Render shared controls · React| ui
+    hooks -->|Calls typed endpoints · TypeScript| client
+    client -->|Reads or updates session · TypeScript| auth
+    client -->|Sends requests · HTTPS / JSON| backend
+```
+
+*Figure 5: Browser-side composition, illustrated by test chat. The widget is a separate build entry with no runtime connection at this revision.*
+
+| Component | Responsibility and relationships |
+|---|---|
+| [App](../../src/frontend/src/app/App.tsx) and query client | Sets up TanStack Query caching, authentication, browser routing and the shared notification component. |
+| [Router and layouts](../../src/frontend/src/app/router.tsx) | Combines public, app and bare routes from the feature modules. PublicLayout and AppLayout provide their respective page shells. Role guards limit access to protected screens. |
+| [shared/auth](../../src/frontend/src/shared/auth) | AuthProvider exposes session state, RequireRole gates routes, and the session module holds the access token used by the API client. |
+| [shared/api](../../src/frontend/src/shared/api/client.ts) | Uses OpenAPI-generated types for requests, attaches the token to protected requests and retries once after refresh on token expiry. |
+| [shared/ui](../../src/frontend/src/shared/ui) | Supplies reusable screen controls, notifications and placeholder views to the app and its pages. |
+| [Feature modules](../../src/frontend/src/modules) | Accounts handles identity screens, requests handles briefs, proposals handles proposals and projects, and wallet displays balances and transactions. Agents provides builder screens, admin provides moderation screens, and testchat provides the project chat and approval UI. Delivery registers the handoff and visitor routes. |
+| [Test-chat hooks](../../src/frontend/src/modules/testchat/api.ts) | The screen uses TanStack Query for projects, sessions, messages and project notes. Mutations update or invalidate cached views. Requests for chat sessions target the contract even though the backend testchat router is still empty. |
+| [PublicChatPage](../../src/frontend/src/modules/delivery/pages/PublicChatPage.tsx) | Mounts at `/a/:publicKey` outside the app layout and renders the shared placeholder. Anonymous chat requests remain pending. |
+| [Widget entry](../../src/frontend/src/widget/widget.ts) | Built separately by Vite as `widget.js`. It currently mounts no React component, opens no iframe and issues no HTTP call. |
 
 ## 6. Deployment
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
