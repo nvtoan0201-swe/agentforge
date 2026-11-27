@@ -147,7 +147,7 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 
 ## Phase 3: AF-80 Public chat page and widget
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M3 - Nguyễn Thế Phát
 
 **Goal**: visitors chat on `/a/:publicKey` or through the one-line widget on any website, without the client's session (US4, US1).
 
@@ -157,20 +157,20 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 
 ### Tests
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M3 - Nguyễn Thế Phát
 
-- [ ] T043 [P] [US4] Write `frontend/tests/modules/delivery/PublicChatPage.test.tsx` with MSW: name and welcome message; the first question starts a conversation and stores id and token in `localStorage` under a key containing the public key; a reload loads the history with `X-Conversation-Token`; answers show "Source: <file name>"; `DEPLOYMENT_UNAVAILABLE` shows "This assistant is temporarily unavailable."; `CONVERSATION_MESSAGE_LIMIT` offers a new conversation; `CONVERSATION_NOT_FOUND` starts a new one; `DEPLOYMENT_NOT_FOUND` shows the not-found state; requests carry no `Authorization` header and use `credentials: "omit"` even when a user is signed in; `?embed=1&origin=https://shop.example` hides the header and starts a `WIDGET` conversation with that `parentOrigin`.
-- [ ] T044 [P] [US1] Write `frontend/tests/widget/widget.test.ts`: loading the script with `data-agent="agt_…"` adds one round button at the bottom right; clicking it opens an iframe on `/a/agt_…?embed=1&origin=<page origin>` and clicking again closes it; the script makes no network request.
+- [X] T043 [P] [US4] Write `frontend/tests/modules/delivery/PublicChatPage.test.tsx` with MSW: name and welcome message; the first question starts a conversation and stores id and token in `localStorage` under a key containing the public key; a reload loads the history with `X-Conversation-Token`; answers show "Source: <file name>"; `DEPLOYMENT_UNAVAILABLE` shows "This assistant is temporarily unavailable."; `CONVERSATION_MESSAGE_LIMIT` offers a new conversation; `CONVERSATION_NOT_FOUND` starts a new one; `DEPLOYMENT_NOT_FOUND` shows the not-found state; requests carry no `Authorization` header and use `credentials: "omit"` even when a user is signed in; `?embed=1&origin=https://shop.example` hides the header and starts a `WIDGET` conversation with that `parentOrigin`.
+- [X] T044 [P] [US1] Write `frontend/tests/widget/widget.test.ts`: loading the script with `data-agent="agt_…"` adds one round button at the bottom right; clicking it opens an iframe on `/a/agt_…?embed=1&origin=<page origin>` and clicking again closes it; the script makes no network request.
 
 ### Implementation
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M3 - Nguyễn Thế Phát
 
-- [ ] T045 [P] [US4] Create `frontend/src/shared/api/publicClient.ts` exporting `publicApi`: `createClient<paths>` from `openapi-fetch` with `apiBaseUrl()`, `credentials: "omit"`, no token and no refresh, errors turned into `ApiError` (research R9), reviewed by M3; then create `frontend/src/modules/delivery/publicApi.ts` with the hooks `usePublicAgent`, `useStartConversation`, `useVisitorMessages`, `useSendVisitorMessage` that use `publicApi`.
-- [ ] T046 [P] [US4] Create `frontend/src/modules/delivery/publicStorage.ts`: read, save and clear `{conversationId, conversationToken}` per public key in `localStorage`, wrapped in try/catch so private windows still work.
-- [ ] T047 [P] [US4] Generate `frontend/src/modules/delivery/pages/public-chat.css` from the PublicChat board with `frontend/scripts/ui-port`, scoped `.af .pg-publicchat`.
-- [ ] T048 [US4] Replace `frontend/src/modules/delivery/pages/PublicChatPage.tsx` with the PublicChat board: header (hidden with `embed=1`), messages, source notes, input, neutral unavailable message, new-conversation offer; take a 1440 px screenshot next to `docs/analysis-and-design/ui-design/previews/PublicChat.png` and attach both to the pull request (`ui-design/README.md` Section 5).
-- [ ] T049 [US1] Replace `frontend/src/widget/widget.ts`: read `data-agent` from its own `<script>`, add the round button bottom right, toggle an iframe on `<app origin>/a/<key>?embed=1&origin=<location.origin>`; no imports, no API call.
+- [X] T045 [P] [US4] Create `frontend/src/shared/api/publicClient.ts` exporting `publicApi`: `createClient<paths>` from `openapi-fetch` with `apiBaseUrl()`, `credentials: "omit"`, no token and no refresh, errors turned into `ApiError` (research R9), reviewed by M3; then create `frontend/src/modules/delivery/publicApi.ts` with the hooks `usePublicAgent`, `useStartConversation`, `useVisitorMessages`, `useSendVisitorMessage` that use `publicApi`.
+- [X] T046 [P] [US4] Create `frontend/src/modules/delivery/publicStorage.ts`: read, save and clear `{conversationId, conversationToken}` per public key in `localStorage`, wrapped in try/catch so private windows still work.
+- [X] T047 [P] [US4] Generate `frontend/src/modules/delivery/pages/public-chat.css` from the PublicChat board with `frontend/scripts/ui-port`, scoped `.af .pg-publicchat`.
+- [X] T048 [US4] Replace `frontend/src/modules/delivery/pages/PublicChatPage.tsx` with the PublicChat board: header (hidden with `embed=1`), messages, source notes, input, neutral unavailable message, new-conversation offer; take a 1440 px screenshot next to `docs/analysis-and-design/ui-design/previews/PublicChat.png` and attach both to the pull request (`ui-design/README.md` Section 5).
+- [X] T049 [US1] Replace `frontend/src/widget/widget.ts`: read `data-agent` from its own `<script>`, add the round button bottom right, toggle an iframe on `<app origin>/a/<key>?embed=1&origin=<location.origin>`; no imports, no API call.
 - [ ] T050 [US1] Mark the Delivery and PublicChat rows as Done in `docs/analysis-and-design/ui-design/README.md` Section 2 after AF-78 has merged, and record in Section 7 the placements agreed for research R11; run T043, T044, `npx tsc -b`, `npx eslint .`, `npx prettier --check .`, `npx vitest run` and `npx vite build` (must produce `dist/widget.js`).
 
 ## Phase 4: AF-81 Agent package
