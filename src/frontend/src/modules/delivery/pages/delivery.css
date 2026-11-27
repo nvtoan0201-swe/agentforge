@@ -1,0 +1,24 @@
+/* Delivery screen styles, from the "Delivery" design board. Scoped under .af .pg-delivery (set on the page). */
+
+@layer components {
+  .af .pg-delivery .codex code {
+    display: block;
+    padding-right: 68px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .af .pg-delivery .inpx a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .af .pg-delivery .revx {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 22px;
+    border-radius: 18px;
+    background:
+      radial-gradient(400px 160px at 0% 50%, rgba(20, 184, 166, 0.14), transparent 70%), #fff;
+    border: 1px solid #ece9e4;
+  }
+}

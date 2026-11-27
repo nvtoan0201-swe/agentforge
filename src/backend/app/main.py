@@ -68,7 +68,7 @@ def create_app() -> FastAPI:
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
-        expose_headers=["X-Trace-Id", "Retry-After"],
+        expose_headers=["X-Trace-Id", "Retry-After", "Content-Disposition"],
     )
     app.add_middleware(TraceIdMiddleware)
     register_error_handlers(app)
