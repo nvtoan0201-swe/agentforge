@@ -53,6 +53,15 @@ class Chunk:
 
 
 @dataclass(frozen=True)
+class IndexedChunk:
+    document_id: UUID
+    file_name: str
+    chunk_index: int
+    content: str
+    embedding: list[float]
+
+
+@dataclass(frozen=True)
 class Citation:
     document_id: UUID
     file_name: str
@@ -112,6 +121,24 @@ class AgentService:
             DocumentFile(rows[d].file_name, storage.read(rows[d].storage_key))
             for d in config.all_document_ids()
             if d in rows
+        ]
+
+    def get_knowledge_chunks(self, db: Session, version_id: UUID) -> list[IndexedChunk]:
+        """Every chunk of the documents the version references, with its embedding, in the order
+        of the version's documents; for `knowledge/index.json` of the package."""
+        document_ids = _version_config(db, version_id).all_document_ids()
+        order = {document_id: position for position, document_id in enumerate(document_ids)}
+        rows = repository.list_ready_chunks(db, document_ids)
+        rows.sort(key=lambda row: (order[row[0].document_id], row[0].chunk_index))
+        return [
+            IndexedChunk(
+                chunk.document_id,
+                file_name,
+                chunk.chunk_index,
+                chunk.content,
+                [float(value) for value in chunk.embedding],
+            )
+            for chunk, file_name in rows
         ]
 
 
