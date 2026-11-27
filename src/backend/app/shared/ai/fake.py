@@ -23,6 +23,9 @@ from app.shared.ai.protocol import (
 )
 
 FAKE_TEXT_ANSWER = "This is a fixed answer from the fake AI model."
+# Fixed token counts of every fake call, so that tests can check how answers sum them.
+FAKE_PROMPT_TOKENS = 100
+FAKE_COMPLETION_TOKENS = 20
 FAKE_NO_KNOWLEDGE_ANSWER = "I could not find the answer in the documents I was given."
 
 FAKE_FOLLOW_UP_QUESTIONS = [
@@ -59,9 +62,10 @@ class FakeChatModel:
     ) -> ChatResult:
         data = self._answer(messages)
         if response_format == "text":
-            return ChatResult(content=FAKE_TEXT_ANSWER if data is None else json.dumps(data))
+            content = FAKE_TEXT_ANSWER if data is None else json.dumps(data)
+            return _result(content, None)
         payload = data if data is not None else {"answer": FAKE_TEXT_ANSWER}
-        return ChatResult(content=json.dumps(payload), data=payload)
+        return _result(json.dumps(payload), payload)
 
     def _answer(self, messages: list[ChatMessage]) -> dict[str, Any] | None:
         system_text = "\n".join(m.content for m in messages if m.role == "system")
@@ -76,6 +80,15 @@ class FakeChatModel:
         if task == "agent-answer":
             return _agent_answer(messages)
         return None
+
+
+def _result(content: str, data: dict[str, Any] | None) -> ChatResult:
+    return ChatResult(
+        content=content,
+        data=data,
+        prompt_tokens=FAKE_PROMPT_TOKENS,
+        completion_tokens=FAKE_COMPLETION_TOKENS,
+    )
 
 
 def _question(messages: list[ChatMessage]) -> str:
