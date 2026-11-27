@@ -112,6 +112,10 @@ class AgentService:
             raise AppError("NOT_FOUND")
         return _version(project_id, row)
 
+    def get_version_numbers(self, db: Session, version_ids: list[UUID]) -> dict[UUID, int]:
+        """The version number of each version ID; unknown IDs are left out."""
+        return {row.id: row.version_no for row in repository.get_versions_by_ids(db, version_ids)}
+
     def get_document_files(self, db: Session, version_id: UUID) -> list[DocumentFile]:
         """The original files of every document the version references, for the package."""
         config = _version_config(db, version_id)
@@ -188,26 +192,25 @@ class AgentRuntime:
     ) -> AgentAnswer:
         """Raises AI_PROVIDER_ERROR or AI_PROVIDER_TIMEOUT when the model fails.
 
-        TEST mode reads through the caller's `db` and returns each action's mock response.
-        LIVE mode (hosted agents) takes no session: it reads the configuration and each document
-        search in its own short unit, so no transaction is open while the model or a live action
-        runs, and it calls each action's URL through `shared/net.py` (research R2 and R4 of
-        specs/009-delivery-reviews).
+        TEST mode returns each action's mock response; LIVE mode (hosted agents) calls each
+        action's URL through `shared/net.py`. With a `db`, TEST mode reads through the caller's
+        session. Without one (always in LIVE mode), the configuration and each document search
+        are read in their own short unit, so no transaction is open while the model or a live
+        action runs (research R2 and R4 of specs/009-delivery-reviews, R2 of
+        specs/008-test-chat-approval).
         """
         chat_model = self._chat_model or get_chat_model()
-        if mode == "LIVE":
+        if mode == "LIVE" or db is None:
             with session_scope() as session:
-                live_config = _version_config(session, version_id)
+                short_config = _version_config(session, version_id)
             return self._answer(
-                live_config,
+                short_config,
                 history,
                 question,
                 chat_model,
-                self._short_search(live_config),
-                _live_action,
+                self._short_search(short_config),
+                _live_action if mode == "LIVE" else _mock_action,
             )
-        if db is None:
-            raise ValueError("TEST mode reads through the caller's session")
         config = _version_config(db, version_id)
         return self._answer(
             config, history, question, chat_model, self._search_in(db, config), _mock_action
@@ -236,7 +239,7 @@ class AgentRuntime:
         return search
 
     def _short_search(self, config: AgentConfig) -> SearchChunks:
-        """Each search in its own unit, closed before the next model call (LIVE mode)."""
+        """Each search in its own unit, closed before the next model call."""
 
         def search(query: str, skill_key: str | None) -> list[Chunk]:
             with session_scope() as session:
