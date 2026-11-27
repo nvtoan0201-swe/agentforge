@@ -35,7 +35,7 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 
 ## Phase 1: AF-78 Deployment management, reviews and the delivery page
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 **Goal**: approving a project creates its hosted agent; the client manages it, reads visitor conversations and both members review each other on `/projects/:id/delivery` (US1, US2, US3, US7).
 
@@ -45,7 +45,7 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 
 ### Tests for the tables and the approval handler
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 - [X] T001 [US1] Create fixtures in `backend/tests/modules/delivery/conftest.py`: an approved project with an `APPROVED` version (through `ProjectService` and the agents seed helpers, never by writing other modules' tables), its deployment, the client, the builder and a stranger with auth headers, and a helper that reads committed rows; reuse the helpers of `backend/tests/conftest.py`.
 - [X] T002 [P] [US1] Write `backend/tests/modules/delivery/test_tables.py`: after `alembic upgrade head` the four tables exist; inserting a second deployment for the same `project_id`, a duplicate `public_key`, a duplicate `token_hash` or a second review with the same `(project_id, reviewer_id)` fails; `status` outside `ACTIVE`/`PAUSED`, `channel` outside `LINK`/`WIDGET`, `role` outside `USER`/`AGENT`, `rating` outside 1–5 and `last_issue` outside `OUT_OF_CREDIT`/`DAILY_LIMIT`/`GLOBAL_LIMIT` are rejected; `prompt_tokens` and `completion_tokens` accept null.
@@ -54,7 +54,7 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 
 ### Implementation of the tables and the approval handler
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 - [X] T005 [US1] Create the migration `backend/migrations/versions/<date>-<rev>_delivery_create_deployments_conversations_and_reviews.py` with message "delivery: create deployments, conversations and reviews": `deployments` (`project_id` unique; `public_key` unique; `status` "`CHECK (status IN ('ACTIVE','PAUSED'))`"; `welcome_message` "1 to 300 characters"; `allowed_origins text[]` "Up to 10"; `daily_message_limit`, `answers_today`, `usage_date date`, `total_answers`, `total_charged_cents bigint`; `last_issue` "`CHECK (last_issue IN ('OUT_OF_CREDIT','DAILY_LIMIT','GLOBAL_LIMIT'))` or null", `last_issue_at`), `visitor_conversations` (`token_hash` unique, `channel` "`CHECK (channel IN ('LINK','WIDGET'))`", `parent_origin` nullable, `message_count`, `handoff_requested`, `last_message_at`; index `(deployment_id, last_message_at DESC)`), `visitor_messages` (`role` "`CHECK (role IN ('USER','AGENT'))`", `content`, `skill_key`, `citations jsonb`, `actions jsonb`, `handoff`, `charged_cents bigint` nullable, `prompt_tokens int` nullable, `completion_tokens int` nullable; index `(conversation_id, created_at)`), `reviews` (`rating` "`CHECK (rating BETWEEN 1 AND 5)`", `comment` "Null or up to 1,000 characters", unique `(project_id, reviewer_id)`, index `(reviewee_id, created_at DESC)`); every foreign key indexed; `created_at`/`updated_at` per data-model.md Section 1; a working `downgrade`.
 - [X] T006 [US1] Write the four SQLAlchemy models in `backend/app/modules/delivery/models.py` matching T005 exactly (`alembic check` reports no drift).
@@ -64,7 +64,7 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 
 ### Tests for management and reviews
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 - [X] T010 [P] [US2] Write `backend/tests/modules/delivery/test_deployment_api.py` for endpoints 1–3 of the contract: the client gets the `Deployment` with `chatUrl` "`<PUBLIC_APP_URL>/a/<publicKey>`", the one-line `widgetSnippet`, `answerPriceCents` from `HOSTED_ANSWER_PRICE_CENTS` and `answersToday` 0 when `usage_date` is not today; the builder, an administrator and a stranger get `NOT_FOUND`; before approval `NOT_FOUND`; `PATCH` accepts `status`, `welcomeMessage` "1–300", `allowedOrigins` "≤ 10 matching `^https://[a-z0-9.-]+(:[0-9]+)?$`", `dailyMessageLimit` "1 to `min(HOSTED_MAX_DAILY_LIMIT, 1000)`" and returns `VALIDATION_FAILED` with the field for each violation; with `HOSTED_MAX_DAILY_LIMIT=50`, 50 is accepted and 51 returns `VALIDATION_FAILED` on `dailyMessageLimit` (research R15); pausing keeps counters and `last_issue`; `rotate-key` returns a new key and `get_deployment_by_public_key(old)` returns nothing.
 - [X] T011 [P] [US3] Write `backend/tests/modules/delivery/test_conversations_api.py` for endpoints 4–5: newest first by `last_message_at`; default page size 20, maximum 100; `handoffRequested=true` filter; messages in order with citations and `handoff`, and **no** `actions` field in the response (`VisitorMessage` in `openapi.yaml`, research R16); reading the stored rows directly shows `actions` as `[{actionKey, ok}]` only; a conversation of another deployment returns `NOT_FOUND`; the builder and a stranger get `NOT_FOUND`.
@@ -72,7 +72,7 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 
 ### Implementation of management and reviews
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 - [X] T013 [US2] Create `backend/app/modules/delivery/schemas.py` with `DeploymentOut`, `DeploymentUpdate`, `VisitorConversationOut`, `VisitorMessageOut`, `ReviewInput`, `ReviewOut`, matching the `openapi.yaml` schemas `Deployment`, `DeploymentUpdate`, `VisitorConversation`, `VisitorMessage`, `ReviewInput`, `Review` field by field (camelCase aliases).
 - [X] T014 [US3] Add the management and review queries to `backend/app/modules/delivery/repository.py`: update and rotate a deployment, page conversations with the handoff filter, list messages of a conversation of a given deployment, insert a review (unique violation surfaced), list reviews of a project and page reviews of a reviewee.
@@ -82,15 +82,15 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 
 ### Tests for the delivery page
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-The management branch includes a review candidate for R11. T018, T022 and T023 await confirmation of the proposed placements by M1 and M3.
+M1 confirmed the R11 placements in PR #107. They are recorded in the UI design guide, section 7. T018, T022 and T023 await M3’s layout review.
 
 - [ ] T018 [US1] Write `frontend/tests/modules/delivery/DeliveryPage.test.tsx` with MSW: the client sees status, link and widget code with copy buttons, no weekly figures and no first-question preview (research R11), the usage values and the last-issue message in the place agreed for R11, the conversation list with the handoff filter and one opened conversation; pause/resume toggles the button; the settings form shows `VALIDATION_FAILED` details under each field; rotate asks for confirmation; Download package requests endpoint 10; the review form sends 1–5 stars and shows `REVIEW_ALREADY_SUBMITTED`; the builder sees only the review part; `NOT_FOUND` shows the not-found state.
 
 ### Implementation of the delivery page
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 - [X] T019 [P] [US1] Add hooks to `frontend/src/modules/delivery/api.ts` with the shared client: `useDeployment`, `useUpdateDeployment`, `useRotateKey`, `useConversations`, `useConversationMessages`, `useProjectReviews`, `useWriteReview`, and `downloadPackage` (blob download with the file name of `Content-Disposition`).
 - [X] T020 [P] [US2] Add Zod schemas to `frontend/src/modules/delivery/schemas.ts` for the settings form (welcome 1–300, up to 10 origins matching `^https://[a-z0-9.-]+(:[0-9]+)?$`, limit 1–1,000) and the review form (rating 1–5, comment ≤ 1,000).

@@ -108,7 +108,13 @@ describe("Delivery", () => {
       ),
       http.get(base + "/deployment/conversations", () =>
         HttpResponse.json({
-          data: [{ id: "abc", lastMessageAt: deployment.createdAt, handoffRequested: false }],
+          data: [
+            {
+              id: "abc",
+              lastMessageAt: new Date(Date.now() - 120000).toISOString(),
+              handoffRequested: false,
+            },
+          ],
           meta: { page: 1, pageSize: 20, totalItems: 1, totalPages: 1 },
         }),
       ),
@@ -139,7 +145,9 @@ describe("Delivery", () => {
     expect(await screen.findByText("7 / 200")).toBeInTheDocument();
     expect(screen.getByText(/Last delivery issue: Daily answer limit/)).toBeInTheDocument();
     await screen.findByText("Answered");
-    await user.click(screen.getByRole("button", { name: /^View conversation/ }));
+    const timestamp = screen.getByRole("button", { name: /^View conversation/ });
+    expect(timestamp).toHaveTextContent("2 min ago");
+    await user.click(timestamp);
     expect(await screen.findByText("Where is my order?")).toBeInTheDocument();
     await user.click(screen.getByText("Deployment settings"));
     await user.click(screen.getByRole("button", { name: "Save settings" }));

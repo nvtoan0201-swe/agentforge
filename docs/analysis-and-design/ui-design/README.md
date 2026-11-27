@@ -40,7 +40,7 @@ Paths are under `src/frontend/src/`. "Done" means the page was built from the bo
 | Account                                                                    | `/account`                                                                                     | `modules/accounts/pages/AccountPage.tsx`, `account.css`                                             | Partial |
 | BuilderProfileEdit                                                         | `/builder/profile`                                                                             | `modules/accounts/pages/BuilderProfileEditPage.tsx`, `account.css`                                  | Partial |
 | BuilderPublic                                                              | `/builders/:userId`                                                                            | `modules/accounts/pages/BuilderProfilePage.tsx`, `builder-public.css`                               | Partial |
-| Delivery                                                                   | `/projects/:id/delivery`                                                                       | `modules/delivery/pages/DeliveryPage.tsx`                                                           | Todo    |
+| Delivery                                                                   | `/projects/:id/delivery`                                                                       | `modules/delivery/pages/DeliveryPage.tsx`                                                           | Partial |
 | TestChat                                                                   | `/projects/:id/chat`                                                                           | `modules/testchat/pages/TestChatPage.tsx`                                                           | Todo    |
 | Report                                                                     | `/projects/:id/report`                                                                         | `modules/admin/pages/ReportViolationPage.tsx`                                                       | Todo    |
 | PublicChat                                                                 | `/a/:publicKey`                                                                                | `modules/delivery/pages/PublicChatPage.tsx`, `public-chat.css`                                      | Done    |
@@ -95,6 +95,14 @@ These parts of the boards are not in the app because the API has nothing behind 
 On Account: the notification switches, language choice, shop name, "Verified" mark and photo upload. On the public builder profile: starting price, usual delivery time, "agents live" and "replies in" facts, and the "Invite to a request" button. On the builder profile editor: starting price, and the portfolio list with live and delivered badges. On the top bar: the notification bell and the "Ctrl K" shortcut. Side menu counters (the numbers beside Projects and Find work) are also not wired.
 
 The Todo rows of section 2 have no API at all yet. When their feature is built, take the layout from the board, show the real data, and update the table above.
+
+### Delivery layout (AF-78, R11)
+
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+
+The three usage cards show today's answers and daily limit, total answers, and total charged with the price per answer. When a delivery issue exists, show it directly below the page header. Resume occupies the same header action as Pause when the agent is paused.
+
+Place the collapsible **Deployment settings** inside **Put it on your website**, with share-key rotation and its confirmation there. In **Latest conversations**, selecting a relative timestamp opens the transcript below the list. The handoff filter stays with the list heading. Omit weekly figures and first-question previews because the API does not provide them. M1 confirmed these placements in [PR #107](https://github.com/nvtoan0201-swe/agentforge/pull/107).
 
 ## 8. Ownership and review
 

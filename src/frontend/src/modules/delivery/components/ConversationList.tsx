@@ -3,6 +3,16 @@ import { formatDateTime } from "@/shared/lib/dates";
 import { Badge, Pagination, Spinner } from "@/shared/ui";
 import { useConversationMessages, useConversations } from "../api";
 
+function relativeTime(timestamp: string) {
+  const minutes = Math.max(0, Math.floor((Date.now() - Date.parse(timestamp)) / 60000));
+  if (minutes < 1) return "Just now";
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} hr ago`;
+  const days = Math.floor(hours / 24);
+  return `${days} ${days === 1 ? "day" : "days"} ago`;
+}
+
 export function ConversationList({ projectId }: { projectId: string }) {
   const [page, setPage] = useState(1);
   const [handoff, setHandoff] = useState(false);
@@ -13,7 +23,7 @@ export function ConversationList({ projectId }: { projectId: string }) {
     <section className="card" style={{ overflow: "hidden" }}>
       <div className="pad" style={{ paddingBottom: 6 }}>
         <h2 className="st-t">Latest conversations</h2>
-        <label>
+        <label className="handoff-filter">
           <input
             type="checkbox"
             checked={handoff}
@@ -39,12 +49,13 @@ export function ConversationList({ projectId }: { projectId: string }) {
           </span>
           <div className="t">
             <button
-              className="btn btn-sec"
+              className="conversation-time"
+              title={formatDateTime(row.lastMessageAt)}
               aria-label={`View conversation from ${formatDateTime(row.lastMessageAt)}`}
               aria-expanded={selected === row.id}
               onClick={() => setSelected(selected === row.id ? "" : row.id)}
             >
-              <time dateTime={row.lastMessageAt}>{formatDateTime(row.lastMessageAt)}</time>
+              <time dateTime={row.lastMessageAt}>{relativeTime(row.lastMessageAt)}</time>
             </button>
           </div>
           <Badge kind={row.handoffRequested ? "wait" : "ok"}>

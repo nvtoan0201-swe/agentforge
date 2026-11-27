@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { isApiError } from "@/shared/api/errors";
 import { ConfirmDialog } from "@/shared/ui";
@@ -11,8 +12,10 @@ export function SettingsForm({ deployment }: { deployment: Deployment }) {
   const [issues, setIssues] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(false);
   return (
-    <details>
-      <summary>Deployment settings</summary>
+    <details className="deployment-settings">
+      <summary>
+        Deployment settings <ChevronDown size={16} aria-hidden />
+      </summary>
       <form
         className="fldx"
         onChange={() => setSaved(false)}
