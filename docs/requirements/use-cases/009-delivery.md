@@ -341,42 +341,42 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
 **Basic Flow:**
 
 1. The customer opens the public link, or clicks the round chat button that the widget shows in the bottom-right corner of the client's website.
-2. The system shows the agent's name, description and welcome message (for example "Hi! Ask me about cakes, hours or delivery."). Inside the widget, the page header is hidden.
-3. The system starts a conversation for this browser and keeps its ID and secret token in the browser, so a page reload continues the same conversation. The conversation allows 50 customer messages.
-4. The customer types a question (1–2,000 characters) and sends it.
-5. The system checks, in this order, that the agent is active, that the website is allowed, that the conversation has fewer than 50 customer messages, that the agent's daily limit and the platform's daily limit are not reached, and that the client's wallet can pay one answer (UC-004-08).
+2. The system shows the agent's name, description and welcome message (for example "Hi! Ask me about cakes, hours or delivery."). Inside the widget, the header with the name and description is hidden.
+3. If this browser already has a conversation with this agent, the system shows its earlier messages (A4); otherwise it shows only the welcome message.
+4. The customer types a question (1–2,000 characters) and sends it. If this browser has no conversation with the agent yet, the system first starts one: it records the channel (link or widget) and, for the widget, the website the widget runs on, and keeps the conversation ID and secret token in the browser's local storage for this agent, so a page reload continues the same conversation. A conversation allows 50 customer messages.
+5. The system checks, in this order, that the agent is active, that the website of a widget conversation is still allowed, that the conversation has fewer than 50 customer messages, that the agent's daily limit and the platform's daily limit are not reached, and that the client's wallet can pay one answer (UC-004-08).
 6. The system answers the question with the steps of UC-008-01, steps 7 to 11: it routes the question to a skill with the AI Provider, searches the version's documents for the 8 closest passages, and asks the AI Provider for an answer grounded in the configuration, those passages and the last 10 turns of the conversation.
 7. The AI Provider returns the answer and the passages it used.
-8. The system checks the daily limits again, charges the client's wallet the price of one answer and credits the same amount to the platform (UC-004-09), saves the question and the answer, and increases the agent's counters (answers today, total answers, total charged). It clears any earlier problem shown to the client.
-9. The system shows the answer with a small "Source: <file name>" note for each passage used.
+8. The system locks the agent and the conversation and checks again everything that can change while the AI is answering: the public key, the status, the website, the 50-message limit and the two daily limits. It then charges the client's wallet the price of one answer and credits the same amount to the platform (UC-004-09), saves the question and the answer with the number of prompt and completion tokens the answer used, and increases the agent's counters (answers today, total answers, total charged). It clears any earlier problem shown to the client.
+9. The system shows the answer with a small "Source: <file name>" note for each document used (one note per file).
 10. The customer asks the next question (the use case resumes at step 4) or leaves.
 11. The use case ends.
 
 **Alternative Flows:**
 
 - **A1 – Unknown or replaced key** (at step 2, 3 or 4): the key in the link or widget does not exist, for example because the client rotated it (UC-009-04).
-  1. The system shows that the agent was not found (`DEPLOYMENT_NOT_FOUND`).
+  1. The system shows "Assistant not found" and "This chat link does not exist or is no longer available." (`DEPLOYMENT_NOT_FOUND`).
   2. The use case ends.
-- **A2 – Agent unavailable when the chat opens** (at step 2 or 3): the agent is paused, or the client is out of credit, or a daily limit is reached.
-  1. The system shows only the neutral message "This assistant is temporarily unavailable." (`DEPLOYMENT_UNAVAILABLE`) and does not start a conversation. The reason is shown only to the client (UC-009-01, A2).
+- **A2 – Agent unavailable when the chat opens** (at step 2): the agent is paused, the client's wallet cannot pay one answer, or a daily limit is reached.
+  1. The system shows only the neutral message "This assistant is temporarily unavailable." and disables the input, so no conversation is started. The reason is shown only to the client (UC-009-01, A2).
   2. The use case ends.
-- **A3 – Website not allowed** (at step 3): the widget runs on a website that is not in the client's allowed list.
-  1. The system refuses to start the conversation (`DEPLOYMENT_ORIGIN_NOT_ALLOWED`) and the chat does not open.
+- **A3 – Website not allowed** (at step 4): the widget runs on a website that is not in the client's allowed list, and that list is not empty.
+  1. The system refuses to start the conversation (`DEPLOYMENT_ORIGIN_NOT_ALLOWED`), shows "This assistant cannot be used on this website." and disables the input. The public link is never restricted by this list.
   2. The use case ends.
 - **A4 – Returning customer** (at step 3): the browser already holds a conversation for this agent.
   1. The system shows the earlier messages of that conversation and continues it.
-  2. If the stored token is wrong or the conversation no longer exists (`CONVERSATION_NOT_FOUND`), the system starts a new conversation. The use case resumes at step 4.
+  2. If the stored token is wrong or the conversation no longer exists (`CONVERSATION_NOT_FOUND`), the system forgets it and the next question starts a new conversation. When this happens while a question is being sent, the system starts a new conversation and sends the question again. The use case resumes at step 4.
 - **A5 – Empty or too long question** (at step 4).
-  1. The system shows the message (`VALIDATION_FAILED`); nothing is sent or charged.
+  1. The send button stays disabled while the input is empty, and the input accepts at most 2,000 characters. A request that still breaks these rules is refused (`VALIDATION_FAILED`); nothing is sent or charged.
   2. The use case resumes at step 4.
-- **A6 – Too many requests per minute** (at step 3 or 4): more than 10 messages per minute in this conversation, or more than 30 requests per minute from the same IP address.
-  1. The system refuses the request (`RATE_LIMITED`) and shows "Too many requests. Please try again later." Nothing is charged.
+- **A6 – Too many requests per minute** (at step 4): more than 10 messages per minute in this conversation, or more than 30 requests per minute from the same IP address to start a conversation or send a message.
+  1. The system refuses the request (`RATE_LIMITED`), shows "Too many requests. Please try again later." and keeps the question in the input. Nothing is charged.
   2. The use case resumes at step 4 after a short wait.
 - **A7 – 50-message limit reached** (at step 5).
-  1. The system refuses the question (`CONVERSATION_MESSAGE_LIMIT`) and offers to start a new conversation.
-  2. The customer accepts and the use case resumes at step 3.
+  1. The system refuses the question (`CONVERSATION_MESSAGE_LIMIT`), shows "This conversation reached the 50-message limit." with a **Start a new conversation** button, and keeps the question in the input.
+  2. The customer clicks the button; the next question starts a new conversation. The use case resumes at step 4.
 - **A8 – The client paused the agent during the conversation** (at step 5).
-  1. The system shows the neutral message "This assistant is temporarily unavailable." (`DEPLOYMENT_UNAVAILABLE`). Nothing is charged or stored.
+  1. The system shows the neutral message "This assistant is temporarily unavailable." (`DEPLOYMENT_UNAVAILABLE`) and disables the input. Nothing is charged or stored.
   2. The use case ends.
 - **A9 – The agent's daily limit is reached** (at step 5).
   1. The system shows the same neutral message (`DEPLOYMENT_UNAVAILABLE`) and records the problem "daily limit" for the client.
@@ -392,35 +392,38 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
   2. The system calls the builder-configured HTTPS address with the configured method: parameters go in the query for `GET` and in a JSON body for `POST`.
   3. The system adds the response, cut to 4,000 characters, to the conversation and asks the AI Provider again (step 6). After 2 actions, it asks once more without offering any action.
   4. The use case resumes at step 7.
-- **A13 – The action call fails or is blocked** (at A12, step 2): the address is not HTTPS, resolves to a private or local address (also after a redirect), redirects more than twice, does not connect within 5 seconds, does not answer within 10 seconds, returns more than 5 MB, or returns an error.
+- **A13 – The action call fails or is blocked** (at A12, step 2): the address is not HTTPS, resolves to a private, loopback or link-local address, answers with a redirect, does not connect within 5 seconds, does not answer within 10 seconds, returns more than 5 MB, or returns an error status.
   1. The system does not raise an error to the customer. It tells the AI Provider that the action is unavailable.
   2. The AI Provider answers without that information (for example, it says it cannot check the order status right now). The use case resumes at step 8.
 - **A14 – Not in the documents, no skill matches, or the question tries to change the rules** (at step 6 or 7).
   1. The system behaves as in UC-008-01, A5, A7 and A11: the agent says it does not have the information, answers without a skill, or keeps following its configuration.
   2. The use case resumes at step 8.
 - **A15 – A handoff rule applies** (at step 7).
-  1. The system replaces the answer with the rule's message, marks the answer as handed off and marks the conversation as needing a follow-up, so the client finds it with the handed-off filter (UC-009-05, A1).
+  1. The system replaces the answer with the rule's message, shows the note "Handed off to a person" under it, marks the answer as handed off and marks the conversation as needing a follow-up, so the client finds it with the handed-off filter (UC-009-05, A1).
   2. The use case resumes at step 8; the handed-off answer is charged like any other answer.
 - **A16 – AI provider error or timeout** (at step 6 or 7): the provider fails, returns invalid JSON twice, or does not answer within 30 seconds after one retry.
-  1. The system shows "The AI service is not available. Please try again." (`AI_PROVIDER_ERROR`) or "The AI service took too long. Please try again." (`AI_PROVIDER_TIMEOUT`). Nothing is charged, stored or counted.
+  1. The system shows "The AI service is not available. Please try again." (`AI_PROVIDER_ERROR`) or "The AI service took too long. Please try again." (`AI_PROVIDER_TIMEOUT`) and keeps the question in the input. Nothing is charged, stored or counted.
   2. The use case resumes at step 4.
-- **A17 – Payment or limit fails at the last moment** (at step 8): between step 5 and step 8, the client's balance dropped or a daily limit was reached by other conversations.
-  1. The system discards the answer: nothing is charged, stored or counted. It records the problem for the client and shows the customer the neutral message "This assistant is temporarily unavailable."
+- **A17 – Something changed while the AI was answering** (at step 8): between step 5 and step 8, the client rotated the key, paused the agent or removed the website from the allowed list; another message of the same conversation reached the 50-message limit; other conversations reached a daily limit; or the client's balance dropped below the price of one answer.
+  1. The system discards the answer: nothing is charged, stored or counted. The customer sees the same result as when that check fails at step 5: "Assistant not found" for a rotated key (A1), the 50-message limit for a full conversation (A7), and the neutral message "This assistant is temporarily unavailable." in every other case. For a daily limit or the balance, the problem is recorded for the client.
   2. The use case ends.
 - **A18 – Duplicate send** (at step 4).
   1. The send button is disabled while the answer is being prepared, so the question is sent once. Each saved answer is charged exactly once.
   2. The use case resumes at step 5.
+- **A19 – Network failure** (at step 2 or 4).
+  1. If the agent cannot be loaded, the system shows "Could not load assistant" with a **Try again** button. If a question cannot be sent, the system shows "Could not reach the server. Please check your connection." and keeps the question in the input. Nothing is charged.
+  2. The use case resumes at step 2 or step 4.
 
 **Postconditions:**
 
-- **Success:** The question and the answer are stored in the conversation without any personal data of the customer. The client's wallet was charged exactly the price of one answer and the platform received the same amount; both movements are in the transaction history. The agent's counters increased by one and the earlier problem, if any, was cleared.
+- **Success:** The question and the answer, with the token counts of the answer, are stored in the conversation without any personal data of the customer. The client's wallet was charged exactly the price of one answer and the platform received the same amount; both movements are in the transaction history. The agent's counters increased by one and the earlier problem, if any, was cleared.
 - **Failure:** Nothing is charged, nothing is stored and the counters are unchanged. When the cause is the client's wallet or a limit, the problem is recorded for the client.
 
 **Special Requirements:**
 
-- **Payment:** one answer costs `HOSTED_ANSWER_PRICE_CENTS` (5 cents by default). The builder receives no share of usage charges. The check, the charge, the saved messages and the counters are applied in one transaction with the agent row locked, after the AI has answered, so no row stays locked while waiting for the AI or an action and no answer is charged twice.
-- **Outbound calls:** every live action follows Vision Document Section 6.3: HTTPS only, DNS resolved and private, loopback and link-local addresses blocked on every redirect, at most 2 redirects, 5-second connect and 10-second read timeouts, 5 MB response limit. The URL, method and headers always come from the configuration, never from the AI. At most 2 actions per question.
-- **Protection of the public page:** the key has about 130 bits of randomness; each conversation has its own 256-bit token, of which only a hash is stored; rate limits of 10 messages per minute per conversation and 30 per minute per IP address; 50 customer messages per conversation; the agent's daily limit and the platform's daily limit. The public page sends no cookies or sign-in header, so it can never act as the client, and it never shows the client's account data, wallet balance or other conversations.
+- **Payment:** one answer costs `HOSTED_ANSWER_PRICE_CENTS` (5 cents by default). The builder receives no share of usage charges; the 90/10 split applies only to the release of the held payment on approval (UC-008-02). The final check, the charge, the saved messages and the counters are applied in one transaction after the AI has answered, with the agent and conversation rows locked and one platform-wide lock for the platform's daily limit. No database transaction is open while the AI or an action runs, and no answer is charged twice.
+- **Outbound calls:** every live action is checked more strictly than Vision Document Section 6.3 requires: HTTPS only; the host name is resolved and private, loopback and link-local addresses are blocked, with no development setting that relaxes this; the connection goes only to the checked address, which is verified again before the request is sent; no redirect is followed; 5-second connect and 10-second read timeouts; 5 MB response limit. The URL, method and headers always come from the configuration, never from the AI. At most 2 actions per question.
+- **Protection of the public page:** the key has about 130 bits of randomness; each conversation has its own 256-bit token, kept in the browser's local storage, of which only a hash is stored on the platform; rate limits of 10 messages per minute per conversation and 30 per minute per IP address; 50 customer messages per conversation; the agent's daily limit and the platform's daily limit. The public page sends no cookies or sign-in header, so it can never act as the client, and it never shows the client's account data, wallet balance or other conversations.
 - **Neutral message:** whatever the reason the agent is unavailable (paused, out of credit, daily or platform limit), customers see the same message; the reason is shown only to the client.
 - **Performance:** platform processing finishes in under 10 seconds per question, not counting the AI provider's and the external APIs' response time.
 

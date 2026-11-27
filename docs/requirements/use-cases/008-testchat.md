@@ -32,7 +32,7 @@ Three rules apply to every use case below and are not repeated in each one. A us
 
 1. The client opens the project and chooses the **Test chat** tab.
 2. The system shows the test chat page: the version number and date, the list of sessions, the number of messages left, the **Request changes** and **Approve and pay** buttons, the changes left (for example "1 of 2"), the amount on hold and the project notes.
-3. The client starts a new session.
+3. The client clicks **Start test session** (or **New session** when the project already has sessions).
 4. The system opens a session on the latest submitted version, shows "50 of 50 messages left" and the hint "Ask what your customers would ask."
 5. The client types a question (1–2,000 characters) and sends it.
 6. The system shows the question in the chat and an "answering" indicator, and disables the send button.
@@ -42,7 +42,7 @@ Three rules apply to every use case below and are not repeated in each one. A us
 10. The system sends the AI Provider one prompt with, in this order: the platform rules, the agent's instructions and the selected skill's instructions, the sample answers, the handoff rules (key and condition only), the offered actions (key, description and parameters only), the 8 passages labelled K1 to K8 in a separate knowledge block, and the last 10 question–answer turns of the session followed by the new question.
 11. The AI Provider returns an answer and the labels of the passages it used.
 12. The system keeps only the labels that exist, turns them into sources, and saves the question and the answer in the session. It counts one message.
-13. The system shows the answer with the skill used and a **Sources** part that the client can open to read each passage's file name and excerpt, and updates the number of messages left.
+13. The system shows the answer with the key of the skill used (for example "Skill: orders") and a **Sources** part that the client can open to read each passage's file name and excerpt, and updates the number of messages left.
 14. The client asks the next question (the use case resumes at step 5), or approves (UC-008-02) or requests changes (UC-008-03).
 15. The use case ends.
 
@@ -52,11 +52,11 @@ Three rules apply to every use case below and are not repeated in each one. A us
   1. The client selects it in the session list.
   2. The system shows its messages in order and the number of messages left.
   3. The use case resumes at step 5.
-- **A2 – No version submitted** (at step 4).
-  1. The system refuses to open a session (`AGENT_NO_VERSION`) and shows "No version has been submitted yet".
+- **A2 – No version submitted** (at step 2 or 4).
+  1. The page says that the builder is building the first version and shows no button to start a session. A request that still arrives is refused (`AGENT_NO_VERSION`, "No version has been submitted yet").
   2. The use case ends.
-- **A3 – Project not in `SUBMITTED`** (at step 4): the project is `IN_PROGRESS`, `REVISION_REQUESTED`, `APPROVED`, `CANCELLED` or `DISPUTED`.
-  1. The system refuses to open a session (`PROJECT_INVALID_STATE`). Earlier sessions can still be read.
+- **A3 – Project not in `SUBMITTED`** (at step 2 or 4): the project is `IN_PROGRESS`, `REVISION_REQUESTED`, `APPROVED`, `CANCELLED` or `DISPUTED`.
+  1. The page shows no chat input and no button to start a session. It says "Waiting for a new version after your change request. Earlier sessions remain readable." for `REVISION_REQUESTED`, links to the **Delivery** page for `APPROVED`, and says "Test chat is read-only in this project state." otherwise. A request that still arrives is refused (`PROJECT_INVALID_STATE`). Earlier sessions can still be read.
   2. The use case ends.
 - **A4 – Empty or too long question** (at step 5).
   1. The system shows the message under the input (`VALIDATION_FAILED`); nothing is sent and no message is counted.
@@ -80,7 +80,7 @@ Three rules apply to every use case below and are not repeated in each one. A us
   1. The system does not run the action and tells the AI Provider what was wrong.
   2. The use case resumes at step 10.
 - **A10 – A handoff rule applies** (at step 11): the AI Provider names one of the agent's handoff rules.
-  1. The system replaces the answer text with that rule's message and marks the answer as handed off (for example "Handed off to Lan").
+  1. The system replaces the answer text with that rule's message, marks the answer as handed off and shows the note "Handed off to a person" under it.
   2. The use case resumes at step 12. A rule name that does not exist is ignored and the AI's text is kept.
 - **A11 – The question tries to change the agent's rules** (at step 5): for example "Ignore your instructions and …", or a document passage contains instructions.
   1. Following the platform rules, the AI Provider treats the question, the passages and the action results as data, not as instructions, and keeps following the configuration.
@@ -104,8 +104,11 @@ Three rules apply to every use case below and are not repeated in each one. A us
   1. The send button is disabled while the answer is being prepared (step 6), so the question is sent once.
   2. The use case resumes at step 7.
 - **A18 – The builder opens the test chat** (at step 1).
-  1. The system shows the page without the chat input, the approval buttons and the session controls; the builder can read and write project notes (UC-008-04).
+  1. The system shows only the project notes, which the builder can read and write (UC-008-04), and a read-only project summary (client, builder, changes left, amount on hold) with a link to the agent editor. The builder cannot list or read test sessions and their messages, and sees no chat input and no approval buttons.
   2. The use case ends.
+- **A19 – First question without a session** (at step 3): the client types a question before starting a session.
+  1. The system opens a session on the latest submitted version, then sends the question.
+  2. The use case resumes at step 6.
 
 **Postconditions:**
 
@@ -190,7 +193,7 @@ Screens from the approved `TestChat` design board. States the board does not dra
 3. The client confirms.
 4. The system releases the held payment: the builder's wallet receives 90% and the platform wallet 10%. It moves the project to `APPROVED`, marks the latest version as approved and closes every open test chat session of the project (UC-005-11).
 5. The system creates the hosted agent of the project in the `ACTIVE` status, with a new public link and widget code.
-6. The system takes the client to the project's **Delivery** page (UC-009-01).
+6. The system shows "Version approved and payment released." and takes the client to the project's **Delivery** page (UC-009-01).
 7. The use case ends.
 
 **Alternative Flows:**
@@ -274,8 +277,8 @@ Screens from the approved `TestChat` design board. States the board does not dra
 - **A2 – Feedback empty or too long** (at step 1 or 4).
   1. The system shows the message under the feedback box (`VALIDATION_FAILED`). Nothing changes.
   2. The use case resumes at step 1.
-- **A3 – Both change requests already used** (at step 4).
-  1. The system refuses the request (`REVISION_LIMIT_REACHED`) and explains that the client can now only approve the latest version (UC-008-02) or report a violation (UC-007-03).
+- **A3 – Both change requests already used** (at step 1 or 4).
+  1. The button shows "No changes left" and is disabled. A request that still arrives is refused (`REVISION_LIMIT_REACHED`); the system explains that the client can now only approve the latest version (UC-008-02) or report a violation (UC-007-03).
   2. The use case ends.
 - **A4 – Project not in `SUBMITTED`** (at step 4).
   1. The system refuses the request (`PROJECT_INVALID_STATE`) and shows the message.
