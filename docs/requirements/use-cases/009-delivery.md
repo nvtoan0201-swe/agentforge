@@ -69,7 +69,7 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
 *Figure 009-01-2: The widget code is copied to the clipboard (basic flow, steps 3 and 4).*
 
 ![Step 5 - Widget on the website](prototypes/009/uc-009-06-02-widget-chat.png)
-*Figure 009-01-3: The chat button and window on the client's website after pasting the code (basic flow, step 5).*
+*Figure 009-01-3: The chat button and window on the client's website after pasting the code; screenshot of the running app (basic flow, step 5).*
 
 ![A1 - Share the link](prototypes/009/uc-009-01-a1-link-copied.png)
 *Figure 009-01-4: The public link is copied (alternative flow A1).*
@@ -253,7 +253,7 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
 *Figure 009-04-1: The widget code and link use the new key; the old ones stopped working (basic flow, steps 1 to 3).*
 
 ![Step 3 - Old link](prototypes/009/uc-009-06-a1-agent-not-found.png)
-*Figure 009-04-2: A customer using the old link sees that the assistant was not found (basic flow, step 3).*
+*Figure 009-04-2: A customer using the old link sees that the assistant was not found; screenshot of the running app (basic flow, step 3).*
 
 ## UC-009-05 View visitor conversations and usage
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -429,40 +429,46 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
 
 **Prototype:**
 
-Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design boards. States the boards do not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles. The usage figures show today's and total counters, as in the `Deployment` schema.
+Figures 009-06-1 to 009-06-7, 009-06-9 and 009-06-12 are screenshots of the running app, taken on 27/11/2026 on a local installation with the seed data. They were taken with the development AI model, which answers every question with the first document passage it receives and applies a handoff rule only when the question contains a `[handoff:<key>]` marker; this is why that marker is visible in Figure 009-06-12. Figures 009-06-8, 009-06-10, 009-06-11 and 009-06-13 are from the approved `PublicChat` design board; the states it does not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
+
+![Step 2 - Public link](prototypes/009/uc-009-06-02-public-link.png)
+*Figure 009-06-1: The public link opens a full-page chat with the agent's name, description and welcome message (basic flow, steps 1 to 3).*
 
 ![Steps 1 to 3 - Widget chat](prototypes/009/uc-009-06-02-widget-chat.png)
-*Figure 009-06-1: The widget on the client's website with the agent's name and welcome message (basic flow, steps 1 to 3).*
+*Figure 009-06-2: The widget opened on the client's website; inside the widget the header is hidden and the chat starts with the welcome message (basic flow, steps 1 to 3).*
 
 ![Step 9 - Answer with source](prototypes/009/uc-009-06-09-answer-with-source.png)
-*Figure 009-06-2: The answer with a Source note for the passage used (basic flow, step 9).*
+*Figure 009-06-3: The answer with a Source note for the document used (basic flow, step 9).*
 
 ![A1 - Unknown or replaced key](prototypes/009/uc-009-06-a1-agent-not-found.png)
-*Figure 009-06-3: This assistant was not found (alternative flow A1).*
+*Figure 009-06-4: Assistant not found (alternative flow A1).*
 
 ![A2 - Agent unavailable](prototypes/009/uc-009-06-a2-temporarily-unavailable.png)
-*Figure 009-06-4: The neutral message This assistant is temporarily unavailable; the reason is shown only to the client (alternative flow A2; also A9 to A11 and A17).*
+*Figure 009-06-5: The neutral message This assistant is temporarily unavailable and a disabled input; the reason is shown only to the client (alternative flow A2; also A9 to A11 and A17).*
 
 ![A3 - Website not allowed](prototypes/009/uc-009-06-a3-website-not-allowed.png)
-*Figure 009-06-5: On a website that is not allowed, the chat does not open (alternative flow A3).*
+*Figure 009-06-6: Inside the widget on a website that is not allowed, the first question is refused and the input is disabled (alternative flow A3).*
+
+![A4 - Returning customer](prototypes/009/uc-009-06-a4-returning-customer.png)
+*Figure 009-06-7: After a page reload, the earlier messages of the conversation are shown again (alternative flow A4).*
 
 ![A6 - Too many requests](prototypes/009/uc-009-06-a6-rate-limited.png)
-*Figure 009-06-6: Too many requests. Please try again later (alternative flow A6).*
+*Figure 009-06-8: Too many requests. Please try again later (alternative flow A6).*
 
 ![A7 - 50-message limit](prototypes/009/uc-009-06-a7-conversation-limit.png)
-*Figure 009-06-7: The conversation reached 50 messages and the customer can start a new one (alternative flow A7).*
+*Figure 009-06-9: The conversation reached 50 messages; the question stays in the input and the customer can start a new conversation (alternative flow A7).*
 
 ![A8 - Paused during the conversation](prototypes/009/uc-009-06-a8-paused-during-chat.png)
-*Figure 009-06-8: The client paused the agent; the next question gets the neutral message (alternative flow A8).*
+*Figure 009-06-10: The client paused the agent; the next question gets the neutral message (alternative flow A8).*
 
 ![A13 - Action call fails](prototypes/009/uc-009-06-a13-action-unavailable.png)
-*Figure 009-06-9: The order-status action is unavailable, so the agent answers without it (alternative flow A13).*
+*Figure 009-06-11: The order-status action is unavailable, so the agent answers without it (alternative flow A13).*
 
 ![A15 - Handoff](prototypes/009/uc-009-06-a15-handoff.png)
-*Figure 009-06-10: The handoff message replaces the answer (alternative flow A15).*
+*Figure 009-06-12: The handoff message replaces the answer, with the note Handed off to a person (alternative flow A15).*
 
 ![A16 - AI provider error](prototypes/009/uc-009-06-a16-ai-error.png)
-*Figure 009-06-11: The AI service is not available; nothing is charged (alternative flow A16).*
+*Figure 009-06-13: The AI service is not available; nothing is charged (alternative flow A16).*
 
 ## UC-009-07 Download agent package
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
