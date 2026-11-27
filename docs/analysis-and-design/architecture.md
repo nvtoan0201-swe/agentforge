@@ -265,8 +265,8 @@ The package lets a client run the approved agent without any connection to Agent
 |---|---|
 | `agent.json` | The approved version's `AgentConfig` ([data-model.md](data-model.md), Section 5) |
 | `knowledge/` | The original documents of the version, plus `index.json` with every chunk, its document name and its embedding vector, and the embedding model name |
-| `run_agent.py` | One self-contained file assembled from `shared/ai/agent_core.py`, the outbound rules of `shared/net.py` and the command-line wrapper in `modules/delivery/package/runner_cli.py` |
-| `requirements.txt` | The runner packages listed in Section 4.4, with the versions from `uv.lock` |
+| `run_agent.py` | One self-contained file assembled from `shared/ai/protocol.py`, `shared/ai/json_output.py`, `shared/ai/agent_core.py`, the outbound rules of `shared/net.py` and the command-line wrapper in `modules/delivery/package/runner_cli.py` |
+| `requirements.txt` | The runner packages listed in Section 4.4, pinned at versions that install on Python 3.10 or newer, which therefore differ from `uv.lock` (research R14 of `specs/009-delivery-reviews`) |
 | `.env.example` | `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`: names only, for any OpenAI-compatible provider |
 | `README.md` | Setup and usage in plain English |
 

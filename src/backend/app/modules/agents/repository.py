@@ -185,6 +185,19 @@ def replace_chunks(db: Session, document_id: UUID, chunks: list[DocumentChunk]) 
     db.flush()
 
 
+def list_ready_chunks(db: Session, document_ids: Sequence[UUID]) -> list[tuple[DocumentChunk, str]]:
+    """Every chunk of the given READY documents with its file name, by document and index."""
+    if not document_ids:
+        return []
+    statement = (
+        select(DocumentChunk, Document.file_name)
+        .join(Document, Document.id == DocumentChunk.document_id)
+        .where(DocumentChunk.document_id.in_(document_ids), Document.status == "READY")
+        .order_by(DocumentChunk.document_id, DocumentChunk.chunk_index)
+    )
+    return [(chunk, file_name) for chunk, file_name in db.execute(statement)]
+
+
 def search_chunks(
     db: Session, document_ids: Sequence[UUID], embedding: list[float], top_k: int
 ) -> list[tuple[DocumentChunk, str]]:

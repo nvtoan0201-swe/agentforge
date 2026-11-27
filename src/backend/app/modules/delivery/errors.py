@@ -14,6 +14,10 @@ CONVERSATION_NOT_FOUND = "CONVERSATION_NOT_FOUND"
 CONVERSATION_MESSAGE_LIMIT = "CONVERSATION_MESSAGE_LIMIT"
 
 
+def package_not_available() -> AppError:
+    return AppError(PACKAGE_NOT_AVAILABLE, status=409, message="The project is not approved yet.")
+
+
 # Errors of the public hosted chat (AF-79). Visitors see only these neutral messages; the exact
 # reason for an unavailable agent is recorded as `last_issue` for the client.
 
