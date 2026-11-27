@@ -96,6 +96,12 @@ def get_version_by_id(db: Session, version_id: UUID) -> AgentVersion | None:
     return db.get(AgentVersion, version_id)
 
 
+def get_versions_by_ids(db: Session, version_ids: list[UUID]) -> list[AgentVersion]:
+    if not version_ids:
+        return []
+    return list(db.scalars(select(AgentVersion).where(AgentVersion.id.in_(version_ids))))
+
+
 def get_agent_by_id(db: Session, agent_id: UUID) -> Agent | None:
     return db.get(Agent, agent_id)
 
