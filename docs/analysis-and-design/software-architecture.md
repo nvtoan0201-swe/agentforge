@@ -338,7 +338,7 @@ flowchart TB
 ## 6. Deployment
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
 
-The browser runs the SPA. CloudFront receives its HTTPS requests and forwards them to a single EC2 origin in Sydney (`ap-southeast-2`). On that host, nginx serves the frontend build and forwards API requests to FastAPI. Each container of Section 3 is placed on the node that runs it: the SPA and `widget.js` in the browser, the API application and file storage on the EC2 host, and the database in a Docker container on the same host.
+The browser runs the SPA. CloudFront receives its HTTPS requests and forwards them to a single EC2 origin in Sydney (`ap-southeast-2`). On that host, nginx serves the frontend build and forwards API requests to FastAPI. Each container of Section 3 is placed on the node that runs it: the SPA and `widget.js` in the browser, the API application and file storage on the EC2 host, and the database in a Docker container on the same host. The running deployment was installed from `main` (`893c7c5`) on 28 November 2026 and uses `AI_MODE=fake`, so production makes no calls to an external model.
 
 ```mermaid
 flowchart TB
@@ -374,7 +374,7 @@ flowchart TB
     widget -->|"Open public chat iframe · HTTPS"| browser
     browser -->|"Fetch page and assets, call API · HTTPS 443"| edge
     edge -->|"Forward origin requests · HTTP 80"| nginx
-    nginx -->|"Proxy /api · HTTP on loopback"| api
+    nginx -->|"Proxy /api · HTTP 127.0.0.1:8000"| api
     api -->|"Read and write records and vectors · TCP 5432"| db
     api -->|"Read and write uploads · local file I/O"| disk
     api -.->|"When using an external model · HTTPS 443"| ai
@@ -393,7 +393,7 @@ flowchart TB
 |---|---|---|
 | User device · browser | Runs the SPA and public chat. On client websites, `widget.js` opens the public chat page in an iframe. | Fetches frontend assets and sends API requests to CloudFront over HTTPS 443. |
 | CDN · Amazon CloudFront | Provides the public HTTPS endpoint for both assets and API traffic. | Forwards to nginx on HTTP 80. The EC2 security group restricts origin ingress to CloudFront. |
-| Application host · EC2 t4g.small, arm64, Amazon Linux 2023, 20 GB gp3 | nginx serves the frontend build. systemd supervises uvicorn. The API stores uploaded files under `STORAGE_DIR` on local disk. | nginx proxies `/api` to Uvicorn over loopback HTTP. Local file I/O uses no network port. |
+| Application host · EC2 t4g.small, arm64, Amazon Linux 2023, 20 GB gp3 | nginx serves the frontend build. systemd supervises uvicorn. The API stores uploaded files under `STORAGE_DIR` on local disk. | nginx proxies `/api` to Uvicorn on `127.0.0.1:8000` over loopback HTTP. Local file I/O uses no network port. |
 | Database · Docker on the same EC2 host | Runs the `pgvector/pgvector:pg16` image for relational data and vector search. | The API connects using PostgreSQL over TCP 5432. The production database port is bound to loopback. |
 | Release storage · Amazon S3 | Stores versioned release packages and installation scripts. | The EC2 host downloads artifacts over HTTPS 443 using its IAM role. |
 | Administration · AWS Systems Manager | Runs installation and administration commands on EC2 through the SSM agent. | The host establishes an outbound management channel over HTTPS 443. SSH ingress is closed. |
