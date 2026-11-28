@@ -8,7 +8,7 @@
 
 **Group:** 10
 
-**Date:** 26/11/2026
+**Date:** 27/11/2026
 
 **Time:** 21:00-21:45
 
@@ -22,7 +22,7 @@
 
 **Note taker:** Bế Trọng Cường
 
-**Basis:** Attendance and meeting times were confirmed. Scrum 2 and Sprint Review shared the 26/11 session. The progress summary uses Sprint Planning, the Jira screenshot and Git history. The retrospective sections use the confirmed meeting outcome.
+**Basis:** Attendance and meeting times were confirmed. Scrum 2 and Sprint Review shared the 27/11 session. The progress summary uses Sprint Planning, the Jira screenshot and Git history. The retrospective sections use the confirmed meeting outcome.
 
 ## Attendees
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
@@ -38,12 +38,12 @@
 ## What Went Well
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-Most of the assigned work met the sprint requirements. The Jira board at the review shows AF-75 to AF-82 Done. Git also records the AF-74 Spec Kit 008 merge in PR #96 on 25/11 and the AF-89 planning merge in PR #93 on 24/11. The available record does not identify which completed results were demonstrated during the meeting.
+Most of the assigned work met the sprint requirements. The sprint progress screenshot shows AF-75 to AF-82 Done. Git also records the AF-74 Spec Kit 008 merge in PR #96 on 25/11 and the AF-89 planning merge in PR #93 on 24/11. For AF-80, the implementation commit [5796234](https://github.com/nvtoan0201-swe/agentforge/commit/5796234) was recorded at 00:35 on 27 November and [PR #101](https://github.com/nvtoan0201-swe/agentforge/pull/101) merged at 09:41 that morning (UTC+7). The meeting record does not identify which results the team demonstrated.
 
 ## What Went Wrong
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-At the review, the Jira board still listed AF-83 to AF-89 as In Review and AF-90 and AF-91 as To Do.
+The supplied screenshot lists AF-83 to AF-89 as In Review and AF-90 and AF-91 as To Do. The planned code freeze was noon on 26 November. The AF-80 merge on 27 November and the [AF-78 delivery management merge](https://github.com/nvtoan0201-swe/agentforge/pull/107) on 28 November took place after that target.
 
 ## What Problems and What Caused Them
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
@@ -60,9 +60,9 @@ No changes were agreed for the next sprint.
 
 No additional lessons were identified during the review.
 
-## Jira Board Screenshot at Sprint End
+## Sprint 4 Jira Progress
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-![Jira backlog at Sprint Review](images/2026-11-26-sprint-review-jira-board.png)
+![Sprint 4 Jira backlog](images/2026-11-26-sprint-review-jira-board.png)
 
-*Figure 1: Jira backlog at the 26/11 Sprint Review, showing task assignees and progress.*
+*Figure 1: Sprint 4 task assignments and progress in Jira. AF-80 is marked Done.*

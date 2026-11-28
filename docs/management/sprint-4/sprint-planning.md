@@ -27,7 +27,7 @@
 ## Sprint Goal
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-Complete the PA4 deliverables: the Spec Kit implementation of Test Chat & Approval (008) and Delivery & Reviews (009) with the generated tests and a narrated video demo, the software architecture document (tech stack, C4 Levels 1 to 3 and the deployment diagram), `Changes.md` with the revised use-case specifications, the AI Usage Report and the Weekly Report. The sprint runs from 24/11 to 26/11/2026.
+Complete the PA4 deliverables: the Spec Kit implementation of Test Chat & Approval (008) and Delivery & Reviews (009) with the generated tests and a narrated video demo, the software architecture document (tech stack, C4 Levels 1 to 3 and the deployment diagram), `Changes.md` with the revised use-case specifications, the AI Usage Report and the Weekly Report. The team scheduled PA4 work for 24–26 November 2026 in its [onboarding index](../../onboarding/README.md). This three-day schedule is shorter than the two to three weeks specified in the [weekly reporting guide](../../requirements/weekly-reports.pdf). The team held Scrum 1 on 25 November and the joint Scrum 2 and Sprint Review on 27 November.
 
 ## Decisions
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
@@ -88,21 +88,21 @@ All 18 tasks are on the Jira board in the sprint "Sprint 4 (PA4)".
 |---|---|---|
 | 24/11/2026 | Sprint 4 Planning | 21:00-21:45 |
 | 25/11/2026 | Scrum meeting 1 | 21:00-21:45 |
-| 26/11/2026 | Scrum meeting 2 and Sprint 4 Review (joint session) | 21:00-21:45 |
+| 27/11/2026 | Scrum meeting 2 and Sprint 4 Review (joint session) | 21:00-21:45 |
 
 ## Actions
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-- M1 and M4 merge the 008 and 009 Spec Kit artifacts (AF-74, AF-75) on 24/11 so that implementation starts on the morning of 25/11.
-- M5 merges the skeleton of `software-architecture.md` on 24/11 so that M2 can write the Level 2, Level 3 and deployment sections.
-- M2 merges the 009 migration and models first (AF-78) because AF-79 and AF-81 build on them.
-- All code is merged before the code freeze at 12:00 on 26/11; the diagrams are then checked against the merged code.
+- M1 and M4 planned to have the 008 and 009 Spec Kit artifacts (AF-74 and AF-75) ready for review on 24 November so implementation could start the following morning.
+- M5 planned to submit the initial `software-architecture.md` for review on 24 November so M2 could draft the Level 2, Level 3 and deployment sections.
+- M2 planned to submit the 009 migration and models (AF-78) first because AF-79 and AF-81 depended on them.
+- The team planned to merge all code before the code freeze at 12:00 on 26/11 and then check the diagrams against the merged code.
 - Capture a Jira board screenshot at the planning meeting, at each scrum and at the review, and store it in `docs/management/sprint-4/images/`.
 
 ## Summary of the Meeting
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-The planning record assigns 18 Jira tasks (AF-74 to AF-91) across five members. It prioritizes the two Spec Kit artifacts before implementation, followed by a 26/11 code freeze and final documentation. The supplied Jira image shows AF-74 and AF-75 In Review while the other Sprint 4 tasks remain To Do. The record does not document any additional decision from the spoken discussion.
+The planning record assigns 18 Jira tasks (AF-74 to AF-91) across five members. It prioritizes the two Spec Kit artifacts before implementation, followed by a 26/11 code freeze and final documentation.
 
 ## Jira Board Screenshot
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
