@@ -101,13 +101,13 @@ Each decision below was checked against the design documents and the code merged
 
 ## R11. Delivery board and the API
 
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 - **Decision**: follow `ui-design/README.md` Section 7 ("Board content without an API yet"). Board content that `openapi.yaml` does not return is **not** shown and is not replaced by other values:
   - the weekly figures of the three stat cards ("Answers this week", "Handed to Lan", "Cost this week") and the fox tip "Your agent answered 312 questions this week!";
   - the first-question text of each conversation row (`VisitorConversation` has no such field).
 - Supported data stays where the board shows it: the status badge, the website fact, Pause agent, Download package, the widget code and the link with Copy, the conversation list (time and handoff badge), and the review block.
-- Data the API returns but the board does not place (today's answers and daily limit, total answers, total charged, price per answer, `lastIssue`, the settings form, rotate key, resume, the messages of one conversation) needs a layout decision. **Open item for M1 and M3, to be agreed before T022 and T023 start**: this plan proposes to show them with board classes in the place of the related board part (usage values in the stat-card row, settings and rotate key in the "Put it on your website" card, the issue message under the header, Resume in place of Pause). No layout change is built until it is agreed and recorded in `ui-design/README.md`.
+- M1 and M3 approved the placements for usage, settings, key rotation, Resume, delivery issues and visitor transcripts in [PR #107](https://github.com/nvtoan0201-swe/agentforge/pull/107). See the [Delivery layout](../../../docs/analysis-and-design/ui-design/README.md#delivery-layout-af-78-r11) for the agreed positions.
 - **Rationale**: the README forbids faking board content and asks to add real data "in the position the board shows"; it does not let a feature plan rearrange a board on its own. M1 asked in the review to coordinate any layout change before implementation.
 - **Alternatives considered**: relabel the weekly cards as daily and total counters without agreement (first version of this plan; rejected in review); add weekly counters to the API (a contract change outside this feature).
 

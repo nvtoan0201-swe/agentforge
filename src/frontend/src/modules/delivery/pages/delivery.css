@@ -1,0 +1,96 @@
+/* Delivery screen styles, from the "Delivery" design board. Scoped under .af .pg-delivery (set on the page). */
+
+@layer components {
+  .af .pg-delivery .codex code {
+    display: block;
+    padding-right: 68px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .af .pg-delivery .inpx a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .af .pg-delivery .revx {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 22px;
+    border-radius: 18px;
+    background:
+      radial-gradient(400px 160px at 0% 50%, rgba(20, 184, 166, 0.14), transparent 70%), #fff;
+    border: 1px solid #ece9e4;
+  }
+}
+
+@layer components {
+  .af .pg-delivery .conversation-time {
+    align-self: flex-start;
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .af .pg-delivery .conversation-time:hover,
+  .af .pg-delivery .conversation-time:focus-visible {
+    text-decoration: underline;
+  }
+  .af .pg-delivery .handoff-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .af .pg-delivery .handoff-filter input {
+    width: 15px;
+    height: 15px;
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    border: 1px solid #a8a29e;
+    border-radius: 4px;
+    background: white;
+  }
+  .af .pg-delivery .handoff-filter input:checked {
+    background: #0f766e;
+    border-color: #0f766e;
+  }
+  .af .pg-delivery .handoff-filter input:checked::after {
+    content: "";
+    width: 5px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+  @media (forced-colors: active) {
+    .af .pg-delivery .handoff-filter input {
+      appearance: auto;
+    }
+  }
+  .af .pg-delivery .deployment-settings {
+    margin-top: 16px;
+    border-top: 1px solid #ece9e4;
+  }
+  .af .pg-delivery .deployment-settings summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .af .pg-delivery .deployment-settings summary::-webkit-details-marker {
+    display: none;
+  }
+  .af .pg-delivery .deployment-settings[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .af .pg-delivery .deployment-settings form {
+    margin-bottom: 12px;
+  }
+}
