@@ -96,7 +96,7 @@ class ChatResult:
     completion_tokens: int | None = None    # new
 
 # shared/net.py (research R1, R4); copied unchanged into the exported run_agent.py
-class ActionCallFailed(Exception): ...     # any refused or failed call; reported to the model as unavailable
+class ActionCallError(Exception): ...     # any refused or failed call; reported to the model as unavailable
 def require_public_action_url(url: str) -> list[IPv4Address | IPv6Address]
     # https only, a host name, no user info; every resolved address must be global;
     # NO development override (NET_ALLOW_PRIVATE_HOSTS never applies to actions)

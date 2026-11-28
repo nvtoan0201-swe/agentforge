@@ -91,13 +91,6 @@ def test_runtime_answers_with_citations_and_mock_actions(db: Session) -> None:
     )
 
 
-def test_live_mode_is_left_to_feature_009(db: Session) -> None:
-    version = _version(db, uuid4(), config())
-
-    with pytest.raises(NotImplementedError):
-        AgentRuntime(FakeChatModel()).answer(db, version.id, [], "Hi", "LIVE")
-
-
 def test_protocol_errors_become_ai_provider_error(db: Session) -> None:
     class SilentModel(FakeChatModel):
         def complete(self, messages: Any, response_format: Any = "text") -> Any:

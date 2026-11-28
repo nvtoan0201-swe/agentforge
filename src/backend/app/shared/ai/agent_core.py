@@ -17,10 +17,17 @@ starting with `protocol.ACTION_RESULT_PREFIX`, which the fake model relies on.
 
 import json
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
-from app.shared.ai.protocol import ACTION_RESULT_PREFIX, ChatMessage, ChatModel, task_header
+from app.shared.ai.protocol import (
+    ACTION_RESULT_PREFIX,
+    ChatMessage,
+    ChatModel,
+    ChatResult,
+    ResponseFormat,
+    task_header,
+)
 
 MAX_ACTIONS = 2
 TOP_K_CHUNKS = 8
@@ -99,6 +106,34 @@ class AgentReply:
     used_chunks: list[str] = field(default_factory=list)
     actions: list[ActionOutcome] = field(default_factory=list)
     handoff_key: str | None = None
+    # Sums over every model call of the answer; None when any call reported no usage.
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+
+
+class _UsageCounter:
+    """Wraps the model of one answer and adds up the token counts of all its calls."""
+
+    def __init__(self, model: ChatModel) -> None:
+        self._model = model
+        self.prompt_tokens: int | None = 0
+        self.completion_tokens: int | None = 0
+
+    def complete(
+        self, messages: list[ChatMessage], response_format: ResponseFormat = "text"
+    ) -> ChatResult:
+        result = self._model.complete(messages, response_format)
+        if (
+            self.prompt_tokens is None
+            or self.completion_tokens is None
+            or result.prompt_tokens is None
+            or result.completion_tokens is None
+        ):
+            self.prompt_tokens = self.completion_tokens = None
+        else:
+            self.prompt_tokens += result.prompt_tokens
+            self.completion_tokens += result.completion_tokens
+        return result
 
 
 # (question, skill_key) -> retrieved chunks, closest first
@@ -223,8 +258,10 @@ def answer_question(
     search: SearchKnowledge,
     execute_action: ExecuteAction,
 ) -> AgentReply:
-    """Steps 1-5 for one question; at most 4 model calls."""
-    skill_key = route_skill(model, config, question)
+    """Steps 1-5 for one question; at most 4 model calls. The reply carries the token counts
+    summed over all of them."""
+    counter = _UsageCounter(model)
+    skill_key = route_skill(counter, config, question)
     chunks = search(question, skill_key)[:TOP_K_CHUNKS]
     actions = {action["key"]: action for action in offered_actions(config, skill_key)}
     outcomes: list[ActionOutcome] = []
@@ -233,12 +270,17 @@ def answer_question(
         messages = build_answer_messages(
             config, skill_key, chunks, history, question, outcomes, offer
         )
-        data = model.complete(messages, response_format="json").data
+        data = counter.complete(messages, response_format="json").data
         if not isinstance(data, dict):
             raise AgentProtocolError("the model did not return a JSON object")
         step = parse_answer_step(data, set(actions) if offer else set())
         if isinstance(step, FinalAnswer):
-            return _final_reply(config, skill_key, step, chunks, outcomes)
+            reply = _final_reply(config, skill_key, step, chunks, outcomes)
+            return replace(
+                reply,
+                prompt_tokens=counter.prompt_tokens,
+                completion_tokens=counter.completion_tokens,
+            )
         outcomes.append(_run_action(step, actions, execute_action))
 
 

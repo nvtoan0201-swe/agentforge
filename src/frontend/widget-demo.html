@@ -1,0 +1,39 @@
+<!doctype html>
+<!--
+  Local page for trying the website widget (dev-setup.md, Section 7). Open
+  http://localhost:5173/widget-demo.html while `npm run dev` and the backend are running.
+  It stands for a client's website. The key belongs to the seeded approved project. In production
+  the client pastes the snippet from the Delivery page, which loads the built `/widget.js`; the
+  development server has no built file, so this page loads the widget source instead.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunrise Bakery</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Georgia, serif;
+        color: #3b2a1a;
+        background: #fdf6ec;
+      }
+      main {
+        max-width: 640px;
+        margin: 80px auto;
+        padding: 0 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Sunrise Bakery</h1>
+      <p>Fresh bread and custom cakes every day. Questions? Use the chat button in the corner.</p>
+    </main>
+    <script
+      type="module"
+      src="/src/widget/widget.ts"
+      data-agent="agt__gPFH_qRWd2Je8p7xXL9iA"
+    ></script>
+  </body>
+</html>

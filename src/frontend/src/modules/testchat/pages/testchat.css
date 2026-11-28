@@ -13,6 +13,29 @@
 }
 
 @layer components {
+  /* Keep the tip and the decisions on the title row, as on the board, when the project title in
+     the breadcrumb is long: the title column shrinks and the project link is cut with an ellipsis. */
+  .af .pg-testchat .pgh > :first-child {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  .af .pg-testchat .pgh .crumb2 {
+    min-width: 0;
+  }
+
+  .af .pg-testchat .pgh .crumb2 > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .af .pg-testchat .pgh .crumb2 a:last-of-type {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .af .pg-testchat .tcw {
     display: flex;
     flex-direction: column;
