@@ -312,9 +312,7 @@ flowchart TB
 ## 6. Deployment
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-The browser runs the SPA. CloudFront receives its HTTPS requests and forwards them to a single EC2 origin in Sydney (`ap-southeast-2`). On that host, nginx serves the frontend build and forwards API requests to FastAPI. The application paths shown below follow source revision `7314c62`.
-
-TODO: Confirm the revision running in production, the Uvicorn loopback port and production `AI_MODE`.
+The browser runs the SPA. CloudFront receives its HTTPS requests and forwards them to a single EC2 origin in Sydney (`ap-southeast-2`). On that host, nginx serves the frontend build and forwards API requests to FastAPI. Each container of Section 3 is placed on the node that runs it: the SPA and `widget.js` in the browser, the API application and file storage on the EC2 host, and the database in a Docker container on the same host.
 
 ```mermaid
 flowchart TB
