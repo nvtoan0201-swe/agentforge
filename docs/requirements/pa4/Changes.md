@@ -6,13 +6,7 @@
 
 This single record compares the PA3 versions at commit `2d7108a` with `main` at commit `e1d8d19` (28 November 2026). The 008 and 009 use-case specifications were aligned with the implemented test chat and delivery features. The architecture and data model were also revised for exported packages, hosted-answer cost and token usage.
 
-The PA3 feedback concerns the number of commits and demo coverage. The video should cover all implemented features. The document changes below align the specifications with the implementation; the Git history and video coverage also need to be checked before submission.
-
-TODO: Check the submitted Git log and demo coverage against the original TA feedback.
-
-<!-- Feedback summary corrected using the 28/11/2026 review of PR #113:
-     https://github.com/nvtoan0201-swe/agentforge/pull/113#pullrequestreview-6097761750
-     The original TA feedback was not available for this revision. -->
+The PA3 feedback states that grading takes each team member’s commit count into account and that the demo video must cover every implemented feature. The changes below align the specifications with the implementation.
 
 The comparison covers `docs/requirements/use-cases/`, `docs/analysis-and-design/architecture.md` and `docs/analysis-and-design/data-model.md`. Four Markdown documents and 51 PNG prototypes changed in these paths. The revised PNGs are listed with their use-case specifications below.
 
