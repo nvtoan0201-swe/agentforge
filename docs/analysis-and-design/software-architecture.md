@@ -59,24 +59,23 @@ flowchart TB
 
     platformAI["<b>Platform AI provider</b><br/>[External System: OpenCode Go / DeepSeek]<br/>Platform-funded chat completions"]
     builderAI["<b>Builder's AI provider</b><br/>[External System: OpenAI-compatible API]<br/>Builder-funded draft previews"]
-    business["<b>Business APIs</b><br/>[External System]<br/>Builder-configured LIVE actions; planned"]
-    website["<b>Client's website</b><br/>[External System]<br/>Embeds AgentForge widget; planned"]
-    runner["<b>Self-hosted agent</b><br/>[External System: client machine]<br/>Optional exported ZIP runner; planned"]
-    clientAI["<b>Client's AI provider</b><br/>[External System: OpenAI-compatible API]<br/>Client-funded self-hosted answers; planned"]
+    business["<b>Business APIs</b><br/>[External System]<br/>Builder-configured LIVE actions"]
+    website["<b>Client's website</b><br/>[External System]<br/>Embeds the AgentForge widget"]
+    runner["<b>Self-hosted agent</b><br/>[External System: client machine]<br/>Optional runner from the exported ZIP"]
+    clientAI["<b>Client's AI provider</b><br/>[External System: OpenAI-compatible API]<br/>Client-funded self-hosted answers"]
 
-    client -->|"Creates requests, manages projects and wallet<br/>[HTTPS / JSON]"| af
+    client -->|"Creates requests, pays into escrow, test-chats and approves,<br/>manages the hosted agent and downloads its package<br/>[HTTPS / JSON]"| af
     builder -->|"Sends proposals, configures agents and previews drafts<br/>[HTTPS / JSON]"| af
     admin -->|"Manages accounts, builders and reports<br/>[HTTPS / JSON]"| af
-    af -->|"Generates briefs; later test and hosted answers<br/>[HTTPS / chat completions JSON]"| platformAI
+    af -->|"Generates briefs, test chat and hosted answers<br/>[HTTPS / chat completions JSON]"| platformAI
     af -->|"Previews drafts with the builder's saved key<br/>[HTTPS / chat completions JSON]"| builderAI
-    visitor -.->|"Planned: chats through a public link<br/>[HTTPS / JSON]"| af
-    visitor -.->|"Planned: opens embedded chat<br/>[HTTPS / browser]"| website
-    website -.->|"Planned: browser loads widget.js and chat iframe<br/>[HTTPS / JavaScript and HTML]"| af
-    af -.->|"Planned: executes LIVE actions<br/>[HTTPS / configured request]"| business
-    af -.->|"Planned: delivers ZIP to client's environment<br/>[HTTPS / ZIP download]"| runner
-    client -.->|"Planned: installs and runs optional package<br/>[Local filesystem / Python CLI]"| runner
-    runner -.->|"Planned: generates answers with client's own key<br/>[HTTPS / chat completions JSON]"| clientAI
-    runner -.->|"Planned: executes configured actions<br/>[HTTPS / configured request]"| business
+    visitor -->|"Chats through the public link<br/>[HTTPS / JSON]"| af
+    visitor -->|"Opens the embedded chat<br/>[HTTPS / browser]"| website
+    website -->|"Browser loads widget.js and the chat iframe<br/>[HTTPS / JavaScript and HTML]"| af
+    af -->|"Executes LIVE actions<br/>[HTTPS / configured request]"| business
+    client -->|"Installs and runs the optional package<br/>[Local filesystem / Python CLI]"| runner
+    runner -->|"Generates answers with the client's own key<br/>[HTTPS / chat completions JSON]"| clientAI
+    runner -->|"Executes configured actions<br/>[HTTPS / configured request]"| business
 
     classDef person fill:#e7f0ff,stroke:#315b8a,color:#142c47
     classDef system fill:#dcefe5,stroke:#27704a,color:#123b25,stroke-width:2px
@@ -88,7 +87,7 @@ flowchart TB
     style runner stroke-dasharray: 6 4
 ```
 
-*Figure 1: AgentForge system context, its users and external dependencies. Solid arrows show implemented relationships at the source baseline. Dashed arrows show planned PA4 relationships; the dashed self-hosted box also marks an optional execution environment outside AgentForge.*
+*Figure 1: AgentForge system context, its users and external dependencies. Every arrow is implemented in the current source. The dashed self-hosted box marks an optional environment that runs outside AgentForge, on the client's machine.*
 
 AgentForge is shown as one software system. Its React application, backend, database, local embeddings and file storage stay inside that boundary and are expanded in Level 2. Registered clients, builders and administrators use its web interface. The implemented AI gateway separates platform credentials for brief generation from builder credentials for draft preview. Planned delivery flows allow anonymous visitors to chat through a public link or a widget on the client's website. An optional downloaded runner executes outside the platform and uses the client's own provider key. Neither a real payment gateway nor an email service is an external dependency in this architecture; payments use the internal simulated wallet.
 
