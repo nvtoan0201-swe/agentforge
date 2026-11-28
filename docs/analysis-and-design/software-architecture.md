@@ -113,18 +113,18 @@ Sections 3–5 describe the implementation on `main` after features 008 and 009 
 
 ```mermaid
 flowchart TB
-    users["Client · Builder · Admin<br/>People"]
-    visitor["Visitor<br/>Person"]
-    subgraph platform["AgentForge"]
-        spa["Marketplace SPA<br/>Container · React / TypeScript<br/>Includes public chat at /a/:publicKey"]
-        widget["widget.js<br/>Separate browser script · Vite"]
-        api["API application<br/>Container · FastAPI / Python"]
-        db[("Business data and vectors<br/>PostgreSQL 16 / pgvector")]
-        files[("Uploaded documents<br/>Local filesystem")]
+    users(["<b>Client · Builder · Administrator</b><br/>[Person]<br/>Registered marketplace users"])
+    visitor(["<b>Visitor</b><br/>[Person]<br/>Client's customer; no account"])
+    subgraph platform["AgentForge system boundary"]
+        spa["<b>Marketplace SPA</b><br/>[Container: React, TypeScript]<br/>Marketplace screens and public chat at /a/:publicKey"]
+        widget["<b>widget.js</b><br/>[Container: TypeScript bundle]<br/>Chat launcher for client websites"]
+        api["<b>API application</b><br/>[Container: Python 3.12, FastAPI]<br/>REST API /api/v1 and business modules"]
+        db[("<b>Database</b><br/>[Container: PostgreSQL 16, pgvector]<br/>Business data and document vectors")]
+        files[("<b>File storage</b><br/>[Container: local filesystem]<br/>Uploaded documents")]
     end
-    platformAI["Platform AI provider<br/>OpenCode Go / DeepSeek"]
-    builderAI["Builder's AI provider<br/>OpenAI-compatible endpoint"]
-    business["Business APIs<br/>External system · LIVE actions"]
+    platformAI["<b>Platform AI provider</b><br/>[External System: OpenCode Go / DeepSeek]"]
+    builderAI["<b>Builder's AI provider</b><br/>[External System: OpenAI-compatible API]"]
+    business["<b>Business APIs</b><br/>[External System]<br/>Builder-configured LIVE actions"]
     users -->|Use marketplace screens · browser UI| spa
     visitor -->|"Open public link · HTTPS /a/:publicKey"| spa
     visitor -->|"Open widget on client website · browser UI"| widget
@@ -136,6 +136,13 @@ flowchart TB
     api -->|Generate briefs and answer chats · HTTPS| platformAI
     api -->|Run configured LIVE actions · HTTPS| business
     api -->|Preview a draft · HTTPS| builderAI
+    classDef person fill:#e7f0ff,stroke:#315b8a,color:#142c47
+    classDef container fill:#dcefe5,stroke:#27704a,color:#123b25
+    classDef component fill:#f3f8f5,stroke:#27704a,color:#123b25
+    classDef external fill:#eeeeee,stroke:#777777,color:#222222
+    class users,visitor person
+    class spa,widget,api,db,files container
+    class platformAI,builderAI,business external
 ```
 
 *Figure 2: AgentForge containers and external services for the marketplace, public chat and embedded chat.*
@@ -158,25 +165,25 @@ All eight modules run in the same API process. Figure 3 follows representative d
 
 ```mermaid
 flowchart TB
-    entry["main.py<br/>FastAPI composition root"]
+    entry["<b>main.py</b><br/>[Component: FastAPI]<br/>Composition root"]
     subgraph modules["Business modules · app/modules"]
-        accounts["accounts · identity"]
-        requests["requests · project briefs"]
-        proposals["proposals · project lifecycle"]
-        wallet["wallet · ledger and escrow"]
-        agents["agents · versions and knowledge"]
-        admin["admin · moderation"]
-        testchat["testchat · test sessions and decisions"]
-        delivery["delivery/router.py<br/>DeploymentService, ReviewService<br/>and the approval handler"]
+        accounts["<b>accounts</b><br/>[Component: Python module]<br/>Identity and profiles"]
+        requests["<b>requests</b><br/>[Component: Python module]<br/>Project briefs"]
+        proposals["<b>proposals</b><br/>[Component: Python module]<br/>Proposals and project lifecycle"]
+        wallet["<b>wallet</b><br/>[Component: Python module]<br/>Ledger and escrow"]
+        agents["<b>agents</b><br/>[Component: Python module]<br/>Versions and knowledge"]
+        admin["<b>admin</b><br/>[Component: Python module]<br/>Moderation"]
+        testchat["<b>testchat</b><br/>[Component: Python module]<br/>Test sessions and decisions"]
+        delivery["<b>delivery/router.py</b><br/>[Component: FastAPI router]<br/>DeploymentService, ReviewService, approval handler"]
     end
-    publicRouter["delivery/public_router.py<br/>Public agent and conversation endpoints"]
-    chatService["delivery/chat_service.py<br/>VisitorChatService"]
-    packageRouter["delivery/package_router.py<br/>build_package ZIP download"]
-    runtime["agents/service.py<br/>AgentRuntime"]
-    usage["wallet/service.py<br/>UsageService"]
-    net["shared/net.py<br/>call_action"]
-    business["Business API<br/>External system"]
-    events["shared/events.py · event dispatcher"]
+    publicRouter["<b>delivery/public_router.py</b><br/>[Component: FastAPI router]<br/>Public agent and conversation endpoints"]
+    chatService["<b>VisitorChatService</b><br/>[Component: delivery/chat_service.py]<br/>Hosted answers and charging"]
+    packageRouter["<b>delivery/package_router.py</b><br/>[Component: FastAPI router]<br/>build_package ZIP download"]
+    runtime["<b>AgentRuntime</b><br/>[Component: agents/service.py]<br/>Runs a version in TEST or LIVE mode"]
+    usage["<b>UsageService</b><br/>[Component: wallet/service.py]<br/>Charges hosted answers"]
+    net["<b>call_action</b><br/>[Component: shared/net.py]<br/>Guarded outbound HTTPS"]
+    business["<b>Business API</b><br/>[External System]"]
+    events["<b>Event dispatcher</b><br/>[Component: shared/events.py]<br/>In-process domain events"]
     entry -->|Mounts every router and registers event handlers · Python| modules
     proposals -->|Checks published request · Python| requests
     proposals -->|Holds or releases escrow · Python| wallet
@@ -196,26 +203,32 @@ flowchart TB
     chatService -->|"Charges stored replies via charge_answer · Python"| usage
     runtime -->|"Executes configured action via call_action · Python"| net
     net -->|Calls configured endpoint · HTTPS| business
+    classDef person fill:#e7f0ff,stroke:#315b8a,color:#142c47
+    classDef container fill:#dcefe5,stroke:#27704a,color:#123b25
+    classDef component fill:#f3f8f5,stroke:#27704a,color:#123b25
+    classDef external fill:#eeeeee,stroke:#777777,color:#222222
+    class entry,accounts,requests,proposals,wallet,agents,admin,testchat,delivery,publicRouter,chatService,packageRouter,runtime,usage,net,events component
+    class business external
 ```
 
 *Figure 3: FastAPI module composition and dependencies for project approval, test chat, hosted agent management, reviews, hosted chat, package download and administration.*
 
 ```mermaid
 flowchart TB
-    requests["requests/service.py<br/>Brief generation"]
-    preview["agents/preview_service.py<br/>Builder preview and credentials"]
-    testchat["testchat/service.py<br/>Client test chat"]
-    hosted["delivery/chat_service.py<br/>Hosted visitor chat"]
-    net["shared/net.py<br/>URL validation and LIVE action HTTP client"]
-    business["Business API<br/>External system"]
-    runtime["AgentRuntime<br/>Binds model and callbacks"]
-    core["agent_core.answer_question<br/>Skill, answer, action or handoff"]
-    model["ChatModel<br/>LiveChatModel or FakeChatModel"]
-    provider["Configured provider<br/>Platform or builder"]
-    knowledge["KnowledgeService<br/>Scope search to agent and selected skill"]
-    embed["FastEmbedEmbedder<br/>Local query embedding"]
-    repo["agents/repository.py<br/>Retrieve nearest chunks"]
-    db[("PostgreSQL / pgvector")]
+    requests["<b>requests/service.py</b><br/>[Component: Python]<br/>Brief generation"]
+    preview["<b>agents/preview_service.py</b><br/>[Component: Python]<br/>Builder preview and credentials"]
+    testchat["<b>testchat/service.py</b><br/>[Component: Python]<br/>Client test chat"]
+    hosted["<b>delivery/chat_service.py</b><br/>[Component: Python]<br/>Hosted visitor chat"]
+    net["<b>shared/net.py</b><br/>[Component: httpx]<br/>URL validation and LIVE action HTTP client"]
+    business["<b>Business API</b><br/>[External System]"]
+    runtime["<b>AgentRuntime</b><br/>[Component: Python]<br/>Binds model and callbacks"]
+    core["<b>agent_core.answer_question</b><br/>[Component: Python]<br/>Skill, answer, action or handoff"]
+    model["<b>ChatModel</b><br/>[Component: openai SDK]<br/>LiveChatModel or FakeChatModel"]
+    provider["<b>AI provider</b><br/>[External System]<br/>Platform or builder"]
+    knowledge["<b>KnowledgeService</b><br/>[Component: Python]<br/>Scope search to agent and selected skill"]
+    embed["<b>FastEmbedEmbedder</b><br/>[Component: fastembed]<br/>Local query embedding"]
+    repo["<b>agents/repository.py</b><br/>[Component: SQLAlchemy]<br/>Retrieve nearest chunks"]
+    db[("<b>Database</b><br/>[Container: PostgreSQL 16, pgvector]")]
     preview -->|Validates provider URL · Python| net
     preview -->|Runs draft with builder model · Python| runtime
     testchat -->|Uses submitted version and platform model in TEST mode · Python| runtime
@@ -230,6 +243,13 @@ flowchart TB
     core -->|Requests model completion · Python| model
     requests -->|Requests questions or brief · Python| model
     model -->|Live adapter sends completion · HTTPS| provider
+    classDef person fill:#e7f0ff,stroke:#315b8a,color:#142c47
+    classDef container fill:#dcefe5,stroke:#27704a,color:#123b25
+    classDef component fill:#f3f8f5,stroke:#27704a,color:#123b25
+    classDef external fill:#eeeeee,stroke:#777777,color:#222222
+    class requests,preview,testchat,hosted,net,runtime,core,model,knowledge,embed,repo component
+    class db container
+    class business,provider external
 ```
 
 *Figure 4: Brief generation calls the platform chat gateway directly. Builder preview, client test chat and hosted chat use the shared agent runtime.*
@@ -262,20 +282,20 @@ The SPA composes route lists from the eight feature folders. The test-chat and d
 ```mermaid
 flowchart TB
     subgraph spa["Marketplace SPA · React / TypeScript"]
-        app["app/App.tsx<br/>Providers and router"]
-        router["app/router.tsx<br/>Layouts and module routes"]
-        auth["shared/auth<br/>AuthProvider, RequireRole and session"]
-        pages["modules/*/pages<br/>Feature screens"]
-        publicPage["delivery/pages/PublicChatPage<br/>Bare route"]
-        publicApi["delivery/publicApi.ts<br/>Public chat hooks"]
-        publicClient["shared/api/publicClient.ts<br/>Cookie-free typed HTTP client"]
-        hooks["testchat/api.ts<br/>TanStack Query hooks"]
-        deliveryApi["delivery/api.ts<br/>Deployment, conversation and review hooks, downloadPackage"]
-        ui["shared/ui<br/>Screen components"]
-        client["shared/api/client.ts<br/>Typed HTTP client"]
+        app["<b>app/App.tsx</b><br/>[Component: React]<br/>Providers and router"]
+        router["<b>app/router.tsx</b><br/>[Component: React Router]<br/>Layouts and module routes"]
+        auth["<b>shared/auth</b><br/>[Component: React context]<br/>AuthProvider, RequireRole and session"]
+        pages["<b>modules/*/pages</b><br/>[Component: React]<br/>Feature screens, including DeliveryPage"]
+        publicPage["<b>PublicChatPage</b><br/>[Component: React]<br/>Bare route /a/:publicKey"]
+        publicApi["<b>delivery/publicApi.ts</b><br/>[Component: TanStack Query]<br/>Public chat hooks"]
+        publicClient["<b>shared/api/publicClient.ts</b><br/>[Component: openapi-fetch]<br/>Cookie-free typed HTTP client"]
+        hooks["<b>testchat/api.ts</b><br/>[Component: TanStack Query]<br/>Test chat hooks"]
+        deliveryApi["<b>delivery/api.ts</b><br/>[Component: TanStack Query]<br/>Deployment, conversation and review hooks, downloadPackage"]
+        ui["<b>shared/ui</b><br/>[Component: React]<br/>Screen components"]
+        client["<b>shared/api/client.ts</b><br/>[Component: openapi-fetch]<br/>Typed HTTP client"]
     end
-    backend["FastAPI · /api/v1"]
-    widget["widget/widget.ts<br/>Separate Vite entry · embedded launcher"]
+    backend["<b>API application</b><br/>[Container: FastAPI]<br/>/api/v1"]
+    widget["<b>widget.js</b><br/>[Container: TypeScript bundle]<br/>Built from widget/widget.ts"]
     app -->|Builds route tree · React Router| router
     app -->|Mounts AuthProvider · React| auth
     router -->|Renders module screens via route lists · React| pages
@@ -291,6 +311,12 @@ flowchart TB
     deliveryApi -->|Calls typed endpoints, downloads the ZIP as a blob · TypeScript| client
     client -->|Reads or updates session · TypeScript| auth
     client -->|Sends requests · HTTPS / JSON| backend
+    classDef person fill:#e7f0ff,stroke:#315b8a,color:#142c47
+    classDef container fill:#dcefe5,stroke:#27704a,color:#123b25
+    classDef component fill:#f3f8f5,stroke:#27704a,color:#123b25
+    classDef external fill:#eeeeee,stroke:#777777,color:#222222
+    class app,router,auth,pages,publicPage,publicApi,publicClient,hooks,deliveryApi,ui,client component
+    class backend,widget container
 ```
 
 *Figure 5: Browser-side composition for authenticated test chat and hosted agent management, and for anonymous public chat, including the widget iframe and separate API clients.*
@@ -317,18 +343,18 @@ The browser runs the SPA. CloudFront receives its HTTPS requests and forwards th
 ```mermaid
 flowchart TB
     subgraph device["User device · browser"]
-        browser["<b>Marketplace SPA</b><br/>React app and public chat at /a/:publicKey"]
-        widget["<b>widget.js</b><br/>Runs on the client's website"]
+        browser["<b>Marketplace SPA</b><br/>[Container: React, TypeScript]<br/>App and public chat at /a/:publicKey"]
+        widget["<b>widget.js</b><br/>[Container: TypeScript bundle]<br/>Runs on the client's website"]
     end
     subgraph cdn["Amazon CloudFront · CDN"]
         edge["<b>HTTPS entry point</b><br/>Forwards to the origin"]
     end
     subgraph ec2["Amazon EC2 · t4g.small · Amazon Linux 2023"]
         nginx["<b>nginx</b><br/>Serves dist/ and proxies /api"]
-        api["<b>API application</b><br/>FastAPI on uvicorn, managed by systemd"]
-        disk[("<b>File storage</b><br/>STORAGE_DIR on disk")]
+        api["<b>API application</b><br/>[Container: FastAPI on uvicorn]<br/>Managed by systemd"]
+        disk[("<b>File storage</b><br/>[Container: local filesystem]<br/>STORAGE_DIR on disk")]
         subgraph docker["Docker container on the EC2 host"]
-            db[("<b>Database</b><br/>PostgreSQL 16 and pgvector")]
+            db[("<b>Database</b><br/>[Container: PostgreSQL 16, pgvector]")]
         end
         ops["<b>Host administration</b><br/>SSM agent and release installation"]
     end
@@ -355,7 +381,9 @@ flowchart TB
     api -->|"Execute configured LIVE action · HTTPS"| action
     ops -->|"Download release with instance role · HTTPS 443"| artifacts
     ops -->|"Receive admin commands via outbound channel · HTTPS 443"| commands
-    classDef external fill:#eee,stroke:#555,color:#111
+    classDef container fill:#dcefe5,stroke:#27704a,color:#123b25
+    classDef external fill:#eeeeee,stroke:#777777,color:#222222
+    class browser,widget,api,disk,db container
     class ai,action external
 ```
 
