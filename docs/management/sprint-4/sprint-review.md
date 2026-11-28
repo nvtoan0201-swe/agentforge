@@ -48,17 +48,17 @@ The supplied screenshot lists AF-83 to AF-89 as In Review and AF-90 and AF-91 as
 ## What Problems and What Caused Them
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-No specific problems or causes were identified during the review.
+Two implementation tasks, AF-80 and AF-81, were merged after the code freeze. The sprint lasted only three days, and the plan made AF-79 and AF-81 depend on the AF-78 migration and models. Any delay in the shared foundation therefore moved the dependent tasks closer to the freeze, which left little time for review.
 
 ## What Can Be Done Differently in the Next Sprint
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-No changes were agreed for the next sprint.
+Merge shared foundations such as migrations and models first, and review each pull request as soon as it is ready. Plan a buffer between the code freeze and the submission for diagram checks, the demo video and packaging.
 
 ## Lessons Learned
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-No additional lessons were identified during the review.
+Identifying the dependency order between tasks during Sprint Planning helps the team schedule dependent work and keep the code freeze realistic.
 
 ## Sprint 4 Jira Progress
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
