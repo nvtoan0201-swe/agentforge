@@ -5,33 +5,38 @@
 **Project:** AgentForge
 **Group:** 10
 **Date:** 24/11/2026
+**Time:** 21:00-21:45
 **Sprint:** Sprint 4 (PA4)
 **Meeting type:** Sprint Planning
-**Location / Platform:** TODO:
+**Location / Platform:** Google Meet
 **Facilitator:** Nguyễn Văn Toàn (Team Lead / Scrum Master)
 **Note taker:** Bế Trọng Cường
+**Basis:** The user confirmed that all five members attended and that the meeting used the same time as the prior Planning meeting. The decisions and task assignments are in the existing Planning draft; the user supplied the associated Jira image. No direct record of the spoken discussion was supplied.
 
-<!-- Draft prepared from the Jira sprint "Sprint 4 (PA4)" (AF-74 to AF-91) and docs/onboarding/pa4-common.md.
-     The note taker fills in the TODO items after the meeting and adds the Jira screenshot to images/. -->
+<!-- Prepared from the Sprint 4 task plan and Jira issue list. The user identified
+     the supplied backlog image as the Planning image; its original capture time
+     is not embedded in the PNG. The user requested the prior meeting's hour;
+     the prior Planning record also used Google Meet. The user confirmed
+     attendance; the spoken discussion was not supplied. -->
 
 ## Attendees
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 | Member | Name | Present |
 |---|---|---|
-| M1 | Nguyễn Văn Toàn | TODO: |
-| M2 | Dương Văn Phước | TODO: |
-| M3 | Nguyễn Thế Phát | TODO: |
-| M4 | Nguyễn Minh Quân | TODO: |
-| M5 | Bế Trọng Cường | TODO: |
+| M1 | Nguyễn Văn Toàn | Yes |
+| M2 | Dương Văn Phước | Yes |
+| M3 | Nguyễn Thế Phát | Yes |
+| M4 | Nguyễn Minh Quân | Yes |
+| M5 | Bế Trọng Cường | Yes |
 
 ## Sprint Goal
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 Complete the PA4 deliverables: the Spec Kit implementation of Test Chat & Approval (008) and Delivery & Reviews (009) with the generated tests and a narrated video demo, the software architecture document (tech stack, C4 Levels 1 to 3 and the deployment diagram), `Changes.md` with the revised use-case specifications, the AI Usage Report and the Weekly Report. The sprint runs from 24/11 to 26/11/2026.
 
 ## Decisions
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 | # | Decision | Decided by |
 |---|---|---|
@@ -45,7 +50,7 @@ Complete the PA4 deliverables: the Spec Kit implementation of Test Chat & Approv
 | 8 | **Workflow:** one branch and one pull request per task; M1 merges every PR (M2 reviews M1's tasks); every member sends AI usage notes to M5 by the evening of 25/11. | Whole team |
 
 ## Prioritized Task List
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 Tasks are listed in priority order. Section letters refer to the PA4 assignment.
 
@@ -83,17 +88,16 @@ Tasks are listed in priority order. Section letters refer to the PA4 assignment.
 All 18 tasks are on the Jira board in the sprint "Sprint 4 (PA4)".
 
 ## Meeting Schedule
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-| Date | Meeting |
-|---|---|
-| 24/11/2026 | Sprint 4 Planning |
-| 25/11/2026 | Scrum meeting 1 |
-| 26/11/2026 | Scrum meeting 2 |
-| 26/11/2026 | Sprint 4 Review |
+| Date | Meeting | Time |
+|---|---|---|
+| 24/11/2026 | Sprint 4 Planning | 21:00-21:45 |
+| 25/11/2026 | Scrum meeting 1 | 21:00-21:45 |
+| 26/11/2026 | Scrum meeting 2 and Sprint 4 Review (joint session) | 21:00-21:45 |
 
 ## Actions
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
 - M1 and M4 merge the 008 and 009 Spec Kit artifacts (AF-74, AF-75) on 24/11 so that implementation starts on the morning of 25/11.
 - M5 merges the skeleton of `software-architecture.md` on 24/11 so that M2 can write the Level 2, Level 3 and deployment sections.
@@ -102,13 +106,15 @@ All 18 tasks are on the Jira board in the sprint "Sprint 4 (PA4)".
 - Capture a Jira board screenshot at the planning meeting, at each scrum and at the review, and store it in `docs/management/sprint-4/images/`.
 
 ## Summary of the Meeting
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-TODO: summary written by the note taker after the meeting.
+The planning record assigns 18 Jira tasks (AF-74 to AF-91) across five members. It prioritizes the two Spec Kit artifacts before implementation, followed by a 26/11 code freeze and final documentation. The supplied Jira image shows AF-74 and AF-75 In Review while the other Sprint 4 tasks remain To Do. The record does not document any additional decision from the spoken discussion.
 
 ## Jira Board Screenshot
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-TODO: add `images/2026-11-24-sprint-planning-jira-board.png` and embed it here.
+The supplied backlog view shows all 18 tasks (AF-74 to AF-91), their assignees and statuses. AF-74 and AF-75 are In Review; AF-76 to AF-91 are To Do. The user identified this as the Planning image; the PNG itself has no original capture timestamp.
 
-*Figure 1: Jira board at the start of Sprint 4.*
+![Sprint 4 Jira backlog at Planning](images/2026-11-24-sprint-planning-jira-board.png)
+
+*Figure 1: Jira backlog supplied for Sprint 4 Planning, showing assignments and progress for AF-74 to AF-91.*
