@@ -297,8 +297,68 @@ flowchart TB
 | [Widget entry](../../src/frontend/src/widget/widget.ts) | Built separately by Vite as `widget.js`. It creates the launcher and embeds the public route in an iframe. The page inside the iframe makes public API calls. |
 
 ## 6. Deployment
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-TODO: AF-84.
+The browser runs the SPA. CloudFront receives its HTTPS requests and forwards them to a single EC2 origin in Sydney (`ap-southeast-2`). On that host, nginx serves the frontend build and forwards API requests to FastAPI. The application paths shown below follow source revision `7314c62`.
 
-<!-- Add a Mermaid deployment diagram mapping Section 3 containers to actual infrastructure nodes. Describe hardware/cloud services, deployed components and inter-node protocols. Verify the deployed revision and AWS setup rather than assuming the source snapshot is live. -->
+TODO: Confirm the revision running in production, the Uvicorn loopback port and production `AI_MODE`.
+
+```mermaid
+flowchart TB
+    subgraph device["User device · browser"]
+        browser["<b>Marketplace SPA</b><br/>React app and public chat at /a/:publicKey"]
+        widget["<b>widget.js</b><br/>Runs on the client's website"]
+    end
+    subgraph cdn["Amazon CloudFront · CDN"]
+        edge["<b>HTTPS entry point</b><br/>Forwards to the origin"]
+    end
+    subgraph ec2["Amazon EC2 · t4g.small · Amazon Linux 2023"]
+        nginx["<b>nginx</b><br/>Serves dist/ and proxies /api"]
+        api["<b>API application</b><br/>FastAPI on uvicorn, managed by systemd"]
+        disk[("<b>File storage</b><br/>STORAGE_DIR on disk")]
+        subgraph docker["Docker container on the EC2 host"]
+            db[("<b>Database</b><br/>PostgreSQL 16 and pgvector")]
+        end
+        ops["<b>Host administration</b><br/>SSM agent and release installation"]
+    end
+    subgraph releases["Amazon S3"]
+        artifacts["Release bundles and installation scripts"]
+    end
+    subgraph management["AWS Systems Manager"]
+        commands["Run Command"]
+    end
+    subgraph providers["External AI services"]
+        ai["Platform or builder-selected AI provider"]
+    end
+    subgraph business["External business service"]
+        action["Builder-configured action endpoint"]
+    end
+    widget -->|"Fetch widget.js · HTTPS 443"| edge
+    widget -->|"Open public chat iframe · HTTPS"| browser
+    browser -->|"Fetch page and assets, call API · HTTPS 443"| edge
+    edge -->|"Forward origin requests · HTTP 80"| nginx
+    nginx -->|"Proxy /api · HTTP on loopback"| api
+    api -->|"Read and write records and vectors · TCP 5432"| db
+    api -->|"Read and write uploads · local file I/O"| disk
+    api -.->|"When using an external model · HTTPS 443"| ai
+    api -->|"Execute configured LIVE action · HTTPS"| action
+    ops -->|"Download release with instance role · HTTPS 443"| artifacts
+    ops -->|"Receive admin commands via outbound channel · HTTPS 443"| commands
+    classDef external fill:#eee,stroke:#555,color:#111
+    class ai,action external
+```
+
+*Figure 6: AWS deployment nodes and application paths. The dashed AI path applies when an external model is selected.*
+
+| Node and hardware or service | Deployed components and responsibility | Connections |
+|---|---|---|
+| User device · browser | Runs the SPA and public chat. On client websites, `widget.js` opens the public chat page in an iframe. | Fetches frontend assets and sends API requests to CloudFront over HTTPS 443. |
+| CDN · Amazon CloudFront | Provides the public HTTPS endpoint for both assets and API traffic. | Forwards to nginx on HTTP 80. The EC2 security group restricts origin ingress to CloudFront. |
+| Application host · EC2 t4g.small, arm64, Amazon Linux 2023, 20 GB gp3 | nginx serves the frontend build. systemd supervises uvicorn. The API stores uploaded files under `STORAGE_DIR` on local disk. | nginx proxies `/api` to Uvicorn over loopback HTTP. Local file I/O uses no network port. |
+| Database · Docker on the same EC2 host | Runs the `pgvector/pgvector:pg16` image for relational data and vector search. | The API connects using PostgreSQL over TCP 5432. The production database port is bound to loopback. |
+| Release storage · Amazon S3 | Stores versioned release packages and installation scripts. | The EC2 host downloads artifacts over HTTPS 443 using its IAM role. |
+| Administration · AWS Systems Manager | Runs installation and administration commands on EC2 through the SSM agent. | The host establishes an outbound management channel over HTTPS 443. SSH ingress is closed. |
+| External AI providers | Supply completions when the backend selects an external model. Platform brief generation, test chat and hosted chat respect `AI_MODE`. The `fake` platform adapter answers locally. Builder preview uses the builder-configured provider. | Conditional outbound HTTPS 443 from the API. |
+| External business APIs | Supply the endpoints invoked by `shared/net.py` `call_action` when a hosted agent requests a LIVE action. | Outbound HTTPS from the API, typically port 443. |
+
+**Development.** Docker Compose starts PostgreSQL with pgvector on port 5432. Developers run the API with `uv run fastapi dev app/main.py` on port 8000 and the Vite server with `npm run dev` on port 5173. The browser sends requests directly to the local API. See the [development setup](dev-setup.md), [Vite entries](../../src/frontend/vite.config.ts), [storage adapter](../../src/backend/app/shared/storage.py) and [agent runtime](../../src/backend/app/modules/agents/service.py).
