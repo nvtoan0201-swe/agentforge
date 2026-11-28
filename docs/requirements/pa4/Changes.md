@@ -6,9 +6,15 @@
 
 This single record compares the PA3 versions at commit `2d7108a` with `main` at commit `e1d8d19` (28 November 2026). The 008 and 009 use-case specifications were aligned with the implemented test chat and delivery features. The architecture and data model were also revised for exported packages, hosted-answer cost and token usage.
 
-The TA feedback supplied for PA3 says to pay attention to the number of commits and notes that a demo video for one feature was not submitted. It does not identify a defect in a use-case specification or name the feature with the missing video. The document changes listed below address implementation alignment; the commit history and video submission need to be checked separately.
+The PA3 feedback concerns the number of commits and demo coverage. The video should cover all implemented features. The document changes below align the specifications with the implementation; the Git history and video coverage also need to be checked before submission.
 
-The comparison covers `docs/requirements/use-cases/`, `docs/analysis-and-design/architecture.md` and `docs/analysis-and-design/data-model.md`. Only the four Markdown documents below changed in those paths. Revised prototype PNGs are recorded with their use-case specifications.
+TODO: Check the submitted Git log and demo coverage against the original TA feedback.
+
+<!-- Feedback summary corrected using the 28/11/2026 review of PR #113:
+     https://github.com/nvtoan0201-swe/agentforge/pull/113#pullrequestreview-6097761750
+     The original TA feedback was not available for this revision. -->
+
+The comparison covers `docs/requirements/use-cases/`, `docs/analysis-and-design/architecture.md` and `docs/analysis-and-design/data-model.md`. Four Markdown documents and 51 PNG prototypes changed in these paths. The revised PNGs are listed with their use-case specifications below.
 
 ## 1. [008 Test Chat and Approval](../use-cases/008-testchat.md)
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
