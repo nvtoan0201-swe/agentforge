@@ -27,7 +27,7 @@ The records follow the seven fields in section 5B of the [AI Usage Guidelines](.
 | M5 - Bế Trọng Cường | 1 | AF-82 |
 
 ### M1 - Nguyễn Văn Toàn
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Dương Văn Phước | Edited by: M5 - Bế Trọng Cường
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 **Entry 1: Package export guidance (AF-81)**
 
