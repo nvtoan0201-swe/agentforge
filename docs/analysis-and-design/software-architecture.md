@@ -107,7 +107,7 @@ AgentForge is shown as one software system. Its React application, backend, data
 The relationships in Figure 1 can be traced in the source: `agents/preview_service.py` for draft preview, `testchat/service.py` for test chat, `delivery/public_router.py` and `delivery/chat_service.py` for hosted answers and charging, `shared/net.py` for LIVE actions, `delivery/package/builder.py` for the exported ZIP, and `frontend/src/widget/widget.ts` for the website widget. Hosting the approved agent on the platform follows [ADR-007](architecture.md#adr-007-host-approved-agents-on-the-platform), and the runtime and export rules follow the [AI integration design](architecture.md#5-ai-integration).
 
 ## 3. Container (C4 Level 2)
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
 
 Sections 3–5 describe the implementation on `main` after features 008 and 009 were merged. The marketplace and public chat share a React bundle. The widget runs on the client’s website and opens the public chat in an iframe.
 
@@ -152,7 +152,7 @@ flowchart TB
 Sources for the browser and API boundaries are the [Vite entries](../../src/frontend/vite.config.ts), [delivery routes](../../src/frontend/src/modules/delivery/routes.tsx), [HTTP client](../../src/frontend/src/shared/api/client.ts), [database configuration](../../src/docker-compose.yml) and [storage adapter](../../src/backend/app/shared/storage.py). Figure 4 traces both provider calls.
 
 ## 4. Component - Backend (C4 Level 3)
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
 
 All eight modules run in the same API process. Figure 3 follows representative dependencies across module boundaries. For example, approval releases escrow and publishes an event. Delivery handles that event in the same database session and pins the latest submitted version to the deployment.
 
@@ -255,7 +255,7 @@ flowchart TB
 | KnowledgeService, embedder and [repository](../../src/backend/app/modules/agents/repository.py) | Search combines agent-level and selected-skill document IDs, embeds the question locally, then ranks eligible chunks in pgvector. Returned chunks supply the context and citation references for the answer. |
 
 ## 5. Component - Frontend (C4 Level 3)
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
 
 The SPA composes route lists from the eight feature folders. The test-chat and delivery screens illustrate the usual path from a rendered page to typed HTTP requests. The public chat route and the widget illustrate two distinct browser entry points.
 
@@ -310,7 +310,7 @@ flowchart TB
 | [Widget entry](../../src/frontend/src/widget/widget.ts) | Built separately by Vite as `widget.js`. It creates the launcher and embeds the public route in an iframe. The page inside the iframe makes public API calls. |
 
 ## 6. Deployment
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
 
 The browser runs the SPA. CloudFront receives its HTTPS requests and forwards them to a single EC2 origin in Sydney (`ap-southeast-2`). On that host, nginx serves the frontend build and forwards API requests to FastAPI. Each container of Section 3 is placed on the node that runs it: the SPA and `widget.js` in the browser, the API application and file storage on the EC2 host, and the database in a Docker container on the same host.
 
