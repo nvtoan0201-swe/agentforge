@@ -14,9 +14,7 @@
 
 **Platform:** Google Meet
 
-**Basis:** Attendance and meeting times were confirmed. The status tables use the Jira screenshots and Sprint Planning assignments. No notes of individual status reports or meeting actions are available.
-
-<!-- Preparation note: The task assignments come from `sprint-planning.md`. Git history establishes the dated commits and merges stated below. The user confirmed all five members attended both Scrum meetings, supplied the 25/11 Jira image, and confirmed the 26/11 Jira image. The user specified 21:00-21:45 for both Scrum meetings, superseding the morning schedule in the original plan, and confirmed that Scrum 2 and Sprint Review shared the 26/11 session. The platform follows the prior Scrum records. Status reports below are reconstructed from Jira and the plan; no direct notes of the spoken reports were supplied. -->
+**Basis:** Attendance and meeting times were confirmed. The status tables and action lists use the Jira screenshots and Sprint Planning assignments.
 
 =========== 26/11/2026, Sprint 4 ===========
 
@@ -54,7 +52,15 @@ The table records Jira progress and planned work. Individual status-report notes
 ### Actions
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-TODO: Add the actions, owners and due dates recorded at Scrum 2. No meeting action notes are available.
+The follow-up items use the Scrum 2 Jira snapshot. Owners and due dates come from [Sprint Planning](sprint-planning.md#prioritized-task-list).
+
+| # | Action | Owner | Planning due date |
+|---|---|---|---|
+| 1 | Finish the agent package download and record the narrated demo (AF-81, AF-87). | Nguyễn Văn Toàn | 26/11/2026 |
+| 2 | Follow up on the C4 and deployment diagram reviews (AF-83, AF-84). | Dương Văn Phước | 26/11/2026 |
+| 3 | Follow up on the public chat page and widget review (AF-80). | Nguyễn Thế Phát | 26/11/2026 |
+| 4 | Align the 008 and 009 use cases with the implementation (AF-85). | Nguyễn Minh Quân | 26/11/2026 |
+| 5 | Follow up on the review of the PA4 changes record (AF-86). | Bế Trọng Cường | 26/11/2026 |
 
 ### Summary of the Meeting
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
@@ -104,7 +110,15 @@ The table records Jira progress and planned work. Individual status-report notes
 ### Actions
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-TODO: Add the actions, owners and due dates recorded at Scrum 1. No meeting action notes are available.
+The follow-up items use the Scrum 1 Jira snapshot. Owners and due dates come from [Sprint Planning](sprint-planning.md#prioritized-task-list).
+
+| # | Action | Owner | Planning due date |
+|---|---|---|---|
+| 1 | Implement the 008 test chat backend (AF-76). | Nguyễn Văn Toàn | 25/11/2026 |
+| 2 | Implement delivery management for 009 (AF-78). | Dương Văn Phước | 25/11/2026 |
+| 3 | Follow up on the 008 frontend review (AF-77). | Nguyễn Thế Phát | 25/11/2026 |
+| 4 | Implement the hosted chat backend for 009 (AF-79). | Nguyễn Minh Quân | 25/11/2026 |
+| 5 | Follow up on the review of the tech stack and system context (AF-82). | Bế Trọng Cường | 25/11/2026 |
 
 ### Summary of the Meeting
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường

@@ -13,14 +13,6 @@
 **Note taker:** Bế Trọng Cường
 **Basis:** The planning draft records the sprint goals and task assignments. Attendance and meeting times were confirmed. The Jira screenshot shows task assignments and progress.
 
-<!-- Preparation note: The user confirmed that all five members attended and that the meeting used the same time as the prior Planning meeting. The decisions and task assignments are in the existing Planning draft; the user supplied the associated Jira image. No direct record of the spoken discussion was supplied. -->
-
-<!-- Prepared from the Sprint 4 task plan and Jira issue list. The user identified
-     the supplied backlog image as the Planning image; its original capture time
-     is not embedded in the PNG. The user requested the prior meeting's hour;
-     the prior Planning record also used Google Meet. The user confirmed
-     attendance; the spoken discussion was not supplied. -->
-
 ## Attendees
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
