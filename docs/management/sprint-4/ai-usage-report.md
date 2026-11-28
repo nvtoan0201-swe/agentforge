@@ -142,7 +142,7 @@ Then run from src/frontend: npx tsc -b, npx eslint ., npx prettier --check ., np
 
 **Entry 1: Delivery Spec Kit artifacts (AF-75)**
 
-- **Tool, version, and platform:** Claude Code (VS Code extension), using the Fable 5.5 model.
+- **Tool, version, and platform:** Claude Code (VS Code extension), using the Opus 5.5 model.
 - **Access time:** 24/11/2026, 21:12.
 - **Purpose:** Asked Claude Code to plan, task, and analyze the 009 Delivery feature from the team guides.
 - **Prompt as submitted:**
