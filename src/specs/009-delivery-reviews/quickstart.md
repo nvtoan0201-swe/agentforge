@@ -1,7 +1,6 @@
 # Quickstart: Validate Hosted Agents, Package Download and Reviews (009)
 
 ## Prerequisites
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - Local setup from `docs/analysis-and-design/dev-setup.md` (Docker database, `src/backend/.env`, `src/frontend/.env.local`).
@@ -19,7 +18,6 @@ cd ../frontend && npm install && npm run dev       # http://localhost:5173
 Seed accounts: `client1@agentforge.test` owns the seeded approved project with a hosted agent (research R12); `builder2@agentforge.test` is its builder. Password: `SEED_PASSWORD` from `.env`. `AI_MODE=fake` is enough for every scenario except the token measurement of scenario 10.
 
 ## Automated checks
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 ```bash
@@ -30,7 +28,6 @@ cd src/frontend && npx tsc -b && npx eslint . && npx prettier --check . && npx v
 Expected: all pass, including `backend/tests/modules/delivery/` (every rule of "Test bắt buộc" in `docs/onboarding/code/009-delivery.md`), `backend/tests/shared/test_net.py`, `backend/tests/shared/ai/`, `frontend/tests/modules/delivery/` and `frontend/tests/widget/`. `npx vite build` must produce `dist/widget.js`.
 
 ## Manual scenarios
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 | # | Steps | Expected result | Spec |

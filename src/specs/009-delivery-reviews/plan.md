@@ -5,7 +5,6 @@
 **Input**: Feature specification from `specs/009-delivery-reviews/spec.md`
 
 ## Summary
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 Feature 009 fills the `delivery` module: four tables, thirteen endpoints, two pages and the widget script. When a project is approved, a `ProjectApproved` handler creates a hosted agent (deployment). The client manages it on `/projects/:id/delivery`; visitors chat with it on `/a/:publicKey` or through `widget.js`; every answer is charged once to the client's simulated wallet through `UsageService`. The client can download the approved agent as a ZIP package that runs on its own, and both members can review each other.
@@ -13,7 +12,6 @@ Feature 009 fills the `delivery` module: four tables, thirteen endpoints, two pa
 Three small changes outside `delivery` are part of the feature, each reviewed by its owner: the live-action HTTP client in `shared/net.py`, `LIVE` mode and token counts in `agents.AgentRuntime` and `shared/ai`, and one new `AgentService.get_knowledge_chunks` method for the package index (research R4 to R6). The hard parts are the visitor message (six checks in a fixed order, the model called with no transaction open, then one locked transaction that charges exactly once; research R2 and R3) and a package that runs without the platform.
 
 ## Technical Context
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 **Language/Version**: Python 3.12 (backend and exported runner, which must also run on Python 3.10+); TypeScript with React 19 (frontend and widget)
@@ -35,7 +33,6 @@ Three small changes outside `delivery` are part of the feature, each reviewed by
 **Scale/Scope**: 13 endpoints, 4 tables, 2 pages, 1 widget script, 8 user stories, 35 functional requirements, 4 implementation phases (AF-78 to AF-81)
 
 ## Constitution Check
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 *GATE: Must pass before Phase 0 research. Re-checked after Phase 1 design.*
@@ -56,11 +53,9 @@ Three small changes outside `delivery` are part of the feature, each reviewed by
 No violation needs justification, so Complexity Tracking is empty.
 
 ## Project Structure
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 ### Documentation (this feature)
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 ```text
@@ -76,7 +71,6 @@ specs/009-delivery-reviews/
 ```
 
 ### Source Code (repository root: `src/`)
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 ```text
@@ -140,7 +134,6 @@ frontend/
 **Structure Decision**: web application with the existing modular layout. Each phase owns its own files; the shared ones are `delivery/router.py` and `delivery/schemas.py` (AF-78 creates them, AF-79 and AF-81 append one include line or their schemas, as prompt 6.2 allows) and `agents/service.py` (AF-79 and AF-81 edit different classes, research R6). Documentation edits outside `specs/`: `data-model.md` 3.7 (token columns) and `modules.md` 5.4 (`get_knowledge_chunks`, token fields of `AgentAnswer`) in this pull request; `architecture.md` 5.3 (measured costs) in AF-79. Reviews besides M1: M3 for the `agents` interface (`get_knowledge_chunks`, `AgentRuntime` LIVE mode and the token fields of `AgentAnswer`) and for `shared/api/publicClient.ts`; M5, owner of `delivery` in `modules.md` Section 3, for the delivery data contract ([data-model.md](data-model.md), [contracts/delivery-api.md](contracts/delivery-api.md)) and for proofreading these documents.
 
 ## Implementation Approach
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 1. **AF-78 first (merge before noon 25/11):** migration and models, `ProjectApproved` handler, router registration and seed. AF-79 and AF-81 build on these tables. Then the management endpoints, reviews and the delivery page. The page is built with `src/frontend/scripts/ui-port` from the Delivery board. Board content without API data is left out, and API data the board does not place waits for the layout agreement of M1 and M3 (research R11).
@@ -151,7 +144,6 @@ frontend/
 Testing follows "Test bắt buộc" of `docs/onboarding/code/009-delivery.md`: one deployment per approval; each of the six checks with its code and `last_issue`; a successful answer moves exactly the price and stores two messages with tokens; model failure and late charge failure store nothing; two concurrent messages with one answer left give one answer; wrong token and rotated key; `shared/net.py` blocks `http://`, `localhost`, `10.x`, `169.254.169.254`, redirects and bodies over 5 MB; package refused before approval, six items, no key, runner answers with the fake model; second review refused and builder average updated; builder and strangers cannot see the hosted agent or conversations.
 
 ## Complexity Tracking
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 No constitution violations.

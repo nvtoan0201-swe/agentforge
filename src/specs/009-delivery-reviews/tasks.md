@@ -13,7 +13,6 @@ description: "Task list for feature 009: hosted agents, package download and rev
 **Tests**: required. The PA4 assignment asks for the generated tests, and `docs/onboarding/code/009-delivery.md` lists the mandatory cases ("Test bắt buộc"). In every phase a test task comes before the code it covers, uses the fake model (`AI_MODE=fake`) and must fail before that code exists.
 
 ## Format: `[ID] [P?] [Story] Description`
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **[P]**: can run in parallel with the other [P] tasks of the same group (different files, no dependency on an unfinished task).
@@ -21,7 +20,6 @@ description: "Task list for feature 009: hosted agents, package download and rev
 - Paths are relative to `src/` unless they start with `docs/`. Implement one phase with `/speckit-implement Only the phase "AF-7x ..." in specs/009-delivery-reviews/tasks.md`, and tick `[X]` in the same pull request.
 
 ## File Ownership
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 | Phase | Owner | Files only this phase touches |
@@ -34,7 +32,6 @@ description: "Task list for feature 009: hosted agents, package download and rev
 Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are created by AF-78; AF-79 and AF-81 only append their include line or their schemas. `backend/app/modules/agents/service.py` is edited by AF-79 and AF-81 in different classes (research R6); the later pull request rebases on the earlier one. `modules.md` 5.4 and `data-model.md` 3.7 were already updated in the AF-75 pull request. Reviews besides M1: M3 for every task that changes `agents` (T032, T053, T054) or `frontend/src/shared/api/` (T045); M5, owner of `delivery`, for the data contract tasks (T005, T006, T013, T036).
 
 ## Phase 1: AF-78 Deployment management, reviews and the delivery page
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 **Goal**: approving a project creates its hosted agent; the client manages it, reads visitor conversations and both members review each other on `/projects/:id/delivery` (US1, US2, US3, US7).
@@ -44,7 +41,6 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 **First pull request (T001 to T009, merge before noon 25/11)**: these tasks are mergeable on their own; AF-79 and AF-81 build on the tables. `app/main.py` already includes `delivery/router.py` and calls `delivery/events.py` `register_handlers()` after `agents`, so no change is needed there.
 
 ### Tests for the tables and the approval handler
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 - [X] T001 [US1] Create fixtures in `backend/tests/modules/delivery/conftest.py`: an approved project with an `APPROVED` version (through `ProjectService` and the agents seed helpers, never by writing other modules' tables), its deployment, the client, the builder and a stranger with auth headers, and a helper that reads committed rows; reuse the helpers of `backend/tests/conftest.py`.
@@ -53,7 +49,6 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 - [X] T004 [P] [US1] Write `backend/tests/modules/delivery/test_seed.py`: running the seed twice creates one deployment for project `uuid5(NAMESPACE_URL, "agentforge:project:client1-builder2")` and one conversation with `handoff_requested = true`.
 
 ### Implementation of the tables and the approval handler
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 - [X] T005 [US1] Create the migration `backend/migrations/versions/<date>-<rev>_delivery_create_deployments_conversations_and_reviews.py` with message "delivery: create deployments, conversations and reviews": `deployments` (`project_id` unique; `public_key` unique; `status` "`CHECK (status IN ('ACTIVE','PAUSED'))`"; `welcome_message` "1 to 300 characters"; `allowed_origins text[]` "Up to 10"; `daily_message_limit`, `answers_today`, `usage_date date`, `total_answers`, `total_charged_cents bigint`; `last_issue` "`CHECK (last_issue IN ('OUT_OF_CREDIT','DAILY_LIMIT','GLOBAL_LIMIT'))` or null", `last_issue_at`), `visitor_conversations` (`token_hash` unique, `channel` "`CHECK (channel IN ('LINK','WIDGET'))`", `parent_origin` nullable, `message_count`, `handoff_requested`, `last_message_at`; index `(deployment_id, last_message_at DESC)`), `visitor_messages` (`role` "`CHECK (role IN ('USER','AGENT'))`", `content`, `skill_key`, `citations jsonb`, `actions jsonb`, `handoff`, `charged_cents bigint` nullable, `prompt_tokens int` nullable, `completion_tokens int` nullable; index `(conversation_id, created_at)`), `reviews` (`rating` "`CHECK (rating BETWEEN 1 AND 5)`", `comment` "Null or up to 1,000 characters", unique `(project_id, reviewer_id)`, index `(reviewee_id, created_at DESC)`); every foreign key indexed; `created_at`/`updated_at` per data-model.md Section 1; a working `downgrade`.
@@ -63,7 +58,6 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 - [X] T009 [US1] Implement `backend/app/modules/delivery/seed.py` (research R12): the deployment of the seeded approved project with the key `agt_` + the unpadded base64url of the 16 bytes of `uuid5(NAMESPACE_URL, "agentforge:deployment:client1-builder2")` (22 characters, matching `^agt_[A-Za-z0-9_-]{22}$`), and one finished `WIDGET` conversation from `https://lansbakery.vn` with one question, one answer and one handoff answer; idempotent; run T002 to T004.
 
 ### Tests for management and reviews
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 - [X] T010 [P] [US2] Write `backend/tests/modules/delivery/test_deployment_api.py` for endpoints 1–3 of the contract: the client gets the `Deployment` with `chatUrl` "`<PUBLIC_APP_URL>/a/<publicKey>`", the one-line `widgetSnippet`, `answerPriceCents` from `HOSTED_ANSWER_PRICE_CENTS` and `answersToday` 0 when `usage_date` is not today; the builder, an administrator and a stranger get `NOT_FOUND`; before approval `NOT_FOUND`; `PATCH` accepts `status`, `welcomeMessage` "1–300", `allowedOrigins` "≤ 10 matching `^https://[a-z0-9.-]+(:[0-9]+)?$`", `dailyMessageLimit` "1 to `min(HOSTED_MAX_DAILY_LIMIT, 1000)`" and returns `VALIDATION_FAILED` with the field for each violation; with `HOSTED_MAX_DAILY_LIMIT=50`, 50 is accepted and 51 returns `VALIDATION_FAILED` on `dailyMessageLimit` (research R15); pausing keeps counters and `last_issue`; `rotate-key` returns a new key and `get_deployment_by_public_key(old)` returns nothing.
@@ -71,7 +65,6 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 - [X] T012 [P] [US7] Write `backend/tests/modules/delivery/test_reviews_api.py` for endpoints 11–13: the client reviews the builder and `UserService.record_rating` updates `ratingAvg` and `ratingCount`; the builder reviews the client and no builder rating changes; a second review returns `REVIEW_ALREADY_SUBMITTED`; a review on a non-approved project returns `PACKAGE_NOT_AVAILABLE`; rating outside 1–5 or comment over 1,000 characters returns `VALIDATION_FAILED`; a stranger gets `NOT_FOUND`; an administrator can list project reviews; `GET /users/{id}/reviews` is newest first, paged, and `NOT_FOUND` for an unknown user; every review endpoint called without a token returns 401 `UNAUTHENTICATED` (forbidden case, constitution X).
 
 ### Implementation of management and reviews
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 - [X] T013 [US2] Create `backend/app/modules/delivery/schemas.py` with `DeploymentOut`, `DeploymentUpdate`, `VisitorConversationOut`, `VisitorMessageOut`, `ReviewInput`, `ReviewOut`, matching the `openapi.yaml` schemas `Deployment`, `DeploymentUpdate`, `VisitorConversation`, `VisitorMessage`, `ReviewInput`, `Review` field by field (camelCase aliases).
@@ -81,7 +74,6 @@ Shared files: `backend/app/modules/delivery/router.py` and `schemas.py` are crea
 - [X] T017 [US2] Add endpoints 1–5 and 11–13 of the contract to `backend/app/modules/delivery/router.py` with `get_current_user`; run T010 to T012.
 
 ### Tests for the delivery page
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 M1 and M3 approved the Delivery layout in [PR #107](https://github.com/nvtoan0201-swe/agentforge/pull/107). The agreed placements are recorded in the UI design guide, section 7.
@@ -89,7 +81,6 @@ M1 and M3 approved the Delivery layout in [PR #107](https://github.com/nvtoan020
 - [X] T018 [US1] Write `frontend/tests/modules/delivery/DeliveryPage.test.tsx` with MSW: the client sees status, link and widget code with copy buttons, no weekly figures and no first-question preview (research R11), the usage values and the last-issue message in the place agreed for R11, the conversation list with the handoff filter and one opened conversation; pause/resume toggles the button; the settings form shows `VALIDATION_FAILED` details under each field; rotate asks for confirmation; Download package requests endpoint 10; the review form sends 1–5 stars and shows `REVIEW_ALREADY_SUBMITTED`; the builder sees only the review part; `NOT_FOUND` shows the not-found state.
 
 ### Implementation of the delivery page
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 - [X] T019 [P] [US1] Add hooks to `frontend/src/modules/delivery/api.ts` with the shared client: `useDeployment`, `useUpdateDeployment`, `useRotateKey`, `useConversations`, `useConversationMessages`, `useProjectReviews`, `useWriteReview`, and `downloadPackage` (blob download with the file name of `Content-Disposition`).
@@ -99,7 +90,6 @@ M1 and M3 approved the Delivery layout in [PR #107](https://github.com/nvtoan020
 - [X] T023 [US1] Replace `frontend/src/modules/delivery/pages/DeliveryPage.tsx` with the page of the Delivery board (`className="pg-delivery"` on `<main>`): header with status badge, Pause/Resume and Download package; client sees all components, builder sees only `ReviewForm`; take a 1440 px screenshot of the page with mocked data next to `docs/analysis-and-design/ui-design/previews/Delivery.png` and attach both to the pull request (`ui-design/README.md` Section 5); run T018, `npx tsc -b`, `npx eslint .`, `npx prettier --check .`, `npx vitest run`, and the backend checks of [quickstart.md](quickstart.md).
 
 ## Phase 2: AF-79 Hosted chat backend
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 **Goal**: visitors get grounded answers through the public endpoints, live actions call real https APIs safely, and each answer is charged exactly once with its token counts (US4, US5, US8).
@@ -109,7 +99,6 @@ M1 and M3 approved the Delivery layout in [PR #107](https://github.com/nvtoan020
 **Depends on**: T005 to T009 merged. T024 to T032 (shared code) can start at once.
 
 ### Tests for the shared changes
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - [X] T024 [P] [US4] Extend `backend/tests/shared/test_net.py` for `require_public_action_url` and `call_action`: `http://`, `localhost`, `10.0.0.1`, `169.254.169.254` and a name resolving to a private address raise `ActionCallError` before any connection, **also with `NET_ALLOW_PRIVATE_HOSTS=true`** (the override never applies to actions, research R4); a resolver that returns a public address at check time and a private one afterwards cannot make the call reach the private address; a connection whose peer address differs from the checked one is stopped before the request is sent; a 3xx answer is refused (research R1); a body over 5 MB is cut off and refused; connect and read timeouts raise `ActionCallError`; the connection goes to the checked address with the original `Host` and SNI (research R4); `GET` sends parameters as query, `POST` as JSON. No network: a fake `httpcore` network backend sits under the real pinned transport, so the pinning and the peer check are exercised (an httpx mock transport would replace them).
@@ -117,7 +106,6 @@ M1 and M3 approved the Delivery layout in [PR #107](https://github.com/nvtoan020
 - [X] T026 [P] [US4] Write `backend/tests/modules/agents/test_runtime_live.py`: `AgentRuntime.answer(mode="LIVE")` runs actions through `call_action` (patched), reports `ActionCallError` to the model as `{"error": "unavailable"}`, stores `ActionUse(ok=False)`, and returns `prompt_tokens`/`completion_tokens`; `mode="TEST"` still returns mock responses with no call; in `LIVE` mode no database transaction is open during any model call or action call (a stub model and a stub executor assert that no connection of the test engine is in a transaction), and the configuration and each document search use their own short units (research R2).
 
 ### Implementation of the shared changes
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - [X] T027 [US4] Add `ActionCallError`, `require_public_action_url(url)` and `call_action(method, url, parameters)` to `backend/app/shared/net.py` (research R1, R4): a strict check with no `NET_ALLOW_PRIVATE_HOSTS` override (the existing `require_public_https_url` keeps the override for the builder preview only), connect to a checked address with `sni_hostname`, verify the connected peer address (`network_stream` `server_addr`) before sending, `follow_redirects=False`, 5 s connect and 10 s read timeouts, stream at most 5 MB, return parsed JSON or text; reviewed by M1.
@@ -128,7 +116,6 @@ M1 and M3 approved the Delivery layout in [PR #107](https://github.com/nvtoan020
 - [X] T032 [US4] Implement `LIVE` mode in `AgentRuntime` and add `prompt_tokens`/`completion_tokens` to `AgentAnswer` in `backend/app/modules/agents/service.py`: a `_live_action` executor calling `call_action` with the action's configured method and URL, mapping `ActionCallError` to `ActionOutcome(ok=False, response={"error": "unavailable"})`; the platform model (`get_chat_model`); in `LIVE` mode the runtime takes no request session: it loads the version configuration in its own `session_scope()` and closes it, and the search callback opens and closes a short unit for each search, so no transaction is open while the model or an action runs (research R2); run T024 to T026; reviewed by M3.
 
 ### Tests for the public endpoints
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - [X] T033 [P] [US4] Write `backend/tests/modules/delivery/test_public_agent_api.py` for endpoints 6–8: the card with `available` false when paused, out of credit or over a daily limit, never the reason; unknown or rotated key → `DEPLOYMENT_NOT_FOUND`; start conversation returns id, token and `messageLimit` 50, stores only the SHA-256 of the token, records `channel` and `parentOrigin`; widget origin not in a non-empty list → `DEPLOYMENT_ORIGIN_NOT_ALLOWED`; `LINK` always allowed; paused → `DEPLOYMENT_UNAVAILABLE`; history with the right token, `CONVERSATION_NOT_FOUND` with a wrong one; an `Authorization` header changes nothing and no cookie is set; the 31st request per minute from one IP → `RATE_LIMITED`.
@@ -136,7 +123,6 @@ M1 and M3 approved the Delivery layout in [PR #107](https://github.com/nvtoan020
 - [X] T035 [P] [US5] Write `backend/tests/modules/delivery/test_charge_concurrency.py` with two sessions: two messages at once when one answer is left today → exactly one answer and one charge; two agents at once when one answer is left platform-wide → exactly one (research R3); two messages of the same conversation at once when it has 49 visitor messages → exactly one stored, the other `CONVERSATION_MESSAGE_LIMIT`; while a stubbed model is answering, another session pauses the agent, rotates the key, or removes the conversation's origin from a non-empty `allowedOrigins` → the answer is discarded with `DEPLOYMENT_UNAVAILABLE`, `DEPLOYMENT_NOT_FOUND` and `DEPLOYMENT_UNAVAILABLE` respectively, and the ledger, the messages, `answers_today`, `total_answers`, `total_charged_cents` and `message_count` are exactly as before; after all runs of the file, the client's total `USAGE_CHARGE`, the number of stored AGENT rows times `HOSTED_ANSWER_PRICE_CENTS`, and the platform's total `USAGE_REVENUE` are equal (SC-001).
 
 ### Implementation of the public endpoints
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - [X] T036 [US4] Append `PublicAgentOut`, `ConversationStartInput`, `ConversationStartedOut` and `VisitorMessageInput` (content 1–2,000) to `backend/app/modules/delivery/schemas.py`, matching `PublicAgent`, `ConversationStart`, `ConversationStarted` of `openapi.yaml`.
@@ -148,7 +134,6 @@ M1 and M3 approved the Delivery layout in [PR #107](https://github.com/nvtoan020
 - [ ] T042 [US8] Measure 20–30 hosted answers with `AI_MODE=live` (questions with an action, a handoff and Vietnamese text), record for each answer its platform processing time (request time minus the time spent in model and action calls) and check that the maximum is under 10 s (SC-005); add the average and maximum tokens and cost per answer, and the maximum processing time, to the table of `docs/analysis-and-design/architecture.md` Section 5.3 and remove the `TODO (AF-79)` line; if no live key is available, tell M1 before the evening of 25/11 and keep the estimate. Run the backend checks of [quickstart.md](quickstart.md).
 
 ## Phase 3: AF-80 Public chat page and widget
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M3 - Nguyễn Thế Phát
 
 **Goal**: visitors chat on `/a/:publicKey` or through the one-line widget on any website, without the client's session (US4, US1).
@@ -158,14 +143,12 @@ M1 and M3 approved the Delivery layout in [PR #107](https://github.com/nvtoan020
 **Depends on**: the contract only; can start at once with MSW and switch to the real backend after T041.
 
 ### Tests
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M3 - Nguyễn Thế Phát
 
 - [X] T043 [P] [US4] Write `frontend/tests/modules/delivery/PublicChatPage.test.tsx` with MSW: name and welcome message; the first question starts a conversation and stores id and token in `localStorage` under a key containing the public key; a reload loads the history with `X-Conversation-Token`; answers show "Source: <file name>"; `DEPLOYMENT_UNAVAILABLE` shows "This assistant is temporarily unavailable."; `CONVERSATION_MESSAGE_LIMIT` offers a new conversation; `CONVERSATION_NOT_FOUND` starts a new one; `DEPLOYMENT_NOT_FOUND` shows the not-found state; requests carry no `Authorization` header and use `credentials: "omit"` even when a user is signed in; `?embed=1&origin=https://shop.example` hides the header and starts a `WIDGET` conversation with that `parentOrigin`.
 - [X] T044 [P] [US1] Write `frontend/tests/widget/widget.test.ts`: loading the script with `data-agent="agt_…"` adds one round button at the bottom right; clicking it opens an iframe on `/a/agt_…?embed=1&origin=<page origin>` and clicking again closes it; the script makes no network request.
 
 ### Implementation
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M3 - Nguyễn Thế Phát
 
 - [X] T045 [P] [US4] Create `frontend/src/shared/api/publicClient.ts` exporting `publicApi`: `createClient<paths>` from `openapi-fetch` with `apiBaseUrl()`, `credentials: "omit"`, no token and no refresh, errors turned into `ApiError` (research R9), reviewed by M3; then create `frontend/src/modules/delivery/publicApi.ts` with the hooks `usePublicAgent`, `useStartConversation`, `useVisitorMessages`, `useSendVisitorMessage` that use `publicApi`.
@@ -176,7 +159,6 @@ M1 and M3 approved the Delivery layout in [PR #107](https://github.com/nvtoan020
 - [ ] T050 [US1] Mark the Delivery and PublicChat rows as Done in `docs/analysis-and-design/ui-design/README.md` Section 2 after AF-78 has merged, and record in Section 7 the placements agreed for research R11; run T043, T044, `npx tsc -b`, `npx eslint .`, `npx prettier --check .`, `npx vitest run` and `npx vite build` (must produce `dist/widget.js`).
 
 ## Phase 4: AF-81 Agent package
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 **Goal**: the client of an approved project downloads a ZIP that runs the agent with their own key and no platform connection (US6).
@@ -186,14 +168,12 @@ M1 and M3 approved the Delivery layout in [PR #107](https://github.com/nvtoan020
 **Depends on**: T005 to T009 merged (deployment not needed, only project and version), and **T027 merged**, because the runner copies the outbound action rules of `shared/net.py` (research R4, R14); T031 too if `agent_core.py` changes land first (the package copies the current file).
 
 ### Tests
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - [X] T051 [P] [US6] Write `backend/tests/modules/agents/test_knowledge_chunks.py`: `AgentService.get_knowledge_chunks(version_id)` returns every chunk of the version's agent-level and skill documents with file name, index, content and a 384-value embedding, and nothing from other projects or removed documents of other versions.
 - [X] T052 [P] [US6] Write `backend/tests/modules/delivery/test_package.py`: a non-approved project → `PACKAGE_NOT_AVAILABLE`; the builder and a stranger → `NOT_FOUND`; the ZIP is named "`<agent-name>-v<n>.zip`" and contains exactly `agent.json`, `knowledge/`, `run_agent.py`, `requirements.txt`, `.env.example`, `README.md`; `agent.json` equals the version's configuration; `knowledge/index.json` has every chunk and the embedding model name; `requirements.txt` pins `openai`, `fastembed`, `numpy`, `httpx`, `python-dotenv` at versions that support Python 3.10 (not the `uv.lock` versions, research R14); `.env.example` lists only `AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL` without values; no file contains the values of `AI_API_KEY`, `JWT_SECRET` or `AI_KEY_ENCRYPTION_KEY`; unzipped into a temporary folder, a Python 3.10 environment created with `uv venv --python 3.10` installs `requirements.txt` and runs `python run_agent.py --question "When are you open?"` with the fake model, which exits 0 and prints an answer; the copied files parse with `ast.parse(..., feature_version=(3, 10))`; the runner's copy of `require_public_action_url` refuses `localhost` and `10.0.0.1`.
 
 ### Implementation
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - [X] T053 [US6] Add the chunk query of a version's documents to `backend/app/modules/agents/repository.py`.
@@ -204,7 +184,6 @@ M1 and M3 approved the Delivery layout in [PR #107](https://github.com/nvtoan020
 - [X] T058 [US6] Create `backend/app/modules/delivery/package_router.py` with endpoint 10 (`get_current_user`, client only, `APPROVED` only, `Content-Disposition` attachment), and append `router.include_router(package_router.router)` to `backend/app/modules/delivery/router.py`; run T052 and the backend checks of [quickstart.md](quickstart.md).
 
 ## Dependencies & Execution Order
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 ```mermaid
@@ -225,7 +204,6 @@ flowchart LR
 - Within a phase, tests come before the code they cover; tasks on the same file run one after the other.
 
 ## Parallel Examples
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 ```text
@@ -237,7 +215,6 @@ flowchart LR
 ```
 
 ## Implementation Strategy
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **MVP for the demo**: AF-78 T001–T017 and AF-79 give a hosted agent that answers and charges (US1, US4, US5); the delivery page and the public page make it visible.

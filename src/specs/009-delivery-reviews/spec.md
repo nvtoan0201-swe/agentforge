@@ -9,13 +9,11 @@
 **Input**: User description: "Hosted agents, package download and reviews. After approval the client needs the agent to work for their own customers without writing code, and must stay in control of what it costs. The platform hosts the approved version and charges each answer to the client's simulated wallet." (full prompt: `docs/onboarding/code/009-delivery.md`, Prompt Specify)
 
 ## User Scenarios & Testing *(mandatory)*
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 The stories keep the numbering of the feature description, so that the plan and the tasks can refer to them as US1 to US8. Priorities follow what the PA4 demonstration needs first: a visitor who gets a charged answer (US4, US5) cannot be shown without the hosted agent of US1.
 
 ### User Story 1 - See the hosted agent and share it (Priority: P1)
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 As soon as a project is approved, the platform hosts its approved agent version. The client opens the project's delivery page and sees the hosted agent: its status, a public chat link and a one-line widget code, each with a copy button. The client sends the link to customers or pastes the widget code into their website.
@@ -35,7 +33,6 @@ As soon as a project is approved, the platform hosts its approved agent version.
 ---
 
 ### User Story 2 - Control the hosted agent (Priority: P2)
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 The client pauses and resumes the hosted agent, changes its welcome message, the website origins allowed to show the widget and its daily message limit, and replaces its public key so that a leaked link or widget code stops working at once.
@@ -56,7 +53,6 @@ The client pauses and resumes the hosted agent, changes its welcome message, the
 ---
 
 ### User Story 3 - Follow usage and read visitor conversations (Priority: P2)
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 The client sees how many answers the agent gave today against the daily limit, the total answers and the total amount charged, and the last problem that stopped an answer (out of credit, daily limit or platform limit) with its time. The client reads visitor conversations, newest first, and can list only those where a handoff rule fired, so their staff can follow up.
@@ -77,7 +73,6 @@ The client sees how many answers the agent gave today against the daily limit, t
 ---
 
 ### User Story 4 - A visitor chats with the hosted agent (Priority: P1)
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 A customer of the client, who has no account, opens the public link or clicks the widget's chat button on the client's website. The chat shows the agent's name and welcome message and starts a conversation. The visitor asks questions; the agent answers from the client's documents with source notes, may call the builder's configured API actions for real, and may hand the conversation to a person. A page reload continues the same conversation.
@@ -102,7 +97,6 @@ A customer of the client, who has no account, opens the public link or clicks th
 ---
 
 ### User Story 5 - Pay per answer and see why the agent is unavailable (Priority: P1)
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 Every answer the hosted agent gives is charged to the client's simulated wallet at a fixed price, and the same amount is recorded as platform revenue. When the agent is paused, the client cannot pay, or a daily limit is reached, the visitor only sees "This assistant is temporarily unavailable." and the client sees the exact reason on the delivery page.
@@ -123,7 +117,6 @@ Every answer the hosted agent gives is charged to the client's simulated wallet 
 ---
 
 ### User Story 6 - Download the agent package (Priority: P3)
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 As an option to the hosted agent, the client downloads the approved agent as a ZIP package and runs it on their own computer with their own AI provider key, without any connection to the platform.
@@ -143,7 +136,6 @@ As an option to the hosted agent, the client downloads the approved agent as a Z
 ---
 
 ### User Story 7 - Rate the other member and read reviews (Priority: P2)
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 After an approved project, the client rates the builder and the builder rates the client, from 1 to 5 stars with an optional comment, once each. Every signed-in user can read the reviews a user received; members and administrators can read the reviews of a project.
@@ -164,7 +156,6 @@ After an approved project, the client rates the builder and the builder rates th
 ---
 
 ### User Story 8 - Record the token cost of hosted answers (Priority: P2)
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 For every hosted answer, the platform records how many prompt and completion tokens the AI provider used, summed over all model calls of that answer, so the team can compare the price of one answer with its real model cost. Every model call made with the platform key also writes one log line with the task and the token counts, without any message content.
@@ -182,7 +173,6 @@ For every hosted answer, the platform records how many prompt and completion tok
 ---
 
 ### Edge Cases
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - The daily counter belongs to a calendar day in UTC: the first answer after midnight UTC starts from zero again, even if the last issue was "daily limit".
@@ -199,11 +189,9 @@ For every hosted answer, the platform records how many prompt and completion tok
 - The project price and the answer price are both integer cents; the answer price may be zero in development, in which case no money moves but the answer and the counters are still recorded.
 
 ## Requirements *(mandatory)*
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 ### Functional Requirements
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 **Hosted agent and access**
@@ -269,7 +257,6 @@ For every hosted answer, the platform records how many prompt and completion tok
 - **FR-034**: The platform's AI key MUST never be sent to the browser, written to a log or put in a package.
 
 ### Key Entities *(include if feature involves data)*
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Hosted agent (deployment)**: one per approved project; the approved version it serves, the client whose wallet pays, the public key, status (active or paused), welcome message, allowed origins, daily limit, today's answers and the day they count, total answers, total charged, last issue and its time.
@@ -279,11 +266,9 @@ For every hosted answer, the platform records how many prompt and completion tok
 - **Agent package**: not stored; built on request from the approved version and its documents.
 
 ## Success Criteria *(mandatory)*
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 ### Measurable Outcomes
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **SC-001**: Across a test run of at least 100 visitor answers, including concurrent ones, the client's total charges equal exactly the number of stored agent answers times the answer price, and the platform's usage revenue equals the same amount.
@@ -296,7 +281,6 @@ For every hosted answer, the platform records how many prompt and completion tok
 - **SC-008**: Every stored hosted answer of a provider that reports usage has its token counts, so the average and maximum cost per answer can be computed from stored data.
 
 ## Assumptions
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - The fee policy is unchanged by this feature: the client pays the answer price per successful answer, the platform receives it, and the builder's 90% comes only from the escrow release on approval.
