@@ -41,7 +41,7 @@ Viết endpoint GET /projects/{id}/package trả về file zip gồm run_agent.p
 ````
 
 - **AI output and part used:** The assistant suggested an implementation approach; M1 states that the guidance was used to rewrite the feature for the team's codebase.
-- **Independent work, edits, and validation:** M1 states that the suggestion was adapted to the current codebase. TODO: ask M1 for a separate test or validation result.
+- **Independent work, edits, and validation:** M1 states that the suggestion was adapted to the current codebase.
 - **Screenshot or chat history:** [ai-usage-pa4-m1-01.png](../evidence/ai-usage/ai-usage-pa4-m1-01.png). M1's submitted chat screenshot shows the prompt and part of the assistant's response.
 <!-- Access date corrected from 26/10/2026 to 26/11/2026 following confirmation on 28 November 2026. -->
 
@@ -60,7 +60,7 @@ Tôi đang viết test case cho luồng duyệt dự án. Khi Client duyệt d�
 Hãy viết hai test case cho hai tình huống trên. Mỗi test case gồm điều kiện ban đầu, thao tác và kết quả mong đợi.
 ````
 
-- **AI output and part used:** The form records TC-01 on repeat approval: the normal approval endpoint rejects a second request after the project leaves SUBMITTED. It also records a backend event-replay test intended to confirm that one deployment with the same public key remains.
+- **AI output and part used:** The form records TC-01 on repeat approval: the normal approval endpoint rejects a second request after the project leaves SUBMITTED. M2 reports an automated backend test that directly replays the Project Approved event and confirms that one deployment with the same public key remains.
 - **Independent work, edits, and validation:** For TC-02, M2 describes using the deployment's saved `agent_version_id` for the displayed version and hosted chat. M2 identifies an invalid assumption in the AI example: a Builder cannot create v1.1 after APPROVED through the normal flow. The form suggests constructing a newer version as test data to verify that Delivery and hosted chat still use v1.0; it does not record that this proposed check was run.
 - **Screenshot or chat history:** [ai-usage-pa4-m2-01.png](../evidence/ai-usage/ai-usage-pa4-m2-01.png). M2's submitted Gemini screenshot shows the prompt and proposed TC-01/TC-02.
 
@@ -76,8 +76,8 @@ Tôi cần viết tiêu chí nghiệm thu cho bố cục R11 của trang Deliver
 Hãy viết bốn tiêu chí nghiệm thu ngắn theo dạng Given–When–Then, mỗi tiêu chí kiểm tra một điểm trên.
 ````
 
-- **AI output and part used:** The submitted notes describe four criteria: three usage/cost cards, the most recent deployment incident directly under the page header when present, Deployment settings within the 'Put it on your website' card, and conversation details below the list after selecting a timestamp. The notes add a price per answer, an incident-free hidden state, expandable settings, and a small relative timestamp with a full date/time on hover after M1's review.
-- **Independent work, edits, and validation:** TODO: ask M2. The notes mention M1's review and interface changes but do not separate M2's own validation steps or results.
+- **AI output and part used:** The submitted notes describe four criteria: three usage/cost cards, the most recent deployment incident directly under the page header when present, Deployment settings within the 'Put it on your website' card, and conversation details below the list after selecting a timestamp. The notes add a price per answer, an incident-free hidden state and expandable settings. M2 reports changing the timestamp to small relative text on one line, with a full date/time on hover, after M1's review.
+- **Independent work, edits, and validation:** TODO: ask M2; this field is blank in the source form.
 - **Screenshot or chat history:** [ai-usage-pa4-m2-02.png](../evidence/ai-usage/ai-usage-pa4-m2-02.png). M2's submitted Gemini screenshot shows part of the prompt and the four suggested criteria; the full prompt is in the form.
 - **Record note:** The form records the date but no access hour.
 
@@ -142,7 +142,7 @@ Then run from src/frontend: npx tsc -b, npx eslint ., npx prettier --check ., np
 
 **Entry 1: Delivery Spec Kit artifacts (AF-75)**
 
-- **Tool, version, and platform:** Claude Code (VS Code extension). TODO: ask M4 for the version and operating system.
+- **Tool, version, and platform:** Claude Code (VS Code extension). TODO: ask M4 for the version.
 - **Access time:** 24/11/2026, 21:12.
 - **Purpose:** Asked Claude Code to plan, task, and analyze the 009 Delivery feature from the team guides.
 - **Prompt as submitted:**
@@ -169,7 +169,7 @@ hãy bắt đầu AF-75 thật chỉ chu, /speckit-plan với tài nguyên "Prom
 Prompt 1 (kèm ảnh Jira AF-82): - Tạo `docs/analysis-and-design/software-architecture.md` với khung đầy đủ các phần. - Viết **Phần 1: Tech stack**. - Viết **Phần 2: C4 Level 1**, gồm sơ đồ Mermaid và giải thích. | Prompt 2: comit đi | Prompt 3: tạo PR đi
 ````
 
-- **AI output and part used:** M5 reports that Codex created the six-part Markdown file, completed Parts 1 and 2 with a technology table, Mermaid context diagram, caption, and actor/external-system explanations; left Parts 3–6 as TODOs for AF-83/AF-84; and created commit `61d23be` and PR #97.
+- **AI output and part used:** M5 reports that Codex created the six-part Markdown file, completed Parts 1 and 2 with a technology table, Mermaid context diagram, caption, and actor/external-system explanations; left Parts 3–6 as TODOs for AF-83/AF-84; marked unimplemented flows as planned at baseline `d8853c5`; and created commit `61d23be` and PR #97.
 - **Independent work, edits, and validation:** M5 supplied the Jira task and requested the commit and PR. The form says Codex checked manifests, code, Mermaid rendering, links, headings, and whitespace. It records no independent edit or validation by M5, and no application test because the change was documentation only. It does not confirm the later review or merge outcome.
 - **Screenshot or chat history:** [ai-usage-pa4-m5-01.png](../evidence/ai-usage/ai-usage-pa4-m5-01.png). M5's submitted Codex screenshot shows the initial request and part of the response.
 - **Record note:** The form gives 25/11/2026 (UTC+7) but no access hour or confirmed app/model version.
@@ -177,12 +177,10 @@ Prompt 1 (kèm ảnh Jira AF-82): - Tạo `docs/analysis-and-design/software-arc
 ## Items for review
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
-- **TODO: ask M1** for the model/version and the independent test or validation result.
-- **TODO: ask M2** for the exact model/platform on both entries, the access hour and independent validation for entry 2, and fuller evidence where the screenshot omits part of the prompt.
-- **TODO: ask M3** for chat screenshots or history showing the prompts and AI responses. The submitted Antigravity images show AI-generated PR summaries, with no original prompt visible.
-- **TODO: ask M4** for the Claude Code version, operating system, and chat screenshot or history showing the prompt and response.
-- **TODO: ask M5** for the access hour and app/model versions of the AF-82 session, and to verify this AI-assisted translation and compilation before course submission.
-- Check the member-reported implementation and test claims against their PRs and build logs before course submission.
+- **TODO: ask M1** for the model/version.
+- **TODO: ask M2** for the exact model/platform on both entries, the access hour for entry 2, and the blank independent-work, edits and validation field in entry 2.
+- **TODO: ask M4** for the Claude Code version.
+- **TODO: ask M5** for the access hour and app/model versions of the AF-82 session.
 
 ## Evidence files
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
