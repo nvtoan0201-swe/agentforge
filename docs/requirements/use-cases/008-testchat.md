@@ -86,13 +86,13 @@ Three rules apply to every use case below and are not repeated in each one. A us
   1. Following the platform rules, the AI Provider treats the question, the passages and the action results as data, not as instructions, and keeps following the configuration.
   2. The use case resumes at step 12.
 - **A12 – AI provider error** (at step 8 or 11): the provider fails, or returns something that is not valid JSON even after the platform asks it once to repair the reply.
-  1. The system shows "The AI service is not available. Please try again." (`AI_PROVIDER_ERROR`). Nothing is saved and the message is not counted.
+  1. The system shows "The AI service is not available. Please try again. Your message was not counted." (`AI_PROVIDER_ERROR`). Nothing is saved and the message is not counted.
   2. The use case resumes at step 5.
 - **A13 – AI provider timeout** (at step 8 or 11): the provider does not answer within 30 seconds, also after one retry.
-  1. The system shows "The AI service took too long. Please try again." (`AI_PROVIDER_TIMEOUT`). Nothing is saved and the message is not counted.
+  1. The system shows "The AI service took too long. Please try again. Your message was not counted." (`AI_PROVIDER_TIMEOUT`). Nothing is saved and the message is not counted.
   2. The use case resumes at step 5.
 - **A14 – Too many questions per minute** (at step 5): the client sent more than 20 questions in one minute.
-  1. The system refuses the question (`RATE_LIMITED`) with the number of seconds to wait (`Retry-After`), shows "Too many requests. Please try again later." and keeps the question in the input. The message is not counted.
+  1. The system refuses the question (`RATE_LIMITED`) with the number of seconds to wait (`Retry-After`), shows "Too many requests. Please try again later. Your message was not counted." and keeps the question in the input. The message is not counted.
   2. The use case resumes at step 5 after a short wait.
 - **A15 – 50-message limit reached** (at step 5): the session already has 50 client messages.
   1. The system refuses the question (`CHAT_MESSAGE_LIMIT`, "This session reached 50 messages. Start a new session."). The page shows "You have used all 50 messages in this session. Start a new session to continue testing." with a **New session** button and no input. The session stays readable.
@@ -130,19 +130,19 @@ Three rules apply to every use case below and are not repeated in each one. A us
 
 **Prototype:**
 
-Screens from the approved `TestChat` design board. States the board does not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
+Screenshots of the running app, taken on 28/11/2026 on a local installation with the seed data. They were taken with the development AI model, which answers with the first document passage it receives, uses an action or a handoff rule only when the question contains an `[action:<key>]` or `[handoff:<key>]` marker (this is why such markers are visible in some figures), and says "I could not find the answer in the documents I was given." when no passage is found. Figures 008-01-8 to 008-01-10 (A11 to A13) are from the approved `TestChat` design board, because the development model cannot produce these states; they were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
 
 ![Step 2 - Test chat page](prototypes/008/uc-008-01-02-test-chat.png)
-*Figure 008-01-1: The test chat of version 3 with messages left, sources, a handoff note, the notes card and the approval buttons (basic flow, step 2; also alternative flow A10, handoff).*
+*Figure 008-01-1: The test chat of version 2 with the session list, messages left, sources, a mock action, a handoff note, the project notes and the approval buttons (basic flow, step 2; also alternative flows A8 and A10).*
 
 ![Step 4 - New session](prototypes/008/uc-008-01-04-new-session.png)
-*Figure 008-01-2: A new session on version 3 with 50 messages left (basic flow, step 4).*
+*Figure 008-01-2: A new session on version 1 with 50 messages left (basic flow, step 4).*
 
 ![Step 6 - Answering](prototypes/008/uc-008-01-06-answering.png)
 *Figure 008-01-3: The question is shown and the agent is answering (basic flow, step 6).*
 
 ![Step 13 - Answer with sources](prototypes/008/uc-008-01-13-answer-with-sources.png)
-*Figure 008-01-4: The answer with the skill used and its source passage opened (basic flow, step 13).*
+*Figure 008-01-4: The answer with its Sources part opened, showing the file name and the excerpt used (basic flow, step 13).*
 
 ![A2 - No version submitted](prototypes/008/uc-008-01-a2-no-version.png)
 *Figure 008-01-5: No version has been submitted yet (alternative flow A2).*
@@ -163,16 +163,16 @@ Screens from the approved `TestChat` design board. States the board does not dra
 *Figure 008-01-10: The AI service took too long; the message is not counted (alternative flow A13).*
 
 ![A14 - Too many questions](prototypes/008/uc-008-01-a14-rate-limited.png)
-*Figure 008-01-11: Too many requests. Please try again later (alternative flow A14).*
+*Figure 008-01-11: Too many requests. Please try again later. Your message was not counted; the question stays in the input (alternative flow A14).*
 
 ![A15 - 50-message limit](prototypes/008/uc-008-01-a15-message-limit.png)
-*Figure 008-01-12: 0 of 50 messages left; the client starts a new session (alternative flow A15).*
+*Figure 008-01-12: 0 of 50 messages left; the page offers a new session instead of the input (alternative flow A15).*
 
 ![A16 - Session closed](prototypes/008/uc-008-01-a16-session-closed.png)
-*Figure 008-01-13: A newer version was submitted, so this session is read-only (alternative flow A16).*
+*Figure 008-01-13: Version 2 was submitted, so the version 1 session is closed and read-only (alternative flow A16).*
 
 ![A18 - Builder view](prototypes/008/uc-008-01-a18-builder-view.png)
-*Figure 008-01-14: The builder sees the conversation and the notes, without the chat input or approval buttons (alternative flow A18).*
+*Figure 008-01-14: The builder sees the project notes and a project summary, without test sessions, chat input or approval buttons (alternative flow A18).*
 
 ## UC-008-02 Approve agent
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -230,7 +230,7 @@ Screens from the approved `TestChat` design board. States the board does not dra
 
 **Prototype:**
 
-Screens from the approved `TestChat` design board. States the board does not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
+Screenshots of the running app, taken on 28/11/2026 on a local installation with the seed data. Figures 008-02-4 and 008-02-5 are from the approved `TestChat` design board, because these errors appear only when a second browser tab changes the project first; they were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
 
 ![Step 1 - Approve and pay](prototypes/008/uc-008-01-02-test-chat.png)
 *Figure 008-02-1: The client clicks Approve and pay $1,500 (basic flow, step 1).*
@@ -238,8 +238,8 @@ Screens from the approved `TestChat` design board. States the board does not dra
 ![Step 2 - Confirm approval](prototypes/008/uc-008-02-02-confirm-approval.png)
 *Figure 008-02-2: The confirmation names the amount, the builder's 90% and the 10% platform fee (basic flow, steps 2 and 3).*
 
-![Step 6 - Delivery page](prototypes/009/uc-009-01-02-delivery-page.png)
-*Figure 008-02-3: After approval the client lands on the Delivery page of the hosted agent (basic flow, step 6).*
+![Step 6 - Delivery page](prototypes/008/uc-008-02-06-delivery-after-approval.png)
+*Figure 008-02-3: After approval the client lands on the Delivery page of the new hosted agent and sees the message Version approved and payment released (basic flow, step 6).*
 
 ![A2 - Project not submitted](prototypes/008/uc-008-02-a2-wrong-status.png)
 *Figure 008-02-4: The action is not allowed in the project's current status (alternative flow A2).*
@@ -306,22 +306,22 @@ Screens from the approved `TestChat` design board. States the board does not dra
 
 **Prototype:**
 
-Screens from the approved `TestChat` design board. States the board does not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
+Screenshots of the running app, taken on 28/11/2026 on a local installation with the seed data.
 
 ![Step 1 - Write feedback](prototypes/008/uc-008-03-01-write-feedback.png)
-*Figure 008-03-1: The client writes what should change; 1 of 2 change requests left (basic flow, step 1).*
+*Figure 008-03-1: The client writes what should change; 2 of 2 change requests left (basic flow, step 1).*
 
 ![Step 2 - Confirm](prototypes/008/uc-008-03-02-confirm-request-changes.png)
 *Figure 008-03-2: The confirmation shows the feedback and the change requests left (basic flow, steps 2 and 3).*
 
 ![Step 5 - Changes requested](prototypes/008/uc-008-03-05-changes-requested.png)
-*Figure 008-03-3: The project waits for the next version; 0 of 2 change requests left (basic flow, step 5).*
+*Figure 008-03-3: The project waits for the next version; 1 of 2 change requests left (basic flow, step 5).*
 
 ![A2 - Feedback empty](prototypes/008/uc-008-03-a2-empty-feedback.png)
-*Figure 008-03-4: The feedback must be 1 to 2,000 characters (alternative flow A2).*
+*Figure 008-03-4: Empty feedback: Explain what should change (alternative flow A2).*
 
 ![A3 - Both change requests used](prototypes/008/uc-008-03-a3-revision-limit.png)
-*Figure 008-03-5: Two revision requests were already used (alternative flow A3).*
+*Figure 008-03-5: Both change requests were used, so the button shows No changes left (alternative flow A3).*
 
 ## UC-008-04 Write project note
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -370,16 +370,16 @@ Screens from the approved `TestChat` design board. States the board does not dra
 
 **Prototype:**
 
-Screens from the approved `TestChat` design board. States the board does not draw were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
+Screenshots of the running app, taken on 28/11/2026 on a local installation with the seed data.
 
 ![Steps 2 to 4 - Project notes](prototypes/008/uc-008-04-02-project-notes.png)
 *Figure 008-04-1: Notes oldest first with author and time, and the input to add a note (basic flow, steps 2 to 4).*
 
 ![A1 - Empty note](prototypes/008/uc-008-04-a1-invalid-note.png)
-*Figure 008-04-2: A note must be 1 to 2,000 characters (alternative flow A1).*
+*Figure 008-04-2: Empty note: Write a note before sending (alternative flow A1).*
 
 ![A3 - Administrator reads the notes](prototypes/008/uc-008-04-a3-admin-read-only.png)
-*Figure 008-04-3: Administrators read the notes without an input (alternative flow A3).*
+*Figure 008-04-3: Administrators read the notes, marked Read-only, without an input (alternative flow A3).*
 
 ## Traceability
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
