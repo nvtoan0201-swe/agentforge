@@ -109,7 +109,7 @@ The relationships in Figure 1 can be traced in the source: `agents/preview_servi
 ## 3. Container (C4 Level 2)
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-Sections 3–5 describe the merged implementation at `7314c62` on `main`. The marketplace and public chat share a React bundle. The widget runs on the client’s website and opens the public chat in an iframe.
+Sections 3–5 describe the implementation on `main` after features 008 and 009 were merged. The marketplace and public chat share a React bundle. The widget runs on the client’s website and opens the public chat in an iframe.
 
 ```mermaid
 flowchart TB
@@ -159,22 +159,25 @@ All eight modules run in the same API process. Figure 3 follows representative d
 ```mermaid
 flowchart TB
     entry["main.py<br/>FastAPI composition root"]
-    accounts["accounts · identity"]
-    requests["requests · project briefs"]
-    proposals["proposals · project lifecycle"]
-    wallet["wallet · ledger and escrow"]
-    agents["agents · versions and knowledge"]
-    admin["admin · moderation"]
-    testchat["testchat · test sessions and decisions"]
-    delivery["delivery · router and approval handler"]
+    subgraph modules["Business modules · app/modules"]
+        accounts["accounts · identity"]
+        requests["requests · project briefs"]
+        proposals["proposals · project lifecycle"]
+        wallet["wallet · ledger and escrow"]
+        agents["agents · versions and knowledge"]
+        admin["admin · moderation"]
+        testchat["testchat · test sessions and decisions"]
+        delivery["delivery/router.py<br/>DeploymentService, ReviewService<br/>and the approval handler"]
+    end
     publicRouter["delivery/public_router.py<br/>Public agent and conversation endpoints"]
     chatService["delivery/chat_service.py<br/>VisitorChatService"]
+    packageRouter["delivery/package_router.py<br/>build_package ZIP download"]
     runtime["agents/service.py<br/>AgentRuntime"]
     usage["wallet/service.py<br/>UsageService"]
     net["shared/net.py<br/>call_action"]
     business["Business API<br/>External system"]
     events["shared/events.py · event dispatcher"]
-    entry -->|Mounts routers and registers handlers · Python| accounts & requests & proposals & wallet & agents & admin & testchat & delivery
+    entry -->|Mounts every router and registers event handlers · Python| modules
     proposals -->|Checks published request · Python| requests
     proposals -->|Holds or releases escrow · Python| wallet
     proposals -->|Publishes ProjectApproved · Python| events
@@ -183,7 +186,11 @@ flowchart TB
     admin -->|Manages users and builders · Python| accounts
     testchat -->|Delegates client approval · Python| proposals
     testchat -->|Runs submitted version in TEST mode · Python| runtime
+    delivery -->|Checks project membership via ProjectService · Python| proposals
+    delivery -->|Updates builder rating via UserService.record_rating · Python| accounts
     delivery -->|Includes public routes · Python| publicRouter
+    delivery -->|Includes package route · Python| packageRouter
+    packageRouter -->|Reads approved version and documents · Python| agents
     publicRouter -->|Starts conversations and handles messages · Python| chatService
     chatService -->|Answers with deployed version in LIVE mode · Python| runtime
     chatService -->|"Charges stored replies via charge_answer · Python"| usage
@@ -191,7 +198,7 @@ flowchart TB
     net -->|Calls configured endpoint · HTTPS| business
 ```
 
-*Figure 3: FastAPI module composition and dependencies for project approval, test chat, hosted chat and administration.*
+*Figure 3: FastAPI module composition and dependencies for project approval, test chat, hosted agent management, reviews, hosted chat, package download and administration.*
 
 ```mermaid
 flowchart TB
