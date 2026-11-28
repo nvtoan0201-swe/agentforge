@@ -3,7 +3,6 @@
 The four tables of `delivery` follow `docs/analysis-and-design/data-model.md` Section 3.7. The only addition of this feature is the two token columns on `visitor_messages` (research R5), which this pull request also writes into Section 3.7. `delivery` reads and writes only these tables; everything else goes through other modules' services (constitution VI).
 
 ## Entity relationships
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 ```mermaid
@@ -65,7 +64,6 @@ erDiagram
 Every table also has `created_at` and, where rows change, `updated_at` (data-model.md Section 1).
 
 ## deployments
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 | Column | Rule |
@@ -94,7 +92,6 @@ State transitions (state-machines.md Section 7):
 Running out of credit or reaching a limit never changes `status`; it only sets `last_issue`.
 
 ## visitor_conversations
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 | Column | Rule |
@@ -109,7 +106,6 @@ Running out of credit or reaching a limit never changes `status`; it only sets `
 Index `(deployment_id, last_message_at DESC)` serves the client's list, newest first.
 
 ## visitor_messages
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 | Column | Rule |
@@ -124,7 +120,6 @@ Index `(deployment_id, last_message_at DESC)` serves the client's list, newest f
 Index `(conversation_id, created_at)` serves the messages of one conversation in order. A USER row and its AGENT row are always inserted in the same transaction (research R2).
 
 ## reviews
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 | Column | Rule |
@@ -137,7 +132,6 @@ Index `(conversation_id, created_at)` serves the messages of one conversation in
 Index `(reviewee_id, created_at DESC)` serves the reviews of a user, newest first. Every foreign key of the four tables is indexed (data-model.md Section 1).
 
 ## Data read through other modules
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 | Need | Service call | Owner |
@@ -151,7 +145,6 @@ Index `(reviewee_id, created_at DESC)` serves the reviews of a user, newest firs
 | Builder average rating | `UserService.record_rating` | `accounts` |
 
 ## Migration
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 One Alembic migration, message `delivery: create deployments, conversations and reviews`, creates the four tables with the checks, unique constraints and indexes above, including `prompt_tokens` and `completion_tokens`. It is the first task of phase AF-78 and is merged on its own so that AF-79 and AF-81 can build on it.

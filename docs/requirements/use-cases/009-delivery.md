@@ -1,7 +1,7 @@
 # Delivery and Reviews Use Cases
 
 **Course:** CS300 - CSC13002 - Introduction to Software Engineering
-**Project Assignment:** PA3-2026
+**Project Assignment:** PA4-2026 (revised PA3 specification)
 
 ## Scope
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân

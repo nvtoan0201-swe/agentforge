@@ -3,7 +3,6 @@
 **Source of truth**: `docs/analysis-and-design/api/openapi.yaml`, tags `delivery` and `public`. This file lists what 009 implements and the errors each endpoint must return; when it disagrees with `openapi.yaml`, `openapi.yaml` wins. All paths are under `/api/v1`. Envelopes, pagination and the error body follow `api-conventions.md`.
 
 ## Endpoints
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 | # | Method and path | Auth | Request | Success | Errors | Phase |
@@ -27,7 +26,6 @@ Public endpoints (6 to 9) have no auth dependency, ignore any `Authorization` he
 `Deployment.chatUrl` is `<PUBLIC_APP_URL>/a/<publicKey>`; `widgetSnippet` is `<script src="<PUBLIC_APP_URL>/widget.js" data-agent="<publicKey>" async></script>`; `answersToday` is 0 when `usage_date` is not today (UTC).
 
 ## Order of checks for endpoint 9
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 | # | Check | Error | Sets `last_issue` |
@@ -54,7 +52,6 @@ Then the model call, with no database transaction open, and the charge transacti
 A failed re-check rolls back the whole transaction, so the ledger, the messages and every counter are unchanged; `last_issue` is then written in its own short unit. The price charged in step g is `HOSTED_ANSWER_PRICE_CENTS`, debited from the client as `USAGE_CHARGE` and credited to the platform as `USAGE_REVENUE`; the builder gets no share (research R13).
 
 ## Service interfaces called (Python)
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 Every method takes the caller's `db` session and does not commit.
@@ -83,7 +80,6 @@ UserService.record_rating(db, builder_id, rating) -> None
 ```
 
 ## Shared code changed by this feature
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 ```python
@@ -108,7 +104,6 @@ def call_action(method: Literal["GET", "POST"], url: str, parameters: dict[str, 
 ```
 
 ## Frontend contract
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 | Route | Page | Board | Data |

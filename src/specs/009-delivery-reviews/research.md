@@ -3,7 +3,6 @@
 Each decision below was checked against the design documents and the code merged on `main` on 2026-11-24 (commit `c7db664`), and revised on 2026-11-25 after M1's review of pull request #95 (R2, R4, R9 and R11 rewritten; R13 to R16 added). Where a document and the code disagree, the decision says which one is followed and why.
 
 ## R1. Redirects of live API actions
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: the HTTP client for live actions in `shared/net.py` does not follow redirects. A 3xx answer counts as a failed action (`{"error": "unavailable"}` for the model).
@@ -11,7 +10,6 @@ Each decision below was checked against the design documents and the code merged
 - **Alternatives considered**: follow up to 2 redirects and check each target; more code and a wider attack surface for no demonstrated need. **For M1**: if the team prefers the documented "at most 2 redirects", only `shared/net.py` changes; the spec and tasks stay the same.
 
 ## R2. Transactions of a visitor message
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: `POST /public/agents/{publicKey}/conversations/{conversationId}/messages` does not use the request-wide session of `get_db`, and **no database transaction is open while the model or a live action runs**. The service works in four steps; each database step is a short `shared.db.session_scope()` that is committed or closed before the next step starts:
@@ -23,7 +21,6 @@ Each decision below was checked against the design documents and the code merged
 - **Alternatives considered**: write `last_issue` and return a normal response instead of raising (breaks the 409 contract of `openapi.yaml`); keep a read-only session open during inference (holds a transaction open; rejected in review); re-check only the daily limits (misses pause, rotation, origin changes and the 50-message race; rejected in review).
 
 ## R3. Global daily limit under concurrency
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: today's platform total is the sum of `answers_today` over deployments whose `usage_date` is today (UTC). In the charge transaction, after locking the deployment row, the service takes a PostgreSQL transaction-level advisory lock on one fixed key (`pg_advisory_xact_lock`) before re-reading that sum. The lock is released at commit or rollback.
@@ -31,7 +28,6 @@ Each decision below was checked against the design documents and the code merged
 - **Alternatives considered**: a platform counter row (a new table that the data model does not list); accepting a small overshoot (simpler, but the limit would no longer be exact).
 
 ## R4. Outbound validation of hosted and exported actions
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: `shared/net.py` gets a strict check for API actions, `require_public_action_url(url) -> list[address]`, separate from the existing `require_public_https_url`:
@@ -45,7 +41,6 @@ Each decision below was checked against the design documents and the code merged
 - **Tests**: with `NET_ALLOW_PRIVATE_HOSTS=true`, an action to `localhost`, `10.0.0.1` or `169.254.169.254` is still refused; a resolver that answers a public address at check time and a private one at connection time cannot reach the private one; the runner's copy passes the same cases.
 
 ## R5. Token usage through the AI gateway
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**:
@@ -59,7 +54,6 @@ Each decision below was checked against the design documents and the code merged
 - **Alternatives considered**: summing in `delivery` (it cannot see the individual calls); storing per-call rows (no table for it in the data model).
 
 ## R6. Missing interface for the package index
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: add one method to the public interface of `agents`: `AgentService.get_knowledge_chunks(db, version_id) -> list[IndexedChunk]`, where `IndexedChunk` has `document_id`, `file_name`, `chunk_index`, `content` and `embedding`. The task is in phase AF-81 and is reviewed by M3, the owner of `agents`. `modules.md` Section 5.4 already lists the method, together with the token fields of `AgentAnswer` (research R5): both were added in the AF-75 pull request, so that the interface is agreed before AF-79 and AF-81 implement it.
@@ -68,7 +62,6 @@ Each decision below was checked against the design documents and the code merged
 - **Shared file**: `agents/service.py` is therefore edited by two phases: AF-79 changes `AgentRuntime` (LIVE mode, token counts) and AF-81 adds `get_knowledge_chunks` to `AgentService`. The two changes are in different classes; the second pull request rebases on the first.
 
 ## R7. Who may see the hosted agent
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: the five management endpoints and the package endpoint use `get_current_user`, then `ProjectService.require_member`, then require `project.client_id == user.id`. Any other caller (the builder, an administrator, a stranger) gets `NOT_FOUND`. The deployment endpoints also return `NOT_FOUND` before approval.
@@ -76,7 +69,6 @@ Each decision below was checked against the design documents and the code merged
 - **Alternatives considered**: `require_roles("CLIENT")`; it would answer 403 to builders, which the contract does not list.
 
 ## R8. Creating the deployment on approval
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: `delivery/events.py` subscribes to `ProjectApproved`. The handler calls `AgentService.get_latest_version(project_id)` and inserts one `ACTIVE` deployment bound to that version, with the project's `client_id`, a new key from `secrets.token_urlsafe(16)[:22]` prefixed with `agt_`, the default welcome message and a daily limit of `min(200, HOSTED_MAX_DAILY_LIMIT)` (R15). A unique index on `project_id` makes a repeated event harmless (the handler does nothing if a row exists).
@@ -84,7 +76,6 @@ Each decision below was checked against the design documents and the code merged
 - **Alternatives considered**: create the deployment lazily on the first `GET /deployment`; this leaves the public link missing until the client opens the page and breaks "created automatically when the project is approved".
 
 ## R9. Public API client in the frontend
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: the credential-free client lives in the shared API module. `frontend/src/shared/api/publicClient.ts` exports `publicApi`, an `openapi-fetch` client (`createClient<paths>`) with the generated types of `shared/api/schema`, `baseUrl: apiBaseUrl()`, `credentials: "omit"`, no access token and no refresh, which turns error bodies into `ApiError` with the existing helper of `shared/api/errors.ts`. The delivery hooks that use it (`usePublicAgent`, `useStartConversation`, `useVisitorMessages`, `useSendVisitorMessage`) stay in the delivery module, in `frontend/src/modules/delivery/publicApi.ts`. The conversation ID and token are stored in `localStorage` under a key that contains the public key (`frontend/src/modules/delivery/publicStorage.ts`).
@@ -92,7 +83,6 @@ Each decision below was checked against the design documents and the code merged
 - **Alternatives considered**: a client created inside the delivery module (first version of this plan; rejected in review); hand-written `fetch` calls (lose the generated types); the shared authenticated client (sends the user's token).
 
 ## R10. Location of frontend tests
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: frontend tests go in `frontend/tests/modules/delivery/` (one file per page) and `frontend/tests/widget/`.
@@ -100,7 +90,6 @@ Each decision below was checked against the design documents and the code merged
 - **Alternatives considered**: change the Vitest `include` (a shared config change outside `delivery`).
 
 ## R11. Delivery board and the API
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 - **Decision**: follow `ui-design/README.md` Section 7 ("Board content without an API yet"). Board content that `openapi.yaml` does not return is **not** shown and is not replaced by other values:
@@ -112,7 +101,6 @@ Each decision below was checked against the design documents and the code merged
 - **Alternatives considered**: relabel the weekly cards as daily and total counters without agreement (first version of this plan; rejected in review); add weekly counters to the API (a contract change outside this feature).
 
 ## R12. Seed data
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: `delivery/seed.py` creates the deployment of the seeded `APPROVED` project (`agentforge:project:client1-builder2`) directly, with a fixed public key (`agt_` + the unpadded base64url of the 16 bytes of `uuid5(NAMESPACE_URL, "agentforge:deployment:client1-builder2")`), and one finished visitor conversation with a handoff, so the delivery page and the public link can be demonstrated after `scripts/seed.py`. It is idempotent.
@@ -120,7 +108,6 @@ Each decision below was checked against the design documents and the code merged
 - **Alternatives considered**: publish the event from the proposals seed (changes another module's seed).
 
 ## R13. Price of a hosted answer
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: the existing fee policy applies unchanged (`architecture.md` Section 5.3, `data-model.md` Section 3.6). Each **successful** hosted answer charges the client's simulated wallet exactly `HOSTED_ANSWER_PRICE_CENTS` (default 5 cents) as `USAGE_CHARGE`, and the platform wallet receives the same amount as `USAGE_REVENUE`. The builder receives no share of usage charges. The 90/10 split applies only to the escrow release when a project is approved, never to hosted answers. A discarded answer (R2 step 4) and a refused question charge nothing.
@@ -128,7 +115,6 @@ Each decision below was checked against the design documents and the code merged
 - **Alternatives considered**: none.
 
 ## R14. Runner dependencies for Python 3.10
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: the exported package promises Python 3.10 or newer (Vision Document 6.4), so the package's `requirements.txt` does **not** copy the backend versions from `uv.lock`. The backend is locked to Python 3.12 (`requires-python = ">=3.12,<3.13"` in `pyproject.toml`), and its `numpy==2.5.4` has only `cp312` wheels in the lock and needs Python 3.12 or newer. AF-81 chooses, for `openai`, `fastembed`, `numpy`, `httpx` and `python-dotenv`, versions whose published metadata supports Python 3.10, keeps them in `backend/app/modules/delivery/package/templates/requirements.txt`, and proves them with a test that creates a Python 3.10 environment (`uv venv --python 3.10`), installs the file and runs `run_agent.py --question` with the fake model.
@@ -138,7 +124,6 @@ Each decision below was checked against the design documents and the code merged
 - **Dependency**: the runner copies the outbound rules of R4, so T027 (AF-79) must be merged before T055 and T057 (AF-81).
 
 ## R15. Bounds of the daily message limit
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: a client may set `dailyMessageLimit` from 1 to `min(HOSTED_MAX_DAILY_LIMIT, 1000)`. `openapi.yaml` caps the field at 1,000, and the platform setting `HOSTED_MAX_DAILY_LIMIT` (default 1,000) may lower that ceiling. A value above the configured maximum returns `VALIDATION_FAILED` on `dailyMessageLimit`. A new deployment starts with `min(200, HOSTED_MAX_DAILY_LIMIT)`. The frontend form keeps the contract range 1 to 1,000 and shows the server's message when the configured maximum is lower.
@@ -146,7 +131,6 @@ Each decision below was checked against the design documents and the code merged
 - **Alternatives considered**: expose the configured maximum to the frontend (a contract change).
 
 ## R16. What the API returns about actions
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Decision**: `VisitorMessage` in `openapi.yaml` has `id`, `role`, `content`, `citations`, `handoff` and `createdAt` and **no** `actions` field, so neither the client's conversation endpoint nor the public endpoints return actions. The action metadata `[{actionKey, ok}]` is stored in `visitor_messages.actions` and is checked by persistence tests that read the row directly. No response body of a live action is ever stored.

@@ -5,7 +5,6 @@
 **Feature**: [spec.md](../spec.md)
 
 ## Content Quality
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - [x] No implementation details (languages, frameworks, APIs)
@@ -14,7 +13,6 @@
 - [x] All mandatory sections completed
 
 ## Requirement Completeness
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - [x] No [NEEDS CLARIFICATION] markers remain
@@ -27,7 +25,6 @@
 - [x] Dependencies and assumptions identified
 
 ## Feature Readiness
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - [x] All functional requirements have clear acceptance criteria
@@ -36,7 +33,6 @@
 - [x] No implementation details leak into specification
 
 ## Notes
-
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - Validation pass 1 (2026-11-24): all items pass; no clarification was needed, because every limit and rule of the feature description is fixed in the design documents (`state-machines.md` Section 7, `data-model.md` Section 3.7, `api-conventions.md` Section 7, `architecture.md` Sections 5.2 and 5.3).
