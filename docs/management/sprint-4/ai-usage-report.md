@@ -13,7 +13,7 @@
 
 Five members supplied seven substantive AI-use entries in the [Sprint 4 declaration form](https://docs.google.com/document/d/1sb6mjBPBcKq-Z4ztKXHTlDCokoOM27Nj/edit). The prompts below reproduce the submitted wording and paragraph breaks in plain-text blocks; the descriptive fields are translated and condensed into English. The form's third M2 table is an unfilled template and is not counted as an entry. The seven attached screenshots are stored in `docs/management/evidence/ai-usage/`.
 
-The records follow the seven fields in section 5B of the [AI Usage Guidelines](../../requirements/ai-usage-guidelines.pdf). A submitted entry is not proof that every described check was independently rerun. Gaps and inconsistencies are listed under **Items for review**. The English compilation, source comparison and formatting for this PR used OpenAI Codex on 28 November 2026; M5's independent check of this compiled report is not recorded here.
+The records follow the seven fields in section 5B of the [AI Usage Guidelines](../../requirements/ai-usage-guidelines.pdf). A submitted entry is not proof that every described check was independently rerun. The English compilation, source comparison and formatting for this PR used OpenAI Codex on 28 November 2026; M5's independent check of this compiled report is not recorded here.
 
 ## AI Usage Notes
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
@@ -31,7 +31,7 @@ The records follow the seven fields in section 5B of the [AI Usage Guidelines](.
 
 **Entry 1: Package export guidance (AF-81)**
 
-- **Tool, version, and platform:** ChatGPT web app. TODO: ask M1 for the model/version.
+- **Tool, version, and platform:** ChatGPT web app.
 - **Access time:** 26/11/2026, 15:00.
 - **Purpose:** Asked for guidance on the project package export endpoint and its tests.
 - **Prompt as submitted:**
@@ -50,7 +50,7 @@ Viết endpoint GET /projects/{id}/package trả về file zip gồm run_agent.p
 
 **Entry 1: Deployment test case suggestions (AF-78)**
 
-- **Tool, version, and platform:** Gemini Neon. TODO: ask M2 for the exact model version and platform.
+- **Tool, version, and platform:** Gemini Neon.
 - **Access time:** 24/11/2026 - 16:35.
 - **Purpose:** Asked Gemini for two test cases covering repeat approval and preservation of the approved agent version.
 - **Prompt as submitted:**
@@ -66,8 +66,8 @@ Hãy viết hai test case cho hai tình huống trên. Mỗi test case gồm đi
 
 **Entry 2: Delivery acceptance criteria (AF-78)**
 
-- **Tool, version, and platform:** Gemini Neon. TODO: ask M2 for the exact model version and platform.
-- **Access time:** 24/11/2026. TODO: ask M2 for the access hour.
+- **Tool, version, and platform:** Gemini Neon.
+- **Access time:** 24/11/2026.
 - **Purpose:** Asked Gemini for four Given–When–Then acceptance criteria for the R11 Delivery layout.
 - **Prompt as submitted:**
 
@@ -77,7 +77,7 @@ Hãy viết bốn tiêu chí nghiệm thu ngắn theo dạng Given–When–Then
 ````
 
 - **AI output and part used:** The submitted notes describe four criteria: three usage/cost cards, the most recent deployment incident directly under the page header when present, Deployment settings within the 'Put it on your website' card, and conversation details below the list after selecting a timestamp. The notes add a price per answer, an incident-free hidden state and expandable settings. M2 reports changing the timestamp to small relative text on one line, with a full date/time on hover, after M1's review.
-- **Independent work, edits, and validation:** TODO: ask M2; this field is blank in the source form.
+- **Independent work, edits, and validation:** Not provided in the source form.
 - **Screenshot or chat history:** [ai-usage-pa4-m2-02.png](../evidence/ai-usage/ai-usage-pa4-m2-02.png). M2's submitted Gemini screenshot shows part of the prompt and the four suggested criteria; the full prompt is in the form.
 - **Record note:** The form records the date but no access hour.
 
@@ -142,7 +142,7 @@ Then run from src/frontend: npx tsc -b, npx eslint ., npx prettier --check ., np
 
 **Entry 1: Delivery Spec Kit artifacts (AF-75)**
 
-- **Tool, version, and platform:** Claude Code (VS Code extension). TODO: ask M4 for the version.
+- **Tool, version, and platform:** Claude Code (VS Code extension).
 - **Access time:** 24/11/2026, 21:12.
 - **Purpose:** Asked Claude Code to plan, task, and analyze the 009 Delivery feature from the team guides.
 - **Prompt as submitted:**
@@ -160,8 +160,8 @@ hãy bắt đầu AF-75 thật chỉ chu, /speckit-plan với tài nguyên "Prom
 
 **Entry 1: Tech stack and C4 System Context (AF-82)**
 
-- **Tool, version, and platform:** OpenAI Codex desktop app on Windows. TODO: ask M5 for the app and model versions.
-- **Access time:** 25/11/2026 (UTC+7). The form says the exact hour is not remembered; TODO: ask M5 whether a chat history can confirm it.
+- **Tool, version, and platform:** OpenAI Codex desktop app on Windows.
+- **Access time:** 25/11/2026 (UTC+7). The form says the exact hour is not remembered.
 - **Purpose:** Asked Codex to draft the six-part PA4 architecture file, complete Tech Stack and C4 Level 1, and prepare a commit and PR.
 - **Prompt as submitted:**
 
@@ -169,18 +169,10 @@ hãy bắt đầu AF-75 thật chỉ chu, /speckit-plan với tài nguyên "Prom
 Prompt 1 (kèm ảnh Jira AF-82): - Tạo `docs/analysis-and-design/software-architecture.md` với khung đầy đủ các phần. - Viết **Phần 1: Tech stack**. - Viết **Phần 2: C4 Level 1**, gồm sơ đồ Mermaid và giải thích. | Prompt 2: comit đi | Prompt 3: tạo PR đi
 ````
 
-- **AI output and part used:** M5 reports that Codex created the six-part Markdown file, completed Parts 1 and 2 with a technology table, Mermaid context diagram, caption, and actor/external-system explanations; left Parts 3–6 as TODOs for AF-83/AF-84; marked unimplemented flows as planned at baseline `d8853c5`; and created commit `61d23be` and PR #97.
+- **AI output and part used:** M5 reports that Codex created the six-part Markdown file, completed Parts 1 and 2 with a technology table, Mermaid context diagram, caption, and actor/external-system explanations; left Parts 3–6 unfinished for AF-83/AF-84; marked unimplemented flows as planned at baseline `d8853c5`; and created commit `61d23be` and PR #97.
 - **Independent work, edits, and validation:** M5 supplied the Jira task and requested the commit and PR. The form says Codex checked manifests, code, Mermaid rendering, links, headings, and whitespace. It records no independent edit or validation by M5, and no application test because the change was documentation only. It does not confirm the later review or merge outcome.
 - **Screenshot or chat history:** [ai-usage-pa4-m5-01.png](../evidence/ai-usage/ai-usage-pa4-m5-01.png). M5's submitted Codex screenshot shows the initial request and part of the response.
 - **Record note:** The form gives 25/11/2026 (UTC+7) but no access hour or confirmed app/model version.
-
-## Items for review
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
-
-- **TODO: ask M1** for the model/version.
-- **TODO: ask M2** for the exact model/platform on both entries, the access hour for entry 2, and the blank independent-work, edits and validation field in entry 2.
-- **TODO: ask M4** for the Claude Code version.
-- **TODO: ask M5** for the access hour and app/model versions of the AF-82 session.
 
 ## Evidence files
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
