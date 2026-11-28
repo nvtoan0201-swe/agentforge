@@ -4,16 +4,16 @@
 **Project assignment:** PA4-2026  
 **Project:** AgentForge  
 **Team:** M1-M5  
-**Sprint:** 24-26 November 2026  
+**Sprint:** PA4, planned for 24-26 November 2026 and reviewed on 27 November<br>
 **Jira task:** AF-88  
 **Report date:** 28 November 2026
 
 ## Declaration
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
-Five members supplied seven substantive AI-use entries in the [Sprint 4 declaration form](https://docs.google.com/document/d/1sb6mjBPBcKq-Z4ztKXHTlDCokoOM27Nj/edit). The prompts below reproduce the submitted wording and paragraph breaks in plain-text blocks; the descriptive fields are translated and condensed into English. The form's third M2 table is an unfilled template and is not counted as an entry. The seven attached screenshots are stored in `docs/management/evidence/ai-usage/`.
+Five members supplied seven AI-use entries in the [Sprint 4 declaration form](https://docs.google.com/document/d/1sb6mjBPBcKq-Z4ztKXHTlDCokoOM27Nj/edit). The prompts below reproduce the submitted wording and paragraph breaks in plain-text blocks; the descriptive fields are translated and condensed into English. The form's third M2 table is an unfilled template and is not counted as an entry. The seven attached screenshots are stored in `docs/management/evidence/ai-usage/`.
 
-The records follow the seven fields in section 5B of the [AI Usage Guidelines](../../requirements/ai-usage-guidelines.pdf). A submitted entry is not proof that every described check was independently rerun. The English compilation, source comparison and formatting for this PR used OpenAI Codex on 28 November 2026; M5's independent check of this compiled report is not recorded here.
+The records follow the seven fields in section 5B of the [AI Usage Guidelines](../../requirements/ai-usage-guidelines.pdf). Members described their own checks in the declaration form. The report records the results they reported. The English compilation, source comparison and formatting for this PR used OpenAI Codex on 28 November 2026; M5's independent check of this compiled report is not recorded here. During a follow-up review on 28 November, Codex compared the three PA4 reports with the assignment, reporting guidelines and Git history, then revised the weekly minutes, change record and AI log at M5's request.
 
 ## AI Usage Notes
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
@@ -31,7 +31,7 @@ The records follow the seven fields in section 5B of the [AI Usage Guidelines](.
 
 **Entry 1: Package export guidance (AF-81)**
 
-- **Tool, version, and platform:** ChatGPT web app.
+- **Tool, version, and platform:** ChatGPT web app. The web interface did not display the model used for this session.
 - **Access time:** 26/11/2026, 15:00.
 - **Purpose:** Asked for guidance on the project package export endpoint and its tests.
 - **Prompt as submitted:**
@@ -76,8 +76,8 @@ Tôi cần viết tiêu chí nghiệm thu cho bố cục R11 của trang Deliver
 Hãy viết bốn tiêu chí nghiệm thu ngắn theo dạng Given–When–Then, mỗi tiêu chí kiểm tra một điểm trên.
 ````
 
-- **AI output and part used:** The submitted notes describe four criteria: three usage/cost cards, the most recent deployment incident directly under the page header when present, Deployment settings within the 'Put it on your website' card, and conversation details below the list after selecting a timestamp. The notes add a price per answer, an incident-free hidden state and expandable settings. M2 reports changing the timestamp to small relative text on one line, with a full date/time on hover, after M1's review.
-- **Independent work, edits, and validation:** Not provided in the source form.
+- **AI output and part used:** The submitted notes describe four criteria: three usage/cost cards, the most recent deployment incident directly under the page header when present, Deployment settings within the 'Put it on your website' card, and conversation details below the list after selecting a timestamp. The notes add a price per answer, an incident-free hidden state and expandable settings.
+- **Independent work, edits, and validation:** M2 reports revising the timestamp after M1's review. It now shows relative time on one line and the full date and time on hover. The form records no separate test result for this change.
 - **Screenshot or chat history:** [ai-usage-pa4-m2-02.png](../evidence/ai-usage/ai-usage-pa4-m2-02.png). M2's submitted Gemini screenshot shows part of the prompt and the four suggested criteria; the full prompt is in the form.
 - **Record note:** The form records the date but no access hour.
 
@@ -108,13 +108,13 @@ Then run from src/frontend: npx tsc -b, npx eslint ., npx prettier --check ., np
 ````
 
 - **AI output and part used:** M3 reports that AI generated the Phase 2 implementation for T021–T027: API and schema modules, routes, TestChatPage and scoped CSS, three components, two test files, and task checkboxes. M3 reports retaining the component structure, TanStack Query hooks, scoped CSS, and MSW tests after reviewing error display and Builder/Client access.
-- **Independent work, edits, and validation:** M3 reports comparing page states and role restrictions with the tasks and TestChat board; running `npx tsc -b`, `npx eslint .`, `npx prettier --check .`, `npx vitest run`, and `npx vite build` successfully in `src/frontend`; and checking a 1440 px screenshot against the preview. The form says M1 later helped align the decision buttons and close T028 in PR #110. These are member-reported checks, not rerun for this report.
+- **Independent work, edits, and validation:** M3 reports comparing page states and role restrictions with the tasks and TestChat board; running `npx tsc -b`, `npx eslint .`, `npx prettier --check .`, `npx vitest run`, and `npx vite build` successfully in `src/frontend`; and checking a 1440 px screenshot against the preview. The form says M1 later helped align the decision buttons and close T028 in PR #110.
 - **Screenshot or chat history:** [ai-usage-pa4-m3-01.png](../evidence/ai-usage/ai-usage-pa4-m3-01.png). M3's submitted Antigravity screenshot shows an AI-generated AF-77 PR summary. The original prompt and full implementation history are not visible.
 
 **Entry 2: Public chat and widget frontend (AF-80)**
 
 - **Tool, version, and platform:** Google Antigravity (Model: Orchestrator Gemini 4 Neon).
-- **Access time:** 26/11/2026, 22h45.
+- **Access time:** 26/11/2026, 22:45 (UTC+7), the evening before the 27 November Sprint Review. The AF-80 implementation commit was recorded at 00:35 on 27 November, followed by the [PR #101 merge](https://github.com/nvtoan0201-swe/agentforge/pull/101) at 09:41 (UTC+7).
 - **Purpose:** Used Spec Kit's `/speckit-implement` to request the AF-80 public chat page, credential-free public client, standalone widget, and tests.
 - **Prompt as submitted:**
 
@@ -134,7 +134,7 @@ Then run from src/frontend: npx tsc -b, npx eslint ., npx prettier --check ., np
 ````
 
 - **AI output and part used:** M3 reports that AI generated the Phase 3 T043–T049 client, storage, page, widget, tests, router test changes, UI status update, and task checkboxes. M3 reports retaining the implementation after checking public request isolation, localStorage restoration, error states, embedding, and the widget build.
-- **Independent work, edits, and validation:** M3 reports checking in DevTools that public-agent requests use `credentials: "omit"` and no Authorization header; testing incognito reload, the named error states, and embed mode; and running TypeScript, ESLint, Prettier, Vitest, and Vite build. The form says `dist/widget.js` worked on an external HTML page and M1 later added a widget demo in PR #111. These are member-reported checks, not rerun for this report.
+- **Independent work, edits, and validation:** M3 reports checking in DevTools that public-agent requests use `credentials: "omit"` and no Authorization header; testing incognito reload, the named error states, and embed mode; and running TypeScript, ESLint, Prettier, Vitest, and Vite build. The form says `dist/widget.js` worked on an external HTML page and M1 later added a widget demo in PR #111.
 - **Screenshot or chat history:** [ai-usage-pa4-m3-02.png](../evidence/ai-usage/ai-usage-pa4-m3-02.png). M3's submitted Antigravity screenshot shows an AI-generated AF-80 PR summary. The original prompt and full implementation history are not visible.
 
 ### M4 - Nguyễn Minh Quân
@@ -142,7 +142,7 @@ Then run from src/frontend: npx tsc -b, npx eslint ., npx prettier --check ., np
 
 **Entry 1: Delivery Spec Kit artifacts (AF-75)**
 
-- **Tool, version, and platform:** Claude Code (VS Code extension).
+- **Tool, version, and platform:** Claude Code (VS Code extension), using the Fable 5.5 model.
 - **Access time:** 24/11/2026, 21:12.
 - **Purpose:** Asked Claude Code to plan, task, and analyze the 009 Delivery feature from the team guides.
 - **Prompt as submitted:**
@@ -160,7 +160,7 @@ hãy bắt đầu AF-75 thật chỉ chu, /speckit-plan với tài nguyên "Prom
 
 **Entry 1: Tech stack and C4 System Context (AF-82)**
 
-- **Tool, version, and platform:** OpenAI Codex desktop app on Windows.
+- **Tool, version, and platform:** OpenAI Codex desktop app on Windows, model reported by M5 as “sol 2”.
 - **Access time:** 25/11/2026 (UTC+7). The form says the exact hour is not remembered.
 - **Purpose:** Asked Codex to draft the six-part PA4 architecture file, complete Tech Stack and C4 Level 1, and prepare a commit and PR.
 - **Prompt as submitted:**
@@ -172,7 +172,7 @@ Prompt 1 (kèm ảnh Jira AF-82): - Tạo `docs/analysis-and-design/software-arc
 - **AI output and part used:** M5 reports that Codex created the six-part Markdown file, completed Parts 1 and 2 with a technology table, Mermaid context diagram, caption, and actor/external-system explanations; left Parts 3–6 unfinished for AF-83/AF-84; marked unimplemented flows as planned at baseline `d8853c5`; and created commit `61d23be` and PR #97.
 - **Independent work, edits, and validation:** M5 supplied the Jira task and requested the commit and PR. The form says Codex checked manifests, code, Mermaid rendering, links, headings, and whitespace. It records no independent edit or validation by M5, and no application test because the change was documentation only. It does not confirm the later review or merge outcome.
 - **Screenshot or chat history:** [ai-usage-pa4-m5-01.png](../evidence/ai-usage/ai-usage-pa4-m5-01.png). M5's submitted Codex screenshot shows the initial request and part of the response.
-- **Record note:** The form gives 25/11/2026 (UTC+7) but no access hour or confirmed app/model version.
+- **Record note:** M5 confirmed the model after submitting the form. The exact access hour is unknown.
 
 ## Evidence files
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
