@@ -29,34 +29,37 @@ Three rules apply to every signed-in use case below and are not repeated in each
 **Basic Flow:**
 
 1. The client opens the **Delivery** tab of the project (the system opens it automatically right after approval).
-2. The system shows the hosted agent: its status (active or paused), the usage summary, the price of one answer, the widget code under **Put it on your website**, and the public link under **Or share this link**.
-3. The client copies the widget code.
-4. The system copies the one-line `<script>` code to the clipboard.
+2. The system shows the hosted agent: its status (**Live** or **Paused**) and allowed websites in the header, the **Pause agent** and **Download package** buttons, the usage cards with the price of one answer (UC-009-05), the widget code under **Put it on your website**, the public link under **Or share this link**, the **Deployment settings** (UC-009-03, UC-009-04), the latest conversations and the review part (UC-009-08).
+3. The client clicks **Copy** next to the widget code.
+4. The system copies the one-line `<script>` code to the clipboard and shows "Copied to clipboard."
 5. The client pastes the code into their website, before `</body>`, in any website builder that accepts custom HTML. A round chat button now appears on their website (UC-009-06).
 6. The use case ends.
 
 **Alternative Flows:**
 
 - **A1 – Share the link instead** (at step 3).
-  1. The client copies the public link.
-  2. The system copies the link to the clipboard.
+  1. The client clicks **Copy** next to the public link.
+  2. The system copies the link to the clipboard and shows "Copied to clipboard."
   3. The client sends the link to customers by any channel. Anyone who opens it gets a full-page chat (UC-009-06). The use case ends.
 - **A2 – The agent has a problem** (at step 2): the last answer attempt failed because the client's wallet could not pay, the agent's daily limit was reached, or the platform's daily limit was reached.
-  1. The system shows the reason and when it happened: out of credit, daily limit or platform limit.
+  1. Under the header, the system shows "Last delivery issue:" with "Insufficient wallet balance", "Daily answer limit reached" or "Platform limit reached".
   2. The client tops up the wallet (UC-004-02), raises the daily limit (UC-009-03), or waits for the next day (UTC). The issue disappears after the next successful answer. The use case ends.
 - **A3 – Project not approved** (at step 1).
-  1. The system shows the "not found" page (`NOT_FOUND`): there is no hosted agent before approval.
+  1. The system shows "Delivery not found" and "Delivery is available after project approval."; the API answers `NOT_FOUND`, since there is no hosted agent before approval.
   2. The use case ends.
 - **A4 – The builder opens the Delivery tab** (at step 1).
-  1. The system shows only the review part of the page (UC-009-08); the hosted agent, its link, usage and conversations are hidden.
+  1. The system shows only the review part of the page (UC-009-08); the hosted agent, its link, usage and conversations are hidden, and the API answers `NOT_FOUND` to the builder.
   2. The use case ends.
+- **A5 – Copy fails** (at step 4 or A1, step 2): the browser does not allow access to the clipboard.
+  1. The system shows "Copy failed. Select the text and copy it manually."
+  2. The client selects and copies the text by hand. The use case resumes at step 5 or A1, step 3.
 
 **Postconditions:**
 
 - **Success:** The client has the link or the widget code. Nothing is changed on the platform.
 - **Failure:** Nothing is changed.
 
-**Special Requirements:** The public link has the form `https://<platform>/a/agt_…`; the key has 22 random characters (about 130 bits), so other agents cannot be guessed. The widget is added with exactly one `<script>` line and no other change to the website. The link works in every supported browser without signing in.
+**Special Requirements:** The public link has the form `https://<platform>/a/agt_…`; the key has 22 random characters (about 130 bits), so other agents cannot be guessed. The widget is added with exactly one line, `<script src="https://<platform>/widget.js" data-agent="agt_…" async></script>`, and no other change to the website. The link works in every supported browser without signing in.
 
 **Prototype:**
 
@@ -102,10 +105,10 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
 **Basic Flow:**
 
 1. On the **Delivery** page of an active agent, the client clicks **Pause agent**.
-2. The system changes the agent's status to `PAUSED` and shows it as paused, with a button to resume it.
+2. The system changes the agent's status to `PAUSED`, shows the badge **Paused**, and the button becomes **Resume agent**.
 3. From now on, customers who open the link or the widget, and customers already in a conversation, see "This assistant is temporarily unavailable." (UC-009-06, A2 and A8).
-4. Later, the client clicks the resume button.
-5. The system changes the status back to `ACTIVE`. Customers can chat again with the same link and widget code.
+4. Later, the client clicks **Resume agent**.
+5. The system changes the status back to `ACTIVE` and shows the badge **Live**. Customers can chat again with the same link and widget code.
 6. The use case ends.
 
 **Alternative Flows:**
@@ -161,19 +164,19 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
 
 **Basic Flow:**
 
-1. On the **Delivery** page, the client opens the settings of the hosted agent.
-2. The system shows the current **welcome message**, the list of **allowed websites** and the **daily message limit**.
+1. On the **Delivery** page, the client opens **Deployment settings** under the share card.
+2. The system shows the current **Welcome message**, **Daily answer limit** and **Allowed website origins (one per line)**.
 3. The client changes the welcome message (1–300 characters).
-4. The client adds or removes allowed websites, up to 10, each written as `https://` followed by the host name and an optional port (for example `https://shop.example.com`). An empty list means any website may show the widget.
-5. The client sets the daily message limit (1–1,000 answers per day; 200 by default).
-6. The client saves.
-7. The system checks the values, saves them and shows the updated settings. New customers see the new welcome message; the new limits apply to the next message.
+4. The client adds or removes allowed websites, up to 10, one per line, each written as `https://` followed by the host name and an optional port (for example `https://shop.example.com`). The list restricts only the widget; the public link works everywhere. An empty list means any website may show the widget.
+5. The client sets the daily answer limit, from 1 to the platform maximum (`HOSTED_MAX_DAILY_LIMIT`, never above 1,000). A new hosted agent starts at 200, or at the platform maximum when that is lower.
+6. The client clicks **Save settings**.
+7. The system checks the values, saves them and shows "Settings saved." New customers see the new welcome message; the new limits apply to the next message.
 8. The use case ends.
 
 **Alternative Flows:**
 
-- **A1 – Invalid value** (at step 7): the welcome message is empty or longer than 300 characters; a website does not start with `https://`, contains a path or is not a valid host; there are more than 10 websites; or the daily limit is below 1 or above 1,000.
-  1. The system refuses the change (`VALIDATION_FAILED`) and shows each problem under its field. Nothing is saved.
+- **A1 – Invalid value** (at step 7): the welcome message is empty or longer than 300 characters; a website does not start with `https://`, contains a path or is not a valid host; there are more than 10 websites; or the daily limit is below 1, above 1,000 or above the platform maximum.
+  1. The system refuses the change and shows each problem under its field; the server answers `VALIDATION_FAILED` (for a limit above the platform maximum, "Maximum is <n>."). Nothing is saved.
   2. The use case resumes at step 3.
 - **A2 – Duplicate click or network failure** (at step 6).
   1. The save button is disabled while the request runs; on a network failure the system shows the error message and keeps the form.
@@ -220,7 +223,7 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
 
 **Basic Flow:**
 
-1. On the **Delivery** page, the client chooses to replace the public key.
+1. In **Deployment settings** on the **Delivery** page, the client clicks **Rotate share key**. The system asks "Replace the share key?" and warns that the old chat link and embedded widget will stop working; the client clicks **Replace key**.
 2. The system creates a new random public key and shows the new link and the new widget code.
 3. From this moment, the old link and the old widget code no longer work: customers who use them see that the agent was not found (UC-009-06, A1).
 4. The client copies the new link or widget code (UC-009-01, steps 3 to 5) and replaces the old one on their website.
@@ -232,11 +235,14 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
   1. The system shows the error message; the old key keeps working.
   2. The use case resumes at step 1.
 - **A2 – Duplicate click** (at step 1).
-  1. The button is disabled while the request runs. If two requests still arrive, each one replaces the key, and only the last key shown works.
+  1. The **Replace key** button is disabled while the request runs. If two requests still arrive, each one replaces the key, and only the last key shown works.
   2. The use case resumes at step 2.
 - **A3 – Project not approved** (at step 1).
   1. The system shows the "not found" page (`NOT_FOUND`).
   2. The use case ends.
+- **A4 – The client cancels** (at step 1).
+  1. The client closes the dialog.
+  2. Nothing changes; the old key keeps working. The use case ends.
 
 **Postconditions:**
 
@@ -274,23 +280,23 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
 **Basic Flow:**
 
 1. The client opens the **Delivery** page of the project.
-2. The system shows the usage: answers today and the daily limit, total answers, total amount charged and the price of one answer.
-3. The system shows **Latest conversations**, newest first, each with its channel (link or widget), the website it came from, the number of customer messages, whether it was handed off, and the time of the last message, 20 per page by default.
-4. The client opens one conversation.
-5. The system shows its messages in order, with the sources of each answer and the answers that were handed off.
+2. The system shows three usage cards: **Answers today** against the daily limit (for example "12 / 200"), **Total answers**, and **Total charged** with the price per answer.
+3. The system shows **Latest conversations**, the conversation with the most recent message first, 20 per page. Each row shows how long ago the last message was sent (for example "5 min ago") and a badge, **Handed off** or **Answered**. The API also returns the channel, the website and the number of customer messages of each conversation; the page does not show them.
+4. The client clicks the time of one conversation.
+5. The system shows its messages in order below the list, each marked **Visitor** or **Agent**. The API also returns the sources and the handoff mark of each answer; the page shows only the text.
 6. The use case ends.
 
 **Alternative Flows:**
 
 - **A1 – Only handed-off conversations** (at step 3).
-  1. The client turns on the handed-off filter.
-  2. The system lists only the conversations where a handoff rule fired.
+  1. The client ticks **Handed off only**.
+  2. The system lists only the conversations where a handoff rule fired, from the first page, and closes any open conversation.
   3. The use case resumes at step 4.
 - **A2 – More conversations than one page** (at step 3).
-  1. The client moves to the next page (at most 100 per page).
+  1. The client moves to the next page; the API accepts at most 100 per page.
   2. The use case resumes at step 3.
 - **A3 – No conversations yet** (at step 3).
-  1. The system shows an empty list.
+  1. The system shows "No conversations yet."
   2. The use case ends.
 - **A4 – Conversation of another agent** (at step 4): the conversation ID does not belong to this project.
   1. The system shows the "not found" page (`NOT_FOUND`).
@@ -375,7 +381,7 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
 - **A7 – 50-message limit reached** (at step 5).
   1. The system refuses the question (`CONVERSATION_MESSAGE_LIMIT`), shows "This conversation reached the 50-message limit." with a **Start a new conversation** button, and keeps the question in the input.
   2. The customer clicks the button; the next question starts a new conversation. The use case resumes at step 4.
-- **A8 – The client paused the agent during the conversation** (at step 5).
+- **A8 – The client paused the agent or removed the website during the conversation** (at step 5): the agent is paused, or this is a widget conversation and the client removed its website from a non-empty allowed list (UC-009-03).
   1. The system shows the neutral message "This assistant is temporarily unavailable." (`DEPLOYMENT_UNAVAILABLE`) and disables the input. Nothing is charged or stored.
   2. The use case ends.
 - **A9 – The agent's daily limit is reached** (at step 5).
@@ -488,8 +494,8 @@ Figures 009-06-1 to 009-06-7, 009-06-9 and 009-06-12 are screenshots of the runn
 
 **Basic Flow:**
 
-1. On the **Delivery** page, the client clicks **Download package**.
-2. The system builds a ZIP file named after the agent and its version (for example `clinic-booking-assistant-v2.zip`) and the browser downloads it.
+1. In the header of the **Delivery** page, the client clicks **Download package**.
+2. The system builds a ZIP file of the approved version, named after the agent in lowercase words joined by hyphens and the version number (for example `clinic-booking-assistant-v2.zip`), and the browser downloads it. The package is built on request and is not stored on the platform.
 3. The ZIP contains `agent.json` (the approved configuration), `knowledge/` (the original documents and a search index), `run_agent.py`, `requirements.txt`, `.env.example` and `README.md`.
 4. The client follows `README.md`: installs Python 3.10 or later and the listed packages, copies `.env.example` to `.env` and fills in their own AI provider address, key and model.
 5. The client runs `python run_agent.py` and chats with the agent in the terminal, or runs `python run_agent.py --question "…"` to get one answer.
@@ -498,13 +504,13 @@ Figures 009-06-1 to 009-06-7, 009-06-9 and 009-06-12 are screenshots of the runn
 **Alternative Flows:**
 
 - **A1 – Project not approved** (at step 2).
-  1. The system refuses the download (`PACKAGE_NOT_AVAILABLE`) and shows "The project is not approved yet".
+  1. The system refuses the download (`PACKAGE_NOT_AVAILABLE`, "The project is not approved yet."). The Delivery page itself is not shown before approval (UC-009-01, A3).
   2. The use case ends.
 - **A2 – The builder tries to download** (at step 1).
-  1. The system refuses the download (`NOT_FOUND`); the package is for the client only.
+  1. The builder's Delivery page has no **Download package** button. A request from the builder is refused (`NOT_FOUND`); the package is for the client only.
   2. The use case ends.
 - **A3 – Download fails** (at step 2): network or server error.
-  1. The system shows the error message.
+  1. The system shows the error message under the tabs.
   2. The use case resumes at step 1.
 
 **Postconditions:**
@@ -540,23 +546,23 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
 
 **Basic Flow:**
 
-1. On the **Delivery** page, the member sees "How was working with <name>?".
+1. On the **Delivery** page, the member sees "How was working with <name>?" and clicks **Write a review**.
 2. The member chooses a rating from 1 to 5 stars and may write a comment (up to 1,000 characters).
-3. The member clicks **Write a review**.
-4. The system saves the review about the other member of the project and shows it on the page.
-5. The review appears on the reviewed user's profile (UC-009-09).
+3. The member clicks **Submit review**.
+4. The system saves the review about the other member of the project. The page shows "Your rating: <n>/5" and lists the reviews of the project with the reviewer, the rating and the comment.
+5. A client's review of the builder updates the builder's average rating and number of reviews; a builder's review of the client changes no rating. The review appears in the reviews of the reviewed user (UC-009-09).
 6. The use case ends.
 
 **Alternative Flows:**
 
 - **A1 – Missing or invalid rating, or comment too long** (at step 3).
-  1. The system shows the message under the field (`VALIDATION_FAILED`); nothing is saved.
+  1. **Submit review** stays disabled until a rating is chosen, and the comment box accepts at most 1,000 characters. A request that still breaks these rules is refused (`VALIDATION_FAILED`); nothing is saved.
   2. The use case resumes at step 2.
 - **A2 – Already reviewed** (at step 4).
-  1. The system refuses the review (`REVIEW_ALREADY_SUBMITTED`) and shows "The user already reviewed this project".
+  1. The system refuses the review (`REVIEW_ALREADY_SUBMITTED`) and shows "You already reviewed this project."
   2. The use case ends.
 - **A3 – Project not approved** (at step 4).
-  1. The system refuses the review (`PACKAGE_NOT_AVAILABLE`, "The project is not approved yet").
+  1. The Delivery page is not shown before approval (UC-009-01, A3). A request that still arrives is refused (`PACKAGE_NOT_AVAILABLE`, "The project is not approved yet.").
   2. The use case ends.
 - **A4 – Duplicate click or network failure** (at step 3).
   1. The button is disabled while the request runs. A second request that still arrives is refused as in A2, so only one review is stored. On a network failure, the system shows the error message and keeps the form.
@@ -600,7 +606,7 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
 **Basic Flow:**
 
 1. The user opens a builder's public profile (for example from a proposal).
-2. The system shows the profile (UC-002-10) with the average rating and number of reviews, and the reviews received, newest first, each with the reviewer, the stars, the comment and the date, 20 per page by default.
+2. The system shows the profile (UC-002-10) with the average rating ("Rated <n> by clients") and number of reviews, and the reviews received, newest first, each with the reviewer, the stars, the comment and the date, 10 per page on the profile (the API returns 20 per page by default).
 3. The user reads the reviews.
 4. The use case ends.
 
@@ -610,13 +616,13 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
   1. The user moves to the next page (at most 100 per page).
   2. The use case resumes at step 2.
 - **A2 – No reviews yet** (at step 2).
-  1. The system shows the profile with an empty review list.
+  1. The system shows the profile with "No reviews yet".
   2. The use case ends.
 - **A3 – Unknown user** (at step 1).
   1. The system shows the "not found" page (`NOT_FOUND`).
   2. The use case ends.
 - **A4 – Reviews of one project** (at step 1): a member or an administrator opens the reviews of a project.
-  1. The system lists the reviews written in that project (by the client and by the builder).
+  1. The system lists the reviews written in that project (by the client and by the builder), newest first. Members see them in the review part of the Delivery page (UC-009-08).
   2. The use case ends. A user who is not a member and not an administrator sees the "not found" page (`NOT_FOUND`).
 
 **Postconditions:**
@@ -639,14 +645,14 @@ Screens from the approved `Delivery`, `PublicChat` and `BuilderPublic` design bo
 ## Traceability
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
-| Use case | API surface | State contract | Events | Test cases |
+| Use case | API surface | State contract | Events | Automated tests (under `src/`) |
 |---|---|---|---|---|
-| UC-009-01 | `GET /projects/{projectId}/deployment` | Project `APPROVED`; deployment `ACTIVE` or `PAUSED`; `lastIssue` | Deployment created on `ProjectApproved` | TODO: test plan for 009 not written yet |
-| UC-009-02 | `PATCH /projects/{projectId}/deployment` (`status`) | Deployment `ACTIVE` ↔ `PAUSED` | None | TODO |
-| UC-009-03 | `PATCH /projects/{projectId}/deployment` (`welcomeMessage`, `allowedOrigins`, `dailyMessageLimit`) | None | None | TODO |
-| UC-009-04 | `POST /projects/{projectId}/deployment/rotate-key` | Status unchanged; new public key | None | TODO |
-| UC-009-05 | `GET /projects/{projectId}/deployment`, `GET /projects/{projectId}/deployment/conversations`, `GET /projects/{projectId}/deployment/conversations/{conversationId}/messages` | None | None | TODO |
-| UC-009-06 | `GET /public/agents/{publicKey}`, `POST /public/agents/{publicKey}/conversations`, `GET`/`POST /public/agents/{publicKey}/conversations/{conversationId}/messages`; `AgentRuntime.answer(mode="LIVE")`; `UsageService.can_pay`, `charge_answer` | Deployment `ACTIVE`; `lastIssue` `OUT_OF_CREDIT`, `DAILY_LIMIT`, `GLOBAL_LIMIT` | None | TODO |
-| UC-009-07 | `GET /projects/{projectId}/package` | Project `APPROVED` | None | TODO |
-| UC-009-08 | `POST /projects/{projectId}/reviews` | Project `APPROVED` | None | TODO |
-| UC-009-09 | `GET /users/{userId}/reviews`, `GET /projects/{projectId}/reviews` | None | None | TODO |
+| UC-009-01 | `GET /projects/{projectId}/deployment` | Project `APPROVED`; deployment `ACTIVE` or `PAUSED`; `lastIssue` | Deployment created on `ProjectApproved` | `backend/tests/modules/delivery/test_deployment_api.py`, `test_project_approved.py`; `frontend/tests/modules/delivery/DeliveryPage.test.tsx` |
+| UC-009-02 | `PATCH /projects/{projectId}/deployment` (`status`) | Deployment `ACTIVE` ↔ `PAUSED` | None | `backend/tests/modules/delivery/test_deployment_api.py`; `frontend/tests/modules/delivery/DeliveryPage.test.tsx` |
+| UC-009-03 | `PATCH /projects/{projectId}/deployment` (`welcomeMessage`, `allowedOrigins`, `dailyMessageLimit`) | None | None | `backend/tests/modules/delivery/test_deployment_api.py`; `frontend/tests/modules/delivery/DeliveryPage.test.tsx` |
+| UC-009-04 | `POST /projects/{projectId}/deployment/rotate-key` | Status unchanged; new public key | None | `backend/tests/modules/delivery/test_deployment_api.py`, `test_public_agent_api.py`; `frontend/tests/modules/delivery/DeliveryPage.test.tsx` |
+| UC-009-05 | `GET /projects/{projectId}/deployment`, `GET /projects/{projectId}/deployment/conversations`, `GET /projects/{projectId}/deployment/conversations/{conversationId}/messages` | None | None | `backend/tests/modules/delivery/test_conversations_api.py`; `frontend/tests/modules/delivery/DeliveryPage.test.tsx` |
+| UC-009-06 | `GET /public/agents/{publicKey}`, `POST /public/agents/{publicKey}/conversations`, `GET`/`POST /public/agents/{publicKey}/conversations/{conversationId}/messages`; `AgentRuntime.answer(mode="LIVE")`; `UsageService.can_pay`, `charge_answer` | Deployment `ACTIVE`; `lastIssue` `OUT_OF_CREDIT`, `DAILY_LIMIT`, `GLOBAL_LIMIT` | None | `backend/tests/modules/delivery/test_public_agent_api.py`, `test_visitor_messages_api.py`, `test_charge_concurrency.py`, `backend/tests/shared/test_net.py`; `frontend/tests/modules/delivery/PublicChatPage.test.tsx`, `frontend/tests/widget/widget.test.ts` |
+| UC-009-07 | `GET /projects/{projectId}/package` | Project `APPROVED` | None | `backend/tests/modules/delivery/test_package.py` |
+| UC-009-08 | `POST /projects/{projectId}/reviews` | Project `APPROVED` | None | `backend/tests/modules/delivery/test_reviews_api.py`; `frontend/tests/modules/delivery/DeliveryPage.test.tsx` |
+| UC-009-09 | `GET /users/{userId}/reviews`, `GET /projects/{projectId}/reviews` | None | None | `backend/tests/modules/delivery/test_reviews_api.py` |

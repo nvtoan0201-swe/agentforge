@@ -48,18 +48,18 @@ Three rules apply to every use case below and are not repeated in each one. A us
 
 **Alternative Flows:**
 
-- **A1 – Continue an existing session** (at step 3): an open session on the latest version already exists.
-  1. The client selects it in the session list.
-  2. The system shows its messages in order and the number of messages left.
+- **A1 – Continue or read an existing session** (at step 3): the project already has sessions.
+  1. The client selects one in the session list, which shows every session of the project, open or closed, with its version and either the messages used (for example "V3 · 12/50") or "Closed".
+  2. The system shows its messages in order and, for an open session, the number of messages left. A closed session is read-only.
   3. The use case resumes at step 5.
 - **A2 – No version submitted** (at step 2 or 4).
-  1. The page says that the builder is building the first version and shows no button to start a session. A request that still arrives is refused (`AGENT_NO_VERSION`, "No version has been submitted yet").
+  1. The page shows "No version has been submitted yet" and no button to start a session. A request to open a session that still arrives is refused (`PROJECT_INVALID_STATE`, "Test chat is available only while a version waits for review."), because a project without a submitted version is still `IN_PROGRESS`.
   2. The use case ends.
-- **A3 – Project not in `SUBMITTED`** (at step 2 or 4): the project is `IN_PROGRESS`, `REVISION_REQUESTED`, `APPROVED`, `CANCELLED` or `DISPUTED`.
-  1. The page shows no chat input and no button to start a session. It says "Waiting for a new version after your change request. Earlier sessions remain readable." for `REVISION_REQUESTED`, links to the **Delivery** page for `APPROVED`, and says "Test chat is read-only in this project state." otherwise. A request that still arrives is refused (`PROJECT_INVALID_STATE`). Earlier sessions can still be read.
+- **A3 – Project not in `SUBMITTED`** (at step 2 or 4): the project is `REVISION_REQUESTED`, `APPROVED`, `CANCELLED` or `DISPUTED`.
+  1. The page shows no chat input and no button to start a session. When no session is selected, it shows "Test chat is not open right now", or "This project is approved" with an **Open Delivery** button for an approved project. When an earlier session is selected, the bar under it says that the session is read-only, or "Waiting for a new version after your change request. Earlier sessions remain readable." for `REVISION_REQUESTED`. A request that still arrives is refused (`PROJECT_INVALID_STATE`, "Test chat is available only while a version waits for review."). Earlier sessions can still be read.
   2. The use case ends.
 - **A4 – Empty or too long question** (at step 5).
-  1. The system shows the message under the input (`VALIDATION_FAILED`); nothing is sent and no message is counted.
+  1. The system shows "Enter a question." or "Questions can be at most 2000 characters." under the input; the server refuses such a question (`VALIDATION_FAILED`). Nothing is sent and no message is counted.
   2. The use case resumes at step 5.
 - **A5 – No skill matches** (at step 8): the AI Provider returns no skill, or a key that is not one of the agent's skills.
   1. The system continues without a skill: only the agent-level instructions, documents and actions are used, and no skill label is shown.
@@ -92,23 +92,26 @@ Three rules apply to every use case below and are not repeated in each one. A us
   1. The system shows "The AI service took too long. Please try again." (`AI_PROVIDER_TIMEOUT`). Nothing is saved and the message is not counted.
   2. The use case resumes at step 5.
 - **A14 – Too many questions per minute** (at step 5): the client sent more than 20 questions in one minute.
-  1. The system refuses the question (`RATE_LIMITED`) and shows "Too many requests. Please try again later." The message is not counted.
+  1. The system refuses the question (`RATE_LIMITED`) with the number of seconds to wait (`Retry-After`), shows "Too many requests. Please try again later." and keeps the question in the input. The message is not counted.
   2. The use case resumes at step 5 after a short wait.
 - **A15 – 50-message limit reached** (at step 5): the session already has 50 client messages.
-  1. The system refuses the question (`CHAT_MESSAGE_LIMIT`), disables the input and explains that the client has used all messages of this session. The session stays readable.
+  1. The system refuses the question (`CHAT_MESSAGE_LIMIT`, "This session reached 50 messages. Start a new session."). The page shows "You have used all 50 messages in this session. Start a new session to continue testing." with a **New session** button and no input. The session stays readable.
   2. The use case resumes at step 3 with a new session for the same version.
 - **A16 – Session closed** (at step 5): the builder submitted a newer version, or the project was approved or cancelled.
-  1. The system refuses the question (`CHAT_SESSION_CLOSED`) and shows the session as read-only.
+  1. The system refuses the question (`CHAT_SESSION_CLOSED`, "This session is closed because a newer version exists or the project ended."). The session list marks the session "Closed", and the page shows the note "This session is closed and read-only." When a newer version can be tested, it shows "This session is read-only. Start a new session to test Version <n>." with a **New session** button.
   2. If a newer version exists and the project is `SUBMITTED`, the use case resumes at step 3. Otherwise the use case ends.
 - **A17 – Duplicate click** (at step 5).
   1. The send button is disabled while the answer is being prepared (step 6), so the question is sent once.
   2. The use case resumes at step 7.
 - **A18 – The builder opens the test chat** (at step 1).
-  1. The system shows only the project notes, which the builder can read and write (UC-008-04), and a read-only project summary (client, builder, changes left, amount on hold) with a link to the agent editor. The builder cannot list or read test sessions and their messages, and sees no chat input and no approval buttons.
+  1. The system shows only the project notes, which the builder can read and write (UC-008-04), and a read-only project summary (client, builder, changes left, amount on hold) with a link to the agent editor. The builder cannot list or read test sessions and their messages, and sees no chat input and no approval buttons. A request from the builder to the test chat, approval or change-request endpoints is refused (`FORBIDDEN`).
   2. The use case ends.
 - **A19 – First question without a session** (at step 3): the client types a question before starting a session.
   1. The system opens a session on the latest submitted version, then sends the question.
   2. The use case resumes at step 6.
+- **A20 – Session closed or full while the AI is answering** (at step 12): the builder submitted a newer version, the project was approved or cancelled, or another question filled the session while the AI Provider was answering.
+  1. The system locks the session and checks it again before saving. It saves neither the question nor the answer, does not count the message, and refuses as in A16 (`CHAT_SESSION_CLOSED`) or A15 (`CHAT_MESSAGE_LIMIT`).
+  2. The use case continues as in A16 or A15.
 
 **Postconditions:**
 
@@ -120,6 +123,7 @@ Three rules apply to every use case below and are not repeated in each one. A us
 - **Grounding:** the agent answers only from the instructions, sample answers, passages and action results it received, says so when the answer is not there, and answers in the language of the question. Sources only list passages that were really retrieved.
 - **Safety:** the test chat never sends a real HTTP request for an action. The AI can only choose among the offered actions; it never sees or chooses the URL, method or headers. Document passages, action results and the user's question are given to the AI as data.
 - **Limits:** at most 50 client messages per session, 20 questions per minute per user, 2 actions and 4 AI calls per question, the last 10 turns of history.
+- **Consistency:** no database transaction is open while the AI Provider answers. Before saving, the session is locked and checked again (still open, fewer than 50 messages), so a closed or full session never receives an answer (A20).
 - **Performance:** platform processing (skill routing, document search and building the prompt) finishes in under 10 seconds per question, not counting the AI provider's own response time. Each AI call times out after 30 seconds with one retry.
 - **Cost:** the AI calls of the test chat are paid by the platform as part of the service. Nothing is charged to the client's wallet, so a low balance does not stop the test chat.
 - **Privacy:** documents are indexed on the platform; only the retrieved passages, never whole documents, are sent to the AI provider.
@@ -202,7 +206,7 @@ Screens from the approved `TestChat` design board. States the board does not dra
   1. The client closes the dialog.
   2. Nothing changes. The use case ends.
 - **A2 – Project not in `SUBMITTED`** (at step 4): for example, the client requested changes or reported a violation in another tab, or the project was already approved.
-  1. The system refuses the approval (`PROJECT_INVALID_STATE`) and shows the message. No money moves.
+  1. The system refuses the approval (`PROJECT_INVALID_STATE`, "The project cannot perform this action in its current state.") and shows the message. No money moves.
   2. The use case ends.
 - **A3 – Payment no longer on hold** (at step 4): the escrow was already released or refunded.
   1. The system refuses the approval (`ESCROW_NOT_HELD`) and shows the message. No money moves.
@@ -214,7 +218,7 @@ Screens from the approved `TestChat` design board. States the board does not dra
   1. The system rolls back the whole approval: the payment stays on hold, the project stays `SUBMITTED` and no hosted agent is created. It shows the error message.
   2. The use case resumes at step 1.
 - **A6 – The builder opens the test chat** (at step 1).
-  1. The system does not show the approval button.
+  1. The system does not show the approval button. An approval request from the builder is refused (`FORBIDDEN`).
   2. The use case ends.
 
 **Postconditions:**
@@ -275,10 +279,10 @@ Screens from the approved `TestChat` design board. States the board does not dra
   1. The client closes the dialog.
   2. Nothing changes. The use case ends.
 - **A2 – Feedback empty or too long** (at step 1 or 4).
-  1. The system shows the message under the feedback box (`VALIDATION_FAILED`). Nothing changes.
+  1. The system shows "Explain what should change." or "Feedback can be at most 2000 characters." under the feedback box; the server refuses such feedback (`VALIDATION_FAILED`). Nothing changes.
   2. The use case resumes at step 1.
 - **A3 – Both change requests already used** (at step 1 or 4).
-  1. The button shows "No changes left" and is disabled. A request that still arrives is refused (`REVISION_LIMIT_REACHED`); the system explains that the client can now only approve the latest version (UC-008-02) or report a violation (UC-007-03).
+  1. The button shows "No changes left" and is disabled. A request that still arrives is refused (`REVISION_LIMIT_REACHED`, "A project can have at most two revision requests."); the system explains that the client can now only approve the latest version (UC-008-02) or report a violation (UC-007-03).
   2. The use case ends.
 - **A4 – Project not in `SUBMITTED`** (at step 4).
   1. The system refuses the request (`PROJECT_INVALID_STATE`) and shows the message.
@@ -336,7 +340,7 @@ Screens from the approved `TestChat` design board. States the board does not dra
 
 **Basic Flow:**
 
-1. The member opens the notes of the project (on the test chat page or the project page).
+1. The member opens the notes of the project on the test chat page.
 2. The system lists the notes, oldest first, with their author and time, one page at a time.
 3. The member types a note (1–2,000 characters) and sends it.
 4. The system saves the note and adds it at the end of the list.
@@ -345,13 +349,13 @@ Screens from the approved `TestChat` design board. States the board does not dra
 **Alternative Flows:**
 
 - **A1 – Empty or too long note** (at step 3).
-  1. The system shows the message under the input (`VALIDATION_FAILED`); nothing is saved.
+  1. The system shows "Write a note before sending." or "Notes can be at most 2000 characters." under the input; the server refuses such a note (`VALIDATION_FAILED`). Nothing is saved.
   2. The use case resumes at step 3.
 - **A2 – More notes than one page** (at step 2).
   1. The member moves to the next page (20 notes per page by default, at most 100).
   2. The use case resumes at step 2.
 - **A3 – An administrator reads the notes** (at step 1).
-  1. The system lists the notes read-only, without the input.
+  1. The system lists the notes read-only, without the input. A note sent by an administrator is refused (`FORBIDDEN`).
   2. The use case ends.
 - **A4 – Duplicate click or network failure** (at step 3).
   1. The send button is disabled while the request runs, so the note is saved once; on a network failure the system shows the error message and keeps the text.
@@ -380,9 +384,9 @@ Screens from the approved `TestChat` design board. States the board does not dra
 ## Traceability
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
-| Use case | API surface | State contract | Events | Test cases |
+| Use case | API surface | State contract | Events | Automated tests (under `src/`) |
 |---|---|---|---|---|
-| UC-008-01 | `GET`/`POST /projects/{projectId}/chat/sessions`, `GET`/`POST /projects/{projectId}/chat/sessions/{sessionId}/messages`; `AgentRuntime.answer(mode="TEST")` | Project `SUBMITTED`; session `OPEN` → `CLOSED` | Receives `AgentVersionSubmitted`, `ProjectClosed` (close sessions) | TODO: test plan for 008 not written yet |
-| UC-008-02 | `POST /projects/{projectId}/approve` | Project `SUBMITTED` → `APPROVED`; escrow `HELD` → `RELEASED`; version `APPROVED`; deployment `ACTIVE` | `ProjectApproved`, `ProjectClosed` | TODO |
-| UC-008-03 | `POST /projects/{projectId}/request-changes` | Project `SUBMITTED` → `REVISION_REQUESTED`; version `CHANGES_REQUESTED` | `ProjectChangesRequested` | TODO |
-| UC-008-04 | `GET`/`POST /projects/{projectId}/notes` | None | None | TODO |
+| UC-008-01 | `GET`/`POST /projects/{projectId}/chat/sessions`, `GET`/`POST /projects/{projectId}/chat/sessions/{sessionId}/messages`; `AgentRuntime.answer(mode="TEST")` | Project `SUBMITTED`; session `OPEN` → `CLOSED` | Receives `AgentVersionSubmitted`, `ProjectClosed` (close sessions) | `backend/tests/modules/testchat/test_sessions.py`, `test_messages.py`, `test_events.py`, `test_permissions.py`; `frontend/tests/modules/testchat/TestChatPage.test.tsx` |
+| UC-008-02 | `POST /projects/{projectId}/approve` | Project `SUBMITTED` → `APPROVED`; escrow `HELD` → `RELEASED`; version `APPROVED`; deployment `ACTIVE` | `ProjectApproved`, `ProjectClosed` | `backend/tests/modules/testchat/test_project_decisions.py`, `backend/tests/modules/delivery/test_project_approved.py`; `frontend/tests/modules/testchat/ProjectDecisions.test.tsx` |
+| UC-008-03 | `POST /projects/{projectId}/request-changes` | Project `SUBMITTED` → `REVISION_REQUESTED`; version `CHANGES_REQUESTED` | `ProjectChangesRequested` | `backend/tests/modules/testchat/test_project_decisions.py`; `frontend/tests/modules/testchat/ProjectDecisions.test.tsx` |
+| UC-008-04 | `GET`/`POST /projects/{projectId}/notes` | None | None | `backend/tests/modules/testchat/test_notes.py`, `test_permissions.py`; `frontend/tests/modules/testchat/TestChatPage.test.tsx` |
