@@ -146,7 +146,7 @@ Variables starting with `VITE_` are visible in the browser, so they must never c
 - Keep `AI_MODE=fake` for normal work. The fake model returns three fixed follow-up questions, a fixed brief, and a test chat answer built from the retrieved chunks, so every flow can be tested without a key or cost.
 - Switch to `AI_MODE=live` only to try prompts. Each member uses their own key in their own `.env`.
 - The builder preview runs on the key that the builder saves in their settings, not on `AI_API_KEY`. In fake mode it answers with the fake model and sends no request. To save a key locally, set `AI_KEY_ENCRYPTION_KEY` first; `NET_ALLOW_PRIVATE_HOSTS=true` allows a local `https` base URL.
-- To try a hosted agent locally, sign in as the client of the seeded approved project, open its delivery page and use the link. To try the widget, open `src/frontend/public/widget-demo.html`, which contains the widget code of the seeded agent.
+- To try a hosted agent locally, sign in as the client of the seeded approved project, open its delivery page and use the link. To try the widget, keep `npm run dev` running and open `http://localhost:5173/widget-demo.html` (`src/frontend/widget-demo.html`). The page stands for a client's website and loads the widget of the seeded agent from source, because the development server has no built `widget.js`.
 - Automated tests always force `AI_MODE=fake`; a test that needs the live provider is not allowed.
 
 ## 8. Troubleshooting

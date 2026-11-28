@@ -56,4 +56,4 @@
 - [X] T025 [US2] Render the conversation, sources, skill, action and handoff indicators and composer states in `frontend/src/modules/testchat/components/TestConversation.tsx`.
 - [X] T026 [US4] [US5] Use shared confirmation UI for approval and revision feedback, show revisions left and redirect on approval in `frontend/src/modules/testchat/components/ProjectDecisions.tsx`.
 - [X] T027 [US6] Build oldest-first note history, pagination and member input in `frontend/src/modules/testchat/components/ProjectNotes.tsx`.
-- [ ] T028 Run frontend lint, Vitest and build, compare the 1440 px route screenshot with the board, and walk through the feature against the AF-76 API.
+- [X] T028 Run frontend lint, Vitest and build, compare the 1440 px route screenshot with the board, and walk through the feature against the AF-76 API.
