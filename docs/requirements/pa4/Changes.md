@@ -6,7 +6,7 @@
 
 This report compares the PA3 documents at commit `2d7108a` with `main` at commit `e1d8d19` (28 November 2026). The 008 and 009 use-case specifications were aligned with the implemented test chat and delivery features. The architecture and data model were also revised for exported packages, hosted-answer cost and token usage.
 
-The PA3 feedback states that grading takes each team member’s commit count into account and that the demo video must cover every implemented feature.
+The PA3 feedback states that grading takes each team member’s commit count into account and that the demo video must cover every implemented feature. In response, each member committed their own work on the branch of their Jira task, and the PA4 demo video covers every implemented feature.
 
 Sections 1 and 2 cover the two revised use-case specifications and 51 changed PNG prototypes (21 for 008 and 30 for 009). Sections 3 to 7 cover five existing design and setup documents revised alongside those features. Section 8 records the change to the existing team onboarding index. The separate [PA4 software architecture document](../../analysis-and-design/software-architecture.md) was introduced in this sprint.
 
