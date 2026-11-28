@@ -314,7 +314,7 @@ Screenshots of the running app, taken on 28/11/2026 on a local installation with
 
 **Prototype:**
 
-Screenshots of the running app, taken on 28/11/2026 on a local installation with the seed data. The seeded agent's conversations come from earlier local tests with the development AI model, which repeats its only document passage in every answer.
+Screenshots of the running app, taken on 28/11/2026 on a local installation with the seed data. Figure 009-05-1 shows the seeded agent's conversations, which come from earlier local tests with the development AI model; that model repeats its only document passage in every answer. Figure 009-05-2 is a conversation with the dental clinic agent approved in UC-008-02.
 
 ![Steps 2 and 3 - Usage and conversations](prototypes/009/uc-009-05-02-usage-and-conversations.png)
 *Figure 009-05-1: Answers today, total answers and total charged, and the latest conversations with the time of the last message and a Handed off or Answered badge (basic flow, steps 2 and 3).*
@@ -435,7 +435,7 @@ Screenshots of the running app, taken on 28/11/2026 on a local installation with
 
 **Prototype:**
 
-Figures 009-06-1 to 009-06-10 and 009-06-12 are screenshots of the running app, taken on 27 and 28/11/2026 on a local installation with the seed data. They were taken with the development AI model, which answers with the first document passage it receives and applies a handoff rule only when the question contains a `[handoff:<key>]` marker; this is why that marker is visible in Figure 009-06-12. Figures 009-06-3, 009-06-6, 009-06-8, 009-06-10 and 009-06-12 use the agent approved in UC-008-02, whose only document is a short clinic FAQ. Figures 009-06-11 and 009-06-13 are from the approved `PublicChat` design board, because the development model cannot produce these states; they were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
+Figures 009-06-1 to 009-06-10 and 009-06-12 are screenshots of the running app, taken on 27 and 28/11/2026 on a local installation with the seed data. They were taken with the development AI model, which answers with the first document passage it receives and applies a handoff rule only when the question contains a `[handoff:<key>]` marker; this is why that marker is visible in Figure 009-06-12. Figures 009-06-3, 009-06-6, 009-06-7, 009-06-8, 009-06-10 and 009-06-12 use the agent approved in UC-008-02, whose only document is a short clinic FAQ. Figures 009-06-11 and 009-06-13 are from the approved `PublicChat` design board, because the development model cannot produce these states; they were made on a copy of the board, outside the repository, by changing its text or adding blocks with the board's own styles.
 
 ![Step 2 - Public link](prototypes/009/uc-009-06-02-public-link.png)
 *Figure 009-06-1: The public link opens a full-page chat with the agent's name, description and welcome message (basic flow, steps 1 to 3).*
