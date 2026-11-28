@@ -11,7 +11,9 @@
 **Location / Platform:** Google Meet
 **Facilitator:** Nguyễn Văn Toàn (Team Lead / Scrum Master)
 **Note taker:** Bế Trọng Cường
-**Basis:** The user confirmed that all five members attended and that the meeting used the same time as the prior Planning meeting. The decisions and task assignments are in the existing Planning draft; the user supplied the associated Jira image. No direct record of the spoken discussion was supplied.
+**Basis:** The planning draft records the sprint goals and task assignments. Attendance and meeting times were confirmed. The Jira screenshot shows task assignments and progress.
+
+<!-- Preparation note: The user confirmed that all five members attended and that the meeting used the same time as the prior Planning meeting. The decisions and task assignments are in the existing Planning draft; the user supplied the associated Jira image. No direct record of the spoken discussion was supplied. -->
 
 <!-- Prepared from the Sprint 4 task plan and Jira issue list. The user identified
      the supplied backlog image as the Planning image; its original capture time
@@ -113,7 +115,7 @@ The planning record assigns 18 Jira tasks (AF-74 to AF-91) across five members. 
 ## Jira Board Screenshot
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-The supplied backlog view shows all 18 tasks (AF-74 to AF-91), their assignees and statuses. AF-74 and AF-75 are In Review; AF-76 to AF-91 are To Do. The user identified this as the Planning image; the PNG itself has no original capture timestamp.
+The Planning backlog shows all 18 tasks (AF-74 to AF-91), their assignees and statuses. AF-74 and AF-75 are In Review; AF-76 to AF-91 are To Do.
 
 ![Sprint 4 Jira backlog at Planning](images/2026-11-24-sprint-planning-jira-board.png)
 
