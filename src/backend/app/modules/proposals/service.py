@@ -73,8 +73,10 @@ def require_active(row: Proposal) -> None:
 
 
 class ProjectService:
-    def get_project(self, db: Session, project_id: UUID) -> ProjectSummary:
-        row = project_row(db, project_id)
+    def get_project(self, db: Session, project_id: UUID, *, lock: bool = False) -> ProjectSummary:
+        """With `lock`, the project row stays locked until the caller's transaction ends, so no
+        project transition can run in between."""
+        row = project_row(db, project_id, lock=lock)
         return ProjectSummary(
             row.id,
             row.request_id,

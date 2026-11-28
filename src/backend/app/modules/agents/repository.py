@@ -96,6 +96,12 @@ def get_version_by_id(db: Session, version_id: UUID) -> AgentVersion | None:
     return db.get(AgentVersion, version_id)
 
 
+def get_versions_by_ids(db: Session, version_ids: list[UUID]) -> list[AgentVersion]:
+    if not version_ids:
+        return []
+    return list(db.scalars(select(AgentVersion).where(AgentVersion.id.in_(version_ids))))
+
+
 def get_agent_by_id(db: Session, agent_id: UUID) -> Agent | None:
     return db.get(Agent, agent_id)
 
@@ -183,6 +189,19 @@ def replace_chunks(db: Session, document_id: UUID, chunks: list[DocumentChunk]) 
     db.flush()
     db.add_all(chunks)
     db.flush()
+
+
+def list_ready_chunks(db: Session, document_ids: Sequence[UUID]) -> list[tuple[DocumentChunk, str]]:
+    """Every chunk of the given READY documents with its file name, by document and index."""
+    if not document_ids:
+        return []
+    statement = (
+        select(DocumentChunk, Document.file_name)
+        .join(Document, Document.id == DocumentChunk.document_id)
+        .where(DocumentChunk.document_id.in_(document_ids), Document.status == "READY")
+        .order_by(DocumentChunk.document_id, DocumentChunk.chunk_index)
+    )
+    return [(chunk, file_name) for chunk, file_name in db.execute(statement)]
 
 
 def search_chunks(

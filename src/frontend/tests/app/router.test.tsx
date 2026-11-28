@@ -164,9 +164,23 @@ describe("app router", () => {
   });
 
   it("renders the public chat page without the app layout", async () => {
+    server.use(
+      http.get(`${API}/api/v1/public/agents/agt_abc`, () =>
+        HttpResponse.json({
+          data: {
+            name: "Lan's Bakery",
+            description: "Usually replies instantly",
+            welcomeMessage: "Hi! Ask me anything.",
+            available: true,
+          },
+        }),
+      ),
+    );
     renderAt("/a/agt_abc", makeUser("CLIENT"));
 
-    expect(await screen.findByText(/publicKey: agt_abc/)).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Lan's Bakery" }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Main menu" })).not.toBeInTheDocument();
   });
 

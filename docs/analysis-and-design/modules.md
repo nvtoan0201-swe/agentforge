@@ -182,7 +182,8 @@ class ProjectSummary:
 CLOSED_PROJECT_STATUSES = ("APPROVED", "CANCELLED")              # a project in these states never changes again
 
 class ProjectService:
-    def get_project(project_id: UUID) -> ProjectSummary            # NOT_FOUND
+    def get_project(project_id: UUID, lock: bool = False) -> ProjectSummary  # NOT_FOUND
+        # lock: the project row stays locked until the caller's transaction ends (testchat)
     def require_member(project_id: UUID, user_id: UUID) -> ProjectSummary
         # NOT_FOUND for client or builder non-members; admin-authorized routes use get_project
     def get_project_titles(project_ids: list[UUID]) -> dict[UUID, str]
@@ -213,6 +214,8 @@ class AgentVersion:
 class AgentService:
     def get_latest_version(project_id: UUID) -> AgentVersion       # AGENT_NO_VERSION
     def get_version(project_id: UUID, version_no: int) -> AgentVersion
+    def get_version_numbers(version_ids: list[UUID]) -> dict[UUID, int]
+        # called by testchat; unknown ids left out
     def get_document_files(version_id: UUID) -> list[DocumentFile] # name + bytes, for the package
     def get_knowledge_chunks(version_id: UUID) -> list[IndexedChunk]
         # documentId, fileName, chunkIndex, content, embedding; for knowledge/index.json of the package

@@ -16,7 +16,7 @@ The tools that turned boards into stylesheets are in `src/frontend/scripts/ui-po
 
 ## 2. Board to route to code
 
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 Paths are under `src/frontend/src/`. "Done" means the page was built from the board and compared against it. "Partial" means the layout matches but some board content has no API yet (listed in section 7). "Todo" means the page is still a placeholder.
 
@@ -41,9 +41,9 @@ Paths are under `src/frontend/src/`. "Done" means the page was built from the bo
 | BuilderProfileEdit                                                         | `/builder/profile`                                                                             | `modules/accounts/pages/BuilderProfileEditPage.tsx`, `account.css`                                  | Partial |
 | BuilderPublic                                                              | `/builders/:userId`                                                                            | `modules/accounts/pages/BuilderProfilePage.tsx`, `builder-public.css`                               | Partial |
 | Delivery                                                                   | `/projects/:id/delivery`                                                                       | `modules/delivery/pages/DeliveryPage.tsx`                                                           | Todo    |
-| TestChat                                                                   | `/projects/:id/chat`                                                                           | `modules/testchat/pages/TestChatPage.tsx`                                                           | Todo    |
+| TestChat                                                                   | `/projects/:id/chat`                                                                           | `modules/testchat/pages/TestChatPage.tsx`                                                           | Done    |
 | Report                                                                     | `/projects/:id/report`                                                                         | `modules/admin/pages/ReportViolationPage.tsx`                                                       | Todo    |
-| PublicChat                                                                 | `/a/:publicKey`                                                                                | `modules/delivery/pages/PublicChatPage.tsx`                                                         | Todo    |
+| PublicChat                                                                 | `/a/:publicKey`                                                                                | `modules/delivery/pages/PublicChatPage.tsx`, `public-chat.css`                                      | Done    |
 | AdminBuilders, AdminUsers, AdminReports, AdminTemplates, AdminTransactions | `/admin/builders`, `/admin/users`, `/admin/reports`, `/admin/templates`, `/admin/transactions` | `modules/admin/pages/*.tsx`                                                                         | Todo    |
 
 ## 3. How the styles are organised
