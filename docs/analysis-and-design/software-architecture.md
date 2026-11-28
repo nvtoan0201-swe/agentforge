@@ -257,7 +257,7 @@ flowchart TB
 ## 5. Component - Frontend (C4 Level 3)
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-The SPA composes route lists from the eight feature folders. The test-chat screen illustrates the usual path from a rendered page to typed HTTP requests. The public chat route and the widget illustrate two distinct browser entry points.
+The SPA composes route lists from the eight feature folders. The test-chat and delivery screens illustrate the usual path from a rendered page to typed HTTP requests. The public chat route and the widget illustrate two distinct browser entry points.
 
 ```mermaid
 flowchart TB
@@ -270,6 +270,7 @@ flowchart TB
         publicApi["delivery/publicApi.ts<br/>Public chat hooks"]
         publicClient["shared/api/publicClient.ts<br/>Cookie-free typed HTTP client"]
         hooks["testchat/api.ts<br/>TanStack Query hooks"]
+        deliveryApi["delivery/api.ts<br/>Deployment, conversation and review hooks, downloadPackage"]
         ui["shared/ui<br/>Screen components"]
         client["shared/api/client.ts<br/>Typed HTTP client"]
     end
@@ -285,12 +286,14 @@ flowchart TB
     publicClient -->|"Calls /api/v1/public/agents without cookies · HTTPS JSON"| backend
     pages -->|Test chat calls hooks · TypeScript| hooks
     pages -->|Render shared controls · React| ui
+    pages -->|DeliveryPage calls hooks · TypeScript| deliveryApi
     hooks -->|Calls typed endpoints · TypeScript| client
+    deliveryApi -->|Calls typed endpoints, downloads the ZIP as a blob · TypeScript| client
     client -->|Reads or updates session · TypeScript| auth
     client -->|Sends requests · HTTPS / JSON| backend
 ```
 
-*Figure 5: Browser-side composition for authenticated test chat and anonymous public chat, including the widget iframe and separate API clients.*
+*Figure 5: Browser-side composition for authenticated test chat and hosted agent management, and for anonymous public chat, including the widget iframe and separate API clients.*
 
 | Component | Responsibility and relationships |
 |---|---|
@@ -299,8 +302,9 @@ flowchart TB
 | [shared/auth](../../src/frontend/src/shared/auth) | AuthProvider exposes session state, RequireRole gates routes, and the session module holds the access token used by the API client. |
 | [shared/api](../../src/frontend/src/shared/api/client.ts) | Uses OpenAPI-generated types for requests, attaches the token to protected requests and retries once after refresh on token expiry. |
 | [shared/ui](../../src/frontend/src/shared/ui) | Supplies reusable screen controls and notifications to the app and its pages. |
-| [Feature modules](../../src/frontend/src/modules) | Accounts handles identity screens, requests handles briefs, proposals handles proposals and projects, and wallet displays balances and transactions. Agents provides builder screens, admin provides moderation screens, and testchat provides the project chat and approval UI. Delivery registers the handoff and visitor routes. |
+| [Feature modules](../../src/frontend/src/modules) | Accounts handles identity screens, requests handles briefs, proposals handles proposals and projects, and wallet displays balances and transactions. Agents provides builder screens, admin provides moderation screens, and testchat provides the project chat and approval UI. Delivery provides the client's hosted agent page at `/projects/:id/delivery` and the visitor chat at `/a/:publicKey`. |
 | [Test-chat hooks](../../src/frontend/src/modules/testchat/api.ts) | The screen uses TanStack Query for projects, sessions, messages and project notes. Mutations update or invalidate cached views after changes to sessions, messages and project decisions. |
+| [DeliveryPage](../../src/frontend/src/modules/delivery/pages/DeliveryPage.tsx) and [delivery hooks](../../src/frontend/src/modules/delivery/api.ts) | The client sees the share card with link and widget code, usage cards, settings, visitor conversations and the review form; the builder sees only the review form. The hooks read and update the deployment, rotate the key, page conversations, write reviews, and `downloadPackage` saves the ZIP under the name from `Content-Disposition`. |
 | [PublicChatPage](../../src/frontend/src/modules/delivery/pages/PublicChatPage.tsx) | Mounts at `/a/:publicKey` outside the app layout and renders visitor chat for both links and iframe embeds. |
 | [Public chat hooks](../../src/frontend/src/modules/delivery/publicApi.ts) and [public API client](../../src/frontend/src/shared/api/publicClient.ts) | Fetch the public agent, start a conversation, and read or send messages using the conversation token. The public API client omits cookies and uses the OpenAPI types. |
 | [Widget entry](../../src/frontend/src/widget/widget.ts) | Built separately by Vite as `widget.js`. It creates the launcher and embeds the public route in an iframe. The page inside the iframe makes public API calls. |
