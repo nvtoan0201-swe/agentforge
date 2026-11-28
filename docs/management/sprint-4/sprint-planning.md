@@ -27,7 +27,7 @@
 ## Sprint Goal
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-Complete the PA4 deliverables: the Spec Kit implementation of Test Chat & Approval (008) and Delivery & Reviews (009) with the generated tests and a narrated video demo, the software architecture document (tech stack, C4 Levels 1 to 3 and the deployment diagram), `Changes.md` with the revised use-case specifications, the AI Usage Report and the Weekly Report. The team scheduled PA4 work for 24–26 November 2026 in its [onboarding index](../../onboarding/README.md). This three-day schedule is shorter than the two to three weeks specified in the [weekly reporting guide](../../requirements/weekly-reports.pdf). The team held Scrum 1 on 25 November and the joint Scrum 2 and Sprint Review on 27 November.
+Complete the PA4 deliverables: the Spec Kit implementation of Test Chat & Approval (008) and Delivery & Reviews (009) with the generated tests and a narrated video demo, the software architecture document (tech stack, C4 Levels 1 to 3 and the deployment diagram), `Changes.md` with the revised use-case specifications, the AI Usage Report and the Weekly Report. The sprint runs from 24/11 to 26/11/2026.
 
 ## Decisions
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường

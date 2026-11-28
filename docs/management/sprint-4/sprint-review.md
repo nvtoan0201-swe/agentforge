@@ -43,7 +43,7 @@ Most of the assigned work met the sprint requirements. The sprint progress scree
 ## What Went Wrong
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-The supplied screenshot lists AF-83 to AF-89 as In Review and AF-90 and AF-91 as To Do. The planned code freeze was noon on 26 November. The AF-80 merge on 27 November and the [AF-78 delivery management merge](https://github.com/nvtoan0201-swe/agentforge/pull/107) on 28 November took place after that target.
+The supplied screenshot lists AF-83 to AF-89 as In Review and AF-90 and AF-91 as To Do. The planned code freeze was noon on 26 November. The [AF-80 merge](https://github.com/nvtoan0201-swe/agentforge/pull/101) and the [AF-81 merge](https://github.com/nvtoan0201-swe/agentforge/pull/104) on 27 November took place after that target.
 
 ## What Problems and What Caused Them
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
