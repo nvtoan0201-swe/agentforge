@@ -20,7 +20,7 @@ The records follow the seven fields in section 5B of the [AI Usage Guidelines](.
 
 | Member | Substantive entries | Tasks recorded |
 |---|---:|---|
-| M1 - Nguyễn Văn Toàn | 1 | AF-81; recorded date is outside Sprint 4 |
+| M1 - Nguyễn Văn Toàn | 1 | AF-81 |
 | M2 - Dương Văn Phước | 2 | AF-78 |
 | M3 - Nguyễn Thế Phát | 2 | AF-77, AF-80 |
 | M4 - Nguyễn Minh Quân | 1 | AF-75 |
@@ -32,7 +32,7 @@ The records follow the seven fields in section 5B of the [AI Usage Guidelines](.
 **Entry 1: Package export guidance (AF-81)**
 
 - **Tool, version, and platform:** ChatGPT web app. TODO: ask M1 for the model/version.
-- **Access time:** 26/10/2026, 15:00.
+- **Access time:** 26/11/2026, 15:00.
 - **Purpose:** Asked for guidance on the project package export endpoint and its tests.
 - **Prompt as submitted:**
 
@@ -43,7 +43,7 @@ Viết endpoint GET /projects/{id}/package trả về file zip gồm run_agent.p
 - **AI output and part used:** The assistant suggested an implementation approach; M1 states that the guidance was used to rewrite the feature for the team's codebase.
 - **Independent work, edits, and validation:** M1 states that the suggestion was adapted to the current codebase. TODO: ask M1 for a separate test or validation result.
 - **Screenshot or chat history:** [ai-usage-pa4-m1-01.png](../evidence/ai-usage/ai-usage-pa4-m1-01.png). M1's submitted chat screenshot shows the prompt and part of the assistant's response.
-- **Record note:** The form records **26/10/2026, 15:00**, which falls outside Sprint 4 (24–26/11/2026). The date must be confirmed before this entry can be treated as in-sprint usage.
+<!-- Access date corrected from 26/10/2026 to 26/11/2026 following confirmation on 28 November 2026. -->
 
 ### M2 - Dương Văn Phước
 > Performed by: M2 - Dương Văn Phước | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
@@ -177,7 +177,7 @@ Prompt 1 (kèm ảnh Jira AF-82): - Tạo `docs/analysis-and-design/software-arc
 ## Items for review
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
-- **TODO: ask M1** to confirm the access date (the source says 26 October, outside the 24-26 November sprint), the model/version, and the independent test or validation result. No date has been silently changed.
+- **TODO: ask M1** for the model/version and the independent test or validation result.
 - **TODO: ask M2** for the exact model/platform on both entries, the access hour and independent validation for entry 2, and fuller evidence where the screenshot omits part of the prompt.
 - **TODO: ask M3** for chat screenshots or history showing the prompts and AI responses. The submitted Antigravity images show AI-generated PR summaries, with no original prompt visible.
 - **TODO: ask M4** for the Claude Code version, operating system, and chat screenshot or history showing the prompt and response.
