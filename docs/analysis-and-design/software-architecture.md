@@ -4,14 +4,14 @@
 
 **Project Assignment:** PA4-2026
 
-**Architecture snapshot:** 25 November 2026, source baseline `d8853c5` on `main`
+**Architecture snapshot:** 28 November 2026, `main` after features 008 (Test Chat & Approval) and 009 (Delivery & Reviews) were merged
 
-AgentForge is a web marketplace where clients hire builders to configure custom AI agents. This document covers the technology stack, system context, containers, components and deployment for the PA4 architecture submission. It builds on the [architecture baseline](architecture.md) and the [Vision Document](../requirements/pa3/vision-document.md).
+AgentForge is a web marketplace where clients hire builders to configure custom AI agents. This document covers the technology stack, system context, containers, components and deployment of the whole system, from the PA1 features to the PA4 features. It builds on the [architecture baseline](architecture.md) and the [Vision Document](../requirements/pa3/vision-document.md).
 
-Sections 1 and 2 cover AF-82. Sections 3 to 6 reserve the structure for AF-83 and AF-84. This snapshot distinguishes implemented services from PA4 delivery flows that still have placeholder code. It must be updated after those features are merged.
+Section 1 lists the technologies, Section 2 places AgentForge among its users and external systems, Sections 3 to 5 zoom into its containers and components, and Section 6 maps the containers to the infrastructure that runs them.
 
 ## 1. Tech Stack
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
 
 AgentForge uses a React single-page application and a FastAPI modular monolith. The backend owns business rules and transactions. PostgreSQL stores business records and document vectors. The frontend never calls AI providers directly.
 
@@ -42,7 +42,7 @@ The table reports resolved package versions from [`package-lock.json`](../../src
 The hosting entries describe the team's recorded AWS baseline. They do not establish which PA4 features are deployed. At this source snapshot, `testchat` and `delivery` services are placeholders, `widget.ts` exports no implementation, and `AgentRuntime` raises `NotImplementedError` for LIVE mode. These are planned PA4 capabilities, not completed services.
 
 ## 2. System Context (C4 Level 1)
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
 
 ```mermaid
 flowchart TB
