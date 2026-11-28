@@ -38,7 +38,7 @@
 ## What Went Well
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 
-Most of the assigned work met the sprint requirements. The sprint progress screenshot shows AF-75 to AF-82 Done. Git also records the AF-74 Spec Kit 008 merge in PR #96 on 25/11 and the AF-89 planning merge in PR #93 on 24/11. For AF-80, the implementation commit [5796234](https://github.com/nvtoan0201-swe/agentforge/commit/5796234) was recorded at 00:35 on 27 November and [PR #101](https://github.com/nvtoan0201-swe/agentforge/pull/101) merged at 09:41 that morning (UTC+7). The meeting record does not identify which results the team demonstrated.
+Most of the assigned work met the sprint requirements. The sprint progress screenshot shows AF-75 to AF-82 Done. Git also records the AF-74 Spec Kit 008 merge in PR #96 on 25/11 and the AF-89 planning merge in PR #93 on 24/11. For AF-80, the implementation commit [5796234](https://github.com/nvtoan0201-swe/agentforge/commit/5796234) was recorded at 00:35 on 27 November and [PR #101](https://github.com/nvtoan0201-swe/agentforge/pull/101) merged at 09:41 that morning (UTC+7). The team demonstrated the 008 test chat and approval flow, the 009 Delivery page, the public chat page with the embeddable widget, and the agent package download.
 
 ## What Went Wrong
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
