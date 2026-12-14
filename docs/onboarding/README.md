@@ -18,6 +18,7 @@ Thư mục này là hướng dẫn nội bộ để mỗi thành viên biết m�
 | Sprint 2 - PA2 | 17/10/2026 – 20/10/2026 | [M2 - Dương Văn Phước](pa2-m2-duong-van-phuoc.md), [M3 - Nguyễn Thế Phát](pa2-m3-nguyen-the-phat.md), [M4 - Nguyễn Minh Quân](pa2-m4-nguyen-minh-quan.md), [M5 - Bế Trọng Cường](pa2-m5-be-trong-cuong.md) |
 | Sprint 3 - PA3 | 08/11/2026 – 11/11/2026 | **[Quy ước chung](pa3-common.md)** (đọc trước), [M1 - Nguyễn Văn Toàn](pa3-m1-nguyen-van-toan.md), [M2 - Dương Văn Phước](pa3-m2-duong-van-phuoc.md), [M3 - Nguyễn Thế Phát](pa3-m3-nguyen-the-phat.md), [M4 - Nguyễn Minh Quân](pa3-m4-nguyen-minh-quan.md), [M5 - Bế Trọng Cường](pa3-m5-be-trong-cuong.md) |
 | Sprint 4 - PA4 | 24/11/2026 – 26/11/2026 | **[Quy ước chung](pa4-common.md)** (đọc trước), [M1 - Nguyễn Văn Toàn](pa4-m1-nguyen-van-toan.md), [M2 - Dương Văn Phước](pa4-m2-duong-van-phuoc.md), [M3 - Nguyễn Thế Phát](pa4-m3-nguyen-the-phat.md), [M4 - Nguyễn Minh Quân](pa4-m4-nguyen-minh-quan.md), [M5 - Bế Trọng Cường](pa4-m5-be-trong-cuong.md) |
+| Sprint 5 - PA5 | 14/12/2026 – 19/12/2026 | **[Quy ước chung](pa5-common.md)** (đọc trước), [M1 - Nguyễn Văn Toàn](pa5-m1-nguyen-van-toan.md), [M2 - Dương Văn Phước](pa5-m2-duong-van-phuoc.md), [M3 - Nguyễn Thế Phát](pa5-m3-nguyen-the-phat.md), [M4 - Nguyễn Minh Quân](pa5-m4-nguyen-minh-quan.md), [M5 - Bế Trọng Cường](pa5-m5-be-trong-cuong.md) |
 
 Mỗi file sprint liệt kê task Jira của từng người, cách đặt tên nhánh, các bước mở PR và checklist. Sprint mới sẽ có file mới theo cùng cách đặt tên.
 
