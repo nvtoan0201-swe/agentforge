@@ -21,7 +21,7 @@ This document tests functional group 006, no-code agent configuration. The main 
 - **Project B (created in the preconditions of TC-006-01):** a blank project between `client1` and `builder1`:
   1. As `client1`, open the seeded draft request in **My requests**, answer the three questions, set budget `$1,000.00` and a deadline 30 days ahead, and click **Publish request**.
   2. As `builder1`, open **Find work**, open the request and click **Send proposal** with price `$1,000.00`, 7 days and a cover letter of at least 20 characters.
-  3. As `client1`, open the request's proposals, click **Hire An Pham** and confirm **Select and hold payment**. Note the new project id as `<projectB>`.
+  3. As `client1`, open the request's proposals, click **Hire An** and confirm **Select and hold payment**. Note the new project id as `<projectB>`.
 - **Files** (create them in a scratch folder, never commit them):
   - `clinic-prices.txt`: `A check-up costs 150,000 VND. Teeth cleaning costs 300,000 VND.`
   - `prices.csv`: any CSV content.
