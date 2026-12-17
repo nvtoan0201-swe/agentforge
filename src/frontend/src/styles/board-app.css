@@ -76,6 +76,15 @@
     .af .side-nav .nav-i {
       flex: none;
     }
+    .af .tabs2 {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .af .tabs2 a {
+      flex: none;
+      white-space: nowrap;
+      margin-bottom: 0;
+    }
     .af .wallet-mini {
       display: none;
     }
