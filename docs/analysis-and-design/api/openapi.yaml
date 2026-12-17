@@ -1057,7 +1057,7 @@ paths:
       tags: [admin]
       operationId: adminResolveReport
       summary: Resolve a report by releasing, refunding or dismissing
-      description: "Errors: VALIDATION_FAILED, REPORT_ALREADY_RESOLVED, ESCROW_NOT_HELD."
+      description: "Errors: VALIDATION_FAILED, REPORT_ALREADY_RESOLVED, ESCROW_NOT_HELD, PROJECT_INVALID_STATE (RELEASE before a version was submitted, or DISMISS from a status that cannot be restored)."
       requestBody:
         required: true
         content: { application/json: { schema: { $ref: "#/components/schemas/ResolveInput" } } }
