@@ -43,9 +43,14 @@ Not covered manually for UC-008-01:
 - **Test chat page:** `/projects/{projectId}/chat`, signed in as `client2@agentforge.test`, after **Start test session**. "Sources" means the **Sources (n)** part under an answer, opened to read the file name and excerpt.
 
 ### UC-008-02 to UC-008-04 Approval and notes
-> Performed by: _ | Reviewed by: M2 - Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
-<!-- M1 (AF-100): accounts, wallet balances and escrow state used by TC-008-30 onwards. -->
+- **Environment, code revision and browser:** as for UC-008-01 above; `AI_MODE=fake` for every case, because no case depends on a model answer. TC-008-42 uses DevTools device mode 390 × 844.
+- **Project:** the seed project "Appointment booking assistant for a dental clinic" (`f89affc8-e77f-514e-8015-80f8082e86fa`), `client2@agentforge.test` (Minh Nguyen) and `builder1@agentforge.test` (An Pham), price `$1,500.00` held in escrow, `IN_PROGRESS` with no version. The seed draft "Dental clinic assistant" already has instructions, so `builder1` can submit it as it is.
+- **Other accounts:** `admin@agentforge.test` (Platform Admin) and `client1@agentforge.test` (Linh Tran, not a member).
+- **Wallets before any case:** `client2` available `$3,500.00` and `$1,500.00` held; `builder1` `$0.00`; platform wallet `$150.00` (the service fee of the seed `APPROVED` project).
+- **Order:** run TC-008-30 to TC-008-46 in numerical order on one clean database. TC-008-30 needs the project before its first version. After it, `builder1` opens `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/agent` and clicks **Submit version** → **Submit version** (version 1). TC-008-37 and TC-008-43 describe when versions 2 and 3 are submitted.
+- **API calls:** copy `Authorization: Bearer <token>` of the signed-in user from DevTools → Network; the backend runs on `http://localhost:8000`.
 
 ## Review of Generated Tests
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -86,9 +91,32 @@ Not covered manually for UC-008-01:
 The table lists the 47 automated tests that cover UC-008-01: 40 backend tests and 7 frontend tests. All were kept: each assertion matches the use case, the 008 spec and the API contract, so no test code was changed. The backend tests use the fake model, which answers with the first passage it receives and uses an action or a handoff only when the question carries an `[action:<key>]` or `[handoff:<key>]` marker. They prove the plumbing (fields stored, limits, permissions) but not that a real model picks the right skill, quotes the right number, refuses to guess or follows a handoff rule. The live cases TC-008-01 to TC-008-08 fill that gap.
 
 ### UC-008-02 to UC-008-04 Approval and notes
-> Performed by: _ | Reviewed by: M2 - Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
-<!-- M1 (AF-100): review of test_project_decisions.py, test_notes.py, test_events.py (approval and cancellation) and ProjectDecisions.test.tsx. -->
+| Generated test | Location | What it validates | Review result | Change made |
+|---|---|---|---|---|
+| `test_approval_releases_ninety_percent_to_the_builder_and_ten_to_the_platform` | `src/backend/tests/modules/testchat/test_project_decisions.py` | Approval moves the project to `APPROVED`, pays 90% to the builder and 10% to the platform, leaves the client unchanged and marks the version `APPROVED` | Kept | None; manual side in TC-008-43 and TC-008-44 |
+| `test_a_repeated_approval_releases_nothing` | same file | A second approval returns `PROJECT_INVALID_STATE` and moves no money | Kept | None; manual side in TC-008-46 |
+| `test_approval_before_submission_is_rejected` | same file | Approving a project without a submitted version returns `PROJECT_INVALID_STATE` | Kept | None; manual side in TC-008-30 |
+| `test_approval_without_a_held_escrow_is_rejected` | same file | An escrow that is no longer held returns `ESCROW_NOT_HELD` and the project stays `SUBMITTED` | Kept | None; not repeated manually, because no UI path leaves a `SUBMITTED` project without a held escrow |
+| `test_two_change_requests_are_allowed_and_the_third_is_rejected` | same file | Two change requests are counted, the third returns `REVISION_LIMIT_REACHED`, and both feedbacks become notes | Kept | None; manual side in TC-008-35 and TC-008-37 |
+| `test_the_feedback_note_is_written_by_the_client` | same file | The change feedback is stored as a note authored by the client | Kept | None; manual side in TC-008-35 |
+| `test_invalid_feedback_changes_nothing` | same file | Empty and 2,001-character feedback return `VALIDATION_FAILED` and change nothing | Kept | None; manual side in TC-008-33 and TC-008-34 |
+| `test_changes_cannot_be_requested_twice_on_one_version` | same file | A second request on the same version returns `PROJECT_INVALID_STATE` | Kept | None; manual side in TC-008-36 |
+| `test_the_transition_is_rolled_back_when_the_note_cannot_be_stored` | same file | If the note cannot be stored, the status, counter and version are unchanged (UC-008-03, A6) | Kept | None; not repeated manually |
+| `test_members_add_notes_that_are_listed_oldest_first_with_their_author`, `test_notes_stay_oldest_first_across_pages`, `test_an_empty_note_history_is_valid` | `src/backend/tests/modules/testchat/test_notes.py` | Notes of both members, oldest first, with author and paging | Kept | None; manual side in TC-008-38 |
+| `test_administrators_read_notes_but_cannot_add_them` | same file | Administrators read notes; their note returns `FORBIDDEN` | Kept | None; manual side in TC-008-40 |
+| `test_outsiders_cannot_read_or_add_notes` | same file | A user outside the project gets `NOT_FOUND` on read and write | Kept | None; manual side in TC-008-41 |
+| `test_a_blank_or_overlong_note_is_rejected`, `test_notes_have_no_edit_or_delete_operation` | same file | Empty and 2,001-character notes return `VALIDATION_FAILED`; notes cannot be edited or deleted | Kept | None; UI side in TC-008-39 |
+| `test_approval_closes_every_open_session_of_the_project_only`, `test_cancellation_closes_every_open_session` | `src/backend/tests/modules/testchat/test_events.py` | Approval and cancellation close the open test sessions of that project only | Kept | None; manual side in TC-008-45 |
+| `test_the_eight_operations_of_the_contract_are_served`, `test_other_roles_are_forbidden` | `src/backend/tests/modules/testchat/test_permissions.py` | Every 008 operation exists, and builders get `FORBIDDEN` on the client's decisions | Kept | None; manual side in TC-008-31 |
+| `confirms approval with 90/10 split and navigates to Delivery; handles escrow conflicts` | `src/frontend/tests/modules/testchat/ProjectDecisions.test.tsx` | The approval dialog names the amounts, then the page opens Delivery | Kept | None; manual side in TC-008-43 |
+| `validates revision feedback, submits request-changes, updates notes, and disables at 0 changes left` | same file | Empty feedback is stopped, the request is sent and the counter goes down | Kept | None; manual side in TC-008-33 and TC-008-35 |
+| `surfaces REVISION_LIMIT_REACHED when the server rejects a third change request`, `shows 0 changes left as disabled and handles paginated oldest-first project notes with immutable entries` | same file | The limit message and the disabled **No changes left** button | Kept | None; manual side in TC-008-37 |
+| `restricts builders to writable Project notes and never requests test chat sessions` | same file | Builders see notes they can write to and no decision buttons | Kept | None; manual side in TC-008-31 |
+| `shows read-only Project notes to administrators without chat or note input` | same file | Administrators see read-only notes | Kept | None; manual side in TC-008-40 |
+
+The table lists the 23 automated tests that cover UC-008-02 to UC-008-04: 17 backend tests and 6 frontend tests (`test_the_eight_operations_of_the_contract_are_served` and `test_other_roles_are_forbidden` are shared with UC-008-01). All were kept: each assertion matches the use cases, the 008 spec and `openapi.yaml`, so no test code was changed. The backend tests check one call each with prepared data, and the frontend tests mock the API. The manual cases below follow one project through two change requests, the limit and the approval, and check the real wallets of the client, the builder and the platform, which the frontend tests cannot show.
 
 ## Test Cases
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -119,9 +147,29 @@ All steps start on the test chat page of the test agent, signed in as `client2@a
 | TC-008-17 | UC-008-01 A2 | No test chat before the first version | Clean seed, before `builder1` submits | 1. As `client2`, open the test chat of the project | None | "No version has been submitted yet" is shown; there is no **Start test session** and no chat input | Generated: `shows the no-version state when the builder has not submitted yet` |
 
 ### UC-008-02 to UC-008-04 Approval and notes
-> Performed by: _ | Reviewed by: M2 - Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
-<!-- M1 (AF-100): test cases from TC-008-30, in the same table format. -->
+All steps start on `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/chat`, signed in as `client2@agentforge.test`, unless the Preconditions say otherwise.
+
+| ID | Use case | Title | Preconditions | Steps | Test data | Expected result | Origin |
+|---|---|---|---|---|---|---|---|
+| TC-008-30 | UC-008-02 A2 | Approval before the first version is refused | Clean seed; project `IN_PROGRESS`, no version | 1. Run:<br>`curl -i -X POST http://localhost:8000/api/v1/projects/f89affc8-e77f-514e-8015-80f8082e86fa/approve -H "Authorization: Bearer <client2 token>"`<br>2. Open `/wallet` as `client2` | None | 1. Step 1 returns HTTP `409` with `"code": "PROJECT_INVALID_STATE"`.<br>2. `client2` still has `$3,500.00` available and `$1,500.00` held | Refined: `test_approval_before_submission_is_rejected` |
+| TC-008-31 | UC-008-02 A6, UC-008-03 A7 | Builder cannot approve or request changes | Version 1 submitted; signed in as `builder1@agentforge.test` | 1. Open `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/chat`<br>2. Run:<br>`curl -i -X POST http://localhost:8000/api/v1/projects/f89affc8-e77f-514e-8015-80f8082e86fa/approve -H "Authorization: Bearer <builder1 token>"` | None | 1. The page has no **Approve and pay** and no **Request changes** button; Project notes has the **Add note** input.<br>2. Step 2 returns HTTP `403` with `"code": "FORBIDDEN"`; the project overview still shows "Ready for review" | Refined: `test_other_roles_are_forbidden` |
+| TC-008-32 | UC-008-02 A1 | Client closes the approval dialog and nothing changes | Version 1 submitted | 1. Click **Approve and pay $1,500**<br>2. Click **Keep testing**<br>3. Open `/wallet` | None | 1. The dialog "Approve version 1 and pay?" closes.<br>2. **Approve and pay $1,500** is still shown.<br>3. `client2` still has `$1,500.00` held | New |
+| TC-008-33 | UC-008-03 A2 | Empty change feedback is refused | Version 1 submitted | 1. Leave "Write what should change…" empty<br>2. Click **Request changes**<br>3. Click **Send change request** with "What should change?" empty | Feedback: empty | "Explain what should change." is shown under the feedback; the dialog stays open; "Changes left" still says "2 of 2" | Generated: `validates revision feedback, submits request-changes, updates notes, and disables at 0 changes left` |
+| TC-008-34 | UC-008-03 A2 | Feedback over 2,000 characters is refused by the server | Version 1 submitted | 1. Run:<br>`curl -i -X POST http://localhost:8000/api/v1/projects/f89affc8-e77f-514e-8015-80f8082e86fa/request-changes -H "Authorization: Bearer <client2 token>" -H "Content-Type: application/json" -d "{\"feedback\":\"$(printf 'a%.0s' $(seq 2001))\"}"`<br>2. Reload the test chat page | 2,001 characters of "a" | 1. Step 1 returns HTTP `400` with `"code": "VALIDATION_FAILED"`.<br>2. **Request changes** is still enabled, "Changes left" is "2 of 2" and Project notes has no new note | Refined: `test_invalid_feedback_changes_nothing` |
+| TC-008-35 | UC-008-03 | Client requests changes on version 1 | Version 1 submitted | 1. Type the feedback in "Write what should change…"<br>2. Click **Request changes**; the dialog shows the same text and "2 of 2 change requests left"<br>3. Click **Send change request**<br>4. As `builder1`, open `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/agent` | "Please add the clinic's opening hours to the instructions." | 1. "Change request sent to the builder." is shown; `/projects/f89affc8-e77f-514e-8015-80f8082e86fa` shows "Changes requested"; "Changes left" is "1 of 2".<br>2. Project notes ends with the feedback, authored by Minh Nguyen.<br>3. The builder's Versions list shows **V1 Changes** | Refined: `test_two_change_requests_are_allowed_and_the_third_is_rejected` |
+| TC-008-36 | UC-008-03 A4 | A second change request on the same version is refused | TC-008-35 done; project "Changes requested" | 1. Run:<br>`curl -i -X POST http://localhost:8000/api/v1/projects/f89affc8-e77f-514e-8015-80f8082e86fa/request-changes -H "Authorization: Bearer <client2 token>" -H "Content-Type: application/json" -d '{"feedback":"Also add the address."}'`<br>2. Reload the test chat page | "Also add the address." | 1. Step 1 returns HTTP `409` with `"code": "PROJECT_INVALID_STATE"`.<br>2. "Changes left" is still "1 of 2" and Project notes has no note "Also add the address." | Refined: `test_changes_cannot_be_requested_twice_on_one_version` |
+| TC-008-37 | UC-008-03 A3 | Third change request is blocked after both are used | TC-008-36 done | 1. As `builder1`, submit version 2<br>2. As `client2`, request changes with the feedback (as in TC-008-35)<br>3. As `builder1`, submit version 3<br>4. As `client2`, reload the test chat page<br>5. Run the `curl` of TC-008-36 with the third feedback | Feedback 2: "Please answer in a friendlier tone."<br>Feedback 3: "One more change." | 1. After step 2 "Changes left" is "0 of 2".<br>2. Step 4 shows a disabled **No changes left** button and "Both revision requests have been used. You can approve the latest version or report a problem."<br>3. Step 5 returns HTTP `409` with `"code": "REVISION_LIMIT_REACHED"`; the project overview still shows "Ready for review" | Refined: `test_two_change_requests_are_allowed_and_the_third_is_rejected` |
+| TC-008-38 | UC-008-04 | Client and builder add notes that are listed oldest first | Any state of the project | 1. As `client2`, type the first note under Project notes and click **Add note**<br>2. As `builder1`, open `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/chat`, type the second note and click **Add note**<br>3. As `client2`, reload the page | Note 1: "Can you send me a preview link on Friday?"<br>Note 2: "Yes, version 3 will be ready on Friday." | 1. Both notes are listed after the two change feedbacks, in the order they were added.<br>2. Note 1 shows Minh Nguyen and Note 2 shows An Pham, each with a time.<br>3. No note has an edit or delete button | Refined: `test_members_add_notes_that_are_listed_oldest_first_with_their_author` |
+| TC-008-39 | UC-008-04 A1 | Empty note is not sent | Any state of the project | 1. Leave "Write a note…" empty or type spaces<br>2. Click **Add note** | "   " (spaces) | "Write a note before sending." is shown under the input; the list of notes does not change | Generated: `test_a_blank_or_overlong_note_is_rejected` |
+| TC-008-40 | UC-008-04 A3 | Administrator reads the notes but cannot add one | TC-008-38 done; signed in as `admin@agentforge.test` | 1. Open `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/chat`<br>2. Run:<br>`curl -i -X POST http://localhost:8000/api/v1/projects/f89affc8-e77f-514e-8015-80f8082e86fa/notes -H "Authorization: Bearer <admin token>" -H "Content-Type: application/json" -d '{"content":"Admin note."}'` | None | 1. The page shows Project notes with the badge **Read-only**, every note of TC-008-38, "Project notes are read-only for administrators.", and no note input, chat input or decision button.<br>2. Step 2 returns HTTP `403` with `"code": "FORBIDDEN"` | Generated: `shows read-only Project notes to administrators without chat or note input` |
+| TC-008-41 | UC-008-04 | User outside the project cannot read the notes | Signed in as `client1@agentforge.test` | 1. Open `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/chat`<br>2. Run:<br>`curl -i http://localhost:8000/api/v1/projects/f89affc8-e77f-514e-8015-80f8082e86fa/notes -H "Authorization: Bearer <client1 token>"` | None | 1. The page shows "Project not found" and no note.<br>2. Step 2 returns HTTP `404` with `"code": "NOT_FOUND"` | Refined: `test_outsiders_cannot_read_or_add_notes` |
+| TC-008-42 | UC-008-02 | Mobile: approval dialog at 390 × 844 | Version 3 submitted; DevTools device 390 × 844 | 1. Open the test chat page<br>2. Click **Approve and pay $1,500**<br>3. Read the dialog, then click **Keep testing** | None | 1. **Approve and pay $1,500** can be reached without horizontal scrolling.<br>2. The dialog text and both buttons fit the screen and can be tapped.<br>3. The dialog closes and **Approve and pay $1,500** is still shown | New |
+| TC-008-43 | UC-008-02, UC-009-01 | Client approves version 3 and lands on Delivery | Version 3 submitted; at least one test session opened with **Start test session** | 1. Click **Approve and pay $1,500**<br>2. Read the dialog<br>3. Click **Approve and pay $1,500.00** in the dialog | None | 1. The dialog title is "Approve version 3 and pay?" and it says `$1,500.00` will be released: `$1,350.00` (90%) to An Pham and `$150.00` (10%) as the platform service fee.<br>2. Step 3 shows "Version approved and payment released." and opens `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/delivery`.<br>3. The Delivery page shows **Put it on your website** with a public link | Generated: `confirms approval with 90/10 split and navigates to Delivery; handles escrow conflicts` |
+| TC-008-44 | UC-008-02, UC-004-06 | Approval pays 90% to the builder and 10% to the platform | TC-008-43 done | 1. As `client2`, open `/wallet`<br>2. As `builder1`, open **Earnings**<br>3. As `admin`, open `/admin/transactions?projectId=f89affc8-e77f-514e-8015-80f8082e86fa` | None | 1. `client2` still has `$3,500.00` available and now `$0.00` held.<br>2. `builder1`'s balance is `$1,350.00` with a **Released** row of `+$1,350.00`.<br>3. The admin list shows **Escrow release** `+$1,350.00` for An Pham and **Service fee** `+$150.00` for Platform; the platform balance after the fee is `$300.00` | Refined: `test_approval_releases_ninety_percent_to_the_builder_and_ten_to_the_platform` |
+| TC-008-45 | UC-008-02 | Approval closes the test sessions | TC-008-43 done | 1. Open `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/chat`<br>2. Select the newest session in the session list | None | 1. The tip says "Approved. Share it in Delivery." and there is no **Approve and pay** or **Request changes** button.<br>2. Every session in the list shows "Closed", and the selected one shows "This session is closed and read-only." with no chat input | Refined: `test_approval_closes_every_open_session_of_the_project_only` |
+| TC-008-46 | UC-008-02 A2 | A second approval releases nothing | TC-008-44 done | 1. Run the `curl` of TC-008-30 again<br>2. As `admin`, reload `/admin/transactions?projectId=f89affc8-e77f-514e-8015-80f8082e86fa` | None | 1. Step 1 returns HTTP `409` with `"code": "PROJECT_INVALID_STATE"`.<br>2. There is still exactly one **Escrow release** and one **Service fee** row for the project | Refined: `test_a_repeated_approval_releases_nothing` |
 
 ## Test Execution
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -150,10 +198,27 @@ All steps start on the test chat page of the test agent, signed in as `client2@a
 | TC-008-17 | | | | | | |
 
 ### UC-008-02 to UC-008-04 Approval and notes
-> Performed by: _ | Reviewed by: M2 - Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | ID | Run 1 date | Run 1 status | Final run date | Final status | Actual result | Bug |
 |---|---|---|---|---|---|---|
+| TC-008-30 | | | | | | |
+| TC-008-31 | | | | | | |
+| TC-008-32 | | | | | | |
+| TC-008-33 | | | | | | |
+| TC-008-34 | | | | | | |
+| TC-008-35 | | | | | | |
+| TC-008-36 | | | | | | |
+| TC-008-37 | | | | | | |
+| TC-008-38 | | | | | | |
+| TC-008-39 | | | | | | |
+| TC-008-40 | | | | | | |
+| TC-008-41 | | | | | | |
+| TC-008-42 | | | | | | |
+| TC-008-43 | | | | | | |
+| TC-008-44 | | | | | | |
+| TC-008-45 | | | | | | |
+| TC-008-46 | | | | | | |
 
 ## Bugs Found
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
