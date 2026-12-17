@@ -21,7 +21,7 @@ from app.shared.pagination import Page, PageParams, page_params
 from app.shared.schemas import DataResponse
 
 router = APIRouter(tags=["admin"])
-SessionDep = Annotated[Session, Depends(get_db)]
+SessionDep = Annotated[Session, Depends(get_db, scope="function")]
 PageDep = Annotated[PageParams, Depends(page_params)]
 AdminDep = Annotated[CurrentUser, Depends(require_roles("ADMIN"))]
 

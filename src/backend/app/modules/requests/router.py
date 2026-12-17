@@ -25,7 +25,7 @@ from app.shared.schemas import DataResponse
 
 router = APIRouter(tags=["requests"])
 
-SessionDep = Annotated[Session, Depends(get_db)]
+SessionDep = Annotated[Session, Depends(get_db, scope="function")]
 ClientDep = Annotated[CurrentUser, Depends(require_roles("CLIENT"))]
 PageDep = Annotated[PageParams, Depends(page_params)]
 

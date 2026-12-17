@@ -41,7 +41,7 @@ from app.shared.schemas import DataResponse
 
 router = APIRouter(tags=["agents"])
 
-SessionDep = Annotated[Session, Depends(get_db)]
+SessionDep = Annotated[Session, Depends(get_db, scope="function")]
 AdminDep = Annotated[CurrentUser, Depends(require_roles("ADMIN"))]
 BuilderDep = Annotated[CurrentUser, Depends(require_roles("BUILDER"))]
 ApprovedBuilderDep = Annotated[CurrentUser, Depends(require_approved_builder)]

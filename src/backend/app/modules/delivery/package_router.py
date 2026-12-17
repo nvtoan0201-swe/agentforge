@@ -18,7 +18,7 @@ from app.shared.errors import AppError
 
 router = APIRouter(tags=["delivery"])
 
-DbDep = Annotated[Session, Depends(get_db)]
+DbDep = Annotated[Session, Depends(get_db, scope="function")]
 
 
 @router.get(
