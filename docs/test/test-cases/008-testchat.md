@@ -25,7 +25,7 @@ Not covered manually for UC-008-01:
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Environment:** local stack from [docs/analysis-and-design/dev-setup.md](../../analysis-and-design/dev-setup.md), on a clean database before each run: `docker compose down -v && docker compose up -d db`, `uv run alembic upgrade head`, `uv run python scripts/seed.py`, `uv run fastapi dev app/main.py`, `npm run dev` (`http://localhost:5173`).
-- **Code revision:** design baseline `3919b0e` (`main`). Run 1: TODO record `git rev-parse --short HEAD`. Final run: TODO record the commit after code freeze.
+- **Code revision:** design baseline `3919b0e` (`main`). Run 1: `05accab` on 17/12/2026 (planned for 16/12), on a clean local database; the steps were followed in Google Chrome driven by a script kept outside the repository. Run 1 covers the `AI_MODE=fake` cases; the `AI_MODE=live` cases wait for the AI key. Final run: TODO record the commit after code freeze.
 - **Browser:** latest Google Chrome; TC-008-16 uses DevTools device mode 390 × 844.
 - **Test agent:** built as described in [docs/test/evidence/008-testchat/agent-setup.md](../evidence/008-testchat/agent-setup.md), on the seed project "Appointment booking assistant for a dental clinic":
   - two skills, `hours-and-prices` and `booking-status`;
@@ -188,15 +188,15 @@ All steps start on `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/chat`, signed
 | TC-008-06 | | | | | | |
 | TC-008-07 | | | | | | |
 | TC-008-08 | | | | | | |
-| TC-008-09 | | | | | | |
-| TC-008-10 | | | | | | |
-| TC-008-11 | | | | | | |
+| TC-008-09 | 17/12/2026 | Pass | | | Run 1: As expected. With only spaces the send button stays disabled; submitting the form shows "Enter a question."; no message is added; 50 of 50 messages left. |  |
+| TC-008-10 | 17/12/2026 | Pass | | | Run 1: As expected. "Questions can be at most 2000 characters." is shown; no message is added; 50 of 50 messages left. |  |
+| TC-008-11 | 17/12/2026 | Pass | | | Run 1: As expected. The 50th question is answered and the counter shows "0 of 50 messages left"; the input is replaced by the 50-message text and **New session**. |  |
 | TC-008-12 | | | | | | |
-| TC-008-13 | | | | | | |
-| TC-008-14 | | | | | | |
-| TC-008-15 | | | | | | |
-| TC-008-16 | | | | | | |
-| TC-008-17 | | | | | | |
+| TC-008-13 | 17/12/2026 | Pass | | | Run 1: As expected. After the change request and version 2 (sent through `POST /request-changes` and `POST /agent/submit`), the list shows "V1 · Closed", the page shows both read-only texts with **New session**, and the old messages are readable. |  |
+| TC-008-14 | 17/12/2026 | Pass | | | Run 1: As expected. `builder1` sees Project notes with an input and Project summary with **Open agent editor**; no session list, chat input, **Request changes** or **Approve and pay**. |  |
+| TC-008-15 | 17/12/2026 | Pass | | | Run 1: As expected. `client1` sees "Project not found" with "This project does not exist, or you are not one of its members."; no messages. |  |
+| TC-008-16 | 17/12/2026 | Pass | | | Run 1: As expected. At 390 × 844 the answer and Sources (`clinic-faq.md`) have no horizontal overflow; the input and send button can be reached and tapped. |  |
+| TC-008-17 | 17/12/2026 | Pass | | | Run 1: As expected. On the clean seed "No version has been submitted yet" is shown, with no **Start test session** and no chat input. |  |
 
 ### UC-008-02 to UC-008-04 Approval and notes
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
