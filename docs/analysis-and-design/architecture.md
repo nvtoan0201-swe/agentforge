@@ -323,7 +323,7 @@ The input sizes were measured by running `agent_core.answer_question` with the C
 
 Even in the worst case the price of 5 cents covers the model cost, so `HOSTED_ANSWER_PRICE_CENTS` stays at 5. With `HOSTED_GLOBAL_DAILY_LIMIT` at 1,000 answers, the platform's hosted-agent spending is at most about USD 23 per day in the worst case and about USD 1 per day for typical answers, and every answer is paid by a client wallet.
 
-TODO (AF-79): record the prompt and completion tokens of every call on the platform key, measure 20 to 30 real hosted answers with `AI_MODE=live`, and add the measured average and maximum to the table above.
+Hosted answers store the provider's token counts in `visitor_messages.prompt_tokens` and `visitor_messages.completion_tokens`. TODO (AF-79): measure 20 to 30 real hosted answers with `AI_MODE=live`, for example during the PA5 demo rehearsal, and add the measured average and maximum to the table above.
 
 ## 6. Cross-Cutting Decisions
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn

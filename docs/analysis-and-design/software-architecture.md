@@ -2,9 +2,9 @@
 
 **Course:** CS300 - CSC13002 - Introduction to Software Engineering
 
-**Project Assignment:** PA4-2026
+**Project Assignment:** PA5-2026
 
-**Architecture snapshot:** 28 November 2026, `main` after features 008 (Test Chat & Approval) and 009 (Delivery & Reviews) were merged
+**Architecture snapshot:** 17 December 2026, `main` at `fe9e26b`. The source code has not changed since the PA4 snapshot of 28 November 2026, taken after features 008 (Test Chat & Approval) and 009 (Delivery & Reviews) were merged, so Sections 1 to 6 still describe the final product
 
 AgentForge is a web marketplace where clients hire builders to configure custom AI agents. This document covers the technology stack, system context, containers, components and deployment of the whole system, from the PA1 features to the PA4 features. It builds on the [architecture baseline](architecture.md) and the [Vision Document](../requirements/pa3/vision-document.md).
 
@@ -399,5 +399,7 @@ flowchart TB
 | Administration · AWS Systems Manager | Runs installation and administration commands on EC2 through the SSM agent. | The host establishes an outbound management channel over HTTPS 443. SSH ingress is closed. |
 | External AI providers | Supply completions when the backend selects an external model. Platform brief generation, test chat and hosted chat respect `AI_MODE`. The `fake` platform adapter answers locally. Builder preview uses the builder-configured provider. | Conditional outbound HTTPS 443 from the API. |
 | External business APIs | Supply the endpoints invoked by `shared/net.py` `call_action` when a hosted agent requests a LIVE action. | Outbound HTTPS from the API, typically port 443. |
+
+**Final demo.** The PA5 demo runs on the development setup below with `AI_MODE=live`, so that the AI brief, the test chat and the hosted answers call the platform AI provider. The EC2 deployment above keeps `AI_MODE=fake`.
 
 **Development.** Docker Compose starts PostgreSQL with pgvector on port 5432. Developers run the API with `uv run fastapi dev app/main.py` on port 8000 and the Vite server with `npm run dev` on port 5173. The browser sends requests directly to the local API. See the [development setup](dev-setup.md), [Vite entries](../../src/frontend/vite.config.ts), [storage adapter](../../src/backend/app/shared/storage.py) and [agent runtime](../../src/backend/app/modules/agents/service.py).

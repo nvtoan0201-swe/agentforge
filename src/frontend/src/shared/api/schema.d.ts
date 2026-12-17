@@ -1280,7 +1280,7 @@ export interface paths {
         put?: never;
         /**
          * Resolve a report by releasing, refunding or dismissing
-         * @description Errors: VALIDATION_FAILED, REPORT_ALREADY_RESOLVED, ESCROW_NOT_HELD.
+         * @description Errors: VALIDATION_FAILED, REPORT_ALREADY_RESOLVED, ESCROW_NOT_HELD, PROJECT_INVALID_STATE (RELEASE before a version was submitted, or DISMISS from a status that cannot be restored).
          */
         post: operations["adminResolveReport"];
         delete?: never;
