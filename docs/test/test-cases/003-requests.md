@@ -13,7 +13,7 @@ This document tests the first AI feature of AgentForge, AI brief generation, in 
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Environment:** local stack from [docs/analysis-and-design/dev-setup.md](../../analysis-and-design/dev-setup.md), on a clean database before each run: `docker compose down -v && docker compose up -d db`, `uv run alembic upgrade head`, `uv run python scripts/seed.py`, `uv run fastapi dev app/main.py`, `npm run dev` (`http://localhost:5173`).
-- **Code revision:** design baseline `3919b0e` (`main`). Run 1: TODO record `git rev-parse --short HEAD`. Final run: TODO record the commit after code freeze.
+- **Code revision:** design baseline `3919b0e` (`main`). Run 1: `05accab` on 17/12/2026 (planned for 16/12), on a clean local database; the steps were followed in Google Chrome driven by a script kept outside the repository. Run 1 covers the `AI_MODE=fake` cases; the `AI_MODE=live` cases wait for the AI key. Final run: TODO record the commit after code freeze.
 - **Browser:** latest Google Chrome; TC-003-18 uses DevTools device mode 390 × 844.
 - **AI mode:**
   - `AI_MODE=live` for TC-003-01 to TC-003-07, with the key M1 provides in `src/backend/.env` (never captured in evidence).
@@ -98,19 +98,20 @@ All steps start signed in as `client1@agentforge.test` on `/requests/new`, unles
 | TC-003-06 | | | | | | |
 | TC-003-07 | | | | | | |
 | TC-003-08 | | | | | | |
-| TC-003-09 | | | | | | |
-| TC-003-10 | | | | | | |
-| TC-003-11 | | | | | | |
-| TC-003-12 | | | | | | |
-| TC-003-13 | | | | | | |
-| TC-003-14 | | | | | | |
-| TC-003-15 | | | | | | |
-| TC-003-16 | | | | | | |
-| TC-003-17 | | | | | | |
-| TC-003-18 | | | | | | |
+| TC-003-09 | 17/12/2026 | Pass | | | Run 1: As expected. "Describe your need in at least 20 characters." is shown; no `POST /api/v1/requests` was sent; My requests still has 2 rows. |  |
+| TC-003-10 | 17/12/2026 | Fail | | | Run 1: Fail. With the network offline, sending the last answer sends no request: the page shows "Drafting your brief..." for 90 s, with no error message and no **Try again**. When the network is back, the page sends `POST /requests/{id}/answers` by itself and "Brief ready" appears. The answers stay on screen throughout. Screenshot: [tc-010-run1-offline-drafting.png](../evidence/003-requests/tc-010-run1-offline-drafting.png). | BUG-003-01 |
+| TC-003-11 | 17/12/2026 | Pass | | | Run 1: As expected. New questions follow the changed need; My requests shows the first draft `CANCELLED` and one new `DRAFT`. |  |
+| TC-003-12 | 17/12/2026 | Pass | | | Run 1: As expected. "Draft saved" is shown; after reloading from My requests the title is "Bakery FAQ assistant", "Do you deliver on Sunday?" is in Sample questions and the status is `DRAFT`. |  |
+| TC-003-13 | 17/12/2026 | Pass | | | Run 1: As expected. "The budget must be greater than zero." is shown under Budget; the saved budget stays empty. |  |
+| TC-003-14 | 17/12/2026 | Pass | | | Run 1: As expected. The browser's minimum-date check refuses today's date before the form is sent; the saved deadline stays empty. |  |
+| TC-003-15 | 17/12/2026 | Pass | | | Run 1: As expected. "Request published" is shown; status `PUBLISHED`, budget 50,000 cents; `builder1` sees "Bakery FAQ assistant" in the request list and opens it. |  |
+| TC-003-16 | 17/12/2026 | Pass | | | Run 1: As expected. "Add a title before publishing." is shown; the status stays `DRAFT`. |  |
+| TC-003-17 | 17/12/2026 | Pass | | | Run 1: As expected. "You do not have access to this page" with a link to the home page; no request form. |  |
+| TC-003-18 | 17/12/2026 | Pass | | | Run 1: As expected. At 390 × 844 the page has no horizontal overflow; **Save draft** and **Publish request** can be scrolled to and tapped. |  |
 
 ## Bugs Found
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 | Bug ID | Jira | Linked test cases | Severity | Status |
 |---|---|---|---|---|
+| BUG-003-01 | TODO: Jira key | TC-003-10 | Medium | Open |
