@@ -13,8 +13,9 @@ This document tests functional group 006, no-code agent configuration. The main 
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 - **Environment:** local stack from [docs/analysis-and-design/dev-setup.md](../../analysis-and-design/dev-setup.md), on a clean database before each run: `docker compose down -v && docker compose up -d db`, `uv run alembic upgrade head`, `uv run python scripts/seed.py`, `uv run fastapi dev app/main.py` (`http://localhost:8000`), `npm run dev` (`http://localhost:5173`).
-- **Code revision:** design baseline `fe9e26b` (`main`). Run 1: TODO record `git rev-parse --short HEAD`. Final run: TODO record the commit after code freeze.
+- **Code revision:** design baseline `fe9e26b` (`main`). Run 1: `b018a34` on 17/12/2026 (planned for 16/12). Final run: TODO record the commit after code freeze.
 - **Browser:** latest Google Chrome; TC-006-20 uses DevTools device mode 390 × 844.
+- **Execution:** Run 1 followed the steps below in Google Chrome driven by Playwright scripts (kept outside the repository), on a separate local database; the `curl` steps were sent as the same HTTP requests. A failed step saved a full-page screenshot.
 - **AI mode:** `AI_MODE=fake` for every case. No case in this file depends on a model answer.
 - **Accounts** (password `SEED_PASSWORD` from `src/backend/.env`): `builder1@agentforge.test` (An Pham, approved builder), `client2@agentforge.test` (Minh Nguyen), `client1@agentforge.test` (Linh Tran).
 - **Project A (seed):** "Appointment booking assistant for a dental clinic", `f89affc8-e77f-514e-8015-80f8082e86fa`, `client2` and `builder1`, `IN_PROGRESS`, no version yet. Its draft "Dental clinic assistant" was started from the "FAQ Assistant" template, so it is not blank.
@@ -92,7 +93,7 @@ All steps start signed in as `builder1@agentforge.test` on `/projects/f89affc8-e
 | TC-006-04 | UC-006-03 A1 | Unsupported file type is not added | None | 1. Open the **Documents** tab<br>2. Drag the file onto the drop area (the file picker hides CSV files) | `prices.csv` | **Some files were not added** lists "prices.csv: only PDF, DOCX, TXT and MD files are allowed."; the DevTools Network tab shows no upload request; the document list does not change | Generated: `rejects unsupported files before sending and shows server errors` |
 | TC-006-05 | UC-006-05 A2 | Action URL that is not https is refused | None | 1. In **Actions**, click **Add API action**<br>2. Fill Key `check-slots`, Name "Check free slots", When to use "The patient asks for a free appointment slot.", Method `GET`, Mock response `{"slots": ["09:00"]}`<br>3. Type the URL<br>4. Click **Save draft** | URL `http://clinic.example.com/slots` | "Enter an address that starts with https://" is shown under URL; no "Draft saved" toast; after a reload the action does not exist | Refined: `test_action_url_must_be_https` |
 | TC-006-06 | UC-006-05 | Action URLs with private hosts are saved as data and never called by the test chat | None | 1. Add the action of TC-006-05 with the first URL and click **Save draft**<br>2. Change the URL to the second, then the third, saving each time<br>3. Reload the page | URLs: `https://localhost/slots`, `https://10.0.0.5/slots`, `https://169.254.169.254/latest/meta-data` | 1. Each save shows "Draft saved", because the draft only requires `https://` (UC-006-05).<br>2. After the reload the action keeps the last URL.<br>3. No request to these addresses appears in the backend log; the test chat only returns the mock response and a hosted agent refuses them (see `test_net.py` in the review table) | Refined: `test_test_mode_still_returns_mock_responses_without_a_call` |
-| TC-006-07 | UC-006-05 A1 | Mock response that is not valid JSON is refused | None | 1. Add the action of TC-006-05 with URL `https://clinic.example.com/slots`<br>2. Type the mock response<br>3. Click **Save draft** | Mock response `{slots: [09:00]` | `Enter valid JSON, e.g. {"slots": []}.` is shown under Mock response; no "Draft saved" toast | Generated: `checks the mock response JSON before sending anything` |
+| TC-006-07 | UC-006-05 A1 | Mock response that is not valid JSON is refused | None | 1. Change the URL of the action saved in TC-006-06 to `https://clinic.example.com/slots`<br>2. Type the mock response<br>3. Click **Save draft** | Mock response `{slots: [09:00]` | `Enter valid JSON, e.g. {"slots": []}.` is shown under Mock response; no "Draft saved" toast | Generated: `checks the mock response JSON before sending anything` |
 | TC-006-08 | UC-006-06 A1 | Two skills with the same key are refused | None | 1. In **Skills**, click **Add skill** twice<br>2. Give both the same key and fill the other required fields<br>3. Click **Save draft** | Key `booking` for both; names "Booking A", "Booking B"; When to use "The patient asks about a booking." | "Another skill already uses this key." is shown under the second key; no "Draft saved" toast | Refined: `test_invalid_draft_points_at_the_field` |
 | TC-006-09 | UC-006-07 | Builder saves a skill with its document to the library | `clinic-prices.txt` is **Ready** (TC-006-03) | 1. In **Skills**, click **Add skill** and fill it<br>2. Under the skill's documents, select `clinic-prices.txt`<br>3. Click **Save to library** on the skill<br>4. Open **Skill library** from the menu | Key `prices`, Name "Clinic prices", When to use "The patient asks how much a treatment costs.", Skill instructions "Quote the exact price from the price list." | 1. Step 3 shows "“Clinic prices” saved to your library".<br>2. The library lists "Clinic prices" with the summary "1 doc", and its instructions can be expanded | Generated: `lists saved skills and deletes one` |
 | TC-006-10 | UC-006-08 | Skill from the library is imported into another project | "Clinic prices" saved in TC-006-09; Project B | 1. Open `/projects/<projectB>/agent`<br>2. In **Skills**, choose "Clinic prices" in **Import from library** and click **Import skill**<br>3. Open the **Documents** tab of Project B | Library skill "Clinic prices" | 1. "Skill imported" is shown and the skill `prices` appears in Skills with its instructions.<br>2. Project B's Documents lists `clinic-prices.txt` with status **Ready**, uploaded as a copy (Project A still has its own) | Refined: `test_import_copies_the_skill_and_its_documents_into_the_draft` |
@@ -112,29 +113,30 @@ All steps start signed in as `builder1@agentforge.test` on `/projects/f89affc8-e
 
 | ID | Run 1 date | Run 1 status | Final run date | Final status | Actual result | Bug |
 |---|---|---|---|---|---|---|
-| TC-006-01 | | | | | | |
-| TC-006-02 | | | | | | |
-| TC-006-03 | | | | | | |
-| TC-006-04 | | | | | | |
-| TC-006-05 | | | | | | |
-| TC-006-06 | | | | | | |
-| TC-006-07 | | | | | | |
-| TC-006-08 | | | | | | |
-| TC-006-09 | | | | | | |
-| TC-006-10 | | | | | | |
-| TC-006-11 | | | | | | |
-| TC-006-12 | | | | | | |
-| TC-006-13 | | | | | | |
-| TC-006-14 | | | | | | |
-| TC-006-15 | | | | | | |
-| TC-006-16 | | | | | | |
-| TC-006-17 | | | | | | |
-| TC-006-18 | | | | | | |
-| TC-006-19 | | | | | | |
-| TC-006-20 | | | | | | |
+| TC-006-01 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-02 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-03 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-04 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-05 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-06 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-07 | 17/12/2026 | Pass | | | Run 1: As expected. The draft already held the action from TC-006-06, so its URL and mock response were changed instead of adding a second action with the same key. |  |
+| TC-006-08 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-09 | 17/12/2026 | Pass | | | Run 1: As expected. In an earlier attempt on the same day the first **Save to library** answered `404` once; not reproduced in 10 later attempts. | BUG-006-01 |
+| TC-006-10 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-11 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-12 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-13 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-14 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-15 | 17/12/2026 | Pass | | | Run 1: As expected. The editor's document picker labels the document Processing, while the Documents page shows Reading. |  |
+| TC-006-16 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-17 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-18 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-19 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-006-20 | 17/12/2026 | Pass | | | Run 1: As expected. Precondition: `blank.md` from TC-006-16 was removed from Project B's agent documents with `PUT /agent/draft`. |  |
 
 ## Bugs Found
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Bug ID | Jira | Linked test cases | Severity | Status |
 |---|---|---|---|---|
+| BUG-006-01 | AF-113 | TC-006-09 | Medium | Open |
