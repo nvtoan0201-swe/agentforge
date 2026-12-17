@@ -30,7 +30,7 @@ router = APIRouter(tags=["accounts"])
 REFRESH_COOKIE_NAME = "af_refresh"
 REFRESH_COOKIE_PATH = "/api/v1/auth"
 
-SessionDep = Annotated[Session, Depends(get_db)]
+SessionDep = Annotated[Session, Depends(get_db, scope="function")]
 BuilderDep = Annotated[CurrentUser, Depends(require_roles("BUILDER"))]
 RefreshCookieDep = Annotated[str | None, Cookie(alias=REFRESH_COOKIE_NAME)]
 

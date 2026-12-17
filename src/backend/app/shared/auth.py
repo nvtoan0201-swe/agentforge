@@ -71,7 +71,7 @@ def decode_access_token(token: str) -> TokenClaims:
 
 def get_current_user(
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)],
-    db: Annotated[Session, Depends(get_db)],
+    db: Annotated[Session, Depends(get_db, scope="function")],
 ) -> CurrentUser:
     """Any signed-in, active user. The user is reloaded on every request, so a blocked user or a
     role change takes effect immediately."""
@@ -107,7 +107,7 @@ def require_roles(*roles: Role) -> Callable[[CurrentUser], CurrentUser]:
 
 
 def require_approved_builder(
-    user: CurrentUserDep, db: Annotated[Session, Depends(get_db)]
+    user: CurrentUserDep, db: Annotated[Session, Depends(get_db, scope="function")]
 ) -> CurrentUser:
     """Role BUILDER with an APPROVED profile; otherwise FORBIDDEN or BUILDER_NOT_APPROVED."""
     if user.role != "BUILDER":

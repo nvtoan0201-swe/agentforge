@@ -14,7 +14,7 @@ from app.shared.schemas import DataResponse
 
 router = APIRouter(tags=["wallet"])
 
-DbDep = Annotated[Session, Depends(get_db)]
+DbDep = Annotated[Session, Depends(get_db, scope="function")]
 ClientDep = Annotated[CurrentUser, Depends(require_roles("CLIENT"))]
 
 

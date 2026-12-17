@@ -46,7 +46,7 @@ def find_conversation(
 
 def get_deployment_by_public_key(
     public_key: Annotated[str, Path(alias="publicKey")],
-    db: Annotated[Session, Depends(get_db)],
+    db: Annotated[Session, Depends(get_db, scope="function")],
 ) -> Deployment:
     return find_deployment(db, public_key)
 
@@ -54,7 +54,7 @@ def get_deployment_by_public_key(
 def get_visitor_conversation(
     conversation_id: Annotated[UUID, Path(alias="conversationId")],
     deployment: Annotated[Deployment, Depends(get_deployment_by_public_key)],
-    db: Annotated[Session, Depends(get_db)],
+    db: Annotated[Session, Depends(get_db, scope="function")],
     token: Annotated[str | None, Header(alias="X-Conversation-Token")] = None,
 ) -> VisitorConversation:
     return find_conversation(db, deployment.id, conversation_id, token)

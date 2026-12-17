@@ -24,7 +24,7 @@ router = APIRouter(tags=["delivery"])
 router.include_router(public_router.router)
 router.include_router(package_router.router)
 
-SessionDep = Annotated[Session, Depends(get_db)]
+SessionDep = Annotated[Session, Depends(get_db, scope="function")]
 PageDep = Annotated[PageParams, Depends(page_params)]
 DEPLOYMENT = "/projects/{projectId}/deployment"
 REVIEWS = "/projects/{projectId}/reviews"

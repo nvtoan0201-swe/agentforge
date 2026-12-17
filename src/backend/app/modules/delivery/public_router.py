@@ -29,7 +29,7 @@ from app.shared.schemas import DataResponse
 
 router = APIRouter(prefix="/public/agents", tags=["public"])
 
-DbDep = Annotated[Session, Depends(get_db)]
+DbDep = Annotated[Session, Depends(get_db, scope="function")]
 DeploymentDep = Annotated[Deployment, Depends(get_deployment_by_public_key)]
 ConversationDep = Annotated[VisitorConversation, Depends(get_visitor_conversation)]
 

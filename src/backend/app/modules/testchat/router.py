@@ -23,7 +23,7 @@ from app.shared.rate_limit import AI_PER_USER
 from app.shared.schemas import DataResponse
 
 router = APIRouter(tags=["testchat"])
-SessionDep = Annotated[Session, Depends(get_db)]
+SessionDep = Annotated[Session, Depends(get_db, scope="function")]
 PageDep = Annotated[PageParams, Depends(page_params)]
 ClientDep = Annotated[CurrentUser, Depends(require_roles("CLIENT"))]
 MemberDep = Annotated[CurrentUser, Depends(require_roles("CLIENT", "BUILDER"))]
