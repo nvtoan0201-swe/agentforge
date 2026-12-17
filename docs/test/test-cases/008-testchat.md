@@ -46,6 +46,7 @@ Not covered manually for UC-008-01:
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 - **Environment, code revision and browser:** as for UC-008-01 above; `AI_MODE=fake` for every case, because no case depends on a model answer. TC-008-42 uses DevTools device mode 390 × 844.
+- **Run 1:** `b018a34` on 17/12/2026 (planned for 16/12). The steps were followed in Google Chrome driven by Playwright scripts (kept outside the repository), on a separate local database; the `curl` steps were sent as the same HTTP requests.
 - **Project:** the seed project "Appointment booking assistant for a dental clinic" (`f89affc8-e77f-514e-8015-80f8082e86fa`), `client2@agentforge.test` (Minh Nguyen) and `builder1@agentforge.test` (An Pham), price `$1,500.00` held in escrow, `IN_PROGRESS` with no version. The seed draft "Dental clinic assistant" already has instructions, so `builder1` can submit it as it is.
 - **Other accounts:** `admin@agentforge.test` (Platform Admin) and `client1@agentforge.test` (Linh Tran, not a member).
 - **Wallets before any case:** `client2` available `$3,500.00` and `$1,500.00` held; `builder1` `$0.00`; platform wallet `$150.00` (the service fee of the seed `APPROVED` project).
@@ -202,28 +203,29 @@ All steps start on `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/chat`, signed
 
 | ID | Run 1 date | Run 1 status | Final run date | Final status | Actual result | Bug |
 |---|---|---|---|---|---|---|
-| TC-008-30 | | | | | | |
-| TC-008-31 | | | | | | |
-| TC-008-32 | | | | | | |
-| TC-008-33 | | | | | | |
-| TC-008-34 | | | | | | |
-| TC-008-35 | | | | | | |
-| TC-008-36 | | | | | | |
-| TC-008-37 | | | | | | |
-| TC-008-38 | | | | | | |
-| TC-008-39 | | | | | | |
-| TC-008-40 | | | | | | |
-| TC-008-41 | | | | | | |
-| TC-008-42 | | | | | | |
-| TC-008-43 | | | | | | |
-| TC-008-44 | | | | | | |
-| TC-008-45 | | | | | | |
-| TC-008-46 | | | | | | |
+| TC-008-30 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-31 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-32 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-33 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-34 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-35 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-36 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-37 | 17/12/2026 | Pass | | | Run 1: As expected. Versions 2 and 3 were submitted by `builder1` through `POST /agent/submit`. |  |
+| TC-008-38 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-39 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-40 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-41 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-42 | 17/12/2026 | Fail | | | Run 1: Fail. **Approve and pay $1,500** and the dialog fit the screen and close with **Keep testing**, but the whole page is 47 px wider than 390 px: the project section tabs do not fit and the Delivery tab ends at 437 px. Screenshot: [tc-042-run1-mobile-overflow.png](../evidence/008-testchat/tc-042-run1-mobile-overflow.png). | BUG-008-20 |
+| TC-008-43 | 17/12/2026 | Pass | | | Run 1: As expected. A session was opened with **Start test session** before approving. |  |
+| TC-008-44 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-45 | 17/12/2026 | Pass | | | Run 1: As expected |  |
+| TC-008-46 | 17/12/2026 | Pass | | | Run 1: As expected |  |
 
 ## Bugs Found
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 UC-008-01 uses `BUG-008-01` to `BUG-008-19`; UC-008-02 to UC-008-04 use `BUG-008-20` onwards.
 
 | Bug ID | Jira | Linked test cases | Severity | Status |
 |---|---|---|---|---|
+| BUG-008-20 | AF-112 | TC-008-42 | Medium | Open |
