@@ -64,6 +64,180 @@ All members work as full-stack engineers; roles define who leads each area.
 └── README.md
 ```
 
+## Installation and Running
+
+Follow these steps in order to install AgentForge and run it on your own machine. When you finish, the database, the backend and the frontend are all running, and you can sign in with a demo account. If you need more detail on any setting, see the [development setup guide](docs/analysis-and-design/dev-setup.md).
+
+### Step 1: Install the tools
+
+Install these tools first, then check each one in a terminal:
+
+| Tool | Version | Check with |
+|---|---|---|
+| Git | any recent | `git --version` |
+| Docker Desktop (or Docker Engine with Docker Compose) | Docker 24+ | `docker compose version` |
+| Python | 3.12 | `python3 --version` |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | latest | `uv --version` |
+| Node.js (npm is included) | 22 LTS | `node --version` |
+
+Make sure Docker is running before you continue.
+
+### Step 2: Get the code
+
+```bash
+git clone https://github.com/nvtoan0201-swe/agentforge.git
+cd agentforge
+```
+
+All later commands start from this `agentforge` folder.
+
+### Step 3: Start the database
+
+The database is PostgreSQL with the pgvector extension, run in Docker. Copy the example settings file:
+
+```bash
+cd src
+cp .env.example .env
+```
+
+Open `src/.env` and fill in the three values. You can pick any password:
+
+```dotenv
+POSTGRES_USER=agentforge
+POSTGRES_PASSWORD=change-me
+POSTGRES_DB=agentforge
+```
+
+Start the database, which listens on `localhost:5432`:
+
+```bash
+docker compose up -d db
+docker compose ps        # the db service should show "healthy"
+```
+
+### Step 4: Set up the backend
+
+Copy the backend settings file:
+
+```bash
+cd backend               # now in src/backend
+cp .env.example .env
+```
+
+Open `src/backend/.env` and fill in the values below. Replace `change-me` with the database password from Step 3, and replace the two `<...>` values with your own:
+
+```dotenv
+APP_ENV=development
+FRONTEND_URL=http://localhost:5173
+PUBLIC_APP_URL=http://localhost:5173
+LOG_LEVEL=INFO
+
+DATABASE_URL=postgresql+psycopg://agentforge:change-me@localhost:5432/agentforge
+TEST_DATABASE_URL=postgresql+psycopg://agentforge:change-me@localhost:5432/agentforge_test
+
+JWT_SECRET=<a long random string>
+AI_MODE=fake
+STORAGE_DIR=./storage
+FASTEMBED_CACHE_DIR=./.cache/fastembed
+SEED_PASSWORD=<password for the demo accounts>
+```
+
+To create a random `JWT_SECRET`, run `python3 -c "import secrets; print(secrets.token_urlsafe(48))"` and paste the result. Leave the other variables in the file empty; they have defaults.
+
+`AI_MODE=fake` makes the AI features return fixed answers, so you do not need an AI provider key. To use a real model, set `AI_MODE=live` and fill in `AI_BASE_URL`, `AI_API_KEY` and `AI_MODEL` (see Section 4.1 of the setup guide). Never commit `.env` files.
+
+Install the packages, create the tables and load the demo data:
+
+```bash
+uv sync                          # creates .venv and installs the Python packages
+uv run alembic upgrade head      # creates all database tables
+uv run python scripts/seed.py    # loads demo accounts, projects and agents
+```
+
+The first seed run downloads a local embedding model (about 220 MB), so it can take a few minutes. It is downloaded only once.
+
+### Step 5: Run the backend
+
+```bash
+uv run fastapi dev app/main.py
+```
+
+The API runs at `http://localhost:8000`. Open `http://localhost:8000/docs` to see the Swagger UI. Keep this terminal open.
+
+### Step 6: Set up and run the frontend
+
+Open a **new terminal** in the `agentforge` folder:
+
+```bash
+cd src/frontend
+cp .env.example .env.local
+```
+
+Open `src/frontend/.env.local` and set the backend address:
+
+```dotenv
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+Install the packages and start the app:
+
+```bash
+npm install
+npm run gen:api                  # generates API types from the OpenAPI contract
+npm run dev
+```
+
+Open `http://localhost:5173` in the browser. Use `localhost`, not `127.0.0.1`, otherwise the sign-in cookie is blocked and you are signed out on every reload.
+
+### Step 7: Sign in with a demo account
+
+Every demo account uses the `SEED_PASSWORD` you set in Step 4:
+
+| Role | Email |
+|---|---|
+| Admin | `admin@agentforge.test` |
+| Client | `client1@agentforge.test`, `client2@agentforge.test` |
+| Builder (approved) | `builder1@agentforge.test`, `builder2@agentforge.test` |
+| Builder (waiting for approval) | `builder3@agentforge.test` |
+
+`client1` already has an approved project with a hosted agent; its delivery page shows the public chat link. To try the website widget, keep `npm run dev` running and open `http://localhost:5173/widget-demo.html`.
+
+### Next time you run the app
+
+You only need Steps 1 to 4 once. Next time, start the three parts again:
+
+```bash
+cd src && docker compose up -d db                      # database
+cd src/backend && uv run fastapi dev app/main.py       # backend, first terminal
+cd src/frontend && npm run dev                         # frontend, second terminal
+```
+
+After you pull new code, run `uv sync` and `uv run alembic upgrade head` in `src/backend`, and `npm install` and `npm run gen:api` in `src/frontend`, before starting.
+
+### Running the tests
+
+The backend tests need the database running and `TEST_DATABASE_URL` set; they create the test database by themselves.
+
+| Task | Command |
+|---|---|
+| Backend tests | `cd src/backend && uv run pytest` |
+| Backend lint and type check | `cd src/backend && uv run ruff check . && uv run mypy app` |
+| Frontend tests | `cd src/frontend && npm test` |
+| Frontend lint and type check | `cd src/frontend && npm run lint` |
+| Frontend production build | `cd src/frontend && npm run build` |
+
+### Common problems
+
+| Problem | Fix |
+|---|---|
+| `docker compose up` says `set POSTGRES_USER in src/.env` | `src/.env` is missing or empty. Repeat Step 3. |
+| `extension "vector" is not available` | The database is not the pgvector image. In `src/`, run `docker compose down -v && docker compose up -d db`, then the migration and seed again. |
+| Backend cannot connect to the database | The user, password or database name in `DATABASE_URL` does not match `src/.env`, or Docker is not running. |
+| Port 5432, 8000 or 5173 is already in use | Stop the other program using that port (for example a local PostgreSQL). |
+| Frontend shows CORS errors | `FRONTEND_URL` in `src/backend/.env` does not match the address in the browser. |
+| Signed out after every reload | Open the app at `http://localhost:5173`, not `127.0.0.1`. |
+| You want a clean database | In `src/`, run `docker compose down -v && docker compose up -d db`, then repeat the migration and seed commands of Step 4. |
+
 ## Quick Start for Contributors
 > Performed by: _ | Reviewed by: _ | Edited by: _
 
