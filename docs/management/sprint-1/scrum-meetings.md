@@ -5,6 +5,16 @@
 **Sprint:** Sprint 1
 **Meeting type:** Daily Scrum (one file for all scrum meetings of the sprint)
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 10/10/2026 | Nguyễn Văn Toàn | docs: add member onboarding guides and M1 review rules (AF-1) |
+| 1.1 | 15/10/2026 | Bế Trọng Cường | docs: write Sprint 1 scrum meeting minutes (AF-16) |
+| 1.2 | 15/10/2026 | Bế Trọng Cường | docs: add scrum Jira screenshots and fill Edited by (AF-16) |
+| 1.3 | 15/10/2026 | Bế Trọng Cường | docs: address M1 review on scrum minutes assignees and caption (AF-16) |
+
 <!-- Add each new meeting directly below this block, newest meeting first.
      Store Jira screenshots in images/. -->
 

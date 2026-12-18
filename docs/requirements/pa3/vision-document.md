@@ -7,6 +7,28 @@ No TA feedback is used for this revision. Changes are recorded in Changes.md.
 Write in English, in Markdown. Put the "Performed by" line directly under every heading, and fill in only names the team gives.
 Section 5 numbering is fixed: 5.1-5.7 non-AI features, 5.8 workflow diagrams, 5.9-5.10 AI features. Do not renumber without M1. -->
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 17/10/2026 | Nguyễn Văn Toàn | docs: add vision document skeleton for PA2 (AF-47) |
+| 1.1 | 17/10/2026 | Nguyễn Minh Quân | docs: write AI feature descriptions (AF-39) |
+| 1.2 | 17/10/2026 | Nguyễn Minh Quân | docs: write product overview (AF-37) |
+| 1.3 | 18/10/2026 | Dương Văn Phước | docs: write Client-Admin product positioning (AF-35) |
+| 1.4 | 18/10/2026 | Dương Văn Phước | docs: restore three-role product positioning (AF-35) |
+| 1.5 | 18/10/2026 | Bế Trọng Cường | fix: move to pa2/vision-document.md and fix attribution (AF-34) |
+| 1.6 | 18/10/2026 | Nguyễn Thế Phát | docs: write stakeholder and user descriptions in vision document (AF-36) |
+| 1.7 | 18/10/2026 | Nguyễn Thế Phát | docs: use member ID prefix in section 3 attribution lines (AF-36) |
+| 1.8 | 19/10/2026 | Nguyễn Thế Phát | docs: add workflow diagrams in vision document (AF-40) |
+| 1.9 | 19/10/2026 | Nguyễn Thế Phát | docs: write non-functional requirements in vision document (AF-41) |
+| 1.10 | 20/10/2026 | Dương Văn Phước | docs: write non-AI product features (AF-38) |
+| 1.11 | 20/10/2026 | Nguyễn Thế Phát | docs: address M1 review on non-functional requirements (AF-41) |
+| 1.12 | 23/10/2026 | Nguyễn Văn Toàn | docs: run approved agents on the platform in the PA2 Vision and Project Plan |
+| 1.13 | 11/11/2026 | Dương Văn Phước | docs: detail PA3 vision requirements (AF-59) |
+| 1.14 | 11/11/2026 | Dương Văn Phước | docs: clarify blank agent draft option (AF-59) |
+| 1.15 | 13/11/2026 | Nguyễn Văn Toàn | docs: document AI provider, AI cost and builder preview (ADR-011) |
+
 ## 1. Introduction
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 

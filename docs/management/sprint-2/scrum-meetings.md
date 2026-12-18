@@ -5,6 +5,18 @@
 **Sprint:** Sprint 2
 **Meeting type:** Daily Scrum (one file for all scrum meetings of the sprint)
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 19/10/2026 | Bế Trọng Cường | docs: add Sprint 2 weekly report minutes and Jira screenshot placeholders (AF-43) |
+| 1.1 | 21/10/2026 | Bế Trọng Cường | docs: fill Sprint 2 planning, scrum and review minutes (AF-43) |
+| 1.2 | 21/10/2026 | Bế Trọng Cường | docs: align Sprint 2 planning date with the Project Plan schedule (AF-43) |
+| 1.3 | 21/10/2026 | Bế Trọng Cường | docs: include AF-46 in the Sprint 2 task list and counts (AF-43) |
+| 1.4 | 21/10/2026 | Bế Trọng Cường | docs: add Sprint 2 Jira board screenshots and reference them (AF-43) |
+| 1.5 | 21/10/2026 | Bế Trọng Cường | docs: reconcile Sprint 2 minutes with the Jira board and the merge history (AF-43) |
+
 <!-- Add each new meeting directly below this block, newest meeting first.
      Store Jira screenshots in docs/management/sprint-2/images/. -->
 

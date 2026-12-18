@@ -5,6 +5,20 @@
 <!-- PA3-2026, part A. Revised from docs/requirements/pa2/project-plan.md. Every change is listed in
 docs/requirements/pa3/Changes.md. Write in English, in Markdown. Put the sign-off line directly under every heading. -->
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 17/10/2026 | Nguyễn Văn Toàn | docs: write project organization and risks for PA2 (AF-25) |
+| 1.1 | 17/10/2026 | Nguyễn Văn Toàn | docs: write 5-sprint schedule and build plan for PA2 (AF-26) |
+| 1.2 | 18/10/2026 | Dương Văn Phước | docs: write two-role project plan overview (AF-24) |
+| 1.3 | 18/10/2026 | Dương Văn Phước | docs: restore marketplace project scope (AF-24) |
+| 1.4 | 23/10/2026 | Nguyễn Văn Toàn | docs: run approved agents on the platform in the PA2 Vision and Project Plan |
+| 1.5 | 09/11/2026 | Nguyễn Văn Toàn | docs: copy project plan from PA2 for PA3 revision (AF-60) |
+| 1.6 | 09/11/2026 | Nguyễn Văn Toàn | docs: revise project plan schedule, tasks, risks and builds for PA3 (AF-60) |
+| 1.7 | 14/11/2026 | Bế Trọng Cường | docs: align Sprint 3 dates and progress with records (AF-71) |
+
 ## 1. Introduction
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
 

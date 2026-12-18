@@ -11,6 +11,17 @@
 **Facilitator:** Nguyễn Văn Toàn (Team Lead / Scrum Master)
 **Note taker:** Bế Trọng Cường
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 10/10/2026 | Nguyễn Văn Toàn | docs: add member onboarding guides and M1 review rules (AF-1) |
+| 1.1 | 16/10/2026 | Bế Trọng Cường | docs: add Sprint 1 review minutes (AF-21) |
+| 1.2 | 16/10/2026 | Bế Trọng Cường | docs: revise review minutes per team feedback and update end board (AF-21) |
+| 1.3 | 16/10/2026 | Bế Trọng Cường | docs: fix attendees and attribution formatting per M1 approval (AF-21) |
+| 1.4 | 17/10/2026 | Nguyễn Văn Toàn | docs: complete PA1 deliverables and submission package (AF-23) |
+
 ## Attendees
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 

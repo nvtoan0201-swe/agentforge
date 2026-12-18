@@ -16,6 +16,17 @@
 
 **Basis:** Attendance and meeting times were confirmed. The tables summarize Jira progress and work assigned in Sprint Planning. No member reported an obstacle at either meeting.
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 28/11/2026 | Bế Trọng Cường | docs: complete Sprint 4 weekly report (AF-89) |
+| 1.1 | 28/11/2026 | Bế Trọng Cường | docs: address Sprint 4 report review (AF-89) |
+| 1.2 | 28/11/2026 | Bế Trọng Cường | docs: complete Scrum actions and retrospective (AF-89) |
+| 1.3 | 28/11/2026 | Bế Trọng Cường | docs: clarify sprint meeting dates and planned work (AF-89) |
+| 1.4 | 28/11/2026 | Nguyễn Văn Toàn | docs: add scrum obstacles and Sprint 4 retrospective findings (AF-89) |
+
 =========== 27/11/2026, Sprint 4 ===========
 
 **Time:** 21:00-21:45 (joint session with Sprint Review)

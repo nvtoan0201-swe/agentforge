@@ -7,6 +7,16 @@
      only through the transitions listed here. Any other transition returns the module's
      *_INVALID_STATE (or listed) error code. -->
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 30/10/2026 | Nguyễn Văn Toàn | chore: establish platform design and foundation |
+| 1.1 | 02/11/2026 | Dương Văn Phước | docs: define project version tracking for feature 005 |
+| 1.2 | 06/11/2026 | Nguyễn Văn Toàn | fix: connect requests and proposals and fix review findings before PA3 |
+| 1.3 | 06/11/2026 | Nguyễn Văn Toàn | refactor: apply review findings and fix the login sequence diagram |
+
 ## 1. Overview
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 

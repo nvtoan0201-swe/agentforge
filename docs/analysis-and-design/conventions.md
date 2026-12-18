@@ -6,6 +6,13 @@
 <!-- These conventions extend the Spec Kit constitution (src/.specify/memory/constitution.md).
      When they conflict, the constitution wins and this file is corrected. -->
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 30/10/2026 | Nguyễn Văn Toàn | chore: establish platform design and foundation |
+
 ## 1. Backend Structure
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 

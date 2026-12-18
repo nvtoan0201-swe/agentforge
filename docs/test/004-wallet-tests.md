@@ -1,5 +1,13 @@
 # Wallet and Escrow Test Plan
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 30/10/2026 | Nguyễn Văn Toàn | chore: establish platform design and foundation |
+| 1.1 | 06/11/2026 | Nguyễn Văn Toàn | fix: connect requests and proposals and fix review findings before PA3 |
+
 ## Scope and Evidence
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 

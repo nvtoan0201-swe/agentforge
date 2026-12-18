@@ -1,5 +1,13 @@
 # Request Posting Test Plan
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 30/10/2026 | Nguyễn Văn Toàn | chore: establish platform design and foundation |
+| 1.1 | 04/11/2026 | Nguyễn Văn Toàn | fix: address PR #60 review findings in request posting |
+
 ## Scope and Evidence
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 

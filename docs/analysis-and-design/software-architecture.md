@@ -10,6 +10,29 @@ AgentForge is a web marketplace where clients hire builders to configure custom 
 
 Section 1 lists the technologies, Section 2 places AgentForge among its users and external systems, Sections 3 to 5 zoom into its containers and components, and Section 6 maps the containers to the infrastructure that runs them.
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 25/11/2026 | Bế Trọng Cường | docs: add software architecture stack and system context (AF-82) |
+| 1.1 | 27/11/2026 | Dương Văn Phước | docs: describe C4 containers and components (AF-83) |
+| 1.2 | 27/11/2026 | Dương Văn Phước | docs: map AgentForge containers to AWS deployment nodes (AF-84) |
+| 1.3 | 28/11/2026 | Nguyễn Văn Toàn | docs: update architecture snapshot and scope to merged PA4 code (AF-82) |
+| 1.4 | 28/11/2026 | Nguyễn Văn Toàn | docs: align tech stack with hosted chat, widget and agent package (AF-82) |
+| 1.5 | 28/11/2026 | Nguyễn Văn Toàn | docs: show implemented delivery flows in the system context diagram (AF-82) |
+| 1.6 | 28/11/2026 | Nguyễn Văn Toàn | docs: describe implemented visitor, action and package interactions (AF-82) |
+| 1.7 | 28/11/2026 | Dương Văn Phước | docs: align C4 diagrams with public chat and runtime (AF-83) |
+| 1.8 | 28/11/2026 | Dương Văn Phước | docs: update AWS deployment paths and production assumptions (AF-84) |
+| 1.9 | 28/11/2026 | Nguyễn Văn Toàn | docs: add delivery management, reviews and package to the backend components (AF-83) |
+| 1.10 | 28/11/2026 | Nguyễn Văn Toàn | docs: describe the deployment, review and package components (AF-83) |
+| 1.11 | 28/11/2026 | Nguyễn Văn Toàn | docs: add the delivery page to the frontend components (AF-83) |
+| 1.12 | 28/11/2026 | Nguyễn Văn Toàn | docs: replace the deployment TODO with the container-to-node mapping (AF-84) |
+| 1.13 | 28/11/2026 | Nguyễn Văn Toàn | docs: credit M1 edits on the container, component and deployment sections (AF-83) |
+| 1.14 | 28/11/2026 | Nguyễn Văn Toàn | docs: use the C4 label style of Figure 1 in the container, component and deployment diagrams (AF-83) |
+| 1.15 | 28/11/2026 | Nguyễn Văn Toàn | docs: record the deployed revision, uvicorn port and AI mode (AF-84) |
+| 1.16 | 17/12/2026 | Nguyễn Văn Toàn | docs: finalize architecture and API contract for PA5 (AF-106) |
+
 ## 1. Tech Stack
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
 

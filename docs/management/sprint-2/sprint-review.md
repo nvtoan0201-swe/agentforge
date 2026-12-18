@@ -14,6 +14,18 @@
 <!-- Copy this file from docs/management/templates/sprint-review.md at the end of each sprint.
      Store the Jira screenshot in docs/management/sprint-2/images/. -->
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 19/10/2026 | Bế Trọng Cường | docs: add Sprint 2 weekly report minutes and Jira screenshot placeholders (AF-43) |
+| 1.1 | 21/10/2026 | Bế Trọng Cường | docs: fill Sprint 2 planning, scrum and review minutes (AF-43) |
+| 1.2 | 21/10/2026 | Bế Trọng Cường | docs: align Sprint 2 planning date with the Project Plan schedule (AF-43) |
+| 1.3 | 21/10/2026 | Bế Trọng Cường | docs: include AF-46 in the Sprint 2 task list and counts (AF-43) |
+| 1.4 | 21/10/2026 | Bế Trọng Cường | docs: add Sprint 2 Jira board screenshots and reference them (AF-43) |
+| 1.5 | 21/10/2026 | Bế Trọng Cường | docs: reconcile Sprint 2 minutes with the Jira board and the merge history (AF-43) |
+
 ## Attendees
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 

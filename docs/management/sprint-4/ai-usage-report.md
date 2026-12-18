@@ -8,6 +8,21 @@
 **Jira task:** AF-88  
 **Report date:** 28 November 2026
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 28/11/2026 | Bế Trọng Cường | docs: add Sprint 4 AI usage report (AF-88) |
+| 1.1 | 28/11/2026 | Bế Trọng Cường | docs: preserve AI prompts and clarify evidence (AF-88) |
+| 1.2 | 28/11/2026 | Bế Trọng Cường | docs: correct confirmed M1 access date (AF-88) |
+| 1.3 | 28/11/2026 | Bế Trọng Cường | docs: align AI report with submitted Drive form (AF-88) |
+| 1.4 | 28/11/2026 | Bế Trọng Cường | docs: remove AI report follow-up placeholders (AF-88) |
+| 1.5 | 28/11/2026 | Bế Trọng Cường | docs: correct the AI usage report reviewer (AF-88) |
+| 1.6 | 28/11/2026 | Bế Trọng Cường | docs: clarify AI usage records and member confirmations (AF-88) |
+| 1.7 | 28/11/2026 | Bế Trọng Cường | docs: record M5 verification of the compiled report (AF-88) |
+| 1.8 | 28/11/2026 | Nguyễn Văn Toàn | docs: correct the M4 model name (AF-88) |
+
 ## Declaration
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 

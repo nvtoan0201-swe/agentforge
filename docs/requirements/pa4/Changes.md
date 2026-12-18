@@ -10,6 +10,17 @@ The PA3 feedback states that grading takes each team member’s commit count int
 
 Sections 1 and 2 cover the two revised use-case specifications and 51 changed PNG prototypes (21 for 008 and 30 for 009). Sections 3 to 7 cover five existing design and setup documents revised alongside those features. Section 8 records the change to the existing team onboarding index. The separate [PA4 software architecture document](../../analysis-and-design/software-architecture.md) was introduced in this sprint.
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 28/11/2026 | Bế Trọng Cường | docs: record PA4 requirement changes and TA feedback (AF-86) |
+| 1.1 | 28/11/2026 | Bế Trọng Cường | docs: clarify PA4 feedback and change scope (AF-86) |
+| 1.2 | 28/11/2026 | Bế Trọng Cường | docs: clarify the assessed PA3 feedback (AF-86) |
+| 1.3 | 28/11/2026 | Bế Trọng Cường | docs: complete the PA4 document change record (AF-86) |
+| 1.4 | 28/11/2026 | Nguyễn Văn Toàn | docs: record the team response to PA3 feedback (AF-86) |
+
 ## 1. [008 Test Chat and Approval](../use-cases/008-testchat.md)
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 

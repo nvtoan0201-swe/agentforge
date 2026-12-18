@@ -5,6 +5,17 @@
 **Team:** AgentForge (M1-M5)
 **Date:** 13/10/2026
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 10/10/2026 | Nguyễn Văn Toàn | chore: set up repository skeleton and documentation templates (AF-1) |
+| 1.1 | 10/10/2026 | Nguyễn Văn Toàn | docs: add member onboarding guides and M1 review rules (AF-1) |
+| 1.2 | 13/10/2026 | Nguyễn Văn Toàn | docs: add team contract (AF-12) |
+| 1.3 | 13/10/2026 | Nguyễn Văn Toàn | docs: fill Edited by in team contract (AF-12) |
+| 1.4 | 17/10/2026 | Nguyễn Văn Toàn | docs: complete PA1 deliverables and submission package (AF-23) |
+
 ## 1. Team Roles and Responsibilities
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: Nguyễn Văn Toàn | Edited by: M1 - Nguyễn Văn Toàn
 

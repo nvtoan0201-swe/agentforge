@@ -6,6 +6,13 @@
 
 <!-- AF-62. IDs, names and actor roles follow the fixed PA3 catalog. -->
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 11/11/2026 | Dương Văn Phước | docs: model all PA3 use cases and requirement coverage (AF-62) |
+
 ## 1. Scope and Notation
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 

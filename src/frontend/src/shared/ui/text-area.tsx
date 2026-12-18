@@ -16,6 +16,21 @@ export const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(
     const { fieldId, helpId } = useFieldIds(id);
     const initial = String(textarea.value ?? textarea.defaultValue ?? "").length;
     const [count, setCount] = React.useState(initial);
+    const innerRef = React.useRef<HTMLTextAreaElement | null>(null);
+    const setRefs = React.useCallback(
+      (node: HTMLTextAreaElement | null) => {
+        innerRef.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      },
+      [ref],
+    );
+
+    // Uncontrolled fields can be filled without a change event (e.g. a form reset),
+    // so the counter re-reads the textarea after every render.
+    React.useEffect(() => {
+      if (innerRef.current) setCount(innerRef.current.value.length);
+    });
     return (
       <Field
         {...{ label, help, error, optional, className, fieldId, helpId }}
@@ -29,7 +44,7 @@ export const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(
         }
       >
         <textarea
-          ref={ref}
+          ref={setRefs}
           id={fieldId}
           rows={rows}
           className={cn(inputClass, "h-auto min-h-24 resize-y py-2")}

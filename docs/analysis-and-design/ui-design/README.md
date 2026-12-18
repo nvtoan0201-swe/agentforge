@@ -4,6 +4,16 @@
 
 This folder holds the approved screen designs of AgentForge and the rules for turning them into code. The boards are the source of truth for how the app looks. When code and a board disagree, the code is wrong. Do not restyle a screen, invent a layout, or "improve" a board. Build it the way it is drawn, and ask before deviating.
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 08/11/2026 | Nguyễn Văn Toàn | feat: rebuild frontend screens from the approved design boards |
+| 1.1 | 27/11/2026 | Nguyễn Thế Phát | feat: implement public chat page and embeddable widget (AF-80) |
+| 1.2 | 28/11/2026 | Dương Văn Phước | fix: align delivery controls with design review (AF-78) |
+| 1.3 | 28/11/2026 | Nguyễn Văn Toàn | docs: mark the TestChat screen done with a 1440 px screenshot (AF-77) |
+
 ## 1. What is here
 
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _

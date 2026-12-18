@@ -12,6 +12,18 @@
 **Note taker:** Nguyễn Văn Toàn (M1)  
 **Basis:** Attendance was supplied by the team. The review below is reconstructed from the plan, Git history and the supplied Jira screenshot.
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 14/11/2026 | Bế Trọng Cường | docs: add Sprint 3 weekly report (AF-70) |
+| 1.1 | 14/11/2026 | Bế Trọng Cường | docs: correct Sprint 3 meeting dates (AF-70) |
+| 1.2 | 14/11/2026 | Bế Trọng Cường | Update sprint review document with attendee details |
+| 1.3 | 14/11/2026 | Bế Trọng Cường | Revise sprint review document for Sprint 3 planning |
+| 1.4 | 14/11/2026 | Bế Trọng Cường | docs: update Sprint 3 meeting reports (AF-71) |
+| 1.5 | 14/11/2026 | Bế Trọng Cường | docs: align Sprint 3 dates and progress with records (AF-71) |
+
 ## Attendees
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 

@@ -8,6 +8,17 @@
      auth-and-permissions.md, state-machines.md, sequence-diagrams.md, frontend-architecture.md,
      dev-setup.md, conventions.md. The formal C4 and deployment diagrams are added in PA4. -->
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 30/10/2026 | Nguyễn Văn Toàn | chore: establish platform design and foundation |
+| 1.1 | 13/11/2026 | Nguyễn Văn Toàn | docs: document AI provider, AI cost and builder preview (ADR-011) |
+| 1.2 | 24/11/2026 | Nguyễn Văn Toàn | docs: estimate the model cost of one hosted answer (AF-79) |
+| 1.3 | 27/11/2026 | Nguyễn Văn Toàn | feat: add agent package download (AF-81) |
+| 1.4 | 17/12/2026 | Nguyễn Văn Toàn | docs: finalize architecture and API contract for PA5 (AF-106) |
+
 ## 1. Purpose and Scope
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
