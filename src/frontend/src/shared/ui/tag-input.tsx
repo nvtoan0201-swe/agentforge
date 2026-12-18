@@ -49,14 +49,14 @@ export function TagInput({
         {value.map((tag) => (
           <span
             key={tag}
-            className="inline-flex h-6 items-center gap-0.5 rounded-sm border border-line bg-surface-sunken pl-2 pr-0.5 text-body-sm font-medium text-ink"
+            className="inline-flex min-h-6 max-w-full items-center gap-0.5 rounded-sm border border-line bg-surface-sunken py-px pl-2 pr-0.5 text-body-sm font-medium text-ink"
           >
-            {tag}
+            <span className="min-w-0 [overflow-wrap:anywhere]">{tag}</span>
             <button
               type="button"
               aria-label={`Remove ${tag}`}
               onClick={() => onChange(value.filter((t) => t !== tag))}
-              className="grid size-5 place-items-center rounded-sm text-ink-muted hover:bg-line hover:text-ink"
+              className="grid size-5 shrink-0 place-items-center rounded-sm text-ink-muted hover:bg-line hover:text-ink"
             >
               <X className="size-3" aria-hidden />
             </button>
