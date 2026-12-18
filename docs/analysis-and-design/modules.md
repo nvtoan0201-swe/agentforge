@@ -7,6 +7,20 @@
      between modules. Changing an interface or event here requires a pull request reviewed
      by the owner of every module that uses it. -->
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 30/10/2026 | Nguyễn Văn Toàn | chore: establish platform design and foundation |
+| 1.1 | 02/11/2026 | Dương Văn Phước | docs: define project version tracking for feature 005 |
+| 1.2 | 06/11/2026 | Nguyễn Văn Toàn | fix: connect requests and proposals and fix review findings before PA3 |
+| 1.3 | 06/11/2026 | Nguyễn Văn Toàn | refactor: share closed project statuses, trace ID and test render helpers |
+| 1.4 | 10/11/2026 | Nguyễn Văn Toàn | feat: add violation_reports table and builder/user admin endpoints (AF-55) |
+| 1.5 | 13/11/2026 | Nguyễn Văn Toàn | docs: document AI provider, AI cost and builder preview (ADR-011) |
+| 1.6 | 24/11/2026 | Nguyễn Minh Quân | docs: add Spec Kit spec, plan and tasks for 009 delivery and reviews (AF-75) |
+| 1.7 | 27/11/2026 | Nguyễn Văn Toàn | feat: add test chat sessions, approval and project notes (AF-76) |
+
 ## 1. Purpose
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 

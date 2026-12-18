@@ -3,6 +3,15 @@
 **Course:** CS300 - CSC13002 - Introduction to Software Engineering  
 **Project Assignment:** PA3-2026
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 10/11/2026 | Bế Trọng Cường | docs: rewrite PA3 use-case specs for 004 wallet, 005 proposals and add 007 administration (AF-64) |
+| 1.1 | 10/11/2026 | Nguyễn Văn Toàn | docs: correct audit, template removal and test references in 007 use cases (AF-64) |
+| 1.2 | 11/11/2026 | Nguyễn Thế Phát | docs: add UI prototype screenshots for 002-005 and 007 use cases (AF-66) |
+
 ## Scope
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 

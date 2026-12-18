@@ -5,6 +5,17 @@
 
 This document lists every change made to the PA2 Project Plan and Vision Document during the PA3 revision, one section per revised document. Each change states what the PA2 version said, what the PA3 version says, and why.
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 10/11/2026 | Bế Trọng Cường | docs: add PA3 Changes.md comparing PA2 plan and vision revisions (AF-61) |
+| 1.1 | 10/11/2026 | Bế Trọng Cường | docs: fill Section A of PA3 Changes.md with the Project Plan diff, mark Section B pending AF-59 (AF-61) |
+| 1.2 | 11/11/2026 | Dương Văn Phước | docs: detail PA3 vision requirements (AF-59) |
+| 1.3 | 13/11/2026 | Nguyễn Văn Toàn | docs: document AI provider, AI cost and builder preview (ADR-011) |
+| 1.4 | 14/11/2026 | Bế Trọng Cường | docs: align Sprint 3 dates and progress with records (AF-71) |
+
 ## Section A: Changes to the Project Plan
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 

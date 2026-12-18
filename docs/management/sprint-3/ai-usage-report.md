@@ -6,6 +6,14 @@
 
 **Jira task:** AF-69
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 14/11/2026 | Bế Trọng Cường | docs: add Sprint 3 AI usage report (AF-69) |
+| 1.1 | 14/11/2026 | Bế Trọng Cường | docs: add M3 AI usage evidence (AF-69) |
+
 ## AI Usage Notes
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 

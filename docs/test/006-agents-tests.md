@@ -1,5 +1,14 @@
 # Agent Configuration Test Plan
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 04/11/2026 | Nguyễn Văn Toàn | feat: implement no-code agent configuration and agent runtime |
+| 1.1 | 06/11/2026 | Nguyễn Văn Toàn | fix: connect requests and proposals and fix review findings before PA3 |
+| 1.2 | 13/11/2026 | Nguyễn Văn Toàn | feat: let builders preview drafts with their own AI key |
+
 ## Scope and Evidence
 > Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
 

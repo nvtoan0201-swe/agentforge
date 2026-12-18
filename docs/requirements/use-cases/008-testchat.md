@@ -3,6 +3,18 @@
 **Course:** CS300 - CSC13002 - Introduction to Software Engineering
 **Project Assignment:** PA4-2026 (revised PA3 specification)
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 10/11/2026 | Nguyễn Minh Quân | docs: write use cases for 006, 008 and 009 (AF-65) |
+| 1.1 | 11/11/2026 | Nguyễn Minh Quân | docs: add prototypes for use cases 006, 008 and 009 (AF-67) |
+| 1.2 | 27/11/2026 | Nguyễn Minh Quân | docs: align use cases 008 and 009 with the merged public chat and test chat page (AF-85) |
+| 1.3 | 28/11/2026 | Nguyễn Minh Quân | docs: align use cases 008 and 009 with test chat, delivery management and package code (AF-85) |
+| 1.4 | 28/11/2026 | Nguyễn Minh Quân | docs: replace 008 and 009 prototypes with screenshots of the running app (AF-85) |
+| 1.5 | 28/11/2026 | Bế Trọng Cường | docs: proofread PA4 documents and export submission PDFs (AF-90) |
+
 ## Scope
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 

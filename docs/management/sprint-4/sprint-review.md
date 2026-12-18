@@ -24,6 +24,19 @@
 
 **Basis:** Attendance and meeting times were confirmed. Scrum 2 and Sprint Review shared the 27/11 session. The progress summary uses Sprint Planning, the Jira screenshot and Git history. The retrospective sections use the confirmed meeting outcome.
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 28/11/2026 | Bế Trọng Cường | docs: complete Sprint 4 weekly report (AF-89) |
+| 1.1 | 28/11/2026 | Bế Trọng Cường | docs: address Sprint 4 report review (AF-89) |
+| 1.2 | 28/11/2026 | Bế Trọng Cường | docs: complete Scrum actions and retrospective (AF-89) |
+| 1.3 | 28/11/2026 | Bế Trọng Cường | docs: clarify sprint meeting dates and planned work (AF-89) |
+| 1.4 | 28/11/2026 | Nguyễn Văn Toàn | docs: keep Sprint 4 minutes within the meeting dates (AF-89) |
+| 1.5 | 28/11/2026 | Nguyễn Văn Toàn | docs: list the Sprint 4 review demonstrations (AF-89) |
+| 1.6 | 28/11/2026 | Nguyễn Văn Toàn | docs: add scrum obstacles and Sprint 4 retrospective findings (AF-89) |
+
 ## Attendees
 > Performed by: Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: Bế Trọng Cường
 

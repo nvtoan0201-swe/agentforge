@@ -12,6 +12,22 @@
      - File names are lowercase with hyphens and a numbered prefix, e.g. 01-homepage.png.
      - Every screenshot must have a caption line directly below the image. -->
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 10/10/2026 | Nguyễn Văn Toàn | chore: set up repository skeleton and documentation templates (AF-1) |
+| 1.1 | 10/10/2026 | Nguyễn Văn Toàn | docs: add image folders and screenshot guidelines (AF-1) |
+| 1.2 | 10/10/2026 | Nguyễn Văn Toàn | docs: add member onboarding guides and M1 review rules (AF-1) |
+| 1.3 | 13/10/2026 | Nguyễn Thế Phát | docs: add Project Hunter screenshots and captions (AF-14) |
+| 1.4 | 12/10/2026 | Nguyễn Minh Quân | docs: add Agent.ai (BuilderPack) screenshots and captions (AF-15) |
+| 1.5 | 15/10/2026 | Dương Văn Phước | docs: add app survey comparison (AF-17) |
+| 1.6 | 15/10/2026 | Nguyễn Thế Phát | docs: add UI/UX patterns to adopt in app survey (AF-18) |
+| 1.7 | 15/10/2026 | Dương Văn Phước | docs: address app survey review feedback (AF-17) |
+| 1.8 | 15/10/2026 | Dương Văn Phước | docs: incorporate M4 Agent.ai survey note (AF-17) |
+| 1.9 | 17/10/2026 | Nguyễn Văn Toàn | docs: complete PA1 deliverables and submission package (AF-23) |
+
 ## 1. Project Hunter
 > Performed by: M3 - Nguyễn Thế Phát | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 

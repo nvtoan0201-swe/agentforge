@@ -7,6 +7,27 @@
 **Jira task:** AF-42
 **Date:** 21/10/2026
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 19/10/2026 | Bế Trọng Cường | docs: add AI usage report for Sprint 2 (AF-42) |
+| 1.1 | 19/10/2026 | Bế Trọng Cường | docs: update AI usage report with Open Code tool (AF-42) |
+| 1.2 | 19/10/2026 | Bế Trọng Cường | docs: fill AI usage report entry 1 with example (AF-42) |
+| 1.3 | 21/10/2026 | Bế Trọng Cường | docs: convert Sprint 2 AI usage report to Markdown with evidence screenshots (AF-42) |
+| 1.4 | 21/10/2026 | Bế Trọng Cường | docs: reference the chat screenshot in M5 entry 1 prompts field (AF-42) |
+| 1.5 | 21/10/2026 | Bế Trọng Cường | docs: set prompts field to screenshot reference in M5 entry 1 (AF-42) |
+| 1.6 | 21/10/2026 | Bế Trọng Cường | docs: complete tool, access time and prompt fields in the AI usage report (AF-42) |
+| 1.7 | 21/10/2026 | Bế Trọng Cường | docs: record the model used in each M5 session (AF-42) |
+| 1.8 | 21/10/2026 | Bế Trọng Cường | docs: restore M5's own prompt and access time wording (AF-42) |
+| 1.9 | 21/10/2026 | Bế Trọng Cường | docs: complete tool versions, platforms and access hours from the follow-up form (AF-42) |
+| 1.10 | 22/10/2026 | Bế Trọng Cường | docs: commit the declaration forms and the exported chat history as evidence (AF-42) |
+| 1.11 | 22/10/2026 | Bế Trọng Cường | docs: add the screenshot of the M5 session that applied M1's review (AF-42) |
+| 1.12 | 22/10/2026 | Bế Trọng Cường | docs: declare the sessions of 19/10 and 21/10 as one M5 entry with evidence (AF-42) |
+| 1.13 | 22/10/2026 | Bế Trọng Cường | docs: state where M5 entry 1 prompts come from and why AF-44 is not covered (AF-42) |
+| 1.14 | 22/10/2026 | Bế Trọng Cường | docs: state the AF-44 session without referring to evidence outside this report (AF-42) |
+
 ## Declaration
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 

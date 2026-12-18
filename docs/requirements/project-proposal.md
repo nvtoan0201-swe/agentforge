@@ -5,6 +5,19 @@
 **Team:** AgentForge (M1-M5)
 **Date:** 2026-10-13
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 10/10/2026 | Nguyễn Văn Toàn | chore: set up repository skeleton and documentation templates (AF-1) |
+| 1.1 | 10/10/2026 | Nguyễn Văn Toàn | docs: add member onboarding guides and M1 review rules (AF-1) |
+| 1.2 | 13/10/2026 | Dương Văn Phước | docs: add project proposal introduction, target users and key features (AF-13) |
+| 1.3 | 13/10/2026 | Dương Văn Phước | docs: standardize proposal date and English spelling (AF-13) |
+| 1.4 | 15/10/2026 | Nguyễn Minh Quân | docs: add AI feature section to project proposal (AF-19) |
+| 1.5 | 15/10/2026 | Nguyễn Minh Quân | docs: address M1 review on AI feature section (AF-19) |
+| 1.6 | 17/10/2026 | Nguyễn Văn Toàn | docs: complete PA1 deliverables and submission package (AF-23) |
+
 ## 1. Introduction
 > Performed by: M2 - Dương Văn Phước | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 

@@ -7,6 +7,15 @@
      work is most likely to drift. Participant names match the module names in modules.md, and
      calls between modules use the interface names from modules.md Section 5. -->
 
+## Revision History
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 1.0 | 30/10/2026 | Nguyễn Văn Toàn | chore: establish platform design and foundation |
+| 1.1 | 06/11/2026 | Nguyễn Văn Toàn | fix: connect requests and proposals and fix review findings before PA3 |
+| 1.2 | 06/11/2026 | Nguyễn Văn Toàn | refactor: apply review findings and fix the login sequence diagram |
+
 ## 1. Sign In, Refresh and Page Reload
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
