@@ -110,8 +110,8 @@ All steps start signed in as `client1@agentforge.test` on `/requests/new`, unles
 | TC-003-18 | 17/12/2026 | Pass | | | Run 1: As expected. At 390 × 844 the page has no horizontal overflow; **Save draft** and **Publish request** can be scrolled to and tapped. |  |
 
 ## Bugs Found
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 | Bug ID | Jira | Linked test cases | Severity | Status |
 |---|---|---|---|---|
-| BUG-003-01 | TODO: Jira key | TC-003-10 | Medium | Open |
+| BUG-003-01 | AF-114 | TC-003-10 | Medium | Open |
