@@ -1,7 +1,7 @@
 # Proposals and Builder Selection Test Plan
 
 ## Revision History
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: M2 - Dương Văn Phước
 
 | Version | Date | Author | Description |
 |---|---|---|---|
@@ -10,12 +10,12 @@
 | 1.2 | 06/11/2026 | Nguyễn Văn Toàn | fix: connect requests and proposals and fix review findings before PA3 |
 
 ## Scope and Evidence
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 This plan covers proposal rules, project ownership, state transitions, events and the cross-module selection transaction for feature `005`. Unit tests replace `RequestService`, `EscrowService`, `BuilderService` and event publishers with contract doubles; API and integration tests use the test database and real module services.
 
 ## Test Data and Preconditions
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 | Alias | Source | Required initial state |
 |---|---|---|

@@ -180,6 +180,6 @@ The focused suites on `ec02ac0` passed all 113 backend cases including parameter
 
 | Bug ID | Jira | Linked test cases | Severity | Status |
 |---|---|---|---|---|
-| BUG-005-01 | TODO: Create the 005 ticket. Related fix [AF-113](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-113) | TC-005-16 | Medium | Verified |
+| BUG-005-01 | [AF-115](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-115) | TC-005-16 | Medium | Verified |
 
 **BUG-005-01.** On `3919b0e`, an independent reader could still see 350001 cents held after the cancellation response. The next read showed the full refund. The stale state was temporary and the ledger balanced. [PR #132](https://github.com/nvtoan0201-swe/agentforge/pull/132) for AF-113 changed the transaction boundary in the proposals router so the commit precedes the response. On `ec02ac0` the first read returned `REFUNDED`, with one refund and no fee.
