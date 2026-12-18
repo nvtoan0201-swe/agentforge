@@ -12,9 +12,11 @@ function showErrorToast(error: unknown, query: Query<unknown, unknown, unknown>)
   }
 }
 
+/** Mutations use `networkMode: "always"`: offline, the request fails at once and the screen shows
+ * its error with Try again, instead of the default `"online"` that pauses it with no message. */
 export function createQueryClient(): QueryClient {
   return new QueryClient({
     queryCache: new QueryCache({ onError: showErrorToast }),
-    defaultOptions: { queries: { retry: false } },
+    defaultOptions: { queries: { retry: false }, mutations: { networkMode: "always" } },
   });
 }

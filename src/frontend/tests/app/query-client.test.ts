@@ -1,3 +1,4 @@
+import { onlineManager } from "@tanstack/react-query";
 import { describe, expect, it, vi } from "vitest";
 
 import { createQueryClient } from "@/app/query-client";
@@ -40,5 +41,23 @@ describe("createQueryClient", () => {
 
     expect(spy).not.toHaveBeenCalled();
     spy.mockRestore();
+  });
+
+  it("fails a mutation at once while offline instead of pausing it", async () => {
+    const client = createQueryClient();
+    const offline = new TypeError("Failed to fetch");
+    onlineManager.setOnline(false);
+
+    try {
+      const mutation = client
+        .getMutationCache()
+        .build(client, { mutationFn: () => Promise.reject(offline) });
+
+      await expect(mutation.execute(undefined)).rejects.toBe(offline);
+      expect(mutation.state.isPaused).toBe(false);
+      expect(mutation.state.status).toBe("error");
+    } finally {
+      onlineManager.setOnline(true);
+    }
   });
 });
