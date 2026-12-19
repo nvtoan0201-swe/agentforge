@@ -1,7 +1,7 @@
 # Shared Fixtures for Features 002 to 005
 
 ## Revision History
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Version | Date | Author | Description |
 |---|---|---|---|
@@ -9,12 +9,12 @@
 | 1.1 | 06/11/2026 | Nguyễn Văn Toàn | fix: connect requests and proposals and fix review findings before PA3 |
 
 ## Scope
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 This document defines shared test data aliases, cross-module transaction checks and permission/error expectations for features `002` through `005`. It supplements the module-specific test plans and uses the fixed contracts in `docs/analysis-and-design/`.
 
 ## Fixture Principles
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 Tests communicate with domain aliases such as `client_owner` and `proposal.submitted`. Fixture helpers resolve those aliases to UUIDs created by the current test database, so tests are independent of generated values. Cross-module seed records use deterministic UUIDv5 values from documented seed keys; scenario-only rows may use UUIDv4. Shared seed data is read-only in tests that mutate state; a test that needs to modify a record creates its own scenario copy.
 
@@ -23,7 +23,7 @@ Each test starts from a migrated and empty test database unless it explicitly re
 Concurrency tests use PostgreSQL, independent sessions and a synchronization barrier before the competing operations read their target rows. SQLite or a single shared session cannot prove row-locking behaviour.
 
 ## Logical Seed Data
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Alias | Seed source | Expected facts |
 |---|---|---|
@@ -43,7 +43,7 @@ Concurrency tests use PostgreSQL, independent sessions and a synchronization bar
 The seed runner creates wallets before proposals require escrow. The wallet seed creates balances only. The proposals seed creates each project and flushes it before calling `EscrowService.hold`; the approved project then calls `EscrowService.release`. If an early module's seed cannot yet create its cross-module data, it must use the agreed service stub rather than reading another module's tables.
 
 ## Scenario Fixtures
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Alias | Created by | Expected initial state |
 |---|---|---|
@@ -61,7 +61,7 @@ The seed runner creates wallets before proposals require escrow. The wallet seed
 Scenario fixtures must assert their own assumptions before the action under test starts. For example, a request test must assert the deadline is tomorrow before publishing it.
 
 ## Permission, Error and State Matrix
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Feature | Operation | Allowed caller | Required state | Main documented failures |
 |---|---|---|---|---|
@@ -93,7 +93,7 @@ Scenario fixtures must assert their own assumptions before the action under test
 | 005 | Open or resolve dispute | Project member or admin | Reportable state or `DISPUTED` | `REPORT_ALREADY_OPEN`, invalid transition or outcome |
 
 ## Cross-Module Transaction Tests
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Scenario | Steps that must share one transaction | Assertions |
 |---|---|---|
@@ -105,7 +105,7 @@ Scenario fixtures must assert their own assumptions before the action under test
 | Request cancellation to proposals | Set request `CANCELLED`, publish `RequestCancelled`, reject matching submitted proposals | Request and proposal changes commit together; accepted or terminal proposals remain unchanged |
 
 ## Execution and Evidence
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 Run backend tests against the PostgreSQL test database with `AI_MODE=fake`. Run frontend tests with MSW fixtures derived from the OpenAPI examples. Concurrency cases must run against PostgreSQL and report the two-session setup used.
 

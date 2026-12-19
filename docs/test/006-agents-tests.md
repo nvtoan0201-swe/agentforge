@@ -1,7 +1,7 @@
 # Agent Configuration Test Plan
 
 ## Revision History
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Version | Date | Author | Description |
 |---|---|---|---|
@@ -10,14 +10,14 @@
 | 1.2 | 13/11/2026 | Nguyễn Văn Toàn | feat: let builders preview drafts with their own AI key |
 
 ## Scope and Evidence
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 This plan covers feature `006`: templates, the agent draft and submitted versions, project documents and their processing, knowledge search, the skill library, the agent runtime and the event handlers of the `agents` module. Automated tests use `AI_MODE=fake` and the deterministic fake embedder, except the semantic search cases, which use the real multilingual embedding model of ADR-004. No test sends a live API-action call.
 
 Evidence is the output of `uv run pytest` (`backend/tests/modules/agents/`, `backend/tests/shared/ai/test_agent_core.py`) and `npm test` (`frontend/tests/modules/agents/`).
 
 ## Test Data and Preconditions
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Alias | Source | Required initial state |
 |---|---|---|
@@ -34,7 +34,7 @@ Evidence is the output of `uv run pytest` (`backend/tests/modules/agents/`, `bac
 Until features 002 and 005 replace their stubs, every project ID resolves to an `IN_PROGRESS` project between `client_owner` and `builder_approved`; tests that need another status patch `ProjectService.get_project`.
 
 ## Test Cases
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | ID | Level | Given | When | Then |
 |---|---|---|---|---|
@@ -95,7 +95,7 @@ Until features 002 and 005 replace their stubs, every project ID resolves to an 
 | TC-006-055 | API | A project is `APPROVED` or `CANCELLED` | A member uploads or deletes a document | Both return `PROJECT_INVALID_STATE`; the existing document is not deleted |
 
 ## Builder AI Key and Preview
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 These cases cover the builder's own AI provider key and the draft preview (ADR-011 in [architecture.md](../analysis-and-design/architecture.md)). The preview tests replace `get_builder_chat_model` with the fake model and record the credentials it receives, so no request reaches a real provider. Base URLs in the tests are IP literals, so no DNS lookup is needed.
 
