@@ -1,12 +1,12 @@
 # 002 Accounts and Profiles Test Cases
 
 ## Scope
-> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát, M1 - Nguyễn Văn Toàn
 
 This document specifies the automated test review and manual functional test cases for functional group **002 (Accounts and Profiles)**, centred on **UC-002-01 (Register)** and **UC-002-02 (Sign in)** and covering the supporting session and profile flows: **UC-002-03 (Reload session)**, **UC-002-04 (Rotate session)**, **UC-002-05 (Sign out)**, **UC-002-06 (Request password reset)**, **UC-002-07 (Reset password)**, **UC-002-08 (Maintain account)**, **UC-002-09 (Create or edit builder profile)**, and **UC-002-10 (View builder profile)**, together with empty wallet creation on registration (**UC-004-01**).
 
 - **Related specifications:** [docs/requirements/use-cases/002-accounts.md](../../requirements/use-cases/002-accounts.md), [docs/test/002-accounts-tests.md](../002-accounts-tests.md) (PA3 module-level test plan `TC-002-001` through `TC-002-029`, kept untouched per PA5 rules), [docs/analysis-and-design/api/openapi.yaml](../../analysis-and-design/api/openapi.yaml) (tag `accounts`), [docs/analysis-and-design/auth-and-permissions.md](../../analysis-and-design/auth-and-permissions.md), and [docs/analysis-and-design/ui-design/README.md](../../analysis-and-design/ui-design/README.md) (`Auth`, `Forgot`, `Account`, `BuilderProfileEdit`, and `BuilderPublic` boards, including Section 7 exclusions for controls without an API).
-- **Automated tests reviewed:** all **50** automated tests covering `accounts` — **37** pytest functions under `src/backend/tests/modules/accounts/` (5 files), **7** Vitest cases under `src/frontend/tests/modules/accounts/` (2 files), and **6** Vitest route-guard cases in `src/frontend/tests/shared/auth/RequireRole.test.tsx`.
+- **Automated tests reviewed:** all **54** automated tests covering `accounts` — **37** pytest functions under `src/backend/tests/modules/accounts/` (5 files), **11** Vitest cases under `src/frontend/tests/modules/accounts/` (3 files), and **6** Vitest route-guard cases in `src/frontend/tests/shared/auth/RequireRole.test.tsx`.
 - **Out of scope for manual UI runs:**
   - Multi-session database concurrency races (simultaneous wrong-password lockouts, concurrent refresh-token reuse revocation, concurrent password reset consumption, concurrent profile edit vs admin review, and concurrent rating aggregation) are verified automatically by `src/backend/tests/modules/accounts/test_concurrency.py`.
   - Refresh-token reuse replay detection (`UC-002-04 A2`), 15-minute failed-login window expiry (`TC-002-022`), 10 requests/minute/IP rate limiting (`RATE_LIMITED`), and `UserRegistered` transactional rollback (`TC-002-017`) require controlled clocks, rapid bursts, or injected handler faults and are covered by `src/backend/tests/modules/accounts/test_auth_api.py`.
@@ -14,7 +14,7 @@ This document specifies the automated test review and manual functional test cas
   - Production email delivery for password-reset links and board-only account controls listed in `ui-design/README.md` Section 7 (notification switches, language choice, shop name, verified badge, photo upload) are out of scope.
 
 ## Test Data and Preconditions
-> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát, M1 - Nguyễn Văn Toàn
 
 - **Environment:** local stack started per [docs/analysis-and-design/dev-setup.md](../../analysis-and-design/dev-setup.md) (`docker compose down -v && docker compose up -d db`, `uv run alembic upgrade head`, `uv run python scripts/seed.py`, `uv run fastapi dev app/main.py` on `http://localhost:8000`, and `npm run dev` on `http://localhost:5173`).
 - **Code revision under test:**
@@ -28,6 +28,7 @@ This document specifies the automated test review and manual functional test cas
   - `client1@agentforge.test` (**Linh Tran**, `CLIENT`, ID `00000000-0000-4000-8000-000000000002`)
   - `client2@agentforge.test` (**Minh Nguyen**, `CLIENT`, ID `00000000-0000-4000-8000-000000000006`)
   - `builder1@agentforge.test` (**An Pham**, `BUILDER`, `APPROVED`, ID `00000000-0000-4000-8000-000000000003`)
+  - `builder2@agentforge.test` (**Binh Le**, `BUILDER`, `APPROVED`, ID `2031a43d-cdee-5b80-94bf-7f5b8ef4458b`; not used by the manual cases below)
   - `builder3@agentforge.test` (**Chi Vo**, `BUILDER`, `PENDING`, ID `00000000-0000-4000-8000-000000000004`)
 - **Extra test accounts created via UI during the run (no manual DB edits):**
   - `qa.client@agentforge.test` (registered as `CLIENT` in `TC-002-01`; later blocked by `admin` via `/admin/users` in `TC-002-09` so no seeded account is left blocked).
@@ -35,7 +36,7 @@ This document specifies the automated test review and manual functional test cas
 - **Rate-limit and execution-order note:** `/auth/register`, `/auth/login`, and `/auth/forgot-password` enforce `10 requests/minute/IP`. Run `TC-002-01` through `TC-002-21` in numerical order on one clean database, and pause `60 seconds` before `TC-002-10` (6 consecutive sign-in attempts) if earlier sign-in cases ran within the same minute so `429 RATE_LIMITED` does not mask the 5-failure lockout behavior.
 
 ## Review of Generated Tests
-> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát, M1 - Nguyễn Văn Toàn
 
 | Generated test | Location | What it validates | Review result | Change made |
 |---|---|---|---|---|
@@ -83,6 +84,10 @@ This document specifies the automated test review and manual functional test cas
 | `updates display name and validates wrong current password on /account` | `src/frontend/tests/modules/accounts/account-and-builder-pages.test.tsx` | Verifies `AccountPage` updates display name immediately in the avatar menu and displays `"The current password is incorrect."` on `401 AUTH_INVALID_CREDENTIALS` | Kept | None; covered manually by TC-002-17 and TC-002-18 |
 | `creates a new builder profile with skills and portfolio items on /builder/profile` | `src/frontend/tests/modules/accounts/account-and-builder-pages.test.tsx` | Verifies `BuilderProfileEditPage` submits headline, bio, skills, and HTTPS portfolio item and updates the status guidance to `"Awaiting administrator review"` | Kept | None; covered manually by TC-002-02 |
 | `renders builder profile rating, portfolio, and empty/populated review states on /builders/:userId` | `src/frontend/tests/modules/accounts/account-and-builder-pages.test.tsx` | Verifies `BuilderProfilePage` displays rating summary, skills, HTTPS portfolio link, populated reviews, and `"No reviews yet"` empty state | Kept | None; covered manually by TC-002-19 |
+| `enforces password length, letter, and digit rules` | `src/frontend/tests/modules/accounts/schemas.test.ts` | Verifies `passwordFieldSchema` rejects `"Short1"`, `"onlyletters"`, and `"12345678"` and accepts `"ValidPass1"` | Kept | None; covered manually by TC-002-04 |
+| `accepts client and builder registration roles including .test domains` | `src/frontend/tests/modules/accounts/schemas.test.ts` | Verifies `registerFormSchema` accepts a `BUILDER` registration with an `@agentforge.test` email | Kept | None; covered manually by TC-002-01 and TC-002-02 |
+| `checks matching confirmation on password reset` | `src/frontend/tests/modules/accounts/schemas.test.ts` | Verifies `resetPasswordFormSchema` rejects a confirmation that differs from the new password | Kept | None; covered manually by TC-002-16 |
+| `validates builder profile skills and https portfolio URLs` | `src/frontend/tests/modules/accounts/schemas.test.ts` | Verifies `builderProfileFormSchema` rejects an `http://` portfolio URL and `builderProfileToInput` trims text, turns a blank bio and URL into `null` | Kept | None; builder-profile save covered manually by TC-002-02 |
 | `shows the page to an allowed role` | `src/frontend/tests/shared/auth/RequireRole.test.tsx` | Verifies `RequireRole` renders protected children when the signed-in user holds an allowed role | Kept | None; route guard verified automatically |
 | `blocks a user with the wrong role` | `src/frontend/tests/shared/auth/RequireRole.test.tsx` | Verifies `RequireRole` renders `"You do not have access to this page"` when the user's role is excluded | Kept | None; admin role guard covered manually in 007-admin.md |
 | `sends a signed-out visitor to the sign-in page` | `src/frontend/tests/shared/auth/RequireRole.test.tsx` | Verifies `RequireRole` redirects an unauthenticated visitor to `/sign-in` | Kept | None; covered manually by TC-002-13 |
@@ -90,7 +95,7 @@ This document specifies the automated test review and manual functional test cas
 | `lets clients through when only builders need approval` | `src/frontend/tests/shared/auth/RequireRole.test.tsx` | Verifies `approvedBuilder` does not restrict `CLIENT` accounts | Kept | None; route guard verified automatically |
 | `allows any signed-in user when no role is given` | `src/frontend/tests/shared/auth/RequireRole.test.tsx` | Verifies omitting `roles` lets any authenticated role open the route | Kept | None; route guard verified automatically |
 
-The table reviews all 50 automated tests covering feature 002 (37 backend pytest functions in `modules/accounts/`, 7 frontend Vitest cases in `modules/accounts/`, and 6 shared Vitest route-guard cases in `shared/auth/RequireRole.test.tsx`, traced to `docs/test/002-accounts-tests.md`) against `docs/requirements/use-cases/002-accounts.md` and `openapi.yaml`. All 50 were kept and no test code was changed. Two minor implementation notes from the review are tracked for awareness: frontend `registerFormSchema` enforces `displayName` `min(1)` while `openapi.yaml` and the backend enforce `minLength: 2` (so a 1-character name fails server-side with `400 VALIDATION_FAILED`), and `AccountPage` tells the user that "Other sessions" were signed out while the backend revokes all refresh tokens (already recorded in `002-accounts.md` Source Notes). Because frontend tests mock HTTP with MSW and backend tests use no browser, the 21 manual cases below verify real browser-to-backend sign-up, real HttpOnly cookie reload and sign-out Back-button behavior, post-login return redirects, blocked-account and lockout flows, mobile `390 × 844` layout, and `1440 px` design-board parity.
+The table reviews all 54 automated tests covering feature 002 (37 backend pytest functions in `modules/accounts/`, 11 frontend Vitest cases in `modules/accounts/`, and 6 shared Vitest route-guard cases in `shared/auth/RequireRole.test.tsx`, traced to `docs/test/002-accounts-tests.md`) against `docs/requirements/use-cases/002-accounts.md` and `openapi.yaml`. All 54 were kept and no test code was changed. Two minor implementation notes from the review are tracked for awareness: frontend `registerFormSchema` enforces `displayName` `min(1)` while `openapi.yaml` and the backend enforce `minLength: 2` (so a 1-character name fails server-side with `400 VALIDATION_FAILED`), and `AccountPage` tells the user that "Other sessions" were signed out while the backend revokes all refresh tokens (already recorded in `002-accounts.md` Source Notes). Because frontend tests mock HTTP with MSW and backend tests use no browser, the 21 manual cases below verify real browser-to-backend sign-up, real HttpOnly cookie reload and sign-out Back-button behavior, post-login return redirects, blocked-account and lockout flows, mobile `390 × 844` layout, and `1440 px` design-board parity.
 
 ## Test Cases
 > Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
