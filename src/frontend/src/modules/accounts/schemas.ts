@@ -34,6 +34,7 @@ export const registerFormSchema = z.object({
     .string()
     .trim()
     .min(1, "Enter your display name.")
+    .min(2, "Use at least 2 characters.")
     .max(80, "Use at most 80 characters."),
   email: emailFieldSchema,
   password: passwordFieldSchema,
@@ -65,6 +66,7 @@ export const displayNameFormSchema = z.object({
     .string()
     .trim()
     .min(1, "Enter your display name.")
+    .min(2, "Use at least 2 characters.")
     .max(80, "Use at most 80 characters."),
 });
 
