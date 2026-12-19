@@ -12,6 +12,8 @@ The [API contract](../../analysis-and-design/api/openapi.yaml) defines the reque
 
 Use a separate empty PostgreSQL 16 database with pgvector for each run. Apply migrations with `alembic upgrade head`, run `python scripts/seed.py` once, then start the API and frontend as in [local setup](../../analysis-and-design/dev-setup.md). Use `AI_MODE=fake` throughout. AI only prepares the requests.
 
+Run 1 was scheduled for 16/12/2026. No original run record was available. We replayed the 16 December morning snapshot `3919b0e` on 18/12/2026 and ran the final checks on `ec02ac0` on 18/12/2026 (Vietnam time). The manual steps below were exercised by a local script using real HTTP requests and independent PostgreSQL reads. Playwright drove Google Chrome 159.0.8154.110 for the comparison and mobile checks. The script used fresh databases for the two revisions.
+
 Use the [seed accounts](../../analysis-and-design/data-model.md) and [fixture balances](../002-005-test-fixtures.md). Append `@agentforge.test` to each login. C1 (`client1`) owns the requests. C2 (`client2`) is an outsider with 350000 available and 150000 held for a different project. B1 (`builder1`) and B2 (`builder2`) are approved. B3 (`builder3`) is pending.
 
 Run the cases in order. For an isolated repeat, restore the seed and replay the preceding steps. All amounts below are USD cents unless prefixed with a dollar sign.
@@ -147,30 +149,37 @@ We reviewed 84 test definitions (70 backend and 14 frontend), counting each para
 ## Test Execution
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
+Run 1 is the replay described above. Actual results apply to both runs unless a difference is stated. Each before → after group lists **C1 available / C1 held / B1 / B2 / platform** in cents. TC-005-16 records the settled balances separately from the immediate escrow observation.
+
 | ID | Run 1 date | Run 1 status | Final run date | Final status | Actual result | Bug |
 |---|---|---|---|---|---|---|
-| TC-005-01 |  |  |  |  |  |  |
-| TC-005-02 |  |  |  |  |  |  |
-| TC-005-03 |  |  |  |  |  |  |
-| TC-005-04 |  |  |  |  |  |  |
-| TC-005-05 |  |  |  |  |  |  |
-| TC-005-06 |  |  |  |  |  |  |
-| TC-005-07 |  |  |  |  |  |  |
-| TC-005-08 |  |  |  |  |  |  |
-| TC-005-09 |  |  |  |  |  |  |
-| TC-005-10 |  |  |  |  |  |  |
-| TC-005-11 |  |  |  |  |  |  |
-| TC-005-12 |  |  |  |  |  |  |
-| TC-005-13 |  |  |  |  |  |  |
-| TC-005-14 |  |  |  |  |  |  |
-| TC-005-15 |  |  |  |  |  |  |
-| TC-005-16 |  |  |  |  |  |  |
-| TC-005-17 |  |  |  |  |  |  |
-| TC-005-18 |  |  |  |  |  |  |
-| TC-005-19 |  |  |  |  |  |  |
+| TC-005-01 | 18/12/2026 | Pass | 18/12/2026 | Pass | 400 VALIDATION_FAILED. No proposal appeared. |  |
+| TC-005-02 | 18/12/2026 | Pass | 18/12/2026 | Pass | 403 BUILDER_NOT_APPROVED. No offer appeared. |  |
+| TC-005-03 | 18/12/2026 | Pass | 18/12/2026 | Pass | 403 FORBIDDEN and zero offers. |  |
+| TC-005-04 | 18/12/2026 | Pass | 18/12/2026 | Pass | A returned with an ID and SUBMITTED status. |  |
+| TC-005-05 | 18/12/2026 | Pass | 18/12/2026 | Pass | Found A by ID. |  |
+| TC-005-06 | 18/12/2026 | Pass | 18/12/2026 | Pass | 409 PROPOSAL_ALREADY_SUBMITTED. One offer remained. |  |
+| TC-005-07 | 18/12/2026 | Pass | 18/12/2026 | Pass | API returned 350001 for 7 days then 360000 for 5 days. Chrome showed two cards in that order. |  |
+| TC-005-08 | 18/12/2026 | Pass | 18/12/2026 | Pass | Both buttons were reachable and the dialog quoted $3,500.01. |  |
+| TC-005-09 | 18/12/2026 | Pass | 18/12/2026 | Pass | 404 NOT_FOUND. R stayed open. C2 available/held 350000/150000 → 350000/150000. 350000/0/0/135000/15000 → 350000/0/0/135000/15000. |  |
+| TC-005-10 | 18/12/2026 | Pass | 18/12/2026 | Pass | 409 WALLET_INSUFFICIENT_BALANCE. Both offers stayed SUBMITTED and no project or debit appeared. 350000/0/0/135000/15000 → 350000/0/0/135000/15000. |  |
+| TC-005-11 | 18/12/2026 | Pass | 18/12/2026 | Pass | 400 VALIDATION_FAILED. No new transaction. 350000/0/0/135000/15000 → 350000/0/0/135000/15000. |  |
+| TC-005-12 | 18/12/2026 | Pass | 18/12/2026 | Pass | One TOPUP of +1. 350000/0/0/135000/15000 → 350001/0/0/135000/15000. |  |
+| TC-005-13 | 18/12/2026 | Pass | 18/12/2026 | Pass | One IN_PROGRESS project for B1, version count 0. R ASSIGNED, A ACCEPTED, B REJECTED. One HELD escrow and one debit. 350001/0/0/135000/15000 → 0/350001/0/135000/15000. |  |
+| TC-005-14 | 18/12/2026 | Pass | 18/12/2026 | Pass | 409 REQUEST_NOT_PUBLISHED. Still one project, one escrow and one debit. A ACCEPTED, B REJECTED. 0/350001/0/135000/15000 → 0/350001/0/135000/15000. |  |
+| TC-005-15 | 18/12/2026 | Pass | 18/12/2026 | Pass | B1 read the ASSIGNED request. |  |
+| TC-005-16 | 18/12/2026 | Fail | 18/12/2026 | Pass | Both runs returned CANCELLED and credited 350001 once. Replay showed HELD immediately and REFUNDED on the next read after 100 ms. Final showed REFUNDED on the first read. 0/350001/0/135000/15000 → 350001/0/0/135000/15000. | BUG-005-01 |
+| TC-005-17 | 18/12/2026 | Pass | 18/12/2026 | Pass | ESCROW_REFUND +350001 → 350001, ESCROW_HOLD −350001 → 0, TOPUP +1 → 350001. Project IDs J, J, null. Older entries matched. 350001/0/0/135000/15000 → 350001/0/0/135000/15000. |  |
+| TC-005-18 | 18/12/2026 | Pass | 18/12/2026 | Pass | WITHDRAWN. Count 1 → 0. No new transaction. 350001/0/0/135000/15000 → 350001/0/0/135000/15000. |  |
+| TC-005-19 | 18/12/2026 | Pass | 18/12/2026 | Pass | 409 PROPOSAL_NOT_ACTIVE. Ledger unchanged. 350001/0/0/135000/15000 → 350001/0/0/135000/15000. |  |
+
+The focused suites on `ec02ac0` passed all 113 backend cases including parameter variants (`pytest tests/modules/proposals tests/modules/wallet -q`) and 14 frontend tests (`vitest run tests/modules/proposals tests/modules/wallet --maxWorkers=2`).
 
 ## Bugs Found
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 | Bug ID | Jira | Linked test cases | Severity | Status |
 |---|---|---|---|---|
+| BUG-005-01 | [AF-115](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-115) | TC-005-16 | Medium | Verified |
+
+**BUG-005-01.** On `3919b0e`, an independent reader could still see 350001 cents held after the cancellation response. The next read showed the full refund. The stale state was temporary and the ledger balanced. [PR #132](https://github.com/nvtoan0201-swe/agentforge/pull/132) for AF-113 changed the transaction boundary in the proposals router so the commit precedes the response. On `ec02ac0` the first read returned `REFUNDED`, with one refund and no fee.

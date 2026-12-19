@@ -1,7 +1,7 @@
 # Wallet and Escrow Test Plan
 
 ## Revision History
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: M2 - Dương Văn Phước
 
 | Version | Date | Author | Description |
 |---|---|---|---|
@@ -9,12 +9,12 @@
 | 1.1 | 06/11/2026 | Nguyễn Văn Toàn | fix: connect requests and proposals and fix review findings before PA3 |
 
 ## Scope and Evidence
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 This plan covers integer-cent arithmetic, append-only transaction records, escrow transitions, permissions and concurrency for feature `004`. Wallet methods are tested both directly and through the cross-module transactions defined in `modules.md`.
 
 ## Test Data and Preconditions
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 | Alias | Source | Required initial state |
 |---|---|---|
@@ -29,7 +29,7 @@ This plan covers integer-cent arithmetic, append-only transaction records, escro
 Each test records initial wallet balances and transaction counts. A rollback assertion checks both values after an expected failure. Concurrency tests use two independent SQLAlchemy sessions against PostgreSQL and synchronize them with a barrier before lock acquisition.
 
 ## Test Cases
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
 | ID | Level | Given | When | Then |
 |---|---|---|---|---|
