@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   builderProfileFormSchema,
   builderProfileToInput,
+  displayNameFormSchema,
   passwordFieldSchema,
   registerFormSchema,
   resetPasswordFormSchema,
@@ -24,6 +25,20 @@ describe("accounts schemas", () => {
       role: "BUILDER",
     });
     expect(parsed.success).toBe(true);
+  });
+
+  it("requires at least 2 characters in the display name like the API", () => {
+    const registration = {
+      email: "client1@agentforge.test",
+      password: "Password123",
+      role: "CLIENT",
+    } as const;
+    expect(registerFormSchema.safeParse({ ...registration, displayName: " A " }).success).toBe(
+      false,
+    );
+    expect(registerFormSchema.safeParse({ ...registration, displayName: "An" }).success).toBe(true);
+    expect(displayNameFormSchema.safeParse({ displayName: "A" }).success).toBe(false);
+    expect(displayNameFormSchema.safeParse({ displayName: "An" }).success).toBe(true);
   });
 
   it("checks matching confirmation on password reset", () => {
