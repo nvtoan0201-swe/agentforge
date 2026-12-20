@@ -26,22 +26,22 @@ A client must be able to publish a request, select a builder, test a submitted v
 **Exclusions.** The product uses simulated funds and form-based configuration. Real payment gateways, custom builder code plugins, real-time chat, source code export, a store of ready-made agents and model fine-tuning fall outside the [product scope](../../AGENTS.md). The downloadable agent package is in scope. Performance benchmarking and penetration testing require separate workloads and methods. This plan covers functional behavior, including permission checks and documented limits.
 
 ## 3. Features to Be Tested
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
 
 The team plans **155 distinct manual cases** across eight groups in seven files under `docs/test/test-cases/`. Each group has at least 12 cases. The proposals suite includes wallet operations. The two owners of 008 use separate ID ranges in one file.
 
 | Group | Primary use cases | Related coverage | Case file | Owner | Planned cases |
 |---|---|---|---|---|---:|
-| 002 Accounts | UC-002-01 Register, UC-002-02 Sign in | UC-002-03 Reload session, UC-002-05 Sign out | `002-accounts.md` | M3 | 21 |
+| 002 Accounts | UC-002-01 Register, UC-002-02 Sign in | UC-002-03 Reload session, UC-002-05 Sign out | [002-accounts.md](test-cases/002-accounts.md) | M3 | 21 |
 | 003 Requests (AI 1) | UC-003-01 Create request, UC-003-02 Answer AI questions | UC-003-03 Edit draft, UC-003-04 Publish, UC-003-10 Recover from AI failure | [003-requests.md](test-cases/003-requests.md) | M4 | 18 |
-| 005 Proposals + 004 Wallet | UC-005-05 Select builder | UC-005-01, UC-005-03, UC-005-04, UC-005-08 and UC-004-02, UC-004-04, UC-004-05, UC-004-07 | `005-proposals.md` | M2 | 19 |
+| 005 Proposals + 004 Wallet | UC-005-05 Select builder | UC-005-01, UC-005-03, UC-005-04, UC-005-08 and UC-004-02, UC-004-04, UC-004-05, UC-004-07 | [005-proposals.md](test-cases/005-proposals.md) | M2 | 19 |
 | 006 Agents | UC-006-09 Submit agent version | UC-006-01 through UC-006-08 | [006-agents.md](test-cases/006-agents.md) | M1 | 20 |
 | 007 Admin | UC-007-01 Approve or reject builder, UC-007-04 Resolve report | UC-007-02, UC-007-03, UC-007-05 and UC-006-10 | [007-admin.md](test-cases/007-admin.md) | M3 | 25 |
 | 008 Test chat (AI 2) | UC-008-01 Test agent in chat | Skill selection, retrieval-augmented generation (RAG), handoff and API actions | [008-testchat.md](test-cases/008-testchat.md), part 1 | M4 | 17 |
 | 008 Approval | UC-008-02 Approve agent, UC-008-03 Request changes | UC-008-04 Notes, UC-004-06 Release escrow | [008-testchat.md](test-cases/008-testchat.md), part 2 | M1 | 17 |
 | 009 Delivery | UC-009-06 Chat with hosted agent | UC-009-01 through UC-009-05 and UC-009-07 through UC-009-09 | [009-delivery.md](test-cases/009-delivery.md) | M3 | 18 |
 
-Counts come from the design tables at `ec02ac0` plus the proposed [002 design in PR #136](https://github.com/nvtoan0201-swe/agentforge/pull/136) and [005 design in PR #138](https://github.com/nvtoan0201-swe/agentforge/pull/138). Count each ID once, even when a case exercises several use cases. The 008 design uses TC-008-01 through TC-008-17 and TC-008-30 through TC-008-46.
+Counts come from the merged design tables at `4d5b549`. Count each ID once, even when a case exercises several use cases. The 008 design uses TC-008-01 through TC-008-17 and TC-008-30 through TC-008-46.
 
 ## 4. Test Approach
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
