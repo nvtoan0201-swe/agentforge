@@ -1,7 +1,7 @@
 # Accounts and Profiles Test Plan
 
 ## Revision History
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Version | Date | Author | Description |
 |---|---|---|---|
@@ -9,12 +9,12 @@
 | 1.1 | 06/11/2026 | Nguyễn Văn Toàn | fix: connect requests and proposals and fix review findings before PA3 |
 
 ## Scope and Evidence
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 This plan covers backend rules, API behaviour, session security and frontend error states for feature `002`. Every case maps to the use cases in `docs/requirements/use-cases/002-accounts.md`. Tests use the fake AI mode where application startup requires it; authentication tests never call an external provider.
 
 ## Test Data and Preconditions
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Alias | Source | Required initial state |
 |---|---|---|
@@ -29,7 +29,7 @@ This plan covers backend rules, API behaviour, session security and frontend err
 The test database is migrated and cleaned between tests. A helper resolves each logical alias to the ID created by the current test; tests do not depend on fixed UUID values.
 
 ## Test Cases
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | ID | Level | Given | When | Then |
 |---|---|---|---|---|

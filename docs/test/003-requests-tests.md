@@ -1,7 +1,7 @@
 # Request Posting Test Plan
 
 ## Revision History
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Version | Date | Author | Description |
 |---|---|---|---|
@@ -9,12 +9,12 @@
 | 1.1 | 04/11/2026 | Nguyễn Văn Toàn | fix: address PR #60 review findings in request posting |
 
 ## Scope and Evidence
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 This plan covers AI-assisted drafting, validation, publishing, visibility, cancellation and the public request-service interface for feature `003`. Automated tests use `AI_MODE=fake`; live-provider verification is a separate manual check and does not replace deterministic tests.
 
 ## Test Data and Preconditions
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Alias | Source | Required initial state |
 |---|---|---|
@@ -31,7 +31,7 @@ This plan covers AI-assisted drafting, validation, publishing, visibility, cance
 Tests must obtain request and user IDs from fixture helpers. The test clock controls the "at least tomorrow" deadline rule.
 
 ## Test Cases
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | ID | Level | Given | When | Then |
 |---|---|---|---|---|

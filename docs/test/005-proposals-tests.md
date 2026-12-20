@@ -1,7 +1,7 @@
 # Proposals and Builder Selection Test Plan
 
 ## Revision History
-> Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: M2 - Dương Văn Phước
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn, M2 - Dương Văn Phước
 
 | Version | Date | Author | Description |
 |---|---|---|---|
@@ -10,12 +10,12 @@
 | 1.2 | 06/11/2026 | Nguyễn Văn Toàn | fix: connect requests and proposals and fix review findings before PA3 |
 
 ## Scope and Evidence
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn, M2 - Dương Văn Phước
 
 This plan covers proposal rules, project ownership, state transitions, events and the cross-module selection transaction for feature `005`. Unit tests replace `RequestService`, `EscrowService`, `BuilderService` and event publishers with contract doubles; API and integration tests use the test database and real module services.
 
 ## Test Data and Preconditions
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn, M2 - Dương Văn Phước
 
 | Alias | Source | Required initial state |
 |---|---|---|
@@ -32,7 +32,7 @@ This plan covers proposal rules, project ownership, state transitions, events an
 Each concurrency case allocates its own request and wallets so cases can run independently. Seed aliases are resolved through helpers rather than literal UUIDs.
 
 ## Test Cases
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn, M2 - Dương Văn Phước
 
 | ID | Level | Given | When | Then |
 |---|---|---|---|---|
