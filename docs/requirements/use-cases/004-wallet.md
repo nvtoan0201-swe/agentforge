@@ -1,7 +1,7 @@
 # Wallet and Escrow Use Cases
 
 **Course:** CS300 - CSC13002 - Introduction to Software Engineering  
-**Project Assignment:** PA3-2026
+**Project Assignment:** PA5-2026
 
 ## Revision History
 > Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
@@ -11,6 +11,7 @@
 | 1.0 | 30/10/2026 | Nguyễn Văn Toàn | chore: establish platform design and foundation |
 | 1.1 | 10/11/2026 | Bế Trọng Cường | docs: rewrite PA3 use-case specs for 004 wallet, 005 proposals and add 007 administration (AF-64) |
 | 1.2 | 11/11/2026 | Nguyễn Thế Phát | docs: add UI prototype screenshots for 002-005 and 007 use cases (AF-66) |
+| 1.3 | 21/12/2026 | Nguyễn Minh Quân | docs: point the dispute and transaction prototypes to the renumbered 007 use cases (AF-105) |
 
 ## Scope
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
@@ -171,7 +172,7 @@ Screens captured from the running application.
 No screen of its own; it runs inside UC-005-05 (see the prototype in [005-proposals.md](005-proposals.md)).
 
 ### UC-004-06 Release escrow
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát, M4 - Nguyễn Minh Quân
 
 **ID:** UC-004-06  
 **Actors:** Proposals module via `ProjectService`  
@@ -193,10 +194,10 @@ No screen of its own; it runs inside UC-005-05 (see the prototype in [005-propos
 
 **Prototype:**
 
-No screen of its own; it runs inside UC-008-02 and UC-007-05 (see the prototypes in [008-testchat.md](008-testchat.md) and [007-administration.md](007-administration.md)).
+No screen of its own; it runs inside UC-008-02 and UC-007-04 (see the prototypes in [008-testchat.md](008-testchat.md) and [007-administration.md](007-administration.md)).
 
 ### UC-004-07 Refund escrow
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát, M4 - Nguyễn Minh Quân
 
 **ID:** UC-004-07  
 **Actors:** Proposals module via `ProjectService`  
@@ -217,7 +218,7 @@ No screen of its own; it runs inside UC-008-02 and UC-007-05 (see the prototypes
 
 **Prototype:**
 
-No screen of its own; it runs inside UC-005-08 and UC-007-05 (see the prototypes in [005-proposals.md](005-proposals.md) and [007-administration.md](007-administration.md)).
+No screen of its own; it runs inside UC-005-08 and UC-007-04 (see the prototypes in [005-proposals.md](005-proposals.md) and [007-administration.md](007-administration.md)).
 
 ### UC-004-08 Check hosted-answer payment
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
@@ -266,7 +267,7 @@ No screen of its own; it runs inside UC-009-06 (see the prototype in [009-delive
 No screen of its own; it runs inside UC-009-06 (see the prototype in [009-delivery.md](009-delivery.md)).
 
 ### UC-004-10 List all transactions
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát, M4 - Nguyễn Minh Quân
 
 **ID:** UC-004-10  
 **Actors:** Administrator  
@@ -285,7 +286,7 @@ No screen of its own; it runs inside UC-009-06 (see the prototype in [009-delive
 
 **Prototype:**
 
-No screen of its own; it runs inside UC-007-06 (see the prototype in [007-administration.md](007-administration.md)).
+No screen of its own; it runs inside UC-007-05 (see the prototype in [007-administration.md](007-administration.md)).
 
 ## Traceability
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
