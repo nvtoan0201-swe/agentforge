@@ -56,7 +56,7 @@ The most useful output was a question we could settle before two people coded di
 ### 5.1 M1 - Nguyễn Văn Toàn
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: _
 
-TODO: M1 to provide a personal reflection of 3–5 sentences on their contribution and what they learned.
+As Team Lead and Scrum Master, I set up the repository, the contributor rules in `AGENTS.md` and the [team contract](team-contract.md), wrote the onboarding guide for each sprint, and reviewed and merged most of the team's pull requests. In PA4 I updated the architecture to match the merged delivery code (AF-82, AF-83), and in PA5 I designed and ran the test cases for 006 and 008 (AF-97, AF-100). Writing a guide before each sprint let members start without waiting for me, but a guide could not replace an early, small agreement on shared interfaces and tables. Being the single merger also made me a bottleneck near each deadline. Next time I would share review with a second member and record evidence such as board snapshots and test-run commits while the work happens, not afterwards.
 
 ### 5.2 M2 - Dương Văn Phước
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
