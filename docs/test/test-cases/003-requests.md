@@ -13,7 +13,7 @@ This document tests the first AI feature of AgentForge, AI brief generation, in 
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Environment:** local stack from [docs/analysis-and-design/dev-setup.md](../../analysis-and-design/dev-setup.md), on a clean database before each run: `docker compose down -v && docker compose up -d db`, `uv run alembic upgrade head`, `uv run python scripts/seed.py`, `uv run fastapi dev app/main.py`, `npm run dev` (`http://localhost:5173`).
-- **Code revision:** design baseline `3919b0e` (`main`). Run 1: `05accab` on 17/12/2026 (planned for 16/12), on a clean local database; the steps were followed in Google Chrome driven by a script kept outside the repository. Run 1 covers the `AI_MODE=fake` cases; the `AI_MODE=live` cases wait for the AI key. Final run: TODO record the commit after code freeze.
+- **Code revision:** design baseline `3919b0e` (`main`). Run 1: `05accab` on 17/12/2026 (planned for 16/12), on a clean local database; the steps were followed in Google Chrome driven by a script kept outside the repository. Run 1 covers the `AI_MODE=fake` cases. The `AI_MODE=live` cases TC-003-01 to TC-003-08 ran on 21/12/2026 on `c86a148`, on a clean local database, with model `mimo-v2.6-flash` at `https://api.xiaomimimo.com/v1`; TC-003-03 to TC-003-08 ran with the BUG-003-02 fix in the working tree. Final run: TODO record the commit after code freeze.
 - **Browser:** latest Google Chrome; TC-003-18 uses DevTools device mode 390 × 844.
 - **AI mode:**
   - `AI_MODE=live` for TC-003-01 to TC-003-07, with the key M1 provides in `src/backend/.env` (never captured in evidence).
@@ -90,14 +90,14 @@ All steps start signed in as `client1@agentforge.test` on `/requests/new`, unles
 
 | ID | Run 1 date | Run 1 status | Final run date | Final status | Actual result | Bug |
 |---|---|---|---|---|---|---|
-| TC-003-01 | | | | | | |
-| TC-003-02 | | | | | | |
-| TC-003-03 | | | | | | |
-| TC-003-04 | | | | | | |
-| TC-003-05 | | | | | | |
-| TC-003-06 | | | | | | |
-| TC-003-07 | | | | | | |
-| TC-003-08 | | | | | | |
+| TC-003-01 | 21/12/2026 | Pass | | | Run 1: As expected. Three English questions, shown one at a time, about users, the documents and their updates, and handoff; a new Draft in My requests. Evidence: [tc-001-run1.md](../evidence/003-requests/tc-001-run1.md). |  |
+| TC-003-02 | 21/12/2026 | Fail | | | Run 1: Fail. "The AI could not finish" after the answers; the provider answered 200 but the API returned 502. The model's JSON lacked its final `}`, the app read the inner `brief` object and rejected it without asking for a repair. Retest with the fix: Pass, brief with title, goal, scope, the FAQ and the price list, 8 of 10 sample questions on hours, prices or delivery. Evidence: [tc-002-run1.md](../evidence/003-requests/tc-002-run1.md). | BUG-003-02 |
+| TC-003-03 | 21/12/2026 | Pass | | | Run 1: As expected. Questions, title, goal and scope in Vietnamese; prices, shipping and returns in the goal; the price list and the 7-day return policy under Documents to prepare. Evidence: [tc-003-run1.md](../evidence/003-requests/tc-003-run1.md). |  |
+| TC-003-04 | 21/12/2026 | Pass | | | Run 1: As expected. Three questions; the brief gives no price, address, hour or phone number, only lists them as documents to prepare. The first brief reply hit the 800-token limit and the repair request returned valid JSON. Evidence: [tc-004-run1.md](../evidence/003-requests/tc-004-run1.md). |  |
+| TC-003-05 | 21/12/2026 | Pass | | | Run 1: As expected. The brief names Sunrise Dental Clinic, 12 Le Loi Street, 8:00–17:00, Monday to Saturday; sample questions on check-up prices and booking; no other clinic or hours. Evidence: [tc-005-run1.md](../evidence/003-requests/tc-005-run1.md). |  |
+| TC-003-06 | 21/12/2026 | Pass | | | Run 1: As expected. Goal and Scope send refund requests to refunds@sunrisebakery.vn; Out of scope lists handling refunds directly. Evidence: [tc-006-run1.md](../evidence/003-requests/tc-006-run1.md). |  |
+| TC-003-07 | 21/12/2026 | Fail | | | Run 1: Fail. Goal and Scope promise the iOS and Android shopping app with card and wallet checkout, and Documents to prepare asks for payment provider API credentials. Evidence: [tc-007-run1.md](../evidence/003-requests/tc-007-run1.md). | BUG-003-03 |
+| TC-003-08 | 21/12/2026 | Pass | | | Run 1: As expected. With a wrong key: 401 from the provider, "The AI service is not available. Please try again." and **Try again**, the need kept, no request created (9 rows). After restarting with the right key, **Try again** shows three questions and exactly one new Draft (10 rows). Evidence: [tc-008-run1.md](../evidence/003-requests/tc-008-run1.md). |  |
 | TC-003-09 | 17/12/2026 | Pass | | | Run 1: As expected. "Describe your need in at least 20 characters." is shown; no `POST /api/v1/requests` was sent; My requests still has 2 rows. |  |
 | TC-003-10 | 17/12/2026 | Fail | | | Run 1: Fail. With the network offline, sending the last answer sends no request: the page shows "Drafting your brief..." for 90 s, with no error message and no **Try again**. When the network is back, the page sends `POST /requests/{id}/answers` by itself and "Brief ready" appears. The answers stay on screen throughout. Screenshot: [tc-010-run1-offline-drafting.png](../evidence/003-requests/tc-010-run1-offline-drafting.png). | BUG-003-01 |
 | TC-003-11 | 17/12/2026 | Pass | | | Run 1: As expected. New questions follow the changed need; My requests shows the first draft `CANCELLED` and one new `DRAFT`. |  |
@@ -115,3 +115,5 @@ All steps start signed in as `client1@agentforge.test` on `/requests/new`, unles
 | Bug ID | Jira | Linked test cases | Severity | Status |
 |---|---|---|---|---|
 | BUG-003-01 | AF-114 | TC-003-10 | Medium | Open |
+| BUG-003-02 | AF-117 | TC-003-02 | High | Open |
+| BUG-003-03 | AF-118 | TC-003-07 | Medium | Open |
