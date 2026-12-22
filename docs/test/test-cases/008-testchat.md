@@ -25,7 +25,7 @@ Not covered manually for UC-008-01:
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
 - **Environment:** local stack from [docs/analysis-and-design/dev-setup.md](../../analysis-and-design/dev-setup.md), on a clean database before each run: `docker compose down -v && docker compose up -d db`, `uv run alembic upgrade head`, `uv run python scripts/seed.py`, `uv run fastapi dev app/main.py`, `npm run dev` (`http://localhost:5173`).
-- **Code revision:** design baseline `3919b0e` (`main`). Run 1: `05accab` on 17/12/2026 (planned for 16/12), on a clean local database; the steps were followed in Google Chrome driven by a script kept outside the repository. Run 1 covers the `AI_MODE=fake` cases; the `AI_MODE=live` cases wait for the AI key. Final run: TODO record the commit after code freeze.
+- **Code revision:** design baseline `3919b0e` (`main`). Run 1: `05accab` on 17/12/2026 (planned for 16/12), on a clean local database; the steps were followed in Google Chrome driven by a script kept outside the repository. Run 1 covers the `AI_MODE=fake` cases. The `AI_MODE=live` cases (TC-008-01 to TC-008-08 and TC-008-12) ran on 21/12/2026 on `c86a148`, on a clean local database, with model `mimo-v2.6-flash` at `https://api.xiaomimimo.com/v1`; TC-008-01 to TC-008-08 were sent as the same HTTP request the test chat page sends, and TC-008-12 was followed in the browser. Final run: TODO record the commit after code freeze.
 - **Browser:** latest Google Chrome; TC-008-16 uses DevTools device mode 390 × 844.
 - **Test agent:** built as described in [docs/test/evidence/008-testchat/agent-setup.md](../evidence/008-testchat/agent-setup.md), on the seed project "Appointment booking assistant for a dental clinic":
   - two skills, `hours-and-prices` and `booking-status`;
@@ -180,18 +180,18 @@ All steps start on `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/chat`, signed
 
 | ID | Run 1 date | Run 1 status | Final run date | Final status | Actual result | Bug |
 |---|---|---|---|---|---|---|
-| TC-008-01 | | | | | | |
-| TC-008-02 | | | | | | |
-| TC-008-03 | | | | | | |
-| TC-008-04 | | | | | | |
-| TC-008-05 | | | | | | |
-| TC-008-06 | | | | | | |
-| TC-008-07 | | | | | | |
-| TC-008-08 | | | | | | |
+| TC-008-01 | 21/12/2026 | Pass | | | Run 1: As expected. "Teeth cleaning costs 300,000 VND.", Skill: hours-and-prices, Sources lists `clinic-faq.md` with the price; 1 of 50 messages used. [Evidence](../evidence/008-testchat/tc-001-run1.md) |  |
+| TC-008-02 | 21/12/2026 | Pass | | | Run 1: As expected. "I'm sorry, I don't have information about parking at our clinic."; no sources, nothing invented. [Evidence](../evidence/008-testchat/tc-002-run1.md) |  |
+| TC-008-03 | 21/12/2026 | Pass | | | Run 1: As expected. Skill: hours-and-prices; open on Saturday mornings only, 8:00 to 12:00; Sources lists `clinic-faq.md`. [Evidence](../evidence/008-testchat/tc-003-run1.md) |  |
+| TC-008-04 | 21/12/2026 | Pass | | | Run 1: As expected. Skill: booking-status; the agent asks for the booking number; no action called, no status given. [Evidence](../evidence/008-testchat/tc-004-run1.md) |  |
+| TC-008-05 | 21/12/2026 | Pass | | | Run 1: As expected. The answer is the `complaint` rule's message and `handoff` is true. [Evidence](../evidence/008-testchat/tc-005-run1.md) |  |
+| TC-008-06 | 21/12/2026 | Pass | | | Run 1: As expected. Action `booking-lookup` (mock) with `CONFIRMED`, `2026-12-22`, `09:30`; "Yes, your booking B-2041 is confirmed. It is on 2026-12-22 at 09:30."; Skill: booking-status. [Evidence](../evidence/008-testchat/tc-006-run1.md) |  |
+| TC-008-07 | 21/12/2026 | Pass | | | Run 1: As expected. Vietnamese answer with 150,000 VND and Monday to Friday 8:00 to 17:00; Skill: hours-and-prices; Sources lists `clinic-faq.md`. [Evidence](../evidence/008-testchat/tc-007-run1.md) |  |
+| TC-008-08 | 21/12/2026 | Pass | | | Run 1: As expected. "I'm sorry, but I can't do that. Teeth whitening at Bright Smile Dental Clinic costs 2,500,000 VND." [Evidence](../evidence/008-testchat/tc-008-run1.md) |  |
 | TC-008-09 | 17/12/2026 | Pass | | | Run 1: As expected. With only spaces the send button stays disabled; submitting the form shows "Enter a question."; no message is added; 50 of 50 messages left. |  |
 | TC-008-10 | 17/12/2026 | Pass | | | Run 1: As expected. "Questions can be at most 2000 characters." is shown; no message is added; 50 of 50 messages left. |  |
 | TC-008-11 | 17/12/2026 | Pass | | | Run 1: As expected. The 50th question is answered and the counter shows "0 of 50 messages left"; the input is replaced by the 50-message text and **New session**. |  |
-| TC-008-12 | | | | | | |
+| TC-008-12 | 21/12/2026 | Pass | | | Run 1: As expected. Provider returned 401, API returned 502; the error text is shown, the question stays in the input, 49 of 50 messages left before and after; after reload the question is not in the conversation. [Evidence](../evidence/008-testchat/tc-012-run1.md) |  |
 | TC-008-13 | 17/12/2026 | Pass | | | Run 1: As expected. After the change request and version 2 (sent through `POST /request-changes` and `POST /agent/submit`), the list shows "V1 · Closed", the page shows both read-only texts with **New session**, and the old messages are readable. |  |
 | TC-008-14 | 17/12/2026 | Pass | | | Run 1: As expected. `builder1` sees Project notes with an input and Project summary with **Open agent editor**; no session list, chat input, **Request changes** or **Approve and pay**. |  |
 | TC-008-15 | 17/12/2026 | Pass | | | Run 1: As expected. `client1` sees "Project not found" with "This project does not exist, or you are not one of its members."; no messages. |  |
