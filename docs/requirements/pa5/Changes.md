@@ -4,7 +4,7 @@
 
 **Project Assignment:** PA5-2026
 
-This report compares the PA4 documents at commit `4f13406` (28 November 2026) with their final versions on `main`. TODO: record the final `main` commit after AF-105 and AF-106 are merged. The application source code did not change between the PA4 snapshot and code freeze on 17 December 2026, so the architecture and design changes are corrections and clarifications found while checking the documents against the code for the final submission.
+This report compares the PA4 documents at commit `4f13406` (28 November 2026) with their final versions on `main` at commit `a19b6ca` (22 December 2026). The application source code did not change between the PA4 snapshot and code freeze on 17 December 2026, so the architecture and design changes are corrections and clarifications found while checking the documents against the code for the final submission.
 
 Section 1 covers the use-case specifications. Sections 2 to 4 cover the API contract and the two architecture documents.
 
