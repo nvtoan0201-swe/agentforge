@@ -1,7 +1,7 @@
 # Proposals and Builder Selection Use Cases
 
 **Course:** CS300 - CSC13002 - Introduction to Software Engineering  
-**Project Assignment:** PA3-2026
+**Project Assignment:** PA5-2026
 
 ## Revision History
 > Performed by: _ | Reviewed by: Dương Văn Phước | Edited by: _
@@ -11,6 +11,7 @@
 | 1.0 | 30/10/2026 | Nguyễn Văn Toàn | chore: establish platform design and foundation |
 | 1.1 | 10/11/2026 | Bế Trọng Cường | docs: rewrite PA3 use-case specs for 004 wallet, 005 proposals and add 007 administration (AF-64) |
 | 1.2 | 11/11/2026 | Nguyễn Thế Phát | docs: add UI prototype screenshots for 002-005 and 007 use cases (AF-66) |
+| 1.3 | 21/12/2026 | Nguyễn Minh Quân | docs: point the dispute and transaction prototypes to the renumbered 007 use cases (AF-105) |
 
 ## Scope
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: _
@@ -380,7 +381,7 @@ Screens captured from the running application.
 *Figure 005-12-3: Submitting another report while an open report already exists displays the `REPORT_ALREADY_OPEN` error message (alternative flow A1).*
 
 ### UC-005-13 Resolve dispute
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát, M4 - Nguyễn Minh Quân
 
 **ID:** UC-005-13  
 **Actors:** Administrator  
@@ -401,7 +402,7 @@ Screens captured from the running application.
 
 **Prototype:**
 
-No screen of its own; it runs inside UC-007-05 (see the prototype in [007-administration.md](007-administration.md)).
+No screen of its own; it runs inside UC-007-04 (see the prototype in [007-administration.md](007-administration.md)).
 
 ### UC-005-14 Handle request cancellation
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát

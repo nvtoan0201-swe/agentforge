@@ -2,7 +2,7 @@
 
 **Course:** CS300 - CSC13002 - Introduction to Software Engineering
 
-**Project Assignment:** PA3-2026
+**Project Assignment:** PA5-2026
 
 <!-- AF-63. IDs and names follow docs/onboarding/pa3-common.md Section 3. -->
 
@@ -15,6 +15,7 @@
 | 1.1 | 06/11/2026 | Nguyễn Văn Toàn | fix: connect requests and proposals and fix review findings before PA3 |
 | 1.2 | 11/11/2026 | Dương Văn Phước | docs: expand accounts and request use-case specifications (AF-63) |
 | 1.3 | 11/11/2026 | Nguyễn Thế Phát | docs: add UI prototype screenshots for 002-005 and 007 use cases (AF-66) |
+| 1.4 | 21/12/2026 | Nguyễn Minh Quân | docs: add the JSON repair, agent-only brief and offline failure rules to 003 (AF-105) |
 
 ## Scope
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
@@ -118,7 +119,7 @@ Screens captured from the running application.
 *Figure 003-01-4: When the AI provider fails during question generation (`AI_PROVIDER_ERROR`), no request is saved and Try again invokes UC-003-10 (alternative flow A2).*
 
 ## UC-003-02 Answer AI questions
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát, M4 - Nguyễn Minh Quân
 
 **ID:** UC-003-02
 
@@ -156,9 +157,10 @@ Screens captured from the running application.
   1. The system returns `AI_PROVIDER_ERROR` or `AI_PROVIDER_TIMEOUT`; saved answers and any earlier brief remain unchanged. The Client may use UC-003-10 with locally retained answers.
   2. The use case ends.
 
-- **A4 – Malformed brief** (at step 5): the suggested title or structured brief fails schema validation.
-  1. The system rejects the entire AI result with `AI_PROVIDER_ERROR` and preserves the previous stored draft.
-  2. The use case ends.
+- **A4 – Malformed brief** (at step 5): the reply is not one complete JSON object, or the suggested title or structured brief fails schema validation.
+  1. If the reply is not one complete JSON object (for example, it was cut off before its closing brace), the system asks the AI Provider once to return it as valid JSON and validates that answer instead.
+  2. If the result still fails, the system rejects the entire AI result with `AI_PROVIDER_ERROR` and preserves the previous stored draft.
+  3. The use case ends.
 
 - **A5 – Regenerate an existing brief** (at step 3): the Client resubmits answers while the request is still DRAFT.
   1. On success, the system replaces the saved answers and brief. It fills a suggested title only if the current title is empty, preserving a nonempty Client-edited title.
@@ -191,15 +193,16 @@ Screens captured from the running application.
 
 - **A12 – Network or server failure** (at step 5): the brief generation fails or no response arrives.
   1. The system displays the network error or the documented `INTERNAL_ERROR` at the point of failure, without claiming success.
-  2. If the outcome of a submitted mutation is unknown, the actor reloads the relevant resource to reconcile its saved state before explicitly retrying; a lost response does not prove rollback.
-  3. The use case ends.
+  2. If the browser is offline, the request fails at once and the screen shows its error; it does not wait for the connection to come back.
+  3. If the outcome of a submitted mutation is unknown, the actor reloads the relevant resource to reconcile its saved state before explicitly retrying; a lost response does not prove rollback.
+  4. The use case ends.
 
 **Postconditions:**
 
 - **Success:** The saved answers and validated brief belong to the same request, which remains DRAFT and awaits review/publication.
 - **Failure:** Rejected input or AI output does not partially replace saved answers or the prior brief; an unknown transport result requires reloading.
 
-**Special Requirements:** Each answer is at most 1,000 characters. The brief contains a goal, required documents, sample questions, scope and exclusions. AI output is untrusted and must satisfy the same schema as edited briefs. No automatic publication occurs.
+**Special Requirements:** Each answer is at most 1,000 characters. The brief contains a goal, required documents, sample questions, scope and exclusions. The brief covers only the AI agent: other software the need asks for, such as a mobile app, a website or a payment system, goes under exclusions and is not promised in the title, goal, scope or required documents. AI output is untrusted and must satisfy the same schema as edited briefs. No automatic publication occurs.
 
 **Prototype:**
 
@@ -746,7 +749,7 @@ Screens captured from the running application.
 No screen of its own; it runs inside UC-005-05 (see the prototype there).
 
 ## UC-003-10 Recover from AI failure
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M3 - Nguyễn Thế Phát, M4 - Nguyễn Minh Quân
 
 **ID:** UC-003-10
 
@@ -811,8 +814,9 @@ No screen of its own; it runs inside UC-005-05 (see the prototype there).
 
 - **A10 – Network or server failure** (at step 4): the AI retry fails or no response arrives.
   1. The system displays the network error or the documented `INTERNAL_ERROR` at the point of failure, without claiming success.
-  2. If the outcome of a submitted mutation is unknown, the actor reloads the relevant resource to reconcile its saved state before explicitly retrying; a lost response does not prove rollback.
-  3. The use case ends.
+  2. If the browser is offline, the request fails at once and the screen shows its error; it does not wait for the connection to come back.
+  3. If the outcome of a submitted mutation is unknown, the actor reloads the relevant resource to reconcile its saved state before explicitly retrying; a lost response does not prove rollback.
+  4. The use case ends.
 
 **Postconditions:**
 
