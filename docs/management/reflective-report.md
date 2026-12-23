@@ -76,4 +76,4 @@ TODO: M4 to provide a personal reflection of 3–5 sentences on their contributi
 ### 5.5 M5 - Bế Trọng Cường
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
 
-TODO: M5 to provide a personal reflection of 3–5 sentences on their contribution and what they learned.
+In Sprint 4, I prepared the meeting minutes (AF-89) and compiled the team’s AI usage report (AF-88). For PA5, I prepared the test plan (AF-93), which organized 155 planned test cases across eight functional groups and assigned responsibilities for running tests and recording defects. I learned that a test result is easier to verify when the tester records the commit, date, and actual outcome at the time of the run. In a future sprint, I would agree on a common format for recording test results before the team starts testing.
