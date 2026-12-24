@@ -6,7 +6,6 @@ import { describe, expect, it } from "vitest";
 
 import { MENU_ITEMS } from "@/app/layouts/menu";
 import { buildRoutes } from "@/app/router";
-import { AuthProvider } from "@/shared/auth/AuthProvider";
 import { resetSession, type SessionUser } from "@/shared/auth/session";
 
 import { makeAuthResult, makeUser } from "../fixtures";
@@ -101,9 +100,7 @@ function renderAt(path: string, user: SessionUser) {
   });
   render(
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <RouterProvider router={router} />
-      </AuthProvider>
+      <RouterProvider router={router} />
     </QueryClientProvider>,
   );
 }
@@ -163,8 +160,23 @@ describe("app router", () => {
     }
   });
 
-  it("renders the public chat page without the app layout", async () => {
+  it("renders the public chat page without the app layout or calling /auth/refresh", async () => {
+    let refreshCalls = 0;
     server.use(
+      http.post(`${API}/api/v1/auth/refresh`, () => {
+        refreshCalls += 1;
+        return HttpResponse.json(
+          {
+            error: {
+              code: "AUTH_REFRESH_INVALID",
+              message: "Invalid refresh token.",
+              details: [],
+              traceId: "t",
+            },
+          },
+          { status: 401 },
+        );
+      }),
       http.get(`${API}/api/v1/public/agents/agt_abc`, () =>
         HttpResponse.json({
           data: {
@@ -176,12 +188,43 @@ describe("app router", () => {
         }),
       ),
     );
-    renderAt("/a/agt_abc", makeUser("CLIENT"));
+
+    const directRouter = createMemoryRouter(buildRoutes(), { initialEntries: ["/a/agt_abc"] });
+    const directQueryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    render(
+      <QueryClientProvider client={directQueryClient}>
+        <RouterProvider router={directRouter} />
+      </QueryClientProvider>,
+    );
 
     expect(
       await screen.findByRole("heading", { level: 1, name: "Lan's Bakery" }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Main menu" })).not.toBeInTheDocument();
+    expect(refreshCalls).toBe(0);
+
+    cleanup();
+    resetSession();
+
+    const embedRouter = createMemoryRouter(buildRoutes(), {
+      initialEntries: ["/a/agt_abc?embed=1&origin=https%3A%2F%2Fshop.example"],
+    });
+    const embedQueryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    render(
+      <QueryClientProvider client={embedQueryClient}>
+        <RouterProvider router={embedRouter} />
+      </QueryClientProvider>,
+    );
+
+    expect(await screen.findByText("Hi! Ask me anything.")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { level: 1, name: "Lan's Bakery" }),
+    ).not.toBeInTheDocument();
+    expect(refreshCalls).toBe(0);
   });
 
   it("shows the not-found page for unknown paths", async () => {
