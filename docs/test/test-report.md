@@ -1,6 +1,6 @@
 # AgentForge PA5 Test Report
 
-Snapshot: `068012809ac8c293bcdfe7836872545c3b12cf39` (`main`, 23 December 2026). This provisional report brings together the execution and defect tables, automated regression results, and local verification of the 101 cases with blank Final statuses. Jira status and descriptions could not be independently verified. The defect inventory covers six case-file records, one additional documented Sprint 5 fix, and one new local finding.
+Snapshot: `068012809ac8c293bcdfe7836872545c3b12cf39` (`main`, 23 December 2026). This provisional report brings together the execution and defect tables, automated regression results, and local verification of the 101 cases with blank Final statuses. The defect inventory covers six case-file records, one additional documented Sprint 5 fix, two Jira findings from Final-run review, and one defect from the 23 December supplemental checks. Linked Jira statuses were checked on 24 December.
 
 ## 1. Test Summary
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
@@ -24,7 +24,7 @@ The 003 and 008 live-AI runs occurred on 21 and 22 December, later than planned,
 ### Missing outcomes in the team case files
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-The ranges below identify all 64 blank Run 1 outcomes and all 101 blank Final outcomes in the team case files. Section 6 records the separate local checks for the 101 Final gaps. The case owners still need to confirm or complete the applicable results.
+The ranges below identify all 64 blank Run 1 outcomes and all 101 blank Final outcomes in the team case files. Section 6 records the separate local checks for the 101 Final gaps. The case owners still need to record or confirm the applicable results. The original totals are based on the case files at the report snapshot. Recalculate them from the updated case files after M1 and M3 enter their outcomes.
 
 | Group | Run 1 cases with no recorded outcome | Final cases with no recorded outcome |
 |---|---|---|
@@ -57,12 +57,18 @@ The team guide schedules the freeze for 17 December 2026 at 18:00 ICT. The last 
 | Backend | `05accab` | 772 passed, 0 failed, including the Python 3.10 package test |
 | Backend repeat from VS Code | `05accab` | 772 passed, 0 failed in 274.91 s (4 min 35 s), confirmed by the contributor’s Terminal screenshot |
 
-The frontend ran `npm test -- --maxWorkers=2 --testTimeout=15000`. The backend ran under Python 3.12 on Linux using `uv run --locked --with pytest-xdist pytest -q -p af102_worker_setup -n 4 --dist loadscope`. A local test hook assigned each worker its own PostgreSQL database. The checkout and test expectations were unchanged. The Python 3.10 packaging test was included. The VS Code repeat used the same Docker-based backend task. The frontend count comes from the earlier completed replay.
+Codex ran the automated freeze-baseline replay on 23 December for AF-102. Bế Trọng Cường (M5) ran the subsequent backend repeat from VS Code. The frontend total of 145 is from the completed Codex replay.
+
+The frontend ran `npm test -- --maxWorkers=2 --testTimeout=15000`. For the backend, Codex created the local `af102_worker_setup.py` pytest plugin for the AF-102 replay. The `af102-freeze-xdist.py` Docker runner mounted the plugin read-only at `/pymod/af102_worker_setup.py` and set `PYTHONPATH=/pymod`. It used Python 3.12 on Linux and ran `uv run --locked --with pytest-xdist pytest -q -p af102_worker_setup -n 4 --dist loadscope`. The hook appended the xdist worker name to the test database name, so the four workers used separate PostgreSQL databases. Both backend runs included the Python 3.10 packaging test. The plugin lived in the local AF-102 working files outside the AgentForge checkout.
+
+![VS Code Terminal showing 772 backend tests passed in 274.91 seconds](evidence/af-102/05accab-backend-vscode-terminal.png)
+
+*Figure 1. M5’s backend freeze-baseline repeat on `05accab`. VS Code Terminal recorded 772 tests passed in 274.91 seconds.*
 
 ## 2. Bug Report
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-Recorded case-file severities and statuses are identified below. Separate local retests are dated. The defect register also includes a Sprint 5 fix documented in GitHub and a finding from the supplemental regression.
+Recorded case-file severities and statuses are identified below. Separate local retests are dated. The defect register also includes a Sprint 5 fix, two findings from the review of the Final runs, and a finding from the supplemental regression.
 
 ### BUG-002-01 — Registration submits a one-character display name
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
@@ -94,12 +100,29 @@ On Register, enter a one-character display name and valid values for the other f
 ### BUG-006-01 — Intermittent save-to-library 404
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-Case file lists [AF-113](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-113); Medium; case-file status **Open**; [TC-006-09](test-cases/006-agents.md). With a ready document, create a skill, attach the document and save it to the library. Expected: a success message and the skill with one document in the library. Actual: one earlier attempt returned 404; ten subsequent attempts did not reproduce it and the recorded Run 1 is Pass. [PR #132](https://github.com/nvtoan0201-swe/agentforge/pull/132) identifies this bug, attributes it to the response preceding the database commit, and reports a controlled reproduction (40/40 before and 40/40 successful after the fix). The case file still says Open. A 23 December Chrome retest received 201 and displayed the saved skill with its document. Confirm the Jira status and reconcile the original case file with the supplemental result.
+Case file lists [AF-113](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-113); Medium; case-file status **Open**; [TC-006-09](test-cases/006-agents.md). With a ready document, create a skill, attach the document and save it to the library. Expected: a success message and the skill with one document in the library. Actual: one earlier attempt returned 404; ten subsequent attempts did not reproduce it and the recorded Run 1 is Pass. [PR #132](https://github.com/nvtoan0201-swe/agentforge/pull/132) identifies this bug, attributes it to the response preceding the database commit, and reports a controlled reproduction (40/40 before and 40/40 successful after the fix). The case file still says Open. A 23 December Chrome retest received 201 and displayed the saved skill with its document. Jira shows **Done**. Reconcile the original case file with the supplemental result.
 
 ### BUG-008-20 — Project tabs overflow on mobile
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-[AF-112](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-112); Medium; case-file status **Open**; [TC-008-42](test-cases/008-testchat.md); related fix [PR #131](https://github.com/nvtoan0201-swe/agentforge/pull/131) merged. On a 390 × 844 viewport open test chat, open the approval dialog and choose Keep testing. Expected: the page and controls fit without horizontal scrolling. Run 1: the controls fit but the project tabs extended to 437 px, causing 47 px overflow; [screenshot](evidence/008-testchat/tc-042-run1-mobile-overflow.png). The 23 December Chrome retest at 390 × 844 passed. Update the original case file and confirm Jira status during triage.
+[AF-112](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-112); Medium; case-file status **Open**; [TC-008-42](test-cases/008-testchat.md); related fix [PR #131](https://github.com/nvtoan0201-swe/agentforge/pull/131) merged. On a 390 × 844 viewport open test chat, open the approval dialog and choose Keep testing. Expected: the page and controls fit without horizontal scrolling. Run 1: the controls fit but the project tabs extended to 437 px, causing 47 px overflow; [screenshot](evidence/008-testchat/tc-042-run1-mobile-overflow.png). The 23 December Chrome retest at 390 × 844 passed. Jira shows **Done**. Update the original case file after the owner confirms the retest.
+
+### BUG-009-01 — Public chat starts an account refresh
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+[AF-121](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-121), Jira status **To Do** and priority **Medium**. Found on 23 December 2026 on `0680128` while checking [TC-009-12](test-cases/009-delivery.md) in Chrome with a seeded client session.
+
+In a Chrome window signed in as the seeded client, open the public assistant link in a new tab and send a question. The case expects public chat to omit account credentials and page startup to send no account refresh request. The three recorded public chat API requests omitted both `Authorization` and `Cookie`. Page startup issued a separate `POST /api/v1/auth/refresh` that returned 200. The case failed its no-refresh assertion. The recorded observation lists header presence and response status. See the [supplemental observation](#per-case-observations).
+
+### BUG-003-04 — Save draft shows the raw deadline validation error
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+[AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119), Jira status **To Do** and priority **Low**. [TC-003-14](test-cases/003-requests.md). Enter today’s date as the deadline and select Save draft. The expected behavior is the same inline date check used by Publish. The Final run recorded that the invalid date was rejected and the server’s raw validation message appeared. Jira records the message handling as a defect found during review.
+
+### BUG-008-01 — Test chat offers an example booking number
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+[AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119), Jira status **To Do** and priority **Low**. [TC-008-04](test-cases/008-testchat.md). In a live test chat for the booking-status skill, ask about a booking without supplying a number. The agent should ask for the missing number. Jira records a response that also suggested the example value from the action description.
 
 ## 3. Traceability
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
@@ -112,34 +135,41 @@ Case file lists [AF-113](https://nvtoan0201-1791614271458.atlassian.net/browse/A
 | TC-005-16 | Fail | Pass | BUG-005-01 |
 | TC-008-42 | Fail | Not recorded | BUG-008-20 |
 
-Every Fail in the original execution tables has a bug ID and each of the six entries in their bug tables links to a case. BUG-006-01 links to TC-006-09 because of its intermittent observation. Supplementary registration boundary replay maps to BUG-002-01 and the TC-009-12 local failure maps to BUG-009-01 below. A Jira key is still pending for BUG-009-01. Jira-wide status remains unconfirmed.
+Every Fail in the original execution tables has a bug ID and each of the six entries in their bug tables links to a case. BUG-006-01 links to TC-006-09 because of its intermittent observation. The supplementary registration boundary replay maps to BUG-002-01. The table below traces the 23 December supplemental failure and the two defects identified during review of the Final runs.
+
+| Case | Recorded Run 1 | Recorded Final | Evidence | Defect | Jira |
+|---|---|---|---|---|---|
+| [TC-009-12](test-cases/009-delivery.md) | Not recorded | Not recorded | Failed the account refresh assertion in the 23 December supplemental run | [BUG-009-01](#bug-009-01--public-chat-starts-an-account-refresh) | [AF-121](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-121) |
+| [TC-003-14](test-cases/003-requests.md) | Pass | Pass | Final-run review identified the raw deadline validation message | [BUG-003-04](#bug-003-04--save-draft-shows-the-raw-deadline-validation-error) | [AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119) |
+| [TC-008-04](test-cases/008-testchat.md) | Pass | Pass | Final-run review identified a response suggesting an example booking number | [BUG-008-01](#bug-008-01--test-chat-offers-an-example-booking-number) | [AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119) |
 
 ## 4. Open Issues and Known Limitations
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
 - The original execution tables lack 64 Run 1 and 101 Final statuses. Section 6 supplies dated supplemental observations for the 101 Final gaps. Confirm which alternate checks the team accepts, finish the partial checks, and record the validated outcomes in the case files.
-- BUG-006-01 passed the supplemental Chrome retest. Reconcile the Open case-file status with the merged PR #132 and this result. TC-008-42 passed the supplemental 390 px retest after PR #131. The original case file and Jira still require reconciliation.
-- Verify Sprint 5 issue statuses and descriptions in Jira. Registration defect BUG-002-01 (AF-116) is included from the fix PR and replay. File or reconcile the new local BUG-009-01 finding with a Jira key.
+- BUG-006-01 passed the supplemental Chrome retest. Reconcile the Open case-file status with the merged PR #132 and this result. TC-008-42 passed the supplemental 390 px retest after PR #131. Jira lists both defects as **Done**. The original case files still require reconciliation.
+- Track the supplemental Delivery defect in [AF-121](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-121) and the two Final-run review defects in [AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119). Both Jira tasks were **To Do** on 24 December.
 - Confirm the freeze baseline with the team if there is a separate tag or log. This report ran both automated suites on the last main commit before the scheduled freeze. Original freeze-day logs were not available.
+- Evidence pending for the 23 December Chrome/Playwright run on `0680128`: a terminal capture or runner log showing the run date, revision, and outcome summary for the 101 checks. Figure 1 documents the separate backend freeze-baseline repeat.
 - The supplemental run used the fake AI provider and newly seeded data. The repository preserves the two earlier live Requests and Test Chat runs. The independent package test now passes on Linux with a fake provider. Live Delivery checks and a live standalone answer need provider configuration.
 
 ## 5. Conclusion
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-**Decision for review: the execution exit criterion remains unmet.** The original case files lack 64 Run 1 and 101 Final statuses. The supplemental checks cover all 101 Final gaps, with 62 Pass, 38 Partial and one Fail. All five original failures link to bugs. The freeze-baseline replay passed 145 frontend and 772 backend tests. The one new failure links to BUG-009-01 in this report and is awaiting a Jira key. The available records show no open Critical or High defect, and the Jira-wide status still requires confirmation.
+**Decision for review: the execution exit criterion remains unmet.** The original case files lack 64 Run 1 and 101 Final statuses. The supplemental checks cover all 101 Final gaps, with 62 Pass, 38 Partial and one Fail. All five original failures link to bugs. The freeze-baseline replay passed 145 frontend and 772 backend tests. The supplemental failure links to [AF-121](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-121). The linked Jira defects in this report include no open Critical or High defect as of 24 December.
 
 | Handoff | Evidence still needed |
 |---|---|
 | M3, Accounts / Administration / Delivery | Complete the 64 missing Run 1 records or identify their archived results. Review the supplemental checks and finish the remaining UI and live Delivery assertions. |
 | M1, Agent Configuration / Approval | Review the supplemental observations and reconcile the two previously Open case-file entries for save-to-library and mobile approval. Record whichever Final results the case owners accept. |
-| M5, report and defect tracking | Reconcile Jira status, publish the report for M1 review, and give BUG-009-01 its Jira link once triaged. |
+| M5, report and defect tracking | Track [AF-121](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-121) and [AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119) and publish the report for M1 review. |
 
 The data in this report preserves the original dates and clearly identifies replay and supplemental evidence.
 
 ## 6. Supplemental Regression on 23 December 2026
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
-Revision `0680128`. Local Chrome with isolated PostgreSQL databases and seeded demo accounts. Browser steps ran through Playwright. Some checks used the real API, a separate fixture, or existing automated tests. Pass means the scenario described in the observation passed. Partial means that at least one documented step, fixture, or UI assertion remains. The pre-existing Final results for 003 Requests, 005 Proposals and 008 Test Chat cover 54 cases. The source tree under `src/` matches the 003 and 008 Final revision `04a3934`. The four proposals and wallet application module directories also match the 005 Final revision `ec02ac0`. This supplemental run focused on the other 101 cases. Section 1 preserves the original Run 1 and Final records.
+Codex ran these supplemental checks on 23 December for Bế Trọng Cường (M5, AF-102). Revision `0680128`. Local Chrome with isolated PostgreSQL databases and seeded demo accounts. Browser steps ran through Playwright. Some checks used the real API, a separate fixture, or existing automated tests. Pass means the scenario described in the observation passed. Partial means that at least one documented step, fixture, or UI assertion remains. The pre-existing Final results for 003 Requests, 005 Proposals and 008 Test Chat cover 54 cases. The source tree under `src/` matches the 003 and 008 Final revision `04a3934`. The four proposals and wallet application module directories also match the 005 Final revision `ec02ac0`. This supplemental run focused on the other 101 cases. Section 1 preserves the original Run 1 and Final records.
 
 | Group | Checked | Pass | Partial | Fail |
 |---|---:|---:|---:|---:|
@@ -149,11 +179,6 @@ Revision `0680128`. Local Chrome with isolated PostgreSQL databases and seeded d
 | 008 Approval | 17 | 17 | 0 | 0 |
 | 009 Delivery | 18 | 12 | 5 | 1 |
 | **Total** | **101** | **62** | **38** | **1** |
-
-### BUG-009-01 — Public chat starts account refresh
-> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
-
-**TC-009-12**. Status is Open in this report. Suggested severity is Medium. Jira key and fix PR are pending. In a browser context already signed in as the seeded client, open the public assistant link in a new tab and send a question. The case expects public API requests to omit account credentials and expects the page to omit account refresh. Three public API requests omitted both Authorization and Cookie. Page startup separately issued one POST to the account refresh endpoint and received 200. The application wraps its router in AuthProvider, which refreshes the account session on mount. The supplemental failed case links to BUG-009-01. The identifier is local to this report until the Jira record is confirmed. No account token or cookie value was retained in the evidence.
 
 ### Per-case observations
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
@@ -254,7 +279,7 @@ Revision `0680128`. Local Chrome with isolated PostgreSQL databases and seeded d
 | TC-009-09 | Pass | Complaint triggered a stored handed-off conversation visible through the owner filter. |
 | TC-009-10 | Pass | Saved origin allowlist in Chrome. Local widget displayed website restriction and disabled composer. Direct public link still answered from bakery FAQ; settings restored. |
 | TC-009-11 | Pass | All three invalid settings showed field errors, no success toast appeared, and the original settings survived reload. |
-| TC-009-12 | Fail | BUG-009-01. Chrome capped input at 2,000 and prevented blank submission. Checked 3 public API requests: none had Authorization or Cookie. Loading the public page still caused 1 separate POST /auth/refresh request(s), status [200], contrary to the case. |
+| TC-009-12 | Fail | [BUG-009-01](#bug-009-01--public-chat-starts-an-account-refresh). Chrome capped input at 2,000 and prevented blank submission. Checked 3 public API requests: none had Authorization or Cookie. Loading the public page still caused 1 separate POST /auth/refresh request(s), status [200], contrary to the case. |
 | TC-009-13 | Partial | Downloaded the ZIP and checked runner and names-only env sample. The package install and answer test passed with Python 3.10 on Linux using a local fake provider. A live-provider standalone run remains unverified. |
 | TC-009-14 | Partial | Live API stored both reviews and rejected duplicate; UI and exact public rating display remain to verify. |
 | TC-009-15 | Pass | Builder saw review panel only and non-member received Delivery not found plus API 404. |
