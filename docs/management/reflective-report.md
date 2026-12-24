@@ -69,9 +69,9 @@ TODO: M2 to provide a personal reflection of 3–5 sentences on their contributi
 TODO: M3 to provide a personal reflection of 3–5 sentences on their contribution and what they learned.
 
 ### 5.4 M4 - Nguyễn Minh Quân
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
 
-TODO: M4 to provide a personal reflection of 3–5 sentences on their contribution and what they learned.
+As the AI and technical member, I worked on the simulated wallet and escrow (004), the Spec Kit plans for 007 and 009 (AF-54, AF-75) and the public hosted chat (AF-79). In PA5 I was responsible for testing our two AI features (AF-95, AF-99) and for the final use cases (AF-105). The fake AI provider always returns a well-formed brief, so two bugs appeared only when we ran the same feature with a real model: a reply with a missing closing brace made the brief fail (AF-117), and one brief promised a mobile app with payments that our builders cannot deliver (AF-118). I learned that a passing test with a fake provider tells us our own code works, but says little about what a real model will send back. We fixed both bugs and all 35 cases passed in the final run on 22 December, but we had found them only on 21 December, after our planned code freeze, so next time I would run a few live cases as soon as an AI feature is merged.
 
 ### 5.5 M5 - Bế Trọng Cường
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
