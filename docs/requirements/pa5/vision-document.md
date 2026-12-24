@@ -371,7 +371,7 @@ See [runtime settings](../../../src/backend/app/shared/config.py), [rate rules](
 **Verification (NFR-03).** Check blocked accounts, unrelated project users, two independent visitor tokens and a rotated key. Inspect the package for credentials. Verify that the network client refuses unsafe destinations and oversized responses.
 
 ### 6.4 Platform Requirements
-> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát, M2 - Dương Văn Phước
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát, M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
 
 The browser matrix below describes intended coverage. The available case records do not establish certification across every browser and operating system.
 
@@ -383,7 +383,8 @@ The browser matrix below describes intended coverage. The available case records
 | iOS | Safari for iOS | The same mobile workflows. |
 
 These environments refine the desktop/mobile scope of the [PA1 Project Proposal, Section 2.2](../project-proposal.md#22-environments). Desktop remains the primary environment for full agent configuration.
-- **Exported agent.** The [runner guide](../../../src/backend/app/modules/delivery/package/templates/README.md) requires Python 3.10 or newer, the supplied dependencies and a client-provided OpenAI-compatible key. The first run downloads the embedding model. Subsequent queries use the local index and contact the configured provider and any required external APIs independently of AgentForge.
+
+- **Exported agent:** The [runner guide](../../../src/backend/app/modules/delivery/package/templates/README.md) requires Python 3.10 or newer, the supplied dependencies and a client-provided OpenAI-compatible key. The first run downloads the embedding model. Subsequent queries use the local index and contact the configured provider and any required external APIs independently of AgentForge.
 - **Hosted agent sharing:** The public chat link MUST work in every browser listed above without sign-in, and the website widget MUST be added to a client website by pasting **1** `<script>` line, with **0** other code changes on that website.
 
 **Verification (NFR-04).** Record the actual device, browser and operating system for each run. Check sharing on desktop and mobile. Start an approved export on a clean machine with the client key and the AgentForge server unavailable.
