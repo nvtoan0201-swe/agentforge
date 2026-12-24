@@ -85,7 +85,7 @@ Builder-profile edits and administrator approval/rejection lock the `builder_pro
 
 1. The user submits an email to `POST /auth/forgot-password`. The response is always `204`, whether or not the email exists.
 2. If the email exists, the backend locks the user row, sets `revoked_at` on every earlier usable reset token, then creates a 256-bit random token and stores its SHA-256 hash with an expiry of 30 minutes. This remains correct when reset requests arrive concurrently.
-3. The backend sends the link `${FRONTEND_URL}/reset-password?token=<token>`. **In the MVP there is no email service**: the link is written to the backend log at `INFO` level when `APP_ENV=development`. TODO: choose an email provider if the team adds real email delivery later.
+3. The backend generates the link `${FRONTEND_URL}/reset-password?token=<token>`. In the MVP, the link is written to the backend log at `INFO` level when `APP_ENV=development`. Production email delivery requires a provider and is outside the current implementation.
 4. The user submits the token and a new password to `POST /auth/reset-password`. The backend locks the matching token row; the token must exist, be unused, not revoked and not expired.
 5. The password is updated, the token is marked as used, and every refresh token of the user is revoked.
 

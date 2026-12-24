@@ -4,7 +4,7 @@
 
 **Project Assignment:** PA5-2026
 
-This report compares the PA4 documents at commit `4f13406` (28 November 2026) with their final versions on `main` at commit `a19b6ca` (22 December 2026). The application source code did not change between the PA4 snapshot and code freeze on 17 December 2026, so the architecture and design changes are corrections and clarifications found while checking the documents against the code for the final submission.
+The original comparison covers the PA4 documents at commit `4f13406` (28 November 2026) and the PA5 documents at commit `a19b6ca` (22 December 2026). Section 4 also includes the later AF-79 measurements. The architecture snapshot remains tied to `fe9e26b` on 17 December 2026. The [PA5 test report](../../test/test-report.md) records subsequent application fixes and regression runs.
 
 Section 1 covers the use-case specifications. Sections 2 to 4 cover the API contract and the two architecture documents.
 
@@ -59,7 +59,7 @@ The 79 operations of the contract were compared with the routes that FastAPI ser
 
 | Section | Change | Reason |
 |---|---|---|
-| Header | Changed the assignment to PA5-2026 and the snapshot to 17 December 2026 at `fe9e26b`, stating that the source code is unchanged since the PA4 snapshot. | The document is the final architecture of the product. |
+| Header | Changed the assignment to PA5-2026 and identified the architecture snapshot as 17 December 2026 at `fe9e26b`. | The snapshot identifies the version underlying the diagrams. The test report provides the record of later fixes. |
 | 6, Deployment | Added that the final demo runs on the development setup with `AI_MODE=live`, while the EC2 deployment keeps `AI_MODE=fake`. | The deployment section must match how the demo actually runs. |
 
 Every version in the Section 1 table was checked against `uv.lock` and `package-lock.json`, and every module and component in Sections 3 to 5 against `src/backend/app/modules/` and `src/frontend/src/modules/`; no other difference was found.
@@ -69,4 +69,4 @@ Every version in the Section 1 table was checked against `uv.lock` and `package-
 
 | Section | Change | Reason |
 |---|---|---|
-| 5.3, cost of one hosted answer | Stated that hosted answers already store `prompt_tokens` and `completion_tokens` in `visitor_messages`, and narrowed the AF-79 TODO to the remaining measurement of 20 to 30 live answers. | The token recording was implemented in feature 009; only the measurement is still open. |
+| 5.3, cost of one hosted answer | Documented the provider token counts stored in `visitor_messages` and the AF-79 measurements from 25 live hosted answers on 24 December 2026. | The measured sample gives token usage, platform processing time, and estimated provider cost for the demo café agent. The architecture document retains its broader cost estimates for agents with larger inputs. |
