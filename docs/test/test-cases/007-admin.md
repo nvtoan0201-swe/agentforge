@@ -20,9 +20,9 @@ This document specifies the automated test review and manual functional test cas
 - **Environment:** local stack started per [docs/analysis-and-design/dev-setup.md](../../analysis-and-design/dev-setup.md) (`docker compose down -v && docker compose up -d db`, `uv run alembic upgrade head`, `uv run python scripts/seed.py`, `uv run fastapi dev app/main.py` on `http://localhost:8000`, and `npm run dev` on `http://localhost:5173`).
 - **Code revision under test:**
   - Design baseline commit: `3919b0e` (`main`)
-  - Run 1 commit: `TODO:` record `git rev-parse --short HEAD` before starting Run 1 (16/12/2026)
-  - Final run commit: `TODO:` record `git rev-parse --short HEAD` after code freeze before Final run (18/12/2026)
-- **Browser:** latest Google Chrome; use separate incognito windows or profiles when testing concurrent sessions (`admin` + `client2` in `TC-007-07`); Chrome DevTools device emulation at `390 × 844` for mobile testing (`TC-007-24`) and `1440 px` viewport for design-board parity (`TC-007-25`).
+  - Run 1 commit: `22d92e7` (`main`) on 24/12/2026 (planned for 16/12/2026)
+  - Final run commit: `e5e59bf` (`main`) on 24/12/2026
+- **Browser & execution:** Google Chrome `159.0.8154.113` driven by Playwright scripts kept outside the repository against the local stack (`http://localhost:5173` and `http://localhost:8000`) on a freshly reset and seeded PostgreSQL 16 database before each run. Separate browser contexts were used for concurrent sessions (`admin`, `client1`, `client2`, `builder3`, and rejected-builder registration); `curl` steps were sent as the identical HTTP requests to `http://localhost:8000`. Device emulation `390 × 844` was used for `TC-007-24` and `1440 × 900` for `TC-007-25`.
 - **AI mode:** `AI_MODE=fake` for all test cases in this document (none of the 007 administration flows depend on live LLM output; `AI_MODE=fake` also makes publishing a request in `TC-007-01` fast and deterministic).
 - **Seed accounts** (all passwords use `SEED_PASSWORD` from `src/backend/.env`, per [docs/analysis-and-design/data-model.md](../../analysis-and-design/data-model.md) Section 6 and `src/backend/app/modules/accounts/seed.py`):
   - `admin@agentforge.test` (**Platform Admin**, `ADMIN`, ID `00000000-0000-4000-8000-000000000001`; platform wallet balance `15,000` cents = `$150.00`)
@@ -175,31 +175,33 @@ The table reviews all 89 automated tests of feature 007 (59 backend pytest funct
 
 | ID | Run 1 date | Run 1 status | Final run date | Final status | Actual result | Bug |
 |---|---|---|---|---|---|---|
-| TC-007-01 | | | | | | |
-| TC-007-02 | | | | | | |
-| TC-007-03 | | | | | | |
-| TC-007-04 | | | | | | |
-| TC-007-05 | | | | | | |
-| TC-007-06 | | | | | | |
-| TC-007-07 | | | | | | |
-| TC-007-08 | | | | | | |
-| TC-007-09 | | | | | | |
-| TC-007-10 | | | | | | |
-| TC-007-11 | | | | | | |
-| TC-007-12 | | | | | | |
-| TC-007-13 | | | | | | |
-| TC-007-14 | | | | | | |
-| TC-007-15 | | | | | | |
-| TC-007-16 | | | | | | |
-| TC-007-17 | | | | | | |
-| TC-007-18 | | | | | | |
-| TC-007-19 | | | | | | |
-| TC-007-20 | | | | | | |
-| TC-007-21 | | | | | | |
-| TC-007-22 | | | | | | |
-| TC-007-23 | | | | | | |
-| TC-007-24 | | | | | | |
-| TC-007-25 | | | | | | |
+| TC-007-01 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Before approval `builder3` had no **Find work** link and `/requests` showed `"Your builder profile is not approved yet"`; Cancel left state intact; **Approve builder** showed `"Approved Chi Vo."`, moved `Chi Vo` to **Approved**, and unlocked **Find work** and `$1,000.00` proposal submission. Final: As expected. |  |
+| TC-007-02 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `qa.builder.reject@agentforge.test` saved profile (`"Awaiting administrator review"`), admin rejected with confirmation (`"Rejected QA Pending Builder."`), and row moved to **Rejected** with only **Approve**. Final: As expected. |  |
+| TC-007-03 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Rejected builder saw `"Changes needed for approval"`, no **Find work**, `"Your builder profile is not approved yet"` on `/requests`, and `POST /proposals` returned `403 BUILDER_NOT_APPROVED`. Final: As expected. |  |
+| TC-007-04 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Editing headline restored `"Awaiting administrator review"` and returned `"QA Pending Builder"` to `/admin/builders?approvalStatus=PENDING`. Final: As expected. |  |
+| TC-007-05 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Approved rows hid **Approve**/**Reject**; `POST /admin/builders/00000000-0000-4000-8000-000000000003/reject` returned `409 CONFLICT` and `An Pham` stayed **Approved**. Final: As expected. |  |
+| TC-007-06 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `Platform Admin` showed `"You"`; `?q=client2` (1 row) and `?role=BUILDER&status=ACTIVE` (4 rows) survived reload; `"no-such-account-xyz"` showed `"No users match"` and **Clear filters** restored all 7 rows. Final: As expected. |  |
+| TC-007-07 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Blocking `Minh Nguyen` (`1 blocked`) kicked active `client2` session to `/sign-in` (`403 USER_BLOCKED`), refused login with `"Your account has been blocked by an administrator."`, kept project `f89affc8-e77f-514e-8015-80f8082e86fa` `IN_PROGRESS`; unblocking restored **Active** and sign-in. Final: As expected. |  |
+| TC-007-08 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Created and edited `"Appointment Reminder Bot"` (`3 templates` / `3 on`); `client1` hired `builder3` (`$1,000.00` escrow); `builder3` saw and loaded the template on the blank draft (`"Template loaded"`) with updated instructions and sample answer 1. Final: As expected. |  |
+| TC-007-09 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Duplicate `"FAQ Assistant"` returned `409 TEMPLATE_NAME_TAKEN`, marked **Template name** invalid with `"A template with this name already exists."`, and **Cancel** kept `3 templates`. Final: As expected. |  |
+| TC-007-10 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Deactivating `"Appointment Reminder Bot"` changed footer to `"Off"` (`2 on`), preserved `builder3`'s existing draft instructions, and omitted it from `GET /api/v1/templates` (`['Customer Support Agent', 'FAQ Assistant']`). Final: As expected. |  |
+| TC-007-11 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Reactivating restored `3 on` and `Updated ...`, and `GET /api/v1/templates` for `builder3` included `"Appointment Reminder Bot"` again. Final: As expected. |  |
+| TC-007-12 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Empty submission, 19-char description, and 2,001-char description (`2001 / 2000`) all displayed exact client-side validation messages with `0` `POST /reports` requests. Final: As expected. |  |
+| TC-007-13 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Valid report showed toast, redirected to `/projects/f89affc8-e77f-514e-8015-80f8082e86fa`, changed pill to **Disputed**, and removed **Cancel project**. Final: As expected. |  |
+| TC-007-14 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Second report returned `409 REPORT_ALREADY_OPEN` (`"The project already has an open report."`), and `/admin/reports?status=OPEN` listed exactly 1 open report for the project. Final: As expected. |  |
+| TC-007-15 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Non-member `client1` saw `"Project not found"` (`"This project does not exist, or you are not one of its members."`) with no report form. Final: As expected. |  |
+| TC-007-16 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Reporting `APPROVED` project `dfc93745-2670-5ee1-b927-105cd683ef82` returned `409 PROJECT_INVALID_STATE` (`"The project cannot perform this action in its current state."`) and created no report. Final: As expected. |  |
+| TC-007-17 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Empty note blocked locally (`"Enter a note explaining the decision."`); Release dialog quoted `$1,500.00` / `$1,350.00` / `$150.00`, returned `409 PROJECT_INVALID_STATE` (`"This dispute cannot be resolved with that outcome."`) inside `ResolvePanel`, kept report **Open** and project **Disputed**, and moved `$0.00`. Final: As expected. |  |
+| TC-007-18 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Dismiss dialog confirmed `$1,500.00` stays held; confirming showed `"Report resolved: dismissed."`, updated badge to **Resolved · Dismissed**, restored project to `IN_PROGRESS`, and moved `$0.00`. Final: As expected. |  |
+| TC-007-19 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. New **Open** report listed above older **Resolved · Dismissed** report; Refund cancelled project `f89affc8-e77f-514e-8015-80f8082e86fa` (`CANCELLED`) and credited `client2` `+$1,500.00` (`$3,500.00` → `$5,000.00`, `$0.00` held; `builder1` `$0.00`). Final: As expected. |  |
+| TC-007-20 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. After `builder3` submitted v1 and `client1` filed a dispute, Release dialog quoted `$1,000.00` / `$900.00` / `$100.00`; confirming approved project (showing **Put it on your website**), paid `builder3` `+$900.00` (`$0.00` → `$900.00`), and recorded `PLATFORM_FEE` `+$100.00` (`Balance after` `$250.00`). Final: As expected. |  |
+| TC-007-21 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Resolved report panel rendered strictly read-only (`Administrator decision`, no form/buttons); duplicate `POST /resolve` returned `409 REPORT_ALREADY_RESOLVED` and `client2` stayed at `$5,000.00`. Final: As expected. |  |
+| TC-007-22 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Signed amounts, `Platform` rows, `$250.00` service-fee card, `?type=PLATFORM_FEE` reload persistence (2 rows), `?userId=00000000-0000-4000-8000-000000000006&type=ESCROW_REFUND` (1 `+$1,500.00` row), `"No transactions match"`, and **Clear filters** (10 rows) all verified. Final: As expected. |  |
+| TC-007-23 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Neither `client1` nor `builder1` saw admin menu links; all 5 `/admin/*` routes rendered `"You do not have access to this page"`; all 7 admin/template API calls returned `403 FORBIDDEN` for both roles. Final: As expected. |  |
+| TC-007-24 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. At `390 × 844`, `/projects/.../report`, `/admin/reports`, opened `ResolvePanel`, and `/admin/builders` all kept `scrollWidth = 390` (`<= 390`) with tables scrolling inside `.tablebox` and mobile nav/controls legible. Final: As expected (`scrollWidth = 390`). |  |
+| TC-007-25 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Visual side-by-side comparison of `1440 px` screenshots for all six screens against `AdminBuilders.png`, `AdminUsers.png`, `AdminReports.png`, `AdminTemplates.png`, `AdminTransactions.png`, and `Report.png` matched element order, spacing, colors, badges, fox poses, and layout (with Section 7 exclusions). Final: As expected. |  |
+
+Focused automated verification on `e5e59bf`: backend `pytest tests/modules/accounts tests/modules/admin tests/modules/delivery -q` passed **193/193** (including all 59 admin tests), and frontend `vitest run tests/app/router.test.tsx tests/modules/accounts tests/modules/admin tests/modules/delivery tests/widget tests/shared/auth/RequireRole.test.tsx` passed **74/74** (including all 32 admin Vitest executions across 6 files).
 
 ## Bugs Found
 > Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
@@ -207,4 +209,4 @@ The table reviews all 89 automated tests of feature 007 (59 backend pytest funct
 | Bug ID | Jira | Linked test cases | Severity | Status |
 |---|---|---|---|---|
 
-*No bugs recorded yet; populated during Run 1 (16/12/2026) and Final run (18/12/2026).*
+*No defects were found in functional group 007 during Run 1 (`22d92e7`) or the Final run (`e5e59bf`).*
