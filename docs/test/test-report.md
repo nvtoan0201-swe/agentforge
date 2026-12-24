@@ -182,6 +182,23 @@ Codex ran these supplemental checks on 23 December for Bế Trọng Cường (M5
 
 The [sanitized runner log](evidence/af-102/2026-12-23-supplemental-regression.jsonl) collects 156 records from the four JSONL files saved during the 23 December checks. The log retains the source filename, line number, case ID, and recorded outcome for each attempt. For each case, the record marked as `true` in `counted_in_report` supports the outcome below. The export keeps retry outcomes and omits raw diagnostics and potentially sensitive observations. The source records contain case-level outcomes, with the date and revision documented above.
 
+### Supplemental Chrome screenshots
+> Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
+
+These Chrome captures are from selected checks on 23 December 2026. The runner log above records all 101 case outcomes.
+
+![Forgot password page with the centered reset form](evidence/af-102/2026-12-23-tc-002-21-forgot-password.png)
+
+*Figure 2. TC-002-21 (Partial). Chrome capture showing the centered password-reset form during the Accounts visual check.*
+
+![Approval dialog with both buttons visible at 390 pixels](evidence/af-102/2026-12-23-tc-008-42-approval-mobile.png)
+
+*Figure 3. TC-008-42 (Pass). Chrome capture of the mobile approval dialog at 390 px. Both controls are visible. The dialog uses seeded demo data.*
+
+![Public chat at 390 pixels showing a grounded answer and the composer](evidence/af-102/2026-12-23-tc-009-17-public-chat-mobile.png)
+
+*Figure 4. TC-009-17 (Pass). Chrome capture of public chat at 390 px, showing the reply, its source, and the message composer.*
+
 ### Per-case observations
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
 
