@@ -15,7 +15,7 @@ We divided AgentForge into modules, but a client sees one workflow. When the cli
 
 **What slowed us down**
 
-- **Evidence was hard to reconstruct.** At the end of [Sprint 2](sprint-2/sprint-review.md), the captured board showed 14 tasks done, while Git recorded 21 merges by October 20. AF-42 also had to be rebuilt from members’ declarations after the first draft used placeholders and an earlier Git log. A snapshot taken later could not establish what the board showed at a meeting.
+- **Evidence was hard to reconstruct.** The [Sprint 2 board snapshot](sprint-2/sprint-review.md) taken on 21 October showed 14 cards in Done. By then, the team had merged the work for 21 Sprint 2 tasks. AF-42 also had to be rebuilt from members’ declarations after the first draft used placeholders and an earlier Git log. A snapshot taken later could not establish what the board showed at a meeting.
 - **Reviews competed with packaging.** The [Sprint 3 review](sprint-3/sprint-review.md) records prototype merges on November 11–12 and report merges on November 14. The demo and packaging depended on earlier work. A merged report alone could not establish that the demo and package were complete.
 - **Shared tables affected the schedule.** In [Sprint 4](sprint-4/sprint-review.md), hosted chat and package export depended on AF-78’s migration and models. We split [the shared tables and approval handler](https://github.com/nvtoan0201-swe/agentforge/pull/99) from [the Delivery controls](https://github.com/nvtoan0201-swe/agentforge/pull/107). This let others use the schema before the page was ready, but the widget and export still merged on 27 November, a day after the planned freeze.
 
@@ -61,9 +61,7 @@ As Team Lead and Scrum Master, I set up the repository, the contributor rules in
 ### 5.2 M2 - Dương Văn Phước
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
 
-<!-- AI-assisted draft for M2 to review and revise in their own words before submission. -->
-
-I helped write the requirements for AgentForge and built the Delivery page in PA4 (AF-78). In PA5, I tested how the wallet handled refunds when a client cancelled a project (AF-96). In one test, the API said the project was cancelled, but when I checked the database from a second connection, the money was still on hold. When I checked again 100 milliseconds later, the refund was there. I learned that checking the final balance alone can hide a bug, so next time I would also check what the client sees right after clicking Cancel.
+I worked on the requirements for AgentForge and built the Delivery page in PA4 (AF-78). In PA5, I tested refunds when a client cancelled a project (AF-96). As soon as the API returned `CANCELLED`, I checked the escrow status through a second database connection and saw `HELD`. The same query returned `REFUNDED` just 100 ms later. I learned to run that independent check right after the API responds because I would have missed the bug if I had only checked the final balance.
 
 ### 5.3 M3 - Nguyễn Thế Phát
 > Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
