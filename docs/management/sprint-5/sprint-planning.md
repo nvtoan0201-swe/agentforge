@@ -14,7 +14,7 @@
 The [PA5 onboarding guide][pa5] records the sprint plan. It merged at 19:54 on 14 December (Vietnam time). The team kept the task assignments and deadlines in the plan. [PR #116][116]
 
 ## Revision History
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 | Version | Date | Description |
 |---|---|---|
@@ -25,7 +25,7 @@ The [PA5 onboarding guide][pa5] records the sprint plan. It merged at 19:54 on 1
 | 0.5 | 24 December 2026 | Added Jira issue history for AF-92 as evidence for the planning status table. |
 
 ## Attendees
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 | Member | Name | Attendance |
 |---|---|---|
@@ -36,12 +36,12 @@ The [PA5 onboarding guide][pa5] records the sprint plan. It merged at 19:54 on 1
 | M5 | Bế Trọng Cường | Present |
 
 ## Sprint Goal
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 Validate AgentForge's core workflows and both AI features through functional testing, review the generated tests, record and retest defects, and prepare the final documents, product demo and PA5 submission.
 
 ## Decisions Recorded in the Sprint Plan
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 - Cover eight test workstreams, with at least 12 designed cases per workstream. Review the generated tests against the use-case specifications and fill gaps with manual cases.
 - Use a clean database for Run 1 and the final run. Use live AI for the AI brief and RAG cases and record their inputs and outputs.
@@ -49,7 +49,7 @@ Validate AgentForge's core workflows and both AI features through functional tes
 - Prepare the demo and final use cases, architecture, project documents, reflective report, AI usage report and weekly report in parallel. Hand the PDFs to M1 for packaging. [PA5 work breakdown and schedule][pa5]
 
 ## Prioritized Task List
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 The work below is grouped by dependency. Due dates are from the sprint plan.
 
@@ -77,7 +77,7 @@ The work below is grouped by dependency. Due dates are from the sprint plan.
 | 4. Submission | AF-111 | Export the Git log, package and submit PA5 | M1 | 19 Dec |
 
 ## Meeting Schedule
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 | Meeting | Scheduled date | Planned focus |
 |---|---|---|
@@ -87,7 +87,7 @@ The work below is grouped by dependency. Due dates are from the sprint plan.
 | [Sprint Review](sprint-review.md) | 19 December | Review sprint results and record lessons |
 
 ## Actions
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 | Planned action | Owner | Target |
 |---|---|---|
@@ -101,12 +101,12 @@ The work below is grouped by dependency. Due dates are from the sprint plan.
 | Package and submit PA5 | M1 | 19 December, evening |
 
 ## Summary of the Meeting
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 The planned order was case design and review, Run 1 on 16 December, defect triage and code freeze on 17 December, final checks and demo rehearsal on 18 December, and Review and submission on 19 December.
 
 ## Jira Status at Planning
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 Jira issue history for AF-92 through AF-111 at 20:00 on 14 December (Vietnam time).
 

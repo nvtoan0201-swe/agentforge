@@ -10,7 +10,7 @@
 The [PA5 plan][plan] schedules both Scrums in the morning. All times use Vietnam time. M5 confirmed that all members attended both Scrums. The team reported that testing was on track and raised no blockers in either meeting. The tables use Jira issue history for each member’s progress and the PA5 plan for their next work.
 
 ## Revision History
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 | Version | Date | Description |
 |---|---|---|
@@ -25,20 +25,20 @@ The [PA5 plan][plan] schedules both Scrums in the morning. All times use Vietnam
 | 0.9 | 24 December 2026 | Added Jira issue history for AF-101 and AF-97 as evidence for the two Scrum status tables. |
 
 ## Scrum 2, 17 December 2026
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 ### Team Members Present
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 All five team members (M1 through M5) were present.
 
 ### Team Members Absent
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 None.
 
 ### Status Reports
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 Jira status as of 11:59 on 17 December (Vietnam time).
 
@@ -55,7 +55,7 @@ Jira status as of 11:59 on 17 December (Vietnam time).
 *Scrum 2, 17 December 2026. The screenshot shows the Jira issue history for [AF-97](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-97) after the meeting. AF-97 was To Do at 11:59 and moved to In Review at 13:40 that day.*
 
 ### Actions
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 The team agreed only to continue testing under the existing assignments and deadlines. The table lists actions already in the PA5 plan.
 
@@ -67,32 +67,32 @@ The team agreed only to continue testing under the existing assignments and dead
 | Prepare the final run on a clean database | Test owners | 18 December |
 
 ### Summary of the Meeting
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 The planned morning agenda was Run 1 progress, defect fixes and the 18:00 code freeze. GitHub records that the AF-95, AF-98 and AF-99 test design PRs were open that morning. [PR #119][119], [PR #120][120], [PR #121][121]
 
 ### End-of-Day Update
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 - The AI brief, RAG test-chat and administration designs merged at 12:16. The follow-up review changes merged around 13:27. [PR #119][119], [PR #120][120], [PR #121][121], [PR #122][122], [PR #123][123], [PR #124][124]
 - The demo script and architecture updates merged at 13:53. The agent-version and approval Run 1 results merged at 15:11. The AF-112 mobile layout and AF-113 transaction fixes merged between 15:14 and 15:32. [PR #127][127], [PR #128][128], [PR #129][129], [PR #130][130], [PR #131][131], [PR #132][132]
 - The AF-95 and AF-99 fake-mode Run 1 results were submitted that night and merged on 18 December. [PR #133][133], [PR #134][134]
 
 ## Scrum 1, 16 December 2026
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 ### Team Members Present
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 All five team members (M1 through M5) were present.
 
 ### Team Members Absent
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 None.
 
 ### Status Reports
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 Jira status as of 11:59 on 16 December (Vietnam time).
 
@@ -109,7 +109,7 @@ Jira status as of 11:59 on 16 December (Vietnam time).
 *Scrum 1, 16 December 2026. The screenshot shows the Jira issue history for [AF-101](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-101) after the meeting. AF-101 was In Review at 11:59 and moved to Done at 21:33 that day.*
 
 ### Actions
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 The team agreed only to continue testing under the existing assignments and deadlines. The table lists actions already in the PA5 plan.
 
@@ -120,12 +120,12 @@ The team agreed only to continue testing under the existing assignments and dead
 | Start fixing reported defects and track progress for Scrum 2 | Module owners and M5 | 17 December |
 
 ### Summary of the Meeting
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 The planned morning agenda was case readiness, the start of Run 1 and defect triage. GitHub records that the AF-101 delivery design review had merged on 15 December at 16:21. The available records do not establish Run 1 coverage at the meeting. [PR #118][118]
 
 ### End-of-Day Update
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
 
 The AF-95 AI brief, AF-99 RAG test-chat and AF-98 administration test design PRs opened on the evening of 16 December. Their design commits were recorded between 22:15 and 22:17. All three PRs merged at 12:16 the next day. [PR #119][119], [PR #120][120], [PR #121][121]
 
