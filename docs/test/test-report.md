@@ -150,7 +150,7 @@ Every Fail in the original execution tables has a bug ID and each of the six ent
 - BUG-006-01 passed the supplemental Chrome retest. Reconcile the Open case-file status with the merged PR #132 and this result. TC-008-42 passed the supplemental 390 px retest after PR #131. Jira lists both defects as **Done**. The original case files still require reconciliation.
 - Track the supplemental Delivery defect in [AF-121](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-121) and the two Final-run review defects in [AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119). Both Jira tasks were **To Do** on 24 December.
 - Confirm the freeze baseline with the team if there is a separate tag or log. This report ran both automated suites on the last main commit before the scheduled freeze. Original freeze-day logs were not available.
-- Evidence pending for the 23 December Chrome/Playwright run on `0680128`: a terminal capture or runner log showing the run date, revision, and outcome summary for the 101 checks. Figure 1 documents the separate backend freeze-baseline repeat.
+- The archived runner records for the 23 December supplemental checks are linked in Section 6. Figure 1 documents the backend freeze-baseline repeat.
 - The supplemental run used the fake AI provider and newly seeded data. The repository preserves the two earlier live Requests and Test Chat runs. The independent package test now passes on Linux with a fake provider. Live Delivery checks and a live standalone answer need provider configuration.
 
 ## 5. Conclusion
@@ -179,6 +179,8 @@ Codex ran these supplemental checks on 23 December for Bế Trọng Cường (M5
 | 008 Approval | 17 | 17 | 0 | 0 |
 | 009 Delivery | 18 | 12 | 5 | 1 |
 | **Total** | **101** | **62** | **38** | **1** |
+
+The [sanitized runner log](evidence/af-102/2026-12-23-supplemental-regression.jsonl) collects 156 records from the four JSONL files saved during the 23 December checks. The log retains the source filename, line number, case ID, and recorded outcome for each attempt. For each case, the record marked as `true` in `counted_in_report` supports the outcome below. The export keeps retry outcomes and omits raw diagnostics and potentially sensitive observations. The source records contain case-level outcomes, with the date and revision documented above.
 
 ### Per-case observations
 > Performed by: _ | Reviewed by: Nguyễn Văn Toàn | Edited by: _
