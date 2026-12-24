@@ -18,6 +18,7 @@
 | 1.2 | 24/11/2026 | Nguyễn Văn Toàn | docs: estimate the model cost of one hosted answer (AF-79) |
 | 1.3 | 27/11/2026 | Nguyễn Văn Toàn | feat: add agent package download (AF-81) |
 | 1.4 | 17/12/2026 | Nguyễn Văn Toàn | docs: finalize architecture and API contract for PA5 (AF-106) |
+| 1.5 | 24/12/2026 | Nguyễn Văn Toàn | docs: record measured tokens and cost of hosted answers (AF-79) |
 
 ## 1. Purpose and Scope
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
@@ -318,7 +319,7 @@ The builder saves an OpenAI-compatible provider once in their settings: a base U
 
 The builder preview uses the same per-call and per-answer limits and the 20 requests per minute per user, so one builder cannot overload the backend, but it has no message quota because the builder pays the provider.
 
-**Cost of one hosted answer (estimate before measurement):**
+**Cost of one hosted answer (estimate):**
 
 The price of one hosted answer, `HOSTED_ANSWER_PRICE_CENTS`, is 5 cents by default. The estimate below checks that this price is above the model cost of one answer, assuming that one cent of simulated credit stands for one real US cent.
 
@@ -334,7 +335,23 @@ The input sizes were measured by running `agent_core.answer_question` with the C
 
 Even in the worst case the price of 5 cents covers the model cost, so `HOSTED_ANSWER_PRICE_CENTS` stays at 5. With `HOSTED_GLOBAL_DAILY_LIMIT` at 1,000 answers, the platform's hosted-agent spending is at most about USD 23 per day in the worst case and about USD 1 per day for typical answers, and every answer is paid by a client wallet.
 
-Hosted answers store the provider's token counts in `visitor_messages.prompt_tokens` and `visitor_messages.completion_tokens`. TODO (AF-79): measure 20 to 30 real hosted answers with `AI_MODE=live`, for example during the PA5 demo rehearsal, and add the measured average and maximum to the table above.
+Hosted answers store the provider's token counts in `visitor_messages.prompt_tokens` and `visitor_messages.completion_tokens`.
+
+**Cost of one hosted answer (measured):**
+
+On 24/12/2026, 25 hosted answers were measured with `AI_MODE=live` on the platform key, whose model is Xiaomi MiMo-V2.6-Flash (`mimo-v2.6-flash`). The questions went through `VisitorChatService.send` to the local café agent from the demo data, which has one document, one live API action and one handoff rule. They were asked in 5 conversations of 5 questions, so later answers carry up to 4 earlier turns. Of the 25 questions, 9 were in Vietnamese, 4 called the order-status action and 3 triggered the handoff. All 25 were answered.
+
+| Measure | Average | Maximum |
+|---|---|---|
+| Input tokens per answer | 1,046 | 2,312 (Vietnamese question that called the action and needed one JSON repair, 3 model calls) |
+| Output tokens per answer | 105 | 255 |
+| Model calls per answer | 1.4 | 3 |
+| Cost per answer at MiMo-V2.6-Flash prices (USD 0.14 / 0.28 per million input / output tokens) | USD 0.00018 ≈ 0.02 cent | USD 0.00037 ≈ 0.04 cent (price ÷ cost ≈ 136) |
+| Cost per answer at the DeepSeek V4.1 Flash peak prices above | USD 0.00044 ≈ 0.04 cent | USD 0.00089 ≈ 0.09 cent (price ÷ cost ≈ 56) |
+| Platform processing time (request time minus model and action calls) | 0.027 s | 0.055 s |
+| Whole answer time, including the model and action calls | 4.8 s | 10.9 s |
+
+The MiMo-V2.6-Flash prices are the Xiaomi first-party rates listed on [OpenRouter](https://openrouter.ai/xiaomi/mimo-v2.6-flash), checked on 24/12/2026. The measured answers are well below the "Typical" estimate, because the café document has only 2 chunks. Agents with more documents send up to 8 chunks per answer, so the estimate table above stays the upper bound. The maximum platform processing time of 0.055 s is far below the 10 s of SC-005; nearly all of the waiting time is the model's response. Time spent loading the embedding model, which happens once when the server starts, is not included.
 
 ## 6. Cross-Cutting Decisions
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
