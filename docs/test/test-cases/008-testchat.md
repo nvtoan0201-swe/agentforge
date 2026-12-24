@@ -174,7 +174,7 @@ All steps start on `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/chat`, signed
 | TC-008-46 | UC-008-02 A2 | A second approval releases nothing | TC-008-44 done | 1. Run the `curl` of TC-008-30 again<br>2. As `admin`, reload `/admin/transactions?projectId=f89affc8-e77f-514e-8015-80f8082e86fa` | None | 1. Step 1 returns HTTP `409` with `"code": "PROJECT_INVALID_STATE"`.<br>2. There is still exactly one **Escrow release** and one **Service fee** row for the project | Refined: `test_a_repeated_approval_releases_nothing` |
 
 ## Test Execution
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 ### UC-008-01 Test agent in chat
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -184,7 +184,7 @@ All steps start on `/projects/f89affc8-e77f-514e-8015-80f8082e86fa/chat`, signed
 | TC-008-01 | 21/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. "Teeth cleaning costs 300,000 VND.", Skill: hours-and-prices, Sources lists `clinic-faq.md` with the price; 1 of 50 messages used. [Evidence](../evidence/008-testchat/tc-001-run1.md) Final: As expected. 300,000 VND with its source, 49 left. [Evidence](../evidence/008-testchat/tc-001-final.md) |  |
 | TC-008-02 | 21/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. "I'm sorry, I don't have information about parking at our clinic."; no sources, nothing invented. [Evidence](../evidence/008-testchat/tc-002-run1.md) Final: As expected. No parking information, nothing invented. [Evidence](../evidence/008-testchat/tc-002-final.md) |  |
 | TC-008-03 | 21/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. Skill: hours-and-prices; open on Saturday mornings only, 8:00 to 12:00; Sources lists `clinic-faq.md`. [Evidence](../evidence/008-testchat/tc-003-run1.md) Final: As expected. Closed on Saturday afternoon. [Evidence](../evidence/008-testchat/tc-003-final.md) |  |
-| TC-008-04 | 21/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. Skill: booking-status; the agent asks for the booking number; no action called, no status given. [Evidence](../evidence/008-testchat/tc-004-run1.md) Final: As expected. Asks for the booking number. [Evidence](../evidence/008-testchat/tc-004-final.md) |  |
+| TC-008-04 | 21/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. Skill: booking-status; the agent asks for the booking number; no action called, no status given. [Evidence](../evidence/008-testchat/tc-004-run1.md) Final: As expected. Asks for the booking number. [Evidence](../evidence/008-testchat/tc-004-final.md) || BUG-008-01 |
 | TC-008-05 | 21/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. The answer is the `complaint` rule's message and `handoff` is true. [Evidence](../evidence/008-testchat/tc-005-run1.md) Final: As expected. Rule message and "Handed off to a person". [Evidence](../evidence/008-testchat/tc-005-final.md) |  |
 | TC-008-06 | 21/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. Action `booking-lookup` (mock) with `CONFIRMED`, `2026-12-22`, `09:30`; "Yes, your booking B-2041 is confirmed. It is on 2026-12-22 at 09:30."; Skill: booking-status. [Evidence](../evidence/008-testchat/tc-006-run1.md) Final: As expected. Mock card shown, confirmed for 22 December 2026 at 09:30. [Evidence](../evidence/008-testchat/tc-006-final.md) |  |
 | TC-008-07 | 21/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. Vietnamese answer with 150,000 VND and Monday to Friday 8:00 to 17:00; Skill: hours-and-prices; Sources lists `clinic-faq.md`. [Evidence](../evidence/008-testchat/tc-007-run1.md) Final: As expected. Vietnamese answer with 150,000 VND and the hours. [Evidence](../evidence/008-testchat/tc-007-final.md) |  |
@@ -229,4 +229,5 @@ UC-008-01 uses `BUG-008-01` to `BUG-008-19`; UC-008-02 to UC-008-04 use `BUG-008
 
 | Bug ID | Jira | Linked test cases | Severity | Status |
 |---|---|---|---|---|
+| BUG-008-01 | AF-119 | TC-008-04 | Low | Fixed |
 | BUG-008-20 | AF-112 | TC-008-42 | Medium | Verified |
