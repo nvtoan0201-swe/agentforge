@@ -63,7 +63,9 @@ The team agreed only to continue testing under the existing assignments and dead
 
 The planned morning agenda was Run 1 progress, defect fixes and the 18:00 code freeze. GitHub records that the AF-95, AF-98 and AF-99 test design PRs were open that morning. [PR #119][119], [PR #120][120], [PR #121][121]
 
-![Backlog illustration for Scrum 2](images/2026-12-17-jira-backlog-estimate.png)
+![Jira backlog for Scrum 2](images/2026-12-17-scrum-2-jira-backlog.png)
+
+*Scrum 2, 17 December 2026.*
 
 ### End-of-Day Update
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
@@ -114,7 +116,9 @@ The team agreed only to continue testing under the existing assignments and dead
 
 The planned morning agenda was case readiness, the start of Run 1 and defect triage. GitHub records that the AF-101 delivery design review had merged on 15 December at 16:21. The available records do not establish Run 1 coverage at the meeting. [PR #118][118]
 
-![Backlog illustration for Scrum 1](images/2026-12-16-jira-backlog-estimate.png)
+![Jira backlog for Scrum 1](images/2026-12-16-scrum-1-jira-backlog.png)
+
+*Scrum 1, 16 December 2026.*
 
 ### End-of-Day Update
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _

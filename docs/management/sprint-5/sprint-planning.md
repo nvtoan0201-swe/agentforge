@@ -113,7 +113,9 @@ Jira issue history for AF-92 through AF-111 at 20:00 on 14 December (Vietnam tim
 | In Review | AF-92 |
 | To Do | AF-93, AF-94, AF-95, AF-96, AF-97, AF-98, AF-99, AF-100, AF-101, AF-102, AF-103, AF-104, AF-105, AF-106, AF-107, AF-108, AF-109, AF-110, AF-111 |
 
-![Sprint 5 planning backlog illustration](images/2026-12-14-planning-jira-to-do-reconstruction.png)
+![Jira backlog for Sprint Planning](images/2026-12-14-planning-jira-backlog.png)
+
+*Sprint Planning, 14 December 2026.*
 
 [pa5]: https://github.com/nvtoan0201-swe/agentforge/blob/c74a56e/docs/onboarding/pa5-common.md
 [116]: https://github.com/nvtoan0201-swe/agentforge/pull/116
