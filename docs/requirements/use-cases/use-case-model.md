@@ -12,11 +12,12 @@
 | Version | Date | Author | Description |
 |---|---|---|---|
 | 1.0 | 11/11/2026 | Dương Văn Phước | docs: model all PA3 use cases and requirement coverage (AF-62) |
+| 1.1 | 24/12/2026 | Nguyễn Văn Toàn | docs: add the planned use cases UC-008-05 and UC-009-10 (AF-120) |
 
 ## 1. Scope and Notation
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
 
-This model covers the eight functional groups and both AI features in the [PA3 Vision Document](../pa3/vision-document.md), especially its Section 5.11 requirement register. Its 74 use-case IDs and names follow the fixed catalog in the [shared PA3 guide](../../onboarding/pa3-common.md#3-danh-sách-use-case-cố-định). Detailed flows and alternative paths remain in the linked group specifications.
+This model covers the eight functional groups and both AI features in the [PA3 Vision Document](../pa3/vision-document.md), especially its Section 5.11 requirement register. Its 74 use-case IDs and names follow the fixed catalog in the [shared PA3 guide](../../onboarding/pa3-common.md#3-danh-sách-use-case-cố-định). Detailed flows and alternative paths remain in the linked group specifications. PA5 adds two planned use cases outside that catalog, UC-008-05 Auto-approve after review period and UC-009-10 Update approved agent. They are drawn with dashed borders and are not implemented in the PA5 application.
 
 The use-case views use Mermaid `flowchart LR`: circles represent actors, stadium nodes represent use cases, and a named subgraph marks the AgentForge boundary for that view. A plain line is an actor association, not a time sequence. A dotted arrow labelled «include» points from the including case to its required behavior; «extend» points from conditional recovery to the case it extends. The actor hierarchy uses Mermaid `classDiagram` and hollow-triangle generalization arrows. These are use-case views, not the sequential workflow diagrams in Vision Section 5.8.
 
@@ -384,7 +385,7 @@ flowchart LR
 Administrator decisions include the internal account, approval, dispute and transaction behaviors owned by other groups. Client and Builder can report a violation, which includes opening a dispute; release, refund and dismissal remain guarded resolution outcomes, with the corresponding settlement dependencies shown in group 004. See [007-administration.md](007-administration.md) for the detailed flows.
 
 ## 10. 008 Test Chat and Approval
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
 
 ```mermaid
 flowchart LR
@@ -396,6 +397,7 @@ flowchart LR
         UC00802(["UC-008-02 Approve agent"])
         UC00803(["UC-008-03 Request changes"])
         UC00804(["UC-008-04 Write project note"])
+        UC00805(["UC-008-05 Auto-approve after review period (planned)"])
         subgraph Related["Related groups"]
             UC00406(["UC-004-06 Release escrow"])
             UC00510(["UC-005-10 Request changes"])
@@ -411,14 +413,17 @@ flowchart LR
     UC00802 -.->|"«include»"| UC00511
     UC00511 -.->|"«include»"| UC00406
     UC00803 -.->|"«include»"| UC00510
+    UC00805 -.->|"«include»"| UC00511
+    classDef planned stroke-dasharray: 5 5
+    class UC00805 planned
 ```
 
 *Figure 9: Test Chat and Approval use cases and their cross-group dependencies.*
 
-The Client tests the latest submitted version, approves it or requests changes; Client and Builder coordinate through persistent project notes. Test chat uses the AI Provider for skill selection and grounded answers, applies handoff rules and returns mock action responses. Approval includes the project transition and escrow release, while a revision includes the project change-request transition; neither decision requires a new AI call. See [008-testchat.md](008-testchat.md) for the detailed flows.
+The Client tests the latest submitted version, approves it or requests changes; Client and Builder coordinate through persistent project notes. Test chat uses the AI Provider for skill selection and grounded answers, applies handoff rules and returns mock action responses. Approval includes the project transition and escrow release, while a revision includes the project change-request transition; neither decision requires a new AI call. The planned UC-008-05 is run by the System, so it has no actor line: when the client does not decide within 7 days of a submission, it approves the version through the same Approve project behavior. See [008-testchat.md](008-testchat.md) for the detailed flows.
 
 ## 11. 009 Delivery and Reviews
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
 
 ```mermaid
 flowchart LR
@@ -437,9 +442,12 @@ flowchart LR
         UC00907(["UC-009-07 Download agent package"])
         UC00908(["UC-009-08 Write review"])
         UC00909(["UC-009-09 View reviews"])
+        UC00910(["UC-009-10 Update approved agent (planned)"])
         subgraph Related["Related groups"]
             UC00408(["UC-004-08 Check hosted-answer payment"])
             UC00409(["UC-004-09 Charge hosted answer"])
+            UC00609(["UC-006-09 Submit agent version"])
+            UC00801(["UC-008-01 Test agent in chat"])
         end
     end
     Client --- UC00901
@@ -455,14 +463,20 @@ flowchart LR
     AIProvider --- UC00906
     UC00906 -.->|"«include»"| UC00408
     UC00906 -.->|"«include»"| UC00409
+    Client --- UC00910
+    Builder --- UC00910
+    UC00910 -.->|"«include»"| UC00609
+    UC00910 -.->|"«include»"| UC00801
+    classDef planned stroke-dasharray: 5 5
+    class UC00910 planned
 ```
 
 *Figure 10: Delivery and Reviews use cases and their cross-group dependencies.*
 
-Client controls the approved hosted agent, shares its link/widget, inspects usage and visitor conversations, or downloads the approved package. Customer chat uses the AI Provider and includes payment checking and charging for a successful answer, while both collaborators can write reviews and User can view them. The downloaded package runs outside the AgentForge boundary with the client's key; executing that package is not a new marketplace use case. See [009-delivery.md](009-delivery.md) for the detailed flows.
+Client controls the approved hosted agent, shares its link/widget, inspects usage and visitor conversations, or downloads the approved package. Customer chat uses the AI Provider and includes payment checking and charging for a successful answer, while both collaborators can write reviews and User can view them. The downloaded package runs outside the AgentForge boundary with the client's key; executing that package is not a new marketplace use case. In the planned UC-009-10 the Client asks for a free update, the Builder submits a new version and the Client tests and approves it, while the hosted agent keeps the previous approved version. See [009-delivery.md](009-delivery.md) for the detailed flows.
 
 ## 12. Requirements Coverage
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
 
 The table maps every FR in [Vision Section 5.11](../pa3/vision-document.md#511-functional-requirements) to existing use cases. FR-03 is a cross-cutting role/ownership constraint on protected operations; its listed cases are representative access points, not an exhaustive permission list. Conditions such as transaction atomicity, the revision cap, immutable version content and mock isolation remain acceptance conditions on the mapped cases.
 
@@ -480,13 +494,13 @@ The table maps every FR in [Vision Section 5.11](../pa3/vision-document.md#511-f
 | FR-10 — Submit version | 5.3 | UC-006-09, UC-005-09 |
 | FR-11 — Test submitted version | 5.4 | UC-008-01 |
 | FR-12 — Request revision | 5.4 | UC-008-03, UC-005-10, UC-008-04 |
-| FR-13 — Approve delivery | 5.4 | UC-008-02, UC-005-11, UC-004-06, UC-009-01 |
+| FR-13 — Approve delivery | 5.4 | UC-008-02, UC-005-11, UC-004-06, UC-009-01, UC-008-05 (planned) |
 | FR-14 — Coordinate asynchronously | 5.4 | UC-008-04 |
 | FR-15 — Wallet visibility | 5.5 | UC-004-01, UC-004-02, UC-004-03, UC-004-04 |
 | FR-16 — Hold and release | 5.5 | UC-005-05, UC-004-05, UC-008-02, UC-004-06 |
 | FR-17 — Cancel before submission | 5.5 | UC-005-08, UC-004-07 |
 | FR-18 — Charge hosted answers | 5.5 | UC-009-06, UC-004-08, UC-004-09 |
-| FR-19 — Host approved version | 5.6 | UC-009-01, UC-009-06 |
+| FR-19 — Host approved version | 5.6 | UC-009-01, UC-009-06, UC-009-10 (planned) |
 | FR-20 — Control hosted usage | 5.6 | UC-009-02, UC-009-03, UC-009-04, UC-009-05 |
 | FR-21 — Enforce availability | 5.6 | UC-009-06, UC-004-08, UC-004-09 |
 | FR-22 — Optional package | 5.6 | UC-009-07 |
@@ -503,7 +517,7 @@ The table maps every FR in [Vision Section 5.11](../pa3/vision-document.md#511-f
 | FR-33 — Track requests | 5.2 | UC-003-06, UC-003-07 |
 | FR-34 — Track projects | 5.2 | UC-005-06, UC-005-07 |
 
-Every one of the 74 catalog cases is present in its group diagram and in the coverage table, including the System cases. The feature descriptions in Vision Sections 5.1–5.10 supply context; the table does not replace their requirements or the detailed alternative flows.
+Every one of the 74 catalog cases is present in its group diagram and in the coverage table, including the System cases. The two planned cases are listed with their nearest requirement and marked as planned. The feature descriptions in Vision Sections 5.1–5.10 supply context; the table does not replace their requirements or the detailed alternative flows.
 
 ## 13. Model Boundaries and Verification
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước

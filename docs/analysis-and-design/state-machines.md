@@ -16,6 +16,7 @@
 | 1.1 | 02/11/2026 | Dương Văn Phước | docs: define project version tracking for feature 005 |
 | 1.2 | 06/11/2026 | Nguyễn Văn Toàn | fix: connect requests and proposals and fix review findings before PA3 |
 | 1.3 | 06/11/2026 | Nguyễn Văn Toàn | refactor: apply review findings and fix the login sequence diagram |
+| 1.4 | 24/12/2026 | Nguyễn Văn Toàn | docs: add the planned auto-approval and agent update transitions (AF-120) |
 
 ## 1. Overview
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
@@ -202,3 +203,45 @@ A hosted agent answers a visitor only when **all** of these hold, checked in thi
 | Violation report | `OPEN` | `RESOLVED` | Resolve with `RELEASE`, `REFUND` or `DISMISS` | Admin | Project transition from Section 4 |
 
 A chat session also stops accepting messages after 50 client messages (`CHAT_MESSAGE_LIMIT`), but it stays `OPEN` so that its history can still be read. The client can open a new session for the same version.
+
+## 9. Planned Transitions (Not Implemented)
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+
+The two use cases added in PA5, [UC-008-05 Auto-approve after review period](../requirements/use-cases/008-testchat.md#uc-008-05-auto-approve-after-review-period) and [UC-009-10 Update approved agent](../requirements/use-cases/009-delivery.md#uc-009-10-update-approved-agent), are planned only. The PA5 code has none of the transitions below, so Sections 1 to 8 still describe the application exactly.
+
+```mermaid
+stateDiagram-v2
+    state "Project" as P {
+        state "SUBMITTED" as P_SUB
+        state "APPROVED" as P_APP
+        [*] --> P_SUB
+        P_SUB --> P_APP: review deadline passed (System, planned)
+    }
+    state "Agent update (planned)" as U {
+        state "REQUESTED" as U_REQ
+        state "SUBMITTED" as U_SUB
+        state "APPROVED" as U_APP
+        state "CANCELLED" as U_CAN
+        [*] --> U_REQ: client requests an update
+        U_REQ --> U_SUB: builder submits a new version
+        U_SUB --> U_REQ: client sends feedback
+        U_SUB --> U_APP: client approves update
+        U_REQ --> U_CAN: client cancels
+        U_SUB --> U_CAN: client keeps current version
+        U_APP --> [*]
+        U_CAN --> [*]
+    }
+```
+
+*Figure 9.1: Planned transitions. The project transition reuses the existing `SUBMITTED` → `APPROVED` side effects; the agent update would be a new object owned by the `delivery` module.*
+
+| Object | From | To | Event | Who | Conditions | Side effects |
+|---|---|---|---|---|---|---|
+| Project | `SUBMITTED` | `APPROVED` | Review deadline passed | System (scheduled job) | 7 days after the latest submission, or after a dismissed dispute; project and escrow rows locked and re-checked | As for Approve in Section 4: `EscrowService.release`, `ProjectApproved` and `ProjectClosed`, version `APPROVED`, `ACTIVE` deployment; the approval is marked as automatic |
+| Agent update | — | `REQUESTED` | Request update | Client (member) | Project `APPROVED`; no update open | Request saved as a project note; the draft starts from the approved version |
+| Agent update | `REQUESTED` | `SUBMITTED` | Submit version | Builder (member) | As for Submit version in Section 4 | New agent version `SUBMITTED`; test chat opens for it; project stays `APPROVED` |
+| Agent update | `SUBMITTED` | `REQUESTED` | Send feedback | Client (member) | Feedback is 1–2,000 characters | Version `CHANGES_REQUESTED`; feedback saved as a project note |
+| Agent update | `SUBMITTED` | `APPROVED` | Approve update | Client (member) | — | Version `APPROVED`; the deployment serves it; public key and counters unchanged; no money moves |
+| Agent update | `REQUESTED`, `SUBMITTED` | `CANCELLED` | Cancel, or keep current version | Client (member) | — | Deployment unchanged |
+
+With these transitions an `APPROVED` project could have more than one `APPROVED` version. The deployment would then serve the newest approved version, and Section 5's rule that a version becomes `APPROVED` only through a project transition would gain the update approval as a second path.

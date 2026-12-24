@@ -16,11 +16,14 @@
 | 1.5 | 28/11/2026 | Nguyễn Minh Quân | docs: replace 008 and 009 prototypes with screenshots of the running app (AF-85) |
 | 1.6 | 28/11/2026 | Nguyễn Văn Toàn | docs: retake the returning-customer and conversation figures with the dental agent (AF-85) |
 | 1.7 | 28/11/2026 | Bế Trọng Cường | docs: proofread PA4 documents and export submission PDFs (AF-90) |
+| 1.8 | 24/12/2026 | Nguyễn Văn Toàn | docs: add the planned agent update use case UC-009-10 (AF-120) |
 
 ## Scope
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 This file covers functional group `009`, delivery and reviews. When a project is approved (UC-008-02), the platform hosts the approved agent. The client shares it with their own customers through a public chat link or a one-line website widget, controls it (pause, settings, key), follows its usage and conversations, and pays for each answer from the simulated wallet. As an option, the client downloads the agent as a package and runs it with their own AI key. Both members can then rate each other. The actors are the Client, the Builder, the Customer (the client's customer, who is not signed in) and, as a secondary actor, the AI Provider. The use-case diagram is in [use-case-model.md](use-case-model.md).
+
+UC-009-10 (updating an approved agent) was added in PA5 as a planned use case and is not implemented in the PA5 application.
 
 Three rules apply to every signed-in use case below and are not repeated in each one. A user whose session has expired continues through UC-002-03. A user who is blocked during the use case is signed out and sees the blocked message (`USER_BLOCKED`). A user who is not a member of the project sees the "not found" page (`NOT_FOUND`). The hosted agent pages (UC-009-01 to UC-009-05) are for the client only; the builder of the project gets `NOT_FOUND` for them.
 
@@ -656,8 +659,69 @@ Screenshots of the running app, taken on 28/11/2026 on a local installation with
 ![A2 - No reviews yet](prototypes/009/uc-009-09-a2-no-reviews.png)
 *Figure 009-09-2: An approved builder without reviews: No reviews yet (alternative flow A2).*
 
+## UC-009-10 Update approved agent
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+
+**Status:** Planned. This use case was added in PA5 after feedback on PA4 and is not implemented in the PA5 application; the code was frozen on 17/12/2026.
+
+**ID:** UC-009-10
+
+**Actors:** Primary: Client. Secondary: Builder.
+
+**Description:** After approval, the client's business changes: new prices, new opening hours, a new question customers keep asking. The client asks the builder of the project for an update at no extra cost. The builder changes the agent and submits a new version, and the client tests it and approves it. Until then, the hosted agent keeps answering customers with the previous approved version, so the update never interrupts the public link or the widget.
+
+**Relationships:** The builder's part uses UC-006-02 (Configure instructions and sample answers) and UC-006-09 (Submit agent version); the client's test uses UC-008-01 (Test agent in chat). No escrow is held and no payment is released.
+
+**Preconditions:**
+
+1. The client is signed in and is the client of the project.
+2. The project is `APPROVED` and has a hosted agent.
+3. The project has no update in progress.
+
+**Basic Flow:**
+
+1. On the project's **Delivery** page, the client clicks **Request an update**.
+2. The system asks what should change. The client writes it (1–2,000 characters) and confirms.
+3. The system opens an update on the project, saves the request as a project note and shows "Update requested. The current version stays live until you approve the new one."
+4. The builder opens the agent editor. The draft starts from the approved version, and the builder can edit it and its documents (UC-006-02).
+5. The builder submits the new version (UC-006-09). The system gives it the next version number and opens test chat for it.
+6. The client tests the new version in test chat (UC-008-01). Customers still chat with the previous approved version (UC-009-06).
+7. The client clicks **Approve update** and confirms. The confirmation states that no payment is made.
+8. The system marks the new version as approved, switches the hosted agent to it and closes the update. The public link, the widget code and the usage counters stay the same.
+9. The system shows "Update approved. Your customers now chat with version N." The use case ends.
+
+**Alternative Flows:**
+
+- **A1 – The client cancels the request** (at step 2, or before the builder submits at step 5).
+  1. The client closes the dialog or clicks **Cancel update**. The system closes the update and keeps the draft for later. The hosted agent is unchanged.
+  2. The use case ends.
+- **A2 – The new version is not good enough** (at step 7).
+  1. The client writes what should still change and sends it back, as in UC-008-03. The update returns to the builder.
+  2. The use case resumes at step 4.
+- **A3 – The client keeps the current version** (at step 7).
+  1. The client clicks **Keep current version**. The system closes the update. The submitted version stays in the history but is never served.
+  2. The use case ends.
+- **A4 – An update is already in progress** (at step 1).
+  1. The system shows the open update instead of the **Request an update** button. A second request is refused (`PROJECT_INVALID_STATE`).
+  2. The use case ends.
+- **A5 – The builder opens the Delivery page** (at step 1).
+  1. The system does not show the update controls; the builder sees only the review panel, as today. An update request from the builder is refused (`FORBIDDEN`).
+  2. The use case ends.
+- **A6 – Duplicate click on Approve update** (at step 7).
+  1. The button is disabled while the request runs. A second request finds no open update and is refused, so the hosted agent switches once.
+  2. The use case resumes at step 9.
+
+**Postconditions:**
+
+- **Success:** The new version is `APPROVED` and the hosted agent serves it; the previous version stays in the history; the request and any feedback are project notes; no wallet changed.
+- **Failure:** The hosted agent still serves the previous approved version and no wallet changed.
+
+**Special Requirements:** An update is free: no escrow, no release and no platform fee. Approved version configurations never change; an update always creates a new version. The switch of the hosted agent and the version status change happen in one transaction, so a customer is answered by exactly one approved version at any time. The downloaded package (UC-009-07) contains the version the hosted agent serves. Reviews (UC-009-08) are not reopened by an update.
+
+**Prototype:** None. The use case is planned and has no screen in the PA5 application.
+
 ## Traceability
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 | Use case | API surface | State contract | Events | Automated tests (under `src/`) |
 |---|---|---|---|---|
@@ -670,3 +734,4 @@ Screenshots of the running app, taken on 28/11/2026 on a local installation with
 | UC-009-07 | `GET /projects/{projectId}/package` | Project `APPROVED` | None | `backend/tests/modules/delivery/test_package.py` |
 | UC-009-08 | `POST /projects/{projectId}/reviews` | Project `APPROVED` | None | `backend/tests/modules/delivery/test_reviews_api.py`; `frontend/tests/modules/delivery/DeliveryPage.test.tsx` |
 | UC-009-09 | `GET /users/{userId}/reviews`, `GET /projects/{projectId}/reviews` | None | None | `backend/tests/modules/delivery/test_reviews_api.py` |
+| UC-009-10 (planned) | None yet; would add update request, approval and cancellation endpoints under `/projects/{projectId}/deployment` | Project stays `APPROVED`; new version `SUBMITTED` → `APPROVED`; deployment serves the latest approved version (planned, [state-machines.md](../../analysis-and-design/state-machines.md) Section 9) | None | None; not implemented |

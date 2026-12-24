@@ -14,11 +14,14 @@
 | 1.3 | 28/11/2026 | Nguyễn Minh Quân | docs: align use cases 008 and 009 with test chat, delivery management and package code (AF-85) |
 | 1.4 | 28/11/2026 | Nguyễn Minh Quân | docs: replace 008 and 009 prototypes with screenshots of the running app (AF-85) |
 | 1.5 | 28/11/2026 | Bế Trọng Cường | docs: proofread PA4 documents and export submission PDFs (AF-90) |
+| 1.6 | 24/12/2026 | Nguyễn Văn Toàn | docs: add the planned auto-approval use case UC-008-05 (AF-120) |
 
 ## Scope
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 This file covers functional group `008`, test chat and approval. Before any money is released, the client tests the latest submitted version of the agent in a chat. The agent answers from the client's own documents and shows its sources, the skill it used, the actions it called (with their mock results) and any handoff. The client then approves the version, which releases the held payment and makes the hosted agent available, or requests changes. Both members coordinate through project notes. The actors are the Client, the Builder and, as a secondary actor, the AI Provider. The use-case diagram is in [use-case-model.md](use-case-model.md).
+
+UC-008-05 (auto-approval after the review period) was added in PA5 as a planned use case and is not implemented in the PA5 application.
 
 UC-008-01 is the second AI feature of AgentForge, the knowledge-grounded test chat (Vision Document, Section 5.10). The answer steps are those of the platform's agent runtime (architecture.md, Section 5.1); the same steps also answer the customers of a hosted agent in UC-009-06.
 
@@ -393,8 +396,67 @@ Screenshots of the running app, taken on 28/11/2026 on a local installation with
 ![A3 - Administrator reads the notes](prototypes/008/uc-008-04-a3-admin-read-only.png)
 *Figure 008-04-3: Administrators read the notes, marked Read-only, without an input (alternative flow A3).*
 
+## UC-008-05 Auto-approve after review period
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+
+**Status:** Planned. This use case was added in PA5 after feedback on PA4 and is not implemented in the PA5 application; the code was frozen on 17/12/2026.
+
+**ID:** UC-008-05
+
+**Actors:** Primary: System, run on a schedule. Secondary: none. The Client receives the reminder and the Builder sees the deadline.
+
+**Description:** A builder who submitted a version should not wait forever for a client who never decides. When the client neither approves nor requests changes within 7 days of the latest submission, the system approves that version as if the client had approved it: the held payment is released 90% to the builder and 10% to the platform, and the hosted agent becomes available. The client is reminded 2 days before the deadline.
+
+**Relationships:** Includes UC-005-11 (Approve project), which includes UC-004-06 (Release escrow). Uses the same approval steps as UC-008-02.
+
+**Preconditions:**
+
+1. The project is `SUBMITTED` and its payment is on hold.
+2. The review deadline of the latest version has passed: 7 days after the time it was submitted, or after the time a dispute was dismissed (A4).
+
+**Basic Flow:**
+
+1. When a version is submitted (UC-006-09), the system stores its review deadline, 7 days later.
+2. The test chat page and the project page show the deadline to both members, for example "Approves automatically on 31 Dec 2026 unless you request changes."
+3. From 2 days before the deadline, the system shows the client a reminder on the project list and the test chat page: "This version will be approved and paid automatically in 2 days."
+4. A scheduled job runs every hour and finds the `SUBMITTED` projects whose deadline has passed.
+5. For each project, the system locks the project and escrow rows and checks again that the project is still `SUBMITTED` and the payment still on hold.
+6. The system approves the project as in UC-008-02, steps 4 and 5: it releases the payment (90% to the builder, 10% to the platform), moves the project to `APPROVED`, marks the latest version as approved, closes the open test chat sessions and creates the `ACTIVE` hosted agent.
+7. The system records that the approval was automatic. The project page shows both members "Approved automatically after the 7-day review period."
+8. The use case ends.
+
+**Alternative Flows:**
+
+- **A1 – The client decides in time** (before step 4).
+  1. The client approves (UC-008-02) or requests changes (UC-008-03) before the deadline. The project leaves `SUBMITTED`, so the job does not select it.
+  2. The use case ends.
+- **A2 – The client acts at the same moment as the job** (at step 5).
+  1. The client's approval or change request and the job lock the same project row. Whichever comes second finds the project no longer `SUBMITTED` and does nothing, so the payment is released at most once.
+  2. The use case ends.
+- **A3 – A violation is reported** (before step 4).
+  1. A member reports a violation (UC-007-03) and the project becomes `DISPUTED`. The job does not select disputed projects, so the administrator decides (UC-007-04).
+  2. The use case ends.
+- **A4 – The dispute is dismissed** (after A3).
+  1. The administrator dismisses the report and the project returns to `SUBMITTED`. The system starts a new 7-day review period from the dismissal, so the client keeps a full period to decide.
+  2. The use case resumes at step 2.
+- **A5 – A newer version is submitted** (before step 4).
+  1. After a change request, the builder submits the next version. Its own 7-day deadline replaces the previous one.
+  2. The use case resumes at step 2.
+- **A6 – A step of the approval fails** (at step 6).
+  1. The system rolls back the whole approval for that project, as in UC-008-02 A5, and logs the error. The next run of the job tries again.
+  2. The use case ends.
+
+**Postconditions:**
+
+- **Success:** As in UC-008-02: the project is `APPROVED`; the escrow is `RELEASED`; the builder received 90% and the platform 10%; the latest version is `APPROVED`; all test chat sessions are closed; an `ACTIVE` hosted agent exists. The approval is marked as automatic.
+- **Failure:** The project, the escrow and the wallets are unchanged.
+
+**Special Requirements:** The review period is 7 days and the reminder starts 2 days before the deadline; both would be configuration values. The approval uses the same single transaction and row locks as UC-008-02, so a manual and an automatic approval can never both release the payment. The reminder is shown in the application only, because AgentForge has no email or notification service.
+
+**Prototype:** None. The use case is planned and has no screen in the PA5 application.
+
 ## Traceability
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 | Use case | API surface | State contract | Events | Automated tests (under `src/`) |
 |---|---|---|---|---|
@@ -402,3 +464,4 @@ Screenshots of the running app, taken on 28/11/2026 on a local installation with
 | UC-008-02 | `POST /projects/{projectId}/approve` | Project `SUBMITTED` → `APPROVED`; escrow `HELD` → `RELEASED`; version `APPROVED`; deployment `ACTIVE` | `ProjectApproved`, `ProjectClosed` | `backend/tests/modules/testchat/test_project_decisions.py`, `backend/tests/modules/delivery/test_project_approved.py`; `frontend/tests/modules/testchat/ProjectDecisions.test.tsx` |
 | UC-008-03 | `POST /projects/{projectId}/request-changes` | Project `SUBMITTED` → `REVISION_REQUESTED`; version `CHANGES_REQUESTED` | `ProjectChangesRequested` | `backend/tests/modules/testchat/test_project_decisions.py`; `frontend/tests/modules/testchat/ProjectDecisions.test.tsx` |
 | UC-008-04 | `GET`/`POST /projects/{projectId}/notes` | None | None | `backend/tests/modules/testchat/test_notes.py`, `test_permissions.py`; `frontend/tests/modules/testchat/TestChatPage.test.tsx` |
+| UC-008-05 (planned) | None yet; a scheduled job inside the backend, no new endpoint | Project `SUBMITTED` → `APPROVED` after the review deadline (planned, [state-machines.md](../../analysis-and-design/state-machines.md) Section 9) | `ProjectApproved`, `ProjectClosed`, as for UC-008-02 | None; not implemented |
