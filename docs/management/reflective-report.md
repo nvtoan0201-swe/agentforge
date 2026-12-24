@@ -64,9 +64,9 @@ As Team Lead and Scrum Master, I set up the repository, the contributor rules in
 I worked on the requirements for AgentForge and built the Delivery page in PA4 (AF-78). In PA5, I tested refunds when a client cancelled a project (AF-96). As soon as the API returned `CANCELLED`, I checked the escrow status through a second database connection and saw `HELD`. The same query returned `REFUNDED` just 100 ms later. I learned to run that independent check right after the API responds because I would have missed the bug if I had only checked the final balance.
 
 ### 5.3 M3 - Nguyễn Thế Phát
-> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
+> Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
-TODO: M3 to provide a personal reflection of 3–5 sentences on their contribution and what they learned.
+As the UI/UX and frontend member, I implemented the accounts and profiles module (002), the administration screens (AF-57, AF-58), the test chat and approval page (AF-77), and the public chat page with its embeddable widget (AF-80), alongside early UI/UX survey, vision, and prototype work (AF-18, AF-40, AF-41, AF-66). In PA5, I designed and executed 64 manual test cases across accounts, administration, and delivery (AF-94, AF-98, AF-101). Testing the widget and public chat in a real browser uncovered a bug that our unit tests missed: `App.tsx` wrapped `<RouterProvider>` in `<AuthProvider>`, so `/a/:publicKey` still called `POST /api/v1/auth/refresh` even though `PublicChatPage` was tested in isolation without `App` (AF-122). Moving `/a/:publicKey` into an `anonymous` route group outside `AuthProvider` with an `<App>`-level regression test resolved the issue, and all 64 cases passed in the final run. I learned that isolated component tests with mocked APIs cannot replace testing through the real app shell and browser, so next time I would add an `<App>`-level integration test and record accepted design-board deviations against `openapi.yaml` as soon as each screen is built.
 
 ### 5.4 M4 - Nguyễn Minh Quân
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
