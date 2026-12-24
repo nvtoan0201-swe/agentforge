@@ -4,14 +4,14 @@
 
 **Project Assignment:** PA5-2026
 
-This report compares the PA4 documents at commit `4f13406` (28 November 2026) with their final versions on `main` at commit `a19b6ca` (22 December 2026). The application source code did not change between the PA4 snapshot and code freeze on 17 December 2026, so the architecture and design changes are corrections and clarifications found while checking the documents against the code for the final submission.
+This report compares the PA4 documents at commit `4f13406` (28 November 2026) with their final versions on `main` at commit `a19b6ca` (22 December 2026), plus the additions merged on 24 December 2026 for AF-79 and AF-120. The application source code did not change between the PA4 snapshot and code freeze on 17 December 2026, so the architecture and design changes are corrections and clarifications found while checking the documents against the code for the final submission.
 
-Section 1 covers the use-case specifications. Sections 2 to 4 cover the API contract and the two architecture documents.
+Section 1 covers the use-case specifications. Sections 2 to 4 cover the API contract and the two architecture documents, and Section 5 the state machines.
 
 ## 1. Use Cases
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
-The use-case files were checked against the bugs fixed in Sprint 5 (AF-112 to AF-118) and against the PA5 test case designs in `docs/test/test-cases/`. Four files changed; `use-case-model.md` is unchanged and its IDs are now used in every file.
+The use-case files were checked against the bugs fixed in Sprint 5 (AF-112 to AF-118) and against the PA5 test case designs in `docs/test/test-cases/`. Four files changed for those fixes, and their IDs follow `use-case-model.md`. Section 1.4 lists the two planned use cases added after feedback on PA4, which also changed `008-testchat.md`, `009-delivery.md` and `use-case-model.md`.
 
 ### 1.1 [003 Request Posting](../use-cases/003-requests.md)
 > Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
@@ -45,6 +45,16 @@ The numbering note in [docs/test/test-cases/007-admin.md](../../test/test-cases/
 
 The other Sprint 5 fixes did not change a use case. AF-112 fixed the width of the project tabs on a phone, AF-113 made each request commit before its response (which also fixed AF-115), and AF-116 made the registration form require the 2 characters that UC-002-01 already states.
 
+### 1.4 Planned use cases from PA4 feedback
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+
+| Section | Change | Reason |
+|---|---|---|
+| [008-testchat.md](../use-cases/008-testchat.md), UC-008-05 | Added Auto-approve after review period: 7 days after a submission without a decision, the System approves the version and releases the escrow as in UC-008-02. The client is reminded 2 days before. Disputes stop the clock, and a dismissal starts a new period. | PA4 feedback: a builder had no way forward when a client never decided. |
+| [009-delivery.md](../use-cases/009-delivery.md), UC-009-10 | Added Update approved agent: the client requests a free update, the builder submits a new version and the client tests and approves it. The hosted agent keeps the previous approved version until then. | PA4 feedback: there was no use case for changing an agent after approval. |
+| [use-case-model.md](../use-cases/use-case-model.md), Sections 1 and 10–12 | Added both cases to the 008 and 009 diagrams with dashed borders, and to FR-13 and FR-19 in the coverage table, marked as planned. | The model must show every use case in the specifications. |
+| Scope and Traceability of both files | Stated that both cases are planned, with no API, tests or prototype. | Code was frozen on 17 December 2026, so neither case is implemented in PA5. |
+
 ## 2. [API Contract](../../analysis-and-design/api/openapi.yaml)
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
@@ -70,3 +80,11 @@ Every version in the Section 1 table was checked against `uv.lock` and `package-
 | Section | Change | Reason |
 |---|---|---|
 | 5.3, cost of one hosted answer | Stated that hosted answers already store `prompt_tokens` and `completion_tokens` in `visitor_messages`, and narrowed the AF-79 TODO to the remaining measurement of 20 to 30 live answers. | The token recording was implemented in feature 009; only the measurement is still open. |
+| 5.3, cost of one hosted answer (measured) | Added the measured averages and maximums of 25 live hosted answers from 24 December 2026, and removed the AF-79 TODO. The maximum platform processing time is 0.055 s. | T042 of feature 009 asked for this measurement; [PR #162](https://github.com/nvtoan0201-swe/agentforge/pull/162). |
+
+## 5. [State Machines](../../analysis-and-design/state-machines.md)
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+
+| Section | Change | Reason |
+|---|---|---|
+| 9, Planned Transitions | Added a planned section for the automatic `SUBMITTED` → `APPROVED` transition of UC-008-05 and the planned agent update object of UC-009-10, with a diagram and a transition table. Sections 1 to 8 are unchanged. | The planned use cases of Section 1.4 need a state contract, but the PA5 code has none of these transitions. |
