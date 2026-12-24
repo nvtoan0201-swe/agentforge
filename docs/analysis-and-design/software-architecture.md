@@ -4,9 +4,9 @@
 
 **Project Assignment:** PA5-2026
 
-**Architecture snapshot:** 17 December 2026, `main` at `fe9e26b`. The source code has not changed since the PA4 snapshot of 28 November 2026, taken after features 008 (Test Chat & Approval) and 009 (Delivery & Reviews) were merged, so Sections 1 to 6 still describe the final product
+**Architecture snapshot:** 17 December 2026, `main` at `fe9e26b`. The snapshot carries forward the module and deployment views from PA4, after features 008 (Test Chat & Approval) and 009 (Delivery & Reviews) were merged. The [PA5 test report](../test/test-report.md) documents later fixes and regression runs.
 
-AgentForge is a web marketplace where clients hire builders to configure custom AI agents. This document covers the technology stack, system context, containers, components and deployment of the whole system, from the PA1 features to the PA4 features. It builds on the [architecture baseline](architecture.md) and the [Vision Document](../requirements/pa3/vision-document.md).
+AgentForge is a web marketplace where clients hire builders to configure custom AI agents. This document covers the technology stack, system context, containers, components and deployment of the whole system, from the PA1 features to the PA4 features. It builds on the [architecture baseline](architecture.md) and the [final Vision Document](../requirements/pa5/vision-document.md).
 
 Section 1 lists the technologies, Section 2 places AgentForge among its users and external systems, Sections 3 to 5 zoom into its containers and components, and Section 6 maps the containers to the infrastructure that runs them.
 
