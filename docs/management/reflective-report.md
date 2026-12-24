@@ -1,23 +1,23 @@
 # AgentForge Reflective Report
 
-**Group 10 · PA5 · 19 December 2026**
+**Group 10 · PA5 · 24 December 2026**
 
 ## 1. Team Experience
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
 
-A client accepts a builder’s work, money changes hands and a hosted agent becomes available. Each of these steps had an owner. Our harder decisions came at the boundaries, where one person’s definition of “finished” became another person’s starting point.
+We divided AgentForge into modules, but a client sees one workflow. When the client approves an agent, the builder should get paid and the exact version the client tested should go live. Working out how to verify all three results together taught us where we needed to coordinate across modules.
 
 **What worked**
 
 - **Walking through a real request clarified responsibilities.** In [Sprint 1](sprint-1/sprint-review.md), the instructor asked who would operate the agent. Describing the handoff from a business to a builder exposed a second question about access to customer history. We could explain how a shop would supply a menu, but we had no basis for promising access to its customer database. The walkthrough helped us distinguish the client who hires a builder from the visitor who later uses the agent.
 - **Review caught mistakes that a checklist could miss.** In [Sprint 2](sprint-2/sprint-review.md), each Vision section had an owner and reviewer. Review of AF-41 found business rules repeated as quality attributes. Asking whether a requirement describes what a user can do or how well the system must do it gave us a practical way to separate those sections.
-- **Checking the same operation from two perspectives exposed a defect.** In [Sprint 5, TC-005-16](../test/test-cases/005-proposals.md), the cancellation response said `CANCELLED` while a second database connection still saw `HELD`. A read 100 ms later saw the full refund. Checking only the final balance would have missed this. On the December 18 replay of `3919b0e`, 18 of 19 cases passed. On `ec02ac0`, all 19 passed and the first read already showed `REFUNDED`. The [transaction fix](https://github.com/nvtoan0201-swe/agentforge/pull/132) was already in that build.
+- **Testing from a second connection caught a timing bug.** In [Sprint 5, TC-005-16](../test/test-cases/005-proposals.md), we checked the escrow as soon as cancellation succeeded. On the earlier build, an independent reader still saw `HELD`. The ledger balanced by the next read. On 18 December we replayed the cases on `3919b0e` (18 of 19 passed) and ran them on `ec02ac0` (19 of 19 passed). The latter included [the fix that commits before responding](https://github.com/nvtoan0201-swe/agentforge/pull/132).
 
 **What slowed us down**
 
 - **Evidence was hard to reconstruct.** At the end of [Sprint 2](sprint-2/sprint-review.md), the captured board showed 14 tasks done, while Git recorded 21 merges by October 20. AF-42 also had to be rebuilt from members’ declarations after the first draft used placeholders and an earlier Git log. A snapshot taken later could not establish what the board showed at a meeting.
 - **Reviews competed with packaging.** The [Sprint 3 review](sprint-3/sprint-review.md) records prototype merges on November 11–12 and report merges on November 14. The demo and packaging depended on earlier work. A merged report alone could not establish that the demo and package were complete.
-- **Shared tables set the pace.** In [Sprint 4](sprint-4/sprint-review.md), hosted chat and package export needed AF-78’s migration and models. The team demonstrated the public widget and download, but AF-80 and AF-81 merged on November 27, after the planned November 26 noon freeze. Splitting the foundation from the Delivery controls let others start using the schema while the page was still under review.
+- **Shared tables affected the schedule.** In [Sprint 4](sprint-4/sprint-review.md), hosted chat and package export depended on AF-78’s migration and models. We split [the shared tables and approval handler](https://github.com/nvtoan0201-swe/agentforge/pull/99) from [the Delivery controls](https://github.com/nvtoan0201-swe/agentforge/pull/107). This let others use the schema before the page was ready, but the widget and export still merged on 27 November, a day after the planned freeze.
 
 ## 2. Spec Kit Experience
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
@@ -30,7 +30,7 @@ We used [handwritten implementation guides](../onboarding/code/README.md) for 00
 | [008 Test chat and approval](../../src/specs/008-test-chat-approval/tasks.md) | AF-76 and AF-77 separated backend and frontend work. Task T003 made the 50-question limit testable by specifying two requests starting at count 49. | An ordinary 51st-question test would miss two concurrent requests consuming the last slot. The backend had to protect the limit even if the page disabled its input. |
 | [009 Delivery and reviews](../../src/specs/009-delivery-reviews/tasks.md) | Four phases made deployment, hosted chat, widget and export dependencies visible. M4 [recorded five changes](sprint-4/ai-usage-report.md) after running `/speckit-analyze`. | The [R11 decision](../../src/specs/009-delivery-reviews/research.md) still required a design review. The board showed weekly figures and first-message previews that the API did not supply. M1 and M3 agreed on the placement of supported values in [PR #107](https://github.com/nvtoan0201-swe/agentforge/pull/107). |
 
-The most useful output was a question we could settle before two people coded different answers. A generated task list also needed maintenance. For example, the 009 checklist still leaves T050 open while R11 records an agreed layout. To check what shipped, we had to follow the decision through to the implementation and its tests.
+The task list helped us spot edge cases early, but it could also fall behind the decisions we made. For example, T050 in the 009 checklist is still open even though R11 and the [UI guide](../analysis-and-design/ui-design/README.md#delivery-layout-af-78-r11) record the agreed layout. Next time we would update the affected task and its design reference in the same pull request.
 
 ## 3. AI Tools Usage
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
@@ -39,7 +39,7 @@ The most useful output was a question we could settle before two people coded di
 
 **Implementation.** For AF-77, M3 used Google Antigravity to draft the test-chat page, query hooks, components and tests. M3 checked client and builder permissions, ran the frontend checks and compared a 1440-pixel screenshot with the design. M1 later helped align the decision buttons. Passing tests and a visual comparison answered different questions. The [Sprint 4 AI log](sprint-4/ai-usage-report.md) records both checks.
 
-**Test design.** Gemini suggested approving a project twice and having the builder create a newer version after approval. Neither action exercises the intended behavior through the normal workflow. A second approval stops at the project state check. To test duplicate delivery, the [backend test](../../src/backend/tests/modules/delivery/test_project_approved.py) replays the approval event and checks that the deployment keeps its public key. For the newer-version idea, [M2 proposed](sprint-4/ai-usage-report.md) a controlled fixture because the builder cannot submit again after approval. We learned to check whether a test can reach the condition it claims to exercise.
+**Test design.** For AF-78, [M2 asked Gemini](sprint-4/ai-usage-report.md) how to check for duplicate deployments and unwanted version changes. We kept both test goals and changed the setup. A second click on Approve stops at the project state check. The [backend test](../../src/backend/tests/modules/delivery/test_project_approved.py) instead sends the approval event to the handler twice and checks that one deployment with the same public key remains. Gemini also suggested that the builder submit a newer version after approval. The project is closed at that point, so M2 proposed adding the newer version as test data. We learned to check whether the steps can actually reach the code we want to test.
 
 ## 4. SDLC Feedback
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
@@ -47,8 +47,8 @@ The most useful output was a question we could settle before two people coded di
 | Problem and evidence | Change we recommend | How to check it |
 |---|---|---|
 | PA5 asks for the Spec Kit workflow across the product. Our [earlier modules](../onboarding/pa5-common.md) already followed handwritten guides when we adopted it. | Publish the final artifact requirements with PA1. Have the team take one small feature from specification to a passing test before dividing implementation work. | At the first coding review, trace one requirement through its plan, task, test and pull request. Label any later reconstruction explicitly. |
-| A late board screenshot could not explain the gap between tasks and merges in [Sprint 2](sprint-2/sprint-review.md). The original December 16 run record for [005](../test/test-cases/005-proposals.md) was also unavailable. | Make evidence collection part of the activity. The meeting recorder saves the board before the meeting ends. The tester records the commit, date and actual result during each run. | At review, pick one task and one test. A reviewer should be able to reconstruct both without asking the author for a date. |
-| [Sprint 4](sprint-4/sprint-review.md) left little room between changes to shared tables and the demo. | Split shared migrations and seed data into the first review of the sprint. Have a dependent developer run a clean migration and one representative request before starting the remaining UI work. | Record that check in the foundation PR and reserve the last review window for integration, rehearsal and packaging. |
+| In [Sprint 2](sprint-2/sprint-review.md), the board still showed AF-41 in review after its merge. In Sprint 5 we had to [replay the 16 December build](../test/test-cases/005-proposals.md) because the original run record was missing. | At the end of Scrum, each owner checks their cards against merged PRs. The recorder captures the board during the meeting. Testers save the commit, date and result with each run. | At review, trace one Jira card to its PR and one test result to its build without asking the author for missing details. |
+| In [Sprint 4](sprint-4/sprint-review.md), AF-79 and AF-81 needed the same deployment tables. Late integration left little time to check the complete flow. | Agree on the API response and shared fields at planning. Review the migration and seed data in a small first PR. Reserve the last review slot for integration and demo rehearsal. | Before merging the remaining UI work, ask a developer from a dependent module to run the migration on a clean database and load one seeded deployment. Record the result in the first PR. |
 
 ## 5. Individual Contributions
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước
@@ -61,7 +61,9 @@ As Team Lead and Scrum Master, I set up the repository, the contributor rules in
 ### 5.2 M2 - Dương Văn Phước
 > Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
 
-TODO: M2 to provide a personal reflection of 3–5 sentences on their contribution and what they learned.
+<!-- AI-assisted draft for M2 to review and revise in their own words before submission. -->
+
+I helped write the requirements for AgentForge and built the Delivery page in PA4 (AF-78). In PA5, I tested how the wallet handled refunds when a client cancelled a project (AF-96). In one test, the API said the project was cancelled, but when I checked the database from a second connection, the money was still on hold. When I checked again 100 milliseconds later, the refund was there. I learned that checking the final balance alone can hide a bug, so next time I would also check what the client sees right after clicking Cancel.
 
 ### 5.3 M3 - Nguyễn Thế Phát
 > Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
