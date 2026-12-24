@@ -19,9 +19,9 @@ This document specifies the automated test review and manual functional test cas
 - **Environment:** local stack started per [docs/analysis-and-design/dev-setup.md](../../analysis-and-design/dev-setup.md) (`docker compose down -v && docker compose up -d db`, `uv run alembic upgrade head`, `uv run python scripts/seed.py`, `uv run fastapi dev app/main.py` on `http://localhost:8000`, and `npm run dev` on `http://localhost:5173`).
 - **Code revision under test:**
   - Design baseline commit: `2de045e` (`main`)
-  - Run 1 commit: `TODO:` record `git rev-parse --short HEAD` before starting Run 1
-  - Final run commit: `TODO:` record `git rev-parse --short HEAD` after code freeze before Final run
-- **Browser:** latest Google Chrome; use incognito windows for guest and blocked-account cases so cookies stay isolated; Chrome DevTools Application tab (Storage / Cookies) and Network tab for session verification; DevTools device emulation at `390 × 844` for mobile testing (`TC-002-20`) and `1440 px` viewport for design-board parity (`TC-002-21`).
+  - Run 1 commit: `22d92e7` (`main`) on 24/12/2026 (planned for 16/12/2026)
+  - Final run commit: `e5e59bf` (`main`) on 24/12/2026
+- **Browser & execution:** Google Chrome `159.0.8154.113` driven by Playwright scripts kept outside the repository against the local stack (`http://localhost:5173` and `http://localhost:8000`) on a freshly reset and seeded PostgreSQL 16 database before each run. Isolated browser contexts were used for guest, blocked-account, and multi-role cases; a 61-second pause ran before `TC-002-10` so the 10 req/min `/auth/login` rate limit cleared, and `uvicorn` was restarted cleanly before `TC-002-18` for the same reason. Device emulation `390 × 844` was used for `TC-002-20` and `1440 × 900` for `TC-002-21`.
 - **AI mode:** `AI_MODE=fake` for all cases (none of the 002 authentication or profile flows calls an AI provider).
 - **Seed accounts** (all passwords use `SEED_PASSWORD` from `src/backend/.env`, per [docs/analysis-and-design/data-model.md](../../analysis-and-design/data-model.md) Section 6 and `src/backend/app/modules/accounts/seed.py`; all six seed accounts start `ACTIVE`):
   - `admin@agentforge.test` (**Platform Admin**, `ADMIN`, ID `00000000-0000-4000-8000-000000000001`)
@@ -129,27 +129,29 @@ The table reviews all 54 automated tests covering feature 002 (37 backend pytest
 
 | ID | Run 1 date | Run 1 status | Final run date | Final status | Actual result | Bug |
 |---|---|---|---|---|---|---|
-| TC-002-01 | | | | | | |
-| TC-002-02 | | | | | | |
-| TC-002-03 | | | | | | |
-| TC-002-04 | | | | | | |
-| TC-002-05 | | | | | | |
-| TC-002-06 | | | | | | |
-| TC-002-07 | | | | | | |
-| TC-002-08 | | | | | | |
-| TC-002-09 | | | | | | |
-| TC-002-10 | | | | | | |
-| TC-002-11 | | | | | | |
-| TC-002-12 | | | | | | |
-| TC-002-13 | | | | | | |
-| TC-002-14 | | | | | | |
-| TC-002-15 | | | | | | |
-| TC-002-16 | | | | | | |
-| TC-002-17 | | | | | | |
-| TC-002-18 | | | | | | |
-| TC-002-19 | | | | | | |
-| TC-002-20 | | | | | | |
-| TC-002-21 | | | | | | |
+| TC-002-01 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `qa.client@agentforge.test` registered (`201`) and landed on `/projects` with avatar **QC** and sidebar (**My requests**, **Projects**, **Wallet**); `/wallet` showed `$0.00`; `localStorage` and `sessionStorage` had `0` items. Final: As expected. |  |
+| TC-002-02 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `qa.builder@agentforge.test` redirected to `/builder/profile` (**Not submitted**, `"Complete your builder profile"`); saving profile showed `"Builder profile saved"`, pill **Pending**, banner `"Awaiting administrator review"`, no **Find work** link, and `/requests` rendered `"Your builder profile is not approved yet"`. Final: As expected. |  |
+| TC-002-03 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `CLIENT1@AgentForge.TEST` returned `409 AUTH_EMAIL_TAKEN`, displayed `"An account with this email already exists."`, and stayed on `/register`. Final: As expected. |  |
+| TC-002-04 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `"Short1"` (`"Use at least 8 characters."`), `"onlyletters"` (`"Include at least one number."`), and `"12345678"` (`"Include at least one letter."`) were blocked client-side with `0` `POST /auth/register` requests. Final: As expected. |  |
+| TC-002-05 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `"not-an-email"`, `"user@"`, and `"user@domain"` each displayed `"Enter a valid email address."` with `0` `POST /auth/register` requests. Final: As expected. |  |
+| TC-002-06 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `POST /api/v1/auth/register` with `role: "ADMIN"` returned `400 VALIDATION_FAILED` pointing to field `role`. Final: As expected. |  |
+| TC-002-07 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `client1@agentforge.test` signed in to `/projects` (`Linh Tran`), set `af_refresh` cookie (`HttpOnly`, `SameSite=Strict`, `Path=/api/v1/auth`), and kept `localStorage` and `sessionStorage` empty (`0` keys). Final: As expected. |  |
+| TC-002-08 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Known email + wrong password and unknown email produced identical alert text (`"Invalid email or password. After five failed attempts, sign-in is paused for 15 minutes."`) and identical `401 AUTH_INVALID_CREDENTIALS` JSON shape (`details: []`). Final: As expected. |  |
+| TC-002-09 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. After admin blocked `qa.client@agentforge.test`, sign-in returned `403 USER_BLOCKED`, displayed `"Your account has been blocked by an administrator."`, set no `af_refresh` cookie, and stayed on `/sign-in`. Final: As expected. |  |
+| TC-002-10 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1 (after 61 s pause): As expected. Five failed attempts + 6th attempt with the correct password `"QaBuilder123"` all returned `401 AUTH_INVALID_CREDENTIALS` with the identical generic alert and created no session. Final: As expected. |  |
+| TC-002-11 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Reloading `/wallet` invoked `POST /api/v1/auth/refresh` (`200`), rotated `af_refresh` to a new cookie value, and kept `client1` on `/wallet` displaying `$3,500.00`. Final: As expected. |  |
+| TC-002-12 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. **Sign out** called `POST /api/v1/auth/logout` (`204`), cleared `af_refresh`, and navigated to `/sign-in`; pressing browser **Back** and opening `/wallet` directly both kept the user on `/sign-in` without exposing `$3,500.00`. Final: As expected. |  |
+| TC-002-13 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Opening `/wallet` while signed out redirected to `/sign-in`; signing in as `client1@agentforge.test` returned directly to `/wallet` showing `$3,500.00`. Final: As expected. |  |
+| TC-002-14 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Both `nobody@agentforge.test` and `client1@agentforge.test` returned `204` and displayed the identical `"Check for your reset link"` (`30 minutes`) confirmation text. Final: As expected. |  |
+| TC-002-15 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Opening `/reset-password` without `?token=` displayed heading `"Missing reset token"` with no password form, and **Request a new reset link** navigated to `/forgot-password`. Final: As expected. |  |
+| TC-002-16 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Mismatched confirmation displayed `"Passwords do not match."` with `0` requests; matching passwords with `invalid-token-123` returned `400 AUTH_RESET_TOKEN_INVALID` and displayed `"This reset link is invalid or has expired. Request a new link to continue."`. Final: As expected. |  |
+| TC-002-17 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Updated `client2`'s display name to `"Minh Nguyen QA"` (`"Display name updated"` toast, avatar menu updated, persisted across reload), then restored `"Minh Nguyen"`. Final: As expected. |  |
+| TC-002-18 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Wrong current password returned `401` and showed `"The current password is incorrect."` directly under **Current password**; signing out and signing back in with original `SEED_PASSWORD` succeeded cleanly. Final: As expected. |  |
+| TC-002-19 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `client1` viewed approved `An Pham` (skills + `"Clinic Appointment Assistant"` portfolio), got `"Builder profile not found"` (`404`) for pending `Chi Vo`; `builder3` viewed own **Pending** profile. Final: As expected. |  |
+| TC-002-20 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. At `390 × 844`, `/register` rendered with `scrollWidth = 390` initially and `390` with validation errors visible; tabs, role selector, inputs, inline errors, and **Create account** button fit cleanly without clipping. Final: As expected (`scrollWidth = 390`). |  |
+| TC-002-21 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Visual side-by-side comparison of `1440 px` screenshots for `/sign-in`, `/register`, `/forgot-password`, and `/account` matched `Auth.png`, `Forgot.png`, and `Account.png` (respecting `ui-design/README.md` Section 7 exclusions for unsupported Account controls). Final: As expected. |  |
+
+Focused automated verification on `e5e59bf`: backend `pytest tests/modules/accounts tests/modules/admin tests/modules/delivery -q` passed **193/193** (including all 37 accounts tests), and frontend `vitest run tests/app/router.test.tsx tests/modules/accounts tests/modules/admin tests/modules/delivery tests/widget tests/shared/auth/RequireRole.test.tsx` passed **74/74** (including all 11 accounts Vitest tests and 6 `RequireRole` tests).
 
 ## Bugs Found
 > Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
@@ -157,4 +159,4 @@ The table reviews all 54 automated tests covering feature 002 (37 backend pytest
 | Bug ID | Jira | Linked test cases | Severity | Status |
 |---|---|---|---|---|
 
-*No bugs recorded yet; populated during Run 1 and Final run.*
+*No defects were found in functional group 002 during Run 1 (`22d92e7`) or the Final run (`e5e59bf`).*
