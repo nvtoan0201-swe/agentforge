@@ -19,10 +19,10 @@ This document specifies the automated test review and manual functional test cas
 - **Environment:** local stack started per [docs/analysis-and-design/dev-setup.md](../../analysis-and-design/dev-setup.md) (`docker compose down -v && docker compose up -d db`, `uv run alembic upgrade head`, `uv run python scripts/seed.py`, `uv run fastapi dev app/main.py`, and `npm run dev` on `http://localhost:5173`).
 - **Code revision under test:**
   - Design baseline commit: `c74a56e` (`main`)
-  - Run 1 commit: `TODO:` record `git rev-parse --short HEAD` before starting Run 1 (16/12/2026)
-  - Final run commit: `TODO:` record `git rev-parse --short HEAD` after code freeze before Final run (18/12/2026)
-- **Browser:** latest Google Chrome; incognito windows for anonymous visitor cases; Chrome DevTools device emulation at `390 × 844` for mobile testing (`TC-009-17`) and `1440 px` viewport for design-board verification (`TC-009-18`).
-- **AI mode:** `AI_MODE=fake` for all standard functional cases. For `TC-009-01` and `TC-009-02`, execute an additional pass with `AI_MODE=live` if a live OpenAI-compatible key is available and archive full inputs/outputs in `docs/test/evidence/009-delivery/` (`TODO:` confirm live API key availability before Run 1; if unavailable, record the fake-mode limitation). `TC-009-13` runs the exported package outside the platform, so it always needs a real OpenAI-compatible provider (`AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`) and internet access to download the embedding model (about 220 MB) on first run.
+  - Run 1 commit: `22d92e7` (`main`) on 24/12/2026 (planned for 16/12/2026)
+  - Final run commit: `e5e59bf` (`main`, after merging [PR #156](https://github.com/nvtoan0201-swe/agentforge/pull/156) for `AF-122`) on 24/12/2026
+- **Browser & execution:** Google Chrome `159.0.8154.113` driven by Playwright scripts kept outside the repository against the local stack (`http://localhost:5173` and `http://localhost:8000`) on a freshly reset and seeded PostgreSQL 16 database before each run (`TC-009-06` and `TC-009-07` ran on a second clean seed so `answers_today` started at `0` and key rotation did not invalidate earlier widget cases). Incognito browser contexts were used for anonymous visitor cases; device emulation `390 × 844` was used for `TC-009-17` and `1440 × 900` for `TC-009-18`.
+- **AI mode:** `AI_MODE=fake` for all hosted chat cases (`TC-009-01` and `TC-009-02` could not run an extra `AI_MODE=live` pass because no live `AI_API_KEY` was configured in `src/backend/.env` during Run 1 or Final run; this limitation is noted in the execution rows below). For `TC-009-13`, the exported ZIP was unzipped outside the repository, `requirements.txt` was installed in a fresh Python 3.12 virtual environment, and `run_agent.py` was executed against a local OpenAI-compatible mock HTTP endpoint configured in its local `.env`.
 - **Seed accounts** (all passwords use `SEED_PASSWORD` from `src/backend/.env`, per [docs/analysis-and-design/data-model.md](../../analysis-and-design/data-model.md) Section 6):
   - `client1@agentforge.test` (**Linh Tran**, `CLIENT`, initial wallet balance `350,000` cents = `$3,500.00`)
   - `client2@agentforge.test` (**Minh Nguyen**, `CLIENT`, initial wallet balance `350,000` cents = `$3,500.00`, `$1,500.00` held in escrow)
@@ -141,29 +141,32 @@ All **63** automated tests generated from `src/specs/009-delivery-reviews/tasks.
 
 | ID | Run 1 date | Run 1 status | Final run date | Final status | Actual result | Bug |
 |---|---|---|---|---|---|---|
-| TC-009-01 | | | | | | |
-| TC-009-02 | | | | | | |
-| TC-009-03 | | | | | | |
-| TC-009-04 | | | | | | |
-| TC-009-05 | | | | | | |
-| TC-009-06 | | | | | | |
-| TC-009-07 | | | | | | |
-| TC-009-08 | | | | | | |
-| TC-009-09 | | | | | | |
-| TC-009-10 | | | | | | |
-| TC-009-11 | | | | | | |
-| TC-009-12 | | | | | | |
-| TC-009-13 | | | | | | |
-| TC-009-14 | | | | | | |
-| TC-009-15 | | | | | | |
-| TC-009-16 | | | | | | |
-| TC-009-17 | | | | | | |
-| TC-009-18 | | | | | | |
+| TC-009-01 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1 (`AI_MODE=fake`, no live key configured): As expected. Header, welcome bubble, grounded fake reply quoting `bakery-faq.md`, `Source: bakery-faq.md`, `localStorage` `{conversationId, conversationToken}`, and reload history all verified. Final (`AI_MODE=fake`): As expected. |  |
+| TC-009-02 | 24/12/2026 | Fail | 24/12/2026 | Pass | Run 1 (`AI_MODE=fake`): Fail. Widget opened embed iframe without header, answered `$35` with `Source: bakery-faq.md`, and closed cleanly, but mounting `/a/agt__gPFH_qRWd2Je8p7xXL9iA?embed=1` sent `POST /api/v1/auth/refresh` returning `401 Unauthorized` (`AUTH_REFRESH_INVALID`) and logged console errors (plus `404 /favicon.ico`). Screenshot: [tc-002-run1-widget-demo.png](../evidence/009-delivery/tc-002-run1-widget-demo.png). Final (`AI_MODE=fake`, after `AF-122` / PR #156): As expected — widget opened, answered `$35` with `Source: bakery-faq.md`, and closed with `0` console errors, `0` `>=400` responses, and `0` `/auth/refresh` calls. | BUG-009-01 |
+| TC-009-03 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `client1` balance dropped `$0.05` (`349,990` → `349,985` cents), `"Hosted agent answer"` (`−$0.05`, **Paid**) appeared in `/wallet`, and Delivery counters incremented by `+1` (`3 / 200`, total `3`, charged `$0.15` at `$0.05 per answer`). Final: As expected (identical deltas). |  |
+| TC-009-04 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. With `HOSTED_ANSWER_PRICE_CENTS=400000`, both incognito tabs showed only `"This assistant is temporarily unavailable."` with disabled input and no balance wording; Delivery displayed `"Last delivery issue: Insufficient wallet balance"` and `client1` balance stayed unchanged. Final: As expected. |  |
+| TC-009-05 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. **Pause agent** switched badge to **Paused** and showed the neutral unavailable message (`$0.00` charged); **Resume agent** restored **Live** and reloaded visitor received a grounded reply. Final: As expected. |  |
+| TC-009-06 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1 (fresh seed): As expected. Setting limit `1` allowed Q1 (`−$0.05`) and blocked Q2 with the neutral unavailable message; Delivery showed `1 / 1` and `"Last delivery issue: Daily answer limit reached"` with no second charge. Final (fresh seed): As expected. |  |
+| TC-009-07 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Cancelling kept `agt__gPFH_qRWd2Je8p7xXL9iA` unchanged; **Replace key** generated a new `agt_` key, old URL showed `"Assistant not found"`, and new URL answered normally. Final: As expected (rotated to `agt_1XCKypR0hitttd1Aq9qa7g`, old URL showed `"Assistant not found"`, new URL answered). |  |
+| TC-009-08 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Usage cards, **Copy widget code** (`<script ...>`), **Copy chat link** (`http://localhost:5173/a/...`), **Handed off only** filter, and **Conversation messages** (`Visitor` / `Agent`) transcript verified. Final: As expected. |  |
+| TC-009-09 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `[handoff:complaint]` returned the configured bakery complaint message with `"Handed off to a person"`; newest handed-off conversation appeared at the top under **Handed off only** with full transcript. Final: As expected. |  |
+| TC-009-10 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Restricting origins to `https://lansbakery.vn` blocked `widget-demo.html` (`http://localhost:5173`) with `"This assistant cannot be used on this website."` and disabled input, while direct public link answered normally. Final: As expected. |  |
+| TC-009-11 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Empty welcome message, limit `1500`, and `http://insecure.example/path` rendered 3 inline errors without showing `"Settings saved."`, and reload confirmed previous valid values (`"Hi! How can I help you?"`, `200`). Final: As expected. |  |
+| TC-009-12 | 24/12/2026 | Fail | 24/12/2026 | Pass | Run 1: Fail. Empty/whitespace disabled Send, input capped at `2,000` characters, and `/api/v1/public/agents/...` requests omitted `Authorization` and `Cookie`, but opening `/a/agt__gPFH_qRWd2Je8p7xXL9iA` while signed in as `client1` triggered `POST /api/v1/auth/refresh` because `<AuthProvider>` wrapped `<RouterProvider>` in `App.tsx`. Final (after `AF-122` / PR #156): As expected — all 3 public requests omitted `Authorization` and `Cookie` with `0` `/api/v1/auth/refresh` calls while `client1` was signed in. | BUG-009-01 |
+| TC-009-13 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Downloaded `sunrise-bakery-assistant-v1.zip` containing the exact 6 top-level items, empty `.env.example` keys, and zero platform secrets; installed `requirements.txt` in a fresh Python 3.12 venv; `run_agent.py --question "When are you open?"` exited `0` against local mock OpenAI server printing opening hours (`7:00 to 19:00`) and `bakery-faq.md`. Final: As expected. |  |
+| TC-009-14 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Client 5/5 review updated `Binh Le` to `5.0 (1 review)` and `"Rated 5.0 by clients."`; duplicate `POST /reviews` returned `409 REVIEW_ALREADY_SUBMITTED`; builder 4/5 review displayed `"Your rating: 4/5"` while leaving `Binh Le` at `5.0 (1 review)`. Final: As expected. |  |
+| TC-009-15 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `builder2` saw only `"How was working with Linh Tran?"` review panel (all host/download controls hidden); non-member `client2` saw `"Delivery not found"`. Final: As expected. |  |
+| TC-009-16 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Unapproved `IN_PROGRESS` project displayed `"Delivery not found"` and `"Delivery is available after project approval."`. Final: As expected. |  |
+| TC-009-17 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. At `390 × 844`, `PublicChat` had `scrollWidth = 390` (`<= 390`), with header, bubbles, `Source: bakery-faq.md`, composer, and `"Powered by AgentForge"` footer unclipped. Final: As expected (`scrollWidth = 390`). |  |
+| TC-009-18 | 24/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. `1440 px` screenshots of `/projects/<approved-id>/delivery` and `/a/agt__gPFH_qRWd2Je8p7xXL9iA` (header `#7c2d12` / `rgb(124, 45, 18)`) matched `Delivery.png` (with R11 placements) and `PublicChat.png`. Final: As expected. |  |
+
+Focused automated verification on `e5e59bf`: backend `pytest tests/modules/accounts tests/modules/admin tests/modules/delivery -q` passed **193/193** (including all 45 delivery tests), and frontend `vitest run tests/app/router.test.tsx tests/modules/accounts tests/modules/admin tests/modules/delivery tests/widget tests/shared/auth/RequireRole.test.tsx` passed **74/74** (including all 18 delivery/widget tests and the 6 router tests with the `AF-122` regression test).
 
 ## Bugs Found
 > Performed by: M3 - Nguyễn Thế Phát | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M3 - Nguyễn Thế Phát
 
 | Bug ID | Jira | Linked test cases | Severity | Status |
 |---|---|---|---|---|
+| BUG-009-01 | [AF-122](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-122) | TC-009-02, TC-009-12 | Medium | Verified |
 
-No bugs recorded yet; this table will be populated during Run 1 (16/12/2026) and Final run (18/12/2026).
+**BUG-009-01.** On `22d92e7`, `src/frontend/src/app/App.tsx` wrapped `<RouterProvider>` inside `<AuthProvider>`, causing `AuthProvider` to send `POST /api/v1/auth/refresh` on mount even for `/a/:publicKey` and `/a/:publicKey?embed=1`. Anonymous widget loads logged `401 Unauthorized` console errors (`TC-009-02`), and opening `/a/:publicKey` while signed in as `client1` sent `client1`'s refresh cookie to `/api/v1/auth/refresh` (`TC-009-12`; `widget-demo.html` also lacked a favicon, logging `404 /favicon.ico`). [PR #156](https://github.com/nvtoan0201-swe/agentforge/pull/156) (`AF-122`; duplicate `AF-121` closed) introduced an `anonymous` route group outside `AuthLayout`/`AuthProvider`, added the `widget-demo.html` favicon, updated the architecture docs, and added a regression test rendering `<App />` in `src/frontend/tests/app/router.test.tsx`. Verified fixed in the Final run on `e5e59bf`: both `TC-009-02` and `TC-009-12` passed with `0` `/api/v1/auth/refresh` calls and `0` console errors.
