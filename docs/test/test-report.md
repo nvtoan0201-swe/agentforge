@@ -1,28 +1,28 @@
 # AgentForge PA5 Test Report
 
-The execution and defect tables are based on [`738664ef6111b7e34391af34db42d2b461d0bdfc`](https://github.com/nvtoan0201-swe/agentforge/commit/738664ef6111b7e34391af34db42d2b461d0bdfc) (`main`, 24 December 2026). The report covers seven defects in the case files, one issue fixed before Run 1, and two findings from the review of Final runs. Regression runs are listed under their own revisions. Jira statuses were checked on 24 December.
+The execution and defect tables are based on [`ef876d9bcd4a5e63e1788d71dd5288ec8f66334c`](https://github.com/nvtoan0201-swe/agentforge/commit/ef876d9bcd4a5e63e1788d71dd5288ec8f66334c) (`main`, 24 December 2026). The report covers nine defects in the case files, including two findings from the review of Final runs, and one issue fixed before Run 1. Regression runs are listed under their own revisions. Jira statuses were checked on 24 December.
 
 ## 1. Test Summary
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
 
 Each case is counted once from its execution table. Blank statuses are listed as **not recorded**. Wallet is included in 005 and approval in 008. The linked case files give execution dates and revisions for each run.
 
 | Group | Cases | Run 1 pass | Run 1 fail | Run 1 not recorded | Final pass | Final fail | Final not recorded | Bugs in case files |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [002 Accounts](test-cases/002-accounts.md) | 21 | 21 | 0 | 0 | 21 | 0 | 0 | 0 |
-| [003 Requests](test-cases/003-requests.md) | 18 | 15 | 3 | 0 | 18 | 0 | 0 | 3 |
+| [003 Requests](test-cases/003-requests.md) | 18 | 15 | 3 | 0 | 18 | 0 | 0 | 4 |
 | [005 Proposals and wallet](test-cases/005-proposals.md) | 19 | 18 | 1 | 0 | 19 | 0 | 0 | 1 |
 | [006 Agent configuration](test-cases/006-agents.md) | 20 | 20 | 0 | 0 | 20 | 0 | 0 | 1 |
 | [007 Administration](test-cases/007-admin.md) | 25 | 25 | 0 | 0 | 25 | 0 | 0 | 0 |
-| [008 Test chat](test-cases/008-testchat.md) | 17 | 17 | 0 | 0 | 17 | 0 | 0 | 0 |
+| [008 Test chat](test-cases/008-testchat.md) | 17 | 17 | 0 | 0 | 17 | 0 | 0 | 1 |
 | [008 Approval](test-cases/008-testchat.md) | 17 | 16 | 1 | 0 | 17 | 0 | 0 | 1 |
 | [009 Delivery](test-cases/009-delivery.md) | 18 | 16 | 2 | 0 | 18 | 0 | 0 | 1 |
-| **Total** | **155** | **148** | **7** | **0** | **155** | **0** | **0** | **7** |
+| **Total** | **155** | **148** | **7** | **0** | **155** | **0** | **0** | **9** |
 
 The 003 and 008 live-AI runs occurred on 21 and 22 December, later than planned, and used the recorded provider. For 003, some Run 1 cases used an unmerged fix in the working tree. The 005 Run 1 was a replay on an earlier revision; consult its case file for the exact conditions. These differences limit comparisons between runs.
 
 ### Automated regression
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
 
 | Suite | Command | Revision | Result |
 |---|---|---|---|
@@ -30,6 +30,8 @@ The 003 and 008 live-AI runs occurred on 21 and 22 December, later than planned,
 | Backend (full Windows run) | `pytest -q` | `0680128` | 774 passed, 1 environment failure (Python 3.10 package test) |
 | Backend (Windows repeat by module) | pytest in 8 application module suites | `0680128` | 614 passed, 1 packaging test deselected on Windows and run on Linux |
 | Python 3.10 packaging (Linux) | `pytest -q tests/modules/delivery/test_package.py::test_the_package_installs_and_answers_on_python_3_10` | `0680128` | 1 passed using an isolated PostgreSQL database and an in-test fake provider |
+| Frontend (final `main`) | `npx vitest run` | `ef876d9` | 151 passed, 0 failed (31 files); 24 December 2026, run by M1 |
+| Backend (final `main`) | `uv run pytest -q` | `ef876d9` | 776 passed, 0 failed; 24 December 2026, run by M1 |
 
 The backend failure was `test_the_package_installs_and_answers_on_python_3_10`: the first run could not find `uv` on PATH. A separate retry with `uv` on PATH still failed because Python 3.10 was unavailable locally and its download failed DNS resolution. A separate Linux container completed the same test successfully, including package installation on Python 3.10 and an expected answer. Across Windows and Linux, all 775 backend tests passed on this revision.
 
@@ -53,9 +55,9 @@ The frontend ran `npm test -- --maxWorkers=2 --testTimeout=15000`. Both backend 
 *Figure 1. M5’s backend freeze-baseline repeat on `05accab`. VS Code Terminal recorded 772 tests passed in 274.91 seconds.*
 
 ## 2. Bug Report
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
 
-Case-file severities and statuses are listed below. The report also records the AF-94 review finding fixed before Run 1 and the two Final-run review findings tracked by AF-119.
+Case-file severities and statuses are listed below. The report also records the AF-94 review finding fixed before Run 1. The two Final-run review findings were fixed under AF-119.
 
 ### BUG-002-01 — Registration submits a one-character display name
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
@@ -102,17 +104,17 @@ On Register, enter a one-character display name and valid values for the other f
 Both cases failed in Run 1 on `22d92e7`. The anonymous embed sent `POST /api/v1/auth/refresh` and received HTTP 401. The direct link also sent a refresh request while the client was signed in. [PR #156](https://github.com/nvtoan0201-swe/agentforge/pull/156) moved the public routes outside the auth provider. Both cases passed in M3's Final run on `e5e59bf` with zero refresh requests. [PR #157](https://github.com/nvtoan0201-swe/agentforge/pull/157) records both outcomes and the verification.
 
 ### BUG-003-04 — Save draft shows the raw deadline validation error
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
 
-[AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119), Jira status **To Do** and priority **Low**. [TC-003-14](test-cases/003-requests.md). Enter today’s date as the deadline and select Save draft. The expected behavior is the same inline date check used by Publish. The Final run recorded that the invalid date was rejected and the server’s raw validation message appeared. Jira records the message handling as a defect found during review.
+[AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119); Low; case-file status **Fixed**; [TC-003-14](test-cases/003-requests.md); fix [PR #161](https://github.com/nvtoan0201-swe/agentforge/pull/161). Enter today’s date as the deadline and select Save draft. The expected behavior is the same inline date check used by Publish. The Final run recorded that the invalid date was rejected and the server’s raw validation message appeared. Jira records the message handling as a defect found during review.
 
 ### BUG-008-01 — Test chat offers an example booking number
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
 
-[AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119), Jira status **To Do** and priority **Low**. [TC-008-04](test-cases/008-testchat.md). In a live test chat for the booking-status skill, ask about a booking without supplying a number. The agent should ask for the missing number. Jira records a response that also suggested the example value from the action description.
+[AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119); Low; case-file status **Fixed**; [TC-008-04](test-cases/008-testchat.md); fix [PR #161](https://github.com/nvtoan0201-swe/agentforge/pull/161). In a live test chat for the booking-status skill, ask about a booking without supplying a number. The agent should ask for the missing number. Jira records a response that also suggested the example value from the action description.
 
 ## 3. Traceability
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
 
 | Recorded failed case | Run 1 | Final | Bug | Jira |
 |---|---|---|---|---|
@@ -124,7 +126,7 @@ Both cases failed in Run 1 on `22d92e7`. The anonymous embed sent `POST /api/v1/
 | TC-009-02 | Fail | Pass | BUG-009-01 | [AF-122](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-122) |
 | TC-009-12 | Fail | Pass | BUG-009-01 | [AF-122](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-122) |
 
-Each of the seven defects recorded in the case files links to an affected case. The intermittent BUG-006-01 links to TC-006-09. The pre-Run 1 AF-94 review finding BUG-002-01 links to TC-002-01. The table below traces the two findings from review of the Final runs.
+Each of the nine defects recorded in the case files links to an affected case. The intermittent BUG-006-01 links to TC-006-09. The pre-Run 1 AF-94 review finding BUG-002-01 links to TC-002-01. The table below traces the two findings from review of the Final runs.
 
 | Case | Recorded Run 1 | Recorded Final | Evidence | Defect | Jira |
 |---|---|---|---|---|---|
@@ -132,23 +134,23 @@ Each of the seven defects recorded in the case files links to an affected case. 
 | [TC-008-04](test-cases/008-testchat.md) | Pass | Pass | Final-run review identified a response suggesting an example booking number | [BUG-008-01](#bug-008-01--test-chat-offers-an-example-booking-number) | [AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119) |
 
 ## 4. Open Issues and Known Limitations
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
 
-- [AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119) remains **To Do**. The fixes and case-file records for BUG-003-04 and BUG-008-01 are pending.
+- BUG-003-04 and BUG-008-01 are **Fixed** by [PR #161](https://github.com/nvtoan0201-swe/agentforge/pull/161) ([AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119)). They become Verified after the original tester retests TC-003-14 and TC-008-04; TC-008-04 needs a live AI run.
 - The Administration desktop comparison TC-007-25 passed with accepted differences from the design boards. The case file explains how the Administration specification and API contract support those differences and includes the desktop evidence. [PR #158](https://github.com/nvtoan0201-swe/agentforge/pull/158)
 - Confirm the freeze baseline with the team if there is a separate tag or log. This report ran both automated suites on the last main commit before the scheduled freeze. Original freeze-day logs were not available.
 - The Delivery host and widget smoke cases TC-009-01 and TC-009-02 used the fake AI provider. The standalone package case TC-009-13 used a local mock OpenAI-compatible server. The Requests and Test Chat case files record the separate live AI runs.
 
 ## 5. Conclusion
-> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
+> Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
 
-**The execution exit criterion is met.** All 155 cases have dated Run 1 and Final results and recorded observations. Run 1 records 148 Pass and 7 Fail. Final records 155 Pass and zero Fail. All seven recorded failures link to defects and Jira tasks. The freeze-baseline replay passed 145 frontend and 772 backend tests. The linked Jira defects include no open Critical or High defect as of 24 December. The AF-119 fix remains a prerequisite for merging this report.
+**The execution exit criterion is met.** All 155 cases have dated Run 1 and Final results and recorded observations. Run 1 records 148 Pass and 7 Fail. Final records 155 Pass and zero Fail. All seven recorded failures link to defects and Jira tasks. The freeze-baseline replay passed 145 frontend and 772 backend tests. The linked Jira defects include no open Critical or High defect as of 24 December.
 
 | Handoff | Status and next action |
 |---|---|
 | M3, Accounts / Administration / Delivery | All 64 cases have both runs on main through [PR #159](https://github.com/nvtoan0201-swe/agentforge/pull/159), [PR #158](https://github.com/nvtoan0201-swe/agentforge/pull/158) and [PR #157](https://github.com/nvtoan0201-swe/agentforge/pull/157). |
 | M1, Agent Configuration / Approval | Final results and defect verifications are on main through [PR #154](https://github.com/nvtoan0201-swe/agentforge/pull/154) and [PR #155](https://github.com/nvtoan0201-swe/agentforge/pull/155). Review the updated report. |
-| M5, report and defect tracking | After the [AF-119](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-119) fix merges, reconcile both defect records with the case files and refresh the snapshot before PR #152 merges. |
+| M5, report and defect tracking | Track the retests of BUG-003-04 and BUG-008-01 and update their status when they are Verified. |
 
 ## 6. Archived Supplemental Regression on 23 December 2026
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường
