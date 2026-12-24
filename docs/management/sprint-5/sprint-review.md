@@ -21,6 +21,9 @@ This report records attendance and summarizes sprint-end results from GitHub and
 | 0.1 | 23 December 2026 | AF-109 draft based on the available sprint-end evidence. |
 | 0.2 | 24 December 2026 | Confirmed attendance and checked the sprint-end and follow-up dates. |
 | 0.3 | 24 December 2026 | Added the evidence-based conclusion for the 19 December Review. |
+| 0.4 | 24 December 2026 | Added the source and verification date to the backlog image caption. |
+| 0.5 | 24 December 2026 | Removed the backlog illustration and retained the sprint review status table. |
+| 0.6 | 24 December 2026 | Added Jira issue history for AF-96 as evidence for the sprint review status table. |
 
 ## Attendees
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
@@ -110,9 +113,9 @@ Jira issue history for AF-92 through AF-111 at 21:00 on 19 December (Vietnam tim
 | In Review | AF-93, AF-107 |
 | To Do | AF-94, AF-95, AF-99, AF-102, AF-103, AF-104, AF-105, AF-108, AF-109, AF-110, AF-111 |
 
-![Jira backlog for Sprint Review](images/2026-12-19-review-jira-backlog.png)
+![Jira issue history for AF-96](images/2026-12-19-review-af-96-history.png)
 
-*Sprint Review, 19 December 2026.*
+*Sprint Review, 19 December 2026. The screenshot shows the Jira issue history for [AF-96](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-96) after the meeting. AF-96 moved to Done at 15:38, before the Review at 21:00.*
 
 [snapshot]: https://github.com/nvtoan0201-swe/agentforge/tree/4d5b549/docs/test
 [plan]: https://github.com/nvtoan0201-swe/agentforge/blob/c74a56e/docs/onboarding/pa5-common.md

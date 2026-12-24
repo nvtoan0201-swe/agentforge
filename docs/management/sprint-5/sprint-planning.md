@@ -20,6 +20,9 @@ The [PA5 onboarding guide][pa5] records the sprint plan. It merged at 19:54 on 1
 |---|---|---|
 | 0.1 | 23 December 2026 | AF-109 draft based on the dated PA5 plan. |
 | 0.2 | 24 December 2026 | Confirmed attendance and checked the milestone dates against the PA5 plan. |
+| 0.3 | 24 December 2026 | Added the source and verification date to the backlog image caption. |
+| 0.4 | 24 December 2026 | Removed the backlog illustration and retained the planning status table. |
+| 0.5 | 24 December 2026 | Added Jira issue history for AF-92 as evidence for the planning status table. |
 
 ## Attendees
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
@@ -113,9 +116,9 @@ Jira issue history for AF-92 through AF-111 at 20:00 on 14 December (Vietnam tim
 | In Review | AF-92 |
 | To Do | AF-93, AF-94, AF-95, AF-96, AF-97, AF-98, AF-99, AF-100, AF-101, AF-102, AF-103, AF-104, AF-105, AF-106, AF-107, AF-108, AF-109, AF-110, AF-111 |
 
-![Jira backlog for Sprint Planning](images/2026-12-14-planning-jira-backlog.png)
+![Jira issue history for AF-92](images/2026-12-14-planning-af-92-history.png)
 
-*Sprint Planning, 14 December 2026.*
+*Sprint Planning, 14 December 2026. The screenshot shows the Jira issue history for [AF-92](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-92) after the meeting. AF-92 entered In Review at 19:39, before Planning at 20:00.*
 
 [pa5]: https://github.com/nvtoan0201-swe/agentforge/blob/c74a56e/docs/onboarding/pa5-common.md
 [116]: https://github.com/nvtoan0201-swe/agentforge/pull/116

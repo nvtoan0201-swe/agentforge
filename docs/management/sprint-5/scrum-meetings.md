@@ -17,8 +17,12 @@ The [PA5 plan][plan] schedules both Scrums in the morning. All times use Vietnam
 | 0.1 | 23 December 2026 | AF-109 draft assembled from the PA5 schedule and dated work records. |
 | 0.2 | 24 December 2026 | Confirmed attendance and moved later work into dated end-of-day updates. |
 | 0.3 | 24 December 2026 | Updated the backlog illustrations for both Scrums. |
-| 0.4 | 24 December 2026 | Added member-by-member progress and planned follow-up for both Scrums. |
-| 0.5 | 24 December 2026 | Checked both morning status tables against Jira issue history. |
+| 0.4 | 24 December 2026 | Recorded the confirmed team update and identified the backlog figures as later reconstructions. |
+| 0.5 | 24 December 2026 | Added member-by-member backlog estimates and planned follow-up for both Scrums. |
+| 0.6 | 24 December 2026 | Verified both morning status tables against Jira issue history and aligned the backlog illustrations with those statuses. |
+| 0.7 | 24 December 2026 | Added the source and verification date to both backlog image captions. |
+| 0.8 | 24 December 2026 | Removed both backlog illustrations and retained the two Scrum status tables. |
+| 0.9 | 24 December 2026 | Added Jira issue history for AF-101 and AF-97 as evidence for the two Scrum status tables. |
 
 ## Scrum 2, 17 December 2026
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
@@ -46,6 +50,10 @@ Jira status as of 11:59 on 17 December (Vietnam time).
 | M4 - Nguyễn Minh Quân | **To Do** — AF-95, AF-99, AF-105. | Address case review feedback and record initial execution results. |
 | M5 - Bế Trọng Cường | **To Do** — AF-93, AF-102, AF-108, AF-109, AF-110. | Collect Run 1 results and defect IDs and prepare the consolidated report. |
 
+![Jira issue history for AF-97](images/2026-12-17-scrum-2-af-97-history.png)
+
+*Scrum 2, 17 December 2026. The screenshot shows the Jira issue history for [AF-97](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-97) after the meeting. AF-97 was To Do at 11:59 and moved to In Review at 13:40 that day.*
+
 ### Actions
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
 
@@ -62,10 +70,6 @@ The team agreed only to continue testing under the existing assignments and dead
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
 
 The planned morning agenda was Run 1 progress, defect fixes and the 18:00 code freeze. GitHub records that the AF-95, AF-98 and AF-99 test design PRs were open that morning. [PR #119][119], [PR #120][120], [PR #121][121]
-
-![Jira backlog for Scrum 2](images/2026-12-17-scrum-2-jira-backlog.png)
-
-*Scrum 2, 17 December 2026.*
 
 ### End-of-Day Update
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
@@ -100,6 +104,10 @@ Jira status as of 11:59 on 16 December (Vietnam time).
 | M4 - Nguyễn Minh Quân | **To Do** — AF-95, AF-99, AF-105. | Submit the AI brief and test chat case designs for review. |
 | M5 - Bế Trọng Cường | **To Do** — AF-93, AF-102, AF-108, AF-109, AF-110. | Follow up on the test plan, start collecting Run 1 results, and track defects. |
 
+![Jira issue history for AF-101](images/2026-12-16-scrum-1-af-101-history.png)
+
+*Scrum 1, 16 December 2026. The screenshot shows the Jira issue history for [AF-101](https://nvtoan0201-1791614271458.atlassian.net/browse/AF-101) after the meeting. AF-101 was In Review at 11:59 and moved to Done at 21:33 that day.*
+
 ### Actions
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
 
@@ -115,10 +123,6 @@ The team agreed only to continue testing under the existing assignments and dead
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
 
 The planned morning agenda was case readiness, the start of Run 1 and defect triage. GitHub records that the AF-101 delivery design review had merged on 15 December at 16:21. The available records do not establish Run 1 coverage at the meeting. [PR #118][118]
-
-![Jira backlog for Scrum 1](images/2026-12-16-scrum-1-jira-backlog.png)
-
-*Scrum 1, 16 December 2026.*
 
 ### End-of-Day Update
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: _
