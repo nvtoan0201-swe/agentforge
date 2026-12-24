@@ -32,6 +32,7 @@ Section 1 lists the technologies, Section 2 places AgentForge among its users an
 | 1.14 | 28/11/2026 | Nguyễn Văn Toàn | docs: use the C4 label style of Figure 1 in the container, component and deployment diagrams (AF-83) |
 | 1.15 | 28/11/2026 | Nguyễn Văn Toàn | docs: record the deployed revision, uvicorn port and AI mode (AF-84) |
 | 1.16 | 17/12/2026 | Nguyễn Văn Toàn | docs: finalize architecture and API contract for PA5 (AF-106) |
+| 1.17 | 24/12/2026 | Nguyễn Thế Phát | docs: move AuthProvider to AuthLayout and document anonymous public chat route (AF-122) |
 
 ## 1. Tech Stack
 > Performed by: M5 - Bế Trọng Cường | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M5 - Bế Trọng Cường, M1 - Nguyễn Văn Toàn
@@ -130,7 +131,7 @@ AgentForge is shown as one software system. Its React application, backend, data
 The relationships in Figure 1 can be traced in the source: `agents/preview_service.py` for draft preview, `testchat/service.py` for test chat, `delivery/public_router.py` and `delivery/chat_service.py` for hosted answers and charging, `shared/net.py` for LIVE actions, `delivery/package/builder.py` for the exported ZIP, and `frontend/src/widget/widget.ts` for the website widget. Hosting the approved agent on the platform follows [ADR-007](architecture.md#adr-007-host-approved-agents-on-the-platform), and the runtime and export rules follow the [AI integration design](architecture.md#5-ai-integration).
 
 ## 3. Container (C4 Level 2)
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn, M3 - Nguyễn Thế Phát
 
 Sections 3–5 describe the implementation on `main` after features 008 and 009 were merged. The marketplace and public chat share a React bundle. The widget runs on the client’s website and opens the public chat in an iframe.
 
@@ -173,7 +174,7 @@ flowchart TB
 | Container or browser entry | Responsibility and communication |
 |---|---|
 | Marketplace SPA | React Router selects screens and TanStack Query manages server data. The SPA calls FastAPI under `/api/v1` over HTTPS (443 in production). Protected calls carry a bearer access token. Authentication requests can send the HttpOnly refresh cookie. Vite serves the app on port 5173 in development. |
-| Public chat page (same SPA) | The bare route `/a/:publicKey` calls `/api/v1/public/agents` endpoints over HTTPS. Public requests omit cookies. Conversation history and message requests carry `X-Conversation-Token`, issued when the visitor starts a conversation. |
+| Public chat page (same SPA) | The anonymous route `/a/:publicKey` renders outside `AuthProvider` and calls `/api/v1/public/agents` endpoints over HTTPS. Public requests omit cookies and never trigger `/api/v1/auth/refresh`. Conversation history and message requests carry `X-Conversation-Token`, issued when the visitor starts a conversation. |
 | Widget script | Vite builds `widget.js` separately from the React app. On the client’s website it opens the public page in an iframe and passes the parent origin for the server’s allowed-origin check. |
 | API application | A single Python 3.12 process exposes FastAPI routers and owns authorization, business transactions, document processing and outbound AI calls. Live chat-completion requests use HTTPS and a server-side provider key. Brief generation, test chat and hosted chat use the platform AI configuration. Draft preview uses the builder's key. TEST actions return configured mock responses. LIVE actions can call the configured business API over HTTPS. |
 | Database | PostgreSQL stores accounts, projects, financial records, versioned agent configurations, deployment records and document chunks. SQLAlchemy connects through psycopg using database credentials. The pgvector extension supports similarity queries on the same connection. |
@@ -298,18 +299,18 @@ flowchart TB
 | KnowledgeService, embedder and [repository](../../src/backend/app/modules/agents/repository.py) | Search combines agent-level and selected-skill document IDs, embeds the question locally, then ranks eligible chunks in pgvector. Returned chunks supply the context and citation references for the answer. |
 
 ## 5. Component - Frontend (C4 Level 3)
-> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn
+> Performed by: M2 - Dương Văn Phước | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M2 - Dương Văn Phước, M1 - Nguyễn Văn Toàn, M3 - Nguyễn Thế Phát
 
 The SPA composes route lists from the eight feature folders. The test-chat and delivery screens illustrate the usual path from a rendered page to typed HTTP requests. The public chat route and the widget illustrate two distinct browser entry points.
 
 ```mermaid
 flowchart TB
     subgraph spa["Marketplace SPA · React / TypeScript"]
-        app["<b>app/App.tsx</b><br/>[Component: React]<br/>Providers and router"]
-        router["<b>app/router.tsx</b><br/>[Component: React Router]<br/>Layouts and module routes"]
+        app["<b>app/App.tsx</b><br/>[Component: React]<br/>QueryClient, RouterProvider and Toaster"]
+        router["<b>app/router.tsx</b><br/>[Component: React Router]<br/>Layouts, AuthLayout and module routes"]
         auth["<b>shared/auth</b><br/>[Component: React context]<br/>AuthProvider, RequireRole and session"]
         pages["<b>modules/*/pages</b><br/>[Component: React]<br/>Feature screens, including DeliveryPage"]
-        publicPage["<b>PublicChatPage</b><br/>[Component: React]<br/>Bare route /a/:publicKey"]
+        publicPage["<b>PublicChatPage</b><br/>[Component: React]<br/>Anonymous route /a/:publicKey"]
         publicApi["<b>delivery/publicApi.ts</b><br/>[Component: TanStack Query]<br/>Public chat hooks"]
         publicClient["<b>shared/api/publicClient.ts</b><br/>[Component: openapi-fetch]<br/>Cookie-free typed HTTP client"]
         hooks["<b>testchat/api.ts</b><br/>[Component: TanStack Query]<br/>Test chat hooks"]
@@ -320,9 +321,9 @@ flowchart TB
     backend["<b>API application</b><br/>[Container: FastAPI]<br/>/api/v1"]
     widget["<b>widget.js</b><br/>[Container: TypeScript bundle]<br/>Built from widget/widget.ts"]
     app -->|Builds route tree · React Router| router
-    app -->|Mounts AuthProvider · React| auth
+    router -->|Mounts AuthProvider in AuthLayout · React| auth
     router -->|Renders module screens via route lists · React| pages
-    router -->|Registers bare delivery route · React Router| publicPage
+    router -->|Registers anonymous route outside AuthLayout · React Router| publicPage
     widget -->|"Opens public route in iframe · HTTPS"| publicPage
     publicPage -->|Uses public chat hooks · TypeScript| publicApi
     publicApi -->|Sends conversation token for message requests · TypeScript| publicClient
@@ -346,15 +347,15 @@ flowchart TB
 
 | Component | Responsibility and relationships |
 |---|---|
-| [App](../../src/frontend/src/app/App.tsx) and query client | Sets up TanStack Query caching, authentication, browser routing and the shared notification component. |
-| [Router and layouts](../../src/frontend/src/app/router.tsx) | Combines public, app and bare routes from the feature modules. PublicLayout and AppLayout provide their respective page shells. Role guards limit access to protected screens. |
+| [App](../../src/frontend/src/app/App.tsx) and query client | Sets up TanStack Query caching, browser routing and the shared notification component. |
+| [Router and layouts](../../src/frontend/src/app/router.tsx) | Combines anonymous, public, app and bare routes from the feature modules. `AuthLayout` mounts `AuthProvider` around non-anonymous routes, keeping `/a/:publicKey` outside `AuthProvider` so it never calls `/api/v1/auth/refresh`. `PublicLayout` and `AppLayout` provide their respective page shells, and role guards limit access to protected screens. |
 | [shared/auth](../../src/frontend/src/shared/auth) | AuthProvider exposes session state, RequireRole gates routes, and the session module holds the access token used by the API client. |
 | [shared/api](../../src/frontend/src/shared/api/client.ts) | Uses OpenAPI-generated types for requests, attaches the token to protected requests and retries once after refresh on token expiry. |
 | [shared/ui](../../src/frontend/src/shared/ui) | Supplies reusable screen controls and notifications to the app and its pages. |
 | [Feature modules](../../src/frontend/src/modules) | Accounts handles identity screens, requests handles briefs, proposals handles proposals and projects, and wallet displays balances and transactions. Agents provides builder screens, admin provides moderation screens, and testchat provides the project chat and approval UI. Delivery provides the client's hosted agent page at `/projects/:id/delivery` and the visitor chat at `/a/:publicKey`. |
 | [Test-chat hooks](../../src/frontend/src/modules/testchat/api.ts) | The screen uses TanStack Query for projects, sessions, messages and project notes. Mutations update or invalidate cached views after changes to sessions, messages and project decisions. |
 | [DeliveryPage](../../src/frontend/src/modules/delivery/pages/DeliveryPage.tsx) and [delivery hooks](../../src/frontend/src/modules/delivery/api.ts) | The client sees the share card with link and widget code, usage cards, settings, visitor conversations and the review form; the builder sees only the review form. The hooks read and update the deployment, rotate the key, page conversations, write reviews, and `downloadPackage` saves the ZIP under the name from `Content-Disposition`. |
-| [PublicChatPage](../../src/frontend/src/modules/delivery/pages/PublicChatPage.tsx) | Mounts at `/a/:publicKey` outside the app layout and renders visitor chat for both links and iframe embeds. |
+| [PublicChatPage](../../src/frontend/src/modules/delivery/pages/PublicChatPage.tsx) | Mounts at `/a/:publicKey` as an anonymous route outside both the app layout and `AuthProvider`, rendering visitor chat for both links and iframe embeds. |
 | [Public chat hooks](../../src/frontend/src/modules/delivery/publicApi.ts) and [public API client](../../src/frontend/src/shared/api/publicClient.ts) | Fetch the public agent, start a conversation, and read or send messages using the conversation token. The public API client omits cookies and uses the OpenAPI types. |
 | [Widget entry](../../src/frontend/src/widget/widget.ts) | Built separately by Vite as `widget.js`. It creates the launcher and embeds the public route in an iframe. The page inside the iframe makes public API calls. |
 

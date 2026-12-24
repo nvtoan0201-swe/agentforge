@@ -2,7 +2,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { http, HttpResponse } from "msw";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { MENU_ITEMS } from "@/app/layouts/menu";
 import { buildRoutes } from "@/app/router";
@@ -160,7 +160,7 @@ describe("app router", () => {
     }
   });
 
-  it("renders the public chat page without the app layout or calling /auth/refresh", async () => {
+  it("renders the public chat page through App without the app layout or calling /auth/refresh", async () => {
     let refreshCalls = 0;
     server.use(
       http.post(`${API}/api/v1/auth/refresh`, () => {
@@ -189,42 +189,34 @@ describe("app router", () => {
       ),
     );
 
-    const directRouter = createMemoryRouter(buildRoutes(), { initialEntries: ["/a/agt_abc"] });
-    const directQueryClient = new QueryClient({
-      defaultOptions: { queries: { retry: false } },
-    });
-    render(
-      <QueryClientProvider client={directQueryClient}>
-        <RouterProvider router={directRouter} />
-      </QueryClientProvider>,
-    );
+    const previousPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    try {
+      window.history.pushState({}, "", "/a/agt_abc");
+      vi.resetModules();
+      const { App: DirectApp } = await import("@/app/App");
+      render(<DirectApp />);
 
-    expect(
-      await screen.findByRole("heading", { level: 1, name: "Lan's Bakery" }),
-    ).toBeInTheDocument();
-    expect(screen.queryByRole("navigation", { name: "Main menu" })).not.toBeInTheDocument();
-    expect(refreshCalls).toBe(0);
+      expect(
+        await screen.findByRole("heading", { level: 1, name: "Lan's Bakery" }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("navigation", { name: "Main menu" })).not.toBeInTheDocument();
+      expect(refreshCalls).toBe(0);
 
-    cleanup();
-    resetSession();
+      cleanup();
 
-    const embedRouter = createMemoryRouter(buildRoutes(), {
-      initialEntries: ["/a/agt_abc?embed=1&origin=https%3A%2F%2Fshop.example"],
-    });
-    const embedQueryClient = new QueryClient({
-      defaultOptions: { queries: { retry: false } },
-    });
-    render(
-      <QueryClientProvider client={embedQueryClient}>
-        <RouterProvider router={embedRouter} />
-      </QueryClientProvider>,
-    );
+      window.history.pushState({}, "", "/a/agt_abc?embed=1&origin=https%3A%2F%2Fshop.example");
+      vi.resetModules();
+      const { App: EmbedApp } = await import("@/app/App");
+      render(<EmbedApp />);
 
-    expect(await screen.findByText("Hi! Ask me anything.")).toBeInTheDocument();
-    expect(
-      screen.queryByRole("heading", { level: 1, name: "Lan's Bakery" }),
-    ).not.toBeInTheDocument();
-    expect(refreshCalls).toBe(0);
+      expect(await screen.findByText("Hi! Ask me anything.")).toBeInTheDocument();
+      expect(
+        screen.queryByRole("heading", { level: 1, name: "Lan's Bakery" }),
+      ).not.toBeInTheDocument();
+      expect(refreshCalls).toBe(0);
+    } finally {
+      window.history.pushState({}, "", previousPath || "/");
+    }
   });
 
   it("shows the not-found page for unknown paths", async () => {
