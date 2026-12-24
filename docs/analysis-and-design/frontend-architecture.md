@@ -13,6 +13,7 @@
 |---|---|---|---|
 | 1.0 | 30/10/2026 | Nguyễn Văn Toàn | chore: establish platform design and foundation |
 | 1.1 | 04/11/2026 | Nguyễn Văn Toàn | feat: implement no-code agent configuration and agent runtime |
+| 1.2 | 24/12/2026 | Nguyễn Thế Phát | fix: keep public chat routes outside AuthProvider (AF-122) |
 
 ## 1. Overview
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
@@ -20,7 +21,7 @@
 The frontend is a React single-page application written in TypeScript and built with Vite (see [architecture.md](architecture.md), Section 4.1). It is organised by module, matching the backend modules, so that each owner builds the screens of their module in their own folder.
 
 ## 2. Folder Structure
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn, M3 - Nguyễn Thế Phát
 
 ```text
 src/frontend/
@@ -33,8 +34,8 @@ src/frontend/
     widget/
       widget.ts              # separate build entry -> dist/widget.js (no React, < 10 KB)
     app/
-      App.tsx                # providers: QueryClient, AuthProvider, Router
-      router.tsx             # collects routes from every module
+      App.tsx                # providers: QueryClient, Router, Toaster
+      router.tsx             # collects routes from every module; mounts AuthProvider in AuthLayout around non-anonymous routes
       layouts/               # PublicLayout, AppLayout (top bar + side menu by role)
     shared/
       api/
@@ -103,7 +104,7 @@ Rules:
 The project overview page (`/projects/:id`) shows tabs that link to the agent, documents, chat, delivery and report pages of other modules. Each tab is a plain link, so the overview does not depend on those modules' code.
 
 ### 3.1 Public Chat Page and Widget
-> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
+> Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn, M3 - Nguyễn Thế Phát
 
 The client only copies one of two things from `/projects/:id/delivery`:
 
@@ -112,7 +113,7 @@ The client only copies one of two things from `/projects/:id/delivery`:
 
 `widget.js` is built from `src/widget/widget.ts` as a second Vite entry. It draws a round chat button in the bottom-right corner; when clicked, it opens an iframe with `/a/:publicKey?embed=1&origin=<page origin>`. All chat logic lives in the public page, so the widget itself has no API calls and no dependencies, and the client's website needs no other change.
 
-The public page uses its own small API client without the `Authorization` header or cookies. It stores the conversation ID and token in `localStorage` per `publicKey`, so a reload continues the same conversation. It shows citations as small "Source: file name" notes, and the neutral message from [api-conventions.md](api-conventions.md) when the agent is unavailable.
+The public page mounts as an anonymous route outside `AuthProvider` (so it never triggers `/api/v1/auth/refresh`) and uses its own small API client without the `Authorization` header or cookies. It stores the conversation ID and token in `localStorage` per `publicKey`, so a reload continues the same conversation. It shows citations as small "Source: file name" notes, and the neutral message from [api-conventions.md](api-conventions.md) when the agent is unavailable.
 
 ## 4. State Management
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn

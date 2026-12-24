@@ -2,11 +2,10 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { http, HttpResponse } from "msw";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { MENU_ITEMS } from "@/app/layouts/menu";
 import { buildRoutes } from "@/app/router";
-import { AuthProvider } from "@/shared/auth/AuthProvider";
 import { resetSession, type SessionUser } from "@/shared/auth/session";
 
 import { makeAuthResult, makeUser } from "../fixtures";
@@ -101,9 +100,7 @@ function renderAt(path: string, user: SessionUser) {
   });
   render(
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <RouterProvider router={router} />
-      </AuthProvider>
+      <RouterProvider router={router} />
     </QueryClientProvider>,
   );
 }
@@ -163,8 +160,23 @@ describe("app router", () => {
     }
   });
 
-  it("renders the public chat page without the app layout", async () => {
+  it("renders the public chat page through App without the app layout or calling /auth/refresh", async () => {
+    let refreshCalls = 0;
     server.use(
+      http.post(`${API}/api/v1/auth/refresh`, () => {
+        refreshCalls += 1;
+        return HttpResponse.json(
+          {
+            error: {
+              code: "AUTH_REFRESH_INVALID",
+              message: "Invalid refresh token.",
+              details: [],
+              traceId: "t",
+            },
+          },
+          { status: 401 },
+        );
+      }),
       http.get(`${API}/api/v1/public/agents/agt_abc`, () =>
         HttpResponse.json({
           data: {
@@ -176,12 +188,35 @@ describe("app router", () => {
         }),
       ),
     );
-    renderAt("/a/agt_abc", makeUser("CLIENT"));
 
-    expect(
-      await screen.findByRole("heading", { level: 1, name: "Lan's Bakery" }),
-    ).toBeInTheDocument();
-    expect(screen.queryByRole("navigation", { name: "Main menu" })).not.toBeInTheDocument();
+    const previousPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    try {
+      window.history.pushState({}, "", "/a/agt_abc");
+      vi.resetModules();
+      const { App: DirectApp } = await import("@/app/App");
+      render(<DirectApp />);
+
+      expect(
+        await screen.findByRole("heading", { level: 1, name: "Lan's Bakery" }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("navigation", { name: "Main menu" })).not.toBeInTheDocument();
+      expect(refreshCalls).toBe(0);
+
+      cleanup();
+
+      window.history.pushState({}, "", "/a/agt_abc?embed=1&origin=https%3A%2F%2Fshop.example");
+      vi.resetModules();
+      const { App: EmbedApp } = await import("@/app/App");
+      render(<EmbedApp />);
+
+      expect(await screen.findByText("Hi! Ask me anything.")).toBeInTheDocument();
+      expect(
+        screen.queryByRole("heading", { level: 1, name: "Lan's Bakery" }),
+      ).not.toBeInTheDocument();
+      expect(refreshCalls).toBe(0);
+    } finally {
+      window.history.pushState({}, "", previousPath || "/");
+    }
   });
 
   it("shows the not-found page for unknown paths", async () => {

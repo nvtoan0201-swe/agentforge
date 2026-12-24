@@ -15,7 +15,7 @@ export const deliveryRoutes: ModuleRoutes = {
       ),
     },
   ],
-  bare: [
+  anonymous: [
     {
       path: "/a/:publicKey",
       element: <PublicChatPage />,
