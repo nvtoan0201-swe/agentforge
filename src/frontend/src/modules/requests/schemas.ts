@@ -30,6 +30,14 @@ export const answersFormSchema = z.object({
 
 export type AnswersFormValues = z.infer<typeof answersFormSchema>;
 
+/** The earliest deadline the server accepts: tomorrow in UTC. */
+export function tomorrowIso(): string {
+  const now = new Date();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1))
+    .toISOString()
+    .slice(0, 10);
+}
+
 /** Step 3 accepts a partial draft; publish checks the required fields separately. */
 export const briefFormSchema = z.object({
   title: z.string().trim().max(120, "Use at most 120 characters."),
@@ -39,18 +47,15 @@ export const briefFormSchema = z.object({
     .int("Enter a whole number of cents.")
     .positive("The budget must be greater than zero.")
     .nullable(),
-  deadline: z.string(),
+  deadline: z
+    .string()
+    .refine(
+      (deadline) => !deadline || deadline >= tomorrowIso(),
+      "Choose tomorrow or a later date.",
+    ),
 });
 
 export type BriefFormValues = z.infer<typeof briefFormSchema>;
-
-/** The earliest deadline the server accepts: tomorrow in UTC. */
-export function tomorrowIso(): string {
-  const now = new Date();
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1))
-    .toISOString()
-    .slice(0, 10);
-}
 
 export function defaultDeadline(): string {
   const now = new Date();

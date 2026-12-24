@@ -52,7 +52,10 @@ ANSWER_FORMAT = """Reply with one of these JSON objects:
   handoffKey is the key of a handoff rule whose condition applies, otherwise null."""
 
 ACTION_FORMAT = """{"type": "action", "actionKey": "<key>", "parameters": {"<name>": <value>}}
-  Use it only when one of the actions below is needed to answer. You will receive its result."""
+  Use it only when one of the actions below is needed to answer. You will receive its result.
+  Take parameter values only from the user's messages. Values given as examples in the
+  parameter descriptions are not the user's values: never use or repeat them. If a required
+  value is missing, ask the user for it in an answer instead."""
 
 SKILL_ROUTING_RULES = """You choose which skill of an AI agent should answer a question.
 Read the question and the skills below. Reply with exactly one JSON object:

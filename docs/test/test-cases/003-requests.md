@@ -86,7 +86,7 @@ All steps start signed in as `client1@agentforge.test` on `/requests/new`, unles
 | TC-003-18 | UC-003-01, UC-003-02 | Mobile: full question and brief flow at 390 × 844 | `AI_MODE=fake`; DevTools device 390 × 844 | 1. Send the need of TC-003-01<br>2. Answer the three questions<br>3. Scroll to the brief | Need of TC-003-01 | 1. Questions, answers and the brief are readable without horizontal scrolling.<br>2. **Save draft** and **Publish request** can be reached and tapped | New |
 
 ## Test Execution
-> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân
+> Performed by: M4 - Nguyễn Minh Quân | Reviewed by: M1 - Nguyễn Văn Toàn | Edited by: M4 - Nguyễn Minh Quân, M1 - Nguyễn Văn Toàn
 
 | ID | Run 1 date | Run 1 status | Final run date | Final status | Actual result | Bug |
 |---|---|---|---|---|---|---|
@@ -103,7 +103,7 @@ All steps start signed in as `client1@agentforge.test` on `/requests/new`, unles
 | TC-003-11 | 17/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. New questions follow the changed need; My requests shows the first draft `CANCELLED` and one new `DRAFT`. Final: As expected. First draft `CANCELLED`, one new `DRAFT`. |  |
 | TC-003-12 | 17/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. "Draft saved" is shown; after reloading from My requests the title is "Bakery FAQ assistant", "Do you deliver on Sunday?" is in Sample questions and the status is `DRAFT`. Final: As expected. "Draft saved"; title and new sample question kept after reload; `DRAFT`. |  |
 | TC-003-13 | 17/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. "The budget must be greater than zero." is shown under Budget; the saved budget stays empty. Final: As expected. "The budget must be greater than zero." under Budget; no request sent; the saved budget stays empty. |  |
-| TC-003-14 | 17/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. The browser's minimum-date check refuses today's date before the form is sent; the saved deadline stays empty. Final: Today's date is refused and the saved deadline stays empty. The message under Deadline is the server's "must be at least tomorrow (UTC)" (`400 VALIDATION_FAILED`), not one of the two example texts. |  |
+| TC-003-14 | 17/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. The browser's minimum-date check refuses today's date before the form is sent; the saved deadline stays empty. Final: Today's date is refused and the saved deadline stays empty. The message under Deadline is the server's "must be at least tomorrow (UTC)" (`400 VALIDATION_FAILED`), not one of the two example texts. || BUG-003-04 |
 | TC-003-15 | 17/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. "Request published" is shown; status `PUBLISHED`, budget 50,000 cents; `builder1` sees "Bakery FAQ assistant" in the request list and opens it. Final: As expected. "Request published", `PUBLISHED`, 50,000 cents, deadline 21/01/2027; `builder1` finds and opens it. |  |
 | TC-003-16 | 17/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. "Add a title before publishing." is shown; the status stays `DRAFT`. Final: As expected. "Add a title before publishing."; status `DRAFT`. |  |
 | TC-003-17 | 17/12/2026 | Pass | 22/12/2026 | Pass | Run 1: As expected. "You do not have access to this page" with a link to the home page; no request form. Final: As expected. Access message with a link to the home page; no form. |  |
@@ -117,3 +117,4 @@ All steps start signed in as `client1@agentforge.test` on `/requests/new`, unles
 | BUG-003-01 | AF-114 | TC-003-10 | Medium | Verified |
 | BUG-003-02 | AF-117 | TC-003-02 | High | Verified |
 | BUG-003-03 | AF-118 | TC-003-07 | Medium | Verified |
+| BUG-003-04 | AF-119 | TC-003-14 | Low | Fixed |

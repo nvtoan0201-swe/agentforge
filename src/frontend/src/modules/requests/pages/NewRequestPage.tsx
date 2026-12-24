@@ -26,7 +26,6 @@ import {
   defaultDeadline,
   descriptionFormSchema,
   EMPTY_BRIEF,
-  tomorrowIso,
   type BriefFormValues,
 } from "../schemas";
 import "./new-request.css";
@@ -205,9 +204,6 @@ export function NewRequestPage() {
     }
     if (!values.deadline) {
       briefForm.setError("deadline", { message: "Choose a deadline before publishing." });
-      valid = false;
-    } else if (values.deadline < tomorrowIso()) {
-      briefForm.setError("deadline", { message: "Choose tomorrow or a later date." });
       valid = false;
     }
     if (!valid) return;

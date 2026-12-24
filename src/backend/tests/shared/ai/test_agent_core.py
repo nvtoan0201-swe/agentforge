@@ -143,6 +143,16 @@ def test_prompt_order_and_safety() -> None:
     assert len(conversation) == 21
 
 
+def test_action_rules_forbid_example_parameter_values() -> None:
+    messages = build_answer_messages(
+        config(), None, [], [], "Is my booking confirmed?", [], offer_actions=True
+    )
+    rules = messages[0].content
+
+    assert "Take parameter values only from the user's messages." in rules
+    assert "If a required\n  value is missing, ask the user for it" in rules
+
+
 def test_valid_action_uses_the_executor_then_answers() -> None:
     model = ScriptedModel(_action(), _answer("Free at 09:00."))
     executor = RecordingExecutor()
