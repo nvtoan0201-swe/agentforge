@@ -13,9 +13,9 @@ This document tests functional group 006, no-code agent configuration. The main 
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 - **Environment:** local stack from [docs/analysis-and-design/dev-setup.md](../../analysis-and-design/dev-setup.md), on a clean database before each run: `docker compose down -v && docker compose up -d db`, `uv run alembic upgrade head`, `uv run python scripts/seed.py`, `uv run fastapi dev app/main.py` (`http://localhost:8000`), `npm run dev` (`http://localhost:5173`).
-- **Code revision:** design baseline `fe9e26b` (`main`). Run 1: `b018a34` on 17/12/2026 (planned for 16/12). Final run: TODO record the commit after code freeze.
+- **Code revision:** design baseline `fe9e26b` (`main`). Run 1: `b018a34` on 17/12/2026 (planned for 16/12). Final run: `22d92e7` on 24/12/2026, on a clean local database.
 - **Browser:** latest Google Chrome; TC-006-20 uses DevTools device mode 390 × 844.
-- **Execution:** Run 1 followed the steps below in Google Chrome driven by Playwright scripts (kept outside the repository), on a separate local database; the `curl` steps were sent as the same HTTP requests. A failed step saved a full-page screenshot.
+- **Execution:** Run 1 followed the steps below in Google Chrome driven by Playwright scripts (kept outside the repository), on a separate local database; the `curl` steps were sent as the same HTTP requests. A failed step saved a full-page screenshot. The Final run followed the same steps in Google Chrome 157 driven by Playwright scripts (kept outside the repository), with the web app on `http://localhost:5183` and the backend on `http://localhost:8010`, because other local runs used the default ports. The seeded draft request of Project B has no question form in the web app, so its three answers were sent with `POST /api/v1/requests/{requestId}/answers`, the request the question page sends; publishing, the proposal and the hire were done in the web app.
 - **AI mode:** `AI_MODE=fake` for every case. No case in this file depends on a model answer.
 - **Accounts** (password `SEED_PASSWORD` from `src/backend/.env`): `builder1@agentforge.test` (An Pham, approved builder), `client2@agentforge.test` (Minh Nguyen), `client1@agentforge.test` (Linh Tran).
 - **Project A (seed):** "Appointment booking assistant for a dental clinic", `f89affc8-e77f-514e-8015-80f8082e86fa`, `client2` and `builder1`, `IN_PROGRESS`, no version yet. Its draft "Dental clinic assistant" was started from the "FAQ Assistant" template, so it is not blank.
@@ -113,30 +113,30 @@ All steps start signed in as `builder1@agentforge.test` on `/projects/f89affc8-e
 
 | ID | Run 1 date | Run 1 status | Final run date | Final status | Actual result | Bug |
 |---|---|---|---|---|---|---|
-| TC-006-01 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-02 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-03 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-04 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-05 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-06 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-07 | 17/12/2026 | Pass | | | Run 1: As expected. The draft already held the action from TC-006-06, so its URL and mock response were changed instead of adding a second action with the same key. |  |
-| TC-006-08 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-09 | 17/12/2026 | Pass | | | Run 1: As expected. In an earlier attempt on the same day the first **Save to library** answered `404` once; not reproduced in 10 later attempts. | BUG-006-01 |
-| TC-006-10 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-11 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-12 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-13 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-14 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-15 | 17/12/2026 | Pass | | | Run 1: As expected. The editor's document picker labels the document Processing, while the Documents page shows Reading. |  |
-| TC-006-16 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-17 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-18 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-19 | 17/12/2026 | Pass | | | Run 1: As expected |  |
-| TC-006-20 | 17/12/2026 | Pass | | | Run 1: As expected. Precondition: `blank.md` from TC-006-16 was removed from Project B's agent documents with `PUT /agent/draft`. |  |
+| TC-006-01 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-02 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-03 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-04 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-05 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-06 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-07 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. The draft already held the action from TC-006-06, so its URL and mock response were changed instead of adding a second action with the same key. Final: As expected. The action from TC-006-06 was edited in place, as in Run 1. |  |
+| TC-006-08 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-09 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. In an earlier attempt on the same day the first **Save to library** answered `404` once; not reproduced in 10 later attempts. Final: As expected. **Save to library** answered `201` on the first attempt; the `404` of BUG-006-01 did not occur. | BUG-006-01 |
+| TC-006-10 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-11 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-12 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-13 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-14 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-15 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. The editor's document picker labels the document Processing, while the Documents page shows Reading. Final: As expected. The document picker again labels the document Processing. |  |
+| TC-006-16 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-17 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-18 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-19 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Final: As expected. |  |
+| TC-006-20 | 17/12/2026 | Pass | 24/12/2026 | Pass | Run 1: As expected. Precondition: `blank.md` from TC-006-16 was removed from Project B's agent documents with `PUT /agent/draft`. Final: As expected, with the same precondition as Run 1. |  |
 
 ## Bugs Found
 > Performed by: M1 - Nguyễn Văn Toàn | Reviewed by: M2 - Dương Văn Phước | Edited by: M1 - Nguyễn Văn Toàn
 
 | Bug ID | Jira | Linked test cases | Severity | Status |
 |---|---|---|---|---|
-| BUG-006-01 | AF-113 | TC-006-09 | Medium | Open |
+| BUG-006-01 | AF-113 | TC-006-09 | Medium | Verified |
